@@ -1,0 +1,26 @@
+GPU 0: NVIDIA GeForce RTX 5060
+
+=== A. One walker's state copied N times (all walkers fire at the same rate): million events per second
+    schlogl   generated 256: 573 | 1024: 1749 | 4000: 6867 | 16000: 15818 | 64000: 20123 | 256000: 23259
+                        one walker alone: 0.26 microseconds per event; full GPU: 75846 million events/s; half speed at 19875 walkers; an empty launch takes 0.13 ms; measured / model: 1.07 1.03 0.89 1.00 1.18 0.93
+    exmisa    generated 256: 246 | 1024: 925 | 4000: 3403 | 16000: 9005 | 64000: 12277 | 256000: 14000
+                        one walker alone: 0.39 microseconds per event; full GPU: 42873 million events/s; half speed at 16827 walkers; an empty launch takes 0.15 ms; measured / model: 1.13 1.08 0.91 0.87 1.05 1.08
+    fceri_ji  compact   256: 11 | 1024: 54 | 4000: 181 | 16000: 327 | 64000: 458 | 256000: 515
+                        one walker alone: 12.09 microseconds per event; full GPU: 694 million events/s; half speed at 8386 walkers; an empty launch takes 0.18 ms; measured / model: 0.93 1.14 0.95 1.05 1.01 0.97
+
+=== B. Schlogl chain, generated kernel, 64000 walkers, some in the upper state (firing 16 times faster)
+    (times with the cost of an empty launch taken off)
+    fast walkers | grouped: measured ms, model ms | scattered: measured ms, model ms | if the CPU took the fast ones: GPU ms, CPU ms -> launch ms
+               0 |     5.87,     3.27 |     5.94,     3.27 | -
+              32 |    15.18,    11.86 |    14.69,    12.00 |     5.87,     0.83 ->     5.87
+             640 |    15.78,    12.60 |    35.85,    20.21 |     5.94,    17.84 ->    17.84
+            6400 |    23.49,    15.46 |    75.32,    39.01 |     5.67,   177.66 ->   177.66
+
+=== C. Schlogl chain, walkers spread evenly over X = 85 ... 395 (as bins of a weighted-ensemble run fill), sorted by rate
+    (times here include the cost of the launch itself, as an iteration pays it)
+    walkers | fastest / mean rate | GPU: measured ms, model ms, million events/s | CPU, all threads: ms, million events/s | GPU / CPU
+        768 |                2.61 |    0.550,    0.515,      861 |    0.712,      656 | 1.3x
+       6400 |                2.84 |    0.594,    0.616,     6589 |    6.083,      643 | 10.2x
+      32000 |                3.00 |    1.170,    0.883,    16710 |   30.674,      637 | 26.2x
+
+Wrote results_fast.txt

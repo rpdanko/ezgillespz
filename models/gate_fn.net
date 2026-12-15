@@ -1,0 +1,22 @@
+# One-species chain with a switched birth rate (if) and a death rate with a power, for testing functional rate laws.
+begin parameters
+    1 kon 60
+    2 koff 4
+    3 kd 0.5
+    4 thr 60
+    5 X0 20
+end parameters
+begin functions
+    1 birth() if((Xtot<thr),kon,koff)
+    2 death() kd*(1+((Xtot/100)^2))
+end functions
+begin species
+    1 X() X0
+end species
+begin reactions
+    1 0 1 birth
+    2 1 0 death
+end reactions
+begin groups
+    1 Xtot 1
+end groups

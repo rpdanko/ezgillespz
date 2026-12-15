@@ -1,0 +1,8 @@
+Metal port step 9 Network-Free gstore Gelation Engine Benchmark (Apple M5 Pro Metal vs 15-Core CPU)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | NumPy 2.4.6 | Metal step 9 (2aaf46f)
+Model (scale)                    Wlk Variant         CPU M/s  Met M/s  Speedup   Parity
+----------------------------------------------------------------------------------------
+ft_tlbr (x1)                    4096 base+uf+coop      15.38    42.78    2.78x    EXACT
+edg_branched_polymer (x10)      2048 base+uf+coop       8.38    16.60    1.98x    EXACT
+ft_tlbr (x10)                   4096 base+uf+coop      16.90    32.46    1.92x    EXACT
+edg_branched_polymer (x100)      512 base+uf+coop       8.85     8.71    0.98x    EXACT

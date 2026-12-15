@@ -1,0 +1,44 @@
+{
+ "name": "m020",
+ "family": 2,
+ "family_name": "homodimer",
+ "species": [
+  "A",
+  "B"
+ ],
+ "x0": {
+  "A": 4,
+  "B": 2
+ },
+ "reactions": [
+  [
+   {
+    "A": 2
+   },
+   {
+    "B": 1
+   },
+   0.2708
+  ],
+  [
+   {
+    "B": 1
+   },
+   {
+    "A": 2
+   },
+   3.7747
+  ]
+ ],
+ "cap": 40,
+ "T": 1.7063827811698966,
+ "t1": 0.17063827811698967,
+ "t2": 1.7063827811698966,
+ "events": 20.000000000000014,
+ "lost": 2.55351295663786e-15,
+ "pruned": 0.0,
+ "states": 5,
+ "attempts": 1,
+ "outcomes": 25,
+ "convention": "mass action: c * prod falling factorial, no 1/nu! (BioNetGen .net)"
+}

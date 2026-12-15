@@ -1,0 +1,82 @@
+Model: 8 species, 16 reactions, tau=100, propensity semantics=sbml
+Python 3.14.6, numba 0.68.0, CPU threads 16, Windows-11-10.0.26200-SP0
+Realistic ensemble: 3400 walker states from a WEBNG run (iteration 40)
+
+[CPU] compiling ...
+[CPU] reference from initial state, 20000 walkers: mean A 4.052, mean B 4.061, P(A>B) 0.4266, 1831 events/segment
+[CPU] f64_table  1 thread(s):    3750 walkers in   0.312 s ->    61.8 M events/s
+[CPU] f64_table 16 thread(s):   30000 walkers in   0.319 s ->   484.4 M events/s
+[CPU] f32_table  1 thread(s):    3750 walkers in   0.311 s ->    62.0 M events/s
+[CPU] f32_table 16 thread(s):   30000 walkers in   0.297 s ->   520.3 M events/s
+
+[GPU] using device 0: NVIDIA GeForce RTX 5060  {'all_devices': ['NVIDIA GeForce RTX 5060'], 'compute_capability': '12.0', 'memory_total_GB': 7.95953369140625, 'memory_free_GB': 6.8544921875, 'nvidia_smi': ['0, NVIDIA GeForce RTX 5060, 591.55, Enabled, 0 %, 1738 MiB']}
+[GPU] compiling 4 kernel variants ...
+[GPU] compiled: f32_table 2.3s, f32_branch 0.4s, mixed_table 0.3s, f64_table 0.3s
+
+[1] Correctness vs CPU float64 reference (|z| below about 3 means agreement)
+    f32_table   mean A 4.071 (z +0.9)  mean B 4.040 (z -1.0)  P(A>B) 0.4357 (z +1.8)  events 1829  min count 0
+    f32_branch  mean A 4.071 (z +0.9)  mean B 4.040 (z -1.0)  P(A>B) 0.4357 (z +1.8)  events 1829  min count 0
+    mixed_table mean A 4.071 (z +0.9)  mean B 4.040 (z -1.0)  P(A>B) 0.4357 (z +1.8)  events 1829  min count 0
+    f64_table   mean A 4.071 (z +0.9)  mean B 4.039 (z -1.0)  P(A>B) 0.4356 (z +1.8)  events 1829  min count 0
+
+[2] Throughput vs ensemble size (f32_table, sorted, realistic ensemble)
+      walkers  launches    seconds   M events/s    x CPU all    x CPU 1 download s
+         1000        10      0.006        804.2          1.5       13.0     0.0001
+         3000        10      0.006       2467.4          4.7       39.8     0.0002
+        10000        10      0.008       6383.9         12.3      102.9     0.0003
+        30000        10      0.016       9420.9         18.1      151.8     0.0006
+       100000        10      0.047      10949.0         21.0      176.5     0.0020
+       300000        10      0.133      11674.5         22.4      188.2     0.0047
+      1000000        10      0.434      11892.0         22.9      191.7     0.0157
+
+[3] Sorting by total reaction rate, 30000 walkers (f32_table)
+    10 launch(es), random:   0.021 s    7388.6 M events/s  (predicted useful share 0.70)
+    10 launch(es), sorted:   0.016 s    9418.9 M events/s  (predicted useful share 0.94)
+     1 launch(es), random:   0.020 s    7730.0 M events/s  (predicted useful share 0.70)
+     1 launch(es), sorted:   0.015 s    9993.8 M events/s  (predicted useful share 0.94)
+
+[4] Kernel variants, 30000 walkers, sorted
+    f32_table     0.016 s    9436.9 M events/s  (10 launches, min count 0)
+    f32_branch    0.012 s   12955.0 M events/s  (10 launches, min count 0)
+    mixed_table   0.017 s    9055.1 M events/s  (10 launches, min count 0)
+    f64_table     0.133 s    1167.3 M events/s  (10 launches, min count 0)
+
+[5] Launches per segment, 30000 walkers, sorted (f32_table)
+     1 launch(es):   0.015 s   10015.5 M events/s
+     2 launch(es):   0.016 s    9865.2 M events/s
+     5 launch(es):   0.016 s    9651.7 M events/s
+    10 launch(es):   0.017 s    9361.3 M events/s
+    20 launch(es):   0.017 s    8924.6 M events/s
+    50 launch(es):   0.018 s    8493.9 M events/s
+
+[3] Sorting by total reaction rate, 100000 walkers (f32_table)
+    10 launch(es), random:   0.061 s    8449.7 M events/s  (predicted useful share 0.70)
+    10 launch(es), sorted:   0.047 s   10926.4 M events/s  (predicted useful share 0.95)
+     1 launch(es), random:   0.058 s    8837.5 M events/s  (predicted useful share 0.70)
+     1 launch(es), sorted:   0.044 s   11706.4 M events/s  (predicted useful share 0.95)
+
+[4] Kernel variants, 100000 walkers, sorted
+    f32_table     0.047 s   10944.3 M events/s  (10 launches, min count 0)
+    f32_branch    0.037 s   13959.2 M events/s  (10 launches, min count 0)
+    mixed_table   0.054 s    9575.9 M events/s  (10 launches, min count 0)
+    f64_table     0.416 s    1238.6 M events/s  (10 launches, min count 0)
+
+[5] Launches per segment, 100000 walkers, sorted (f32_table)
+     1 launch(es):   0.044 s   11715.4 M events/s
+     2 launch(es):   0.045 s   11581.6 M events/s
+     5 launch(es):   0.046 s   11202.8 M events/s
+    10 launch(es):   0.047 s   10958.2 M events/s
+    20 launch(es):   0.050 s   10336.5 M events/s
+    50 launch(es):   0.052 s    9830.3 M events/s
+
+[6] Threads per block, 30000 walkers, sorted (f32_table)
+      32:   0.016 s    9414.1 M events/s
+      64:   0.016 s    9374.3 M events/s
+     128:   0.017 s    9234.2 M events/s
+     256:   0.017 s    9129.6 M events/s
+     512:   0.017 s    9331.1 M events/s
+
+Summary: GPU peak 11892.0 M events/s; CPU all threads 520.3 M events/s (16 threads); CPU one thread 62.0 M events/s
+         GPU / CPU-all = 22.9x, GPU / CPU-one = 191.7x
+
+Wrote <project>\gpu\results.json

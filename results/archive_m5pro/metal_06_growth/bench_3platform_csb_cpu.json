@@ -1,0 +1,36 @@
+{
+  "pr": "pr94",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "growth/growing_cell",
+      "main_mevs": 2.97,
+      "pr_mevs": 4.0,
+      "main_med_s": 0.0202,
+      "pr_med_s": 0.015,
+      "speedup": 1.347,
+      "parity": true,
+      "main_sha": "2c270e5d8dc57ffc",
+      "pr_sha": "2c270e5d8dc57ffc",
+      "main_times": [
+        0.024849,
+        0.020049,
+        0.020044,
+        0.024721,
+        0.020165,
+        0.020241
+      ],
+      "pr_times": [
+        0.020847,
+        0.015003,
+        0.014898,
+        0.020878,
+        0.014951,
+        0.014987
+      ]
+    }
+  ]
+}

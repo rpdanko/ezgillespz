@@ -1,0 +1,50 @@
+# regs_reference.txt - registers, spills and occupancy of every base CUDA entry kernel
+# Kernel copy: the package, origin/main 7589301 (detached worktree). The kernel files are unchanged up to 0183f77
+#   (7589301..0183f77 touches only ezgillespz/ptx_audit.py), so this is the reference for main as of 0183f77.
+# Card: NVIDIA GeForce RTX 5070 Ti (CC 12.0), numba 0.68.0, numba-cuda 0.30.4. Run 2026-10-10 21:34
+#   (232 s, exit 0).
+# Tool: bench_regs.py --audit-only --variants base --kinds compact,species-centred,rule,generated
+#   (a tool outside the package). Audit only: nothing timed or compared.
+# Use: a merge that touches a kernel re-runs the same command; any kernel with lmem > 0 B (a spill) or a lower occupancy
+#   than below is a regression to explain before merging. No kernel spills today.
+#
+bench_regs: occupancy knobs of the CUDA entry kernels (repository <project>\wt_regs_ref)
+GPU 0: NVIDIA GeForce RTX 5070 Ti (CC 12.0, 70 SMs). numba 0.68.0, numba-cuda 0.30.4
+Variants: base
+Columns: regs = registers per thread; lmem = local memory bytes per thread (0 = no spills); occ = theoretical occupancy from the registers at 128 threads per block; M ev/s best of 3; identical = same walkers as base (GPU) / as the CPU engine.
+
+=== exmisa: 8 species, 16 reactions; evolved 20 segments, up to 4 species present, capacity 16 (2 s)
+  generated        base         regs  80  lmem    0 B  occ  50% (24 warps, 6 blocks/SM)  compile 0.7 s
+
+=== erk_activation: 34 species, 65 reactions; evolved 20 segments, up to 30 species present, capacity 48 (9 s)
+  generated        base         regs 124  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 1.8 s
+
+=== Motivating_example: 78 species, 354 reactions; evolved 20 segments, up to 53 species present, capacity 80 (9 s)
+  generated        base         regs 255  lmem    0 B  occ  17% ( 8 warps, 2 blocks/SM)  compile 17.8 s
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.6 s
+
+=== fceri_ji: 354 species, 3680 reactions; evolved 20 segments, up to 25 species present, capacity 96 (1 s)
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.4 s
+  species-centred  base         regs 120  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 3.9 s
+
+=== egfr_net: 356 species, 3749 reactions; evolved 20 segments, up to 61 species present, capacity 208 (1 s)
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.8 s
+  species-centred  base         regs 120  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 3.8 s
+
+=== multisite_phos: 1026 species, 7680 reactions; evolved 20 segments, up to 110 species present, capacity 352 (1 s)
+  species-centred  base         regs 120  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 3.9 s
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.5 s
+
+=== fceri_gamma: 3744 species, 58276 reactions; evolved 20 segments, up to 34 species present, capacity 128 (8 s)
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.5 s
+
+=== fceri x1: 3744 species, 58276 reactions; evolved 200 segments, up to 32 species present, capacity 112 (21 s)
+  rule             base         regs 124  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 2.3 s
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.5 s
+
+=== egfr x1: 356 species, 3749 reactions; evolved 200 segments, up to 287 species present, capacity 368 (17 s)
+  rule             base         regs 244  lmem    0 B  occ  17% ( 8 warps, 2 blocks/SM)  compile 3.2 s
+  compact          base         regs 106  lmem    0 B  occ  33% (16 warps, 4 blocks/SM)  compile 6.3 s
+
+Audit only: nothing was timed or compared. (232 s)
+Wrote <project>\regs_reference.txt

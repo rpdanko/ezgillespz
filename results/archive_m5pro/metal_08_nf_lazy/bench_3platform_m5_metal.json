@@ -1,0 +1,28 @@
+{
+  "pr": "pr96",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [
+    {
+      "side": "main",
+      "error": "931e3243d7/scratch/paired_bench.py\", line 328, in _run_case_worker\n    eng.segment(*S0, 1, 0.5, chunks=1, defer=True, budget=200)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/nf/lazy_model.py\", line 1305, in segment\n    dSID = put(\"SID\", SID); dXC = put(\"XC\", XC); dN = cuda.to_device(N)\n  File \"~/scratch/wt_m5/main/ezgillespz/nf/lazy_model.py\", line 1303, in <lambda>\n    put = lambda name, a: cuda.to_device(np.ascontiguousarray(a.T) if name in tr else a)\n                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 231, in _require_cuda_context\n    with _runtime.ensure_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/anaconda3/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 121, in ensure_context\n    with driver.get_active_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 499, in __enter__\n    driver.cuCtxGetCurrent(byref(hctx))\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 295, in __getattr__\n    raise CudaSupportError(\"Error at driver init: \\n%s:\" %\n                           self.initialization_error)\nnumba.cuda.cudadrv.error.CudaSupportError: Error at driver init: \n\nCUDA driver library cannot be found.\nIf you are sure that a CUDA driver is installed,\ntry setting environment variable NUMBA_CUDA_DRIVER\nwith the file path of the CUDA driver shared library.\n:\n"
+    },
+    {
+      "side": "main",
+      "error": "931e3243d7/scratch/paired_bench.py\", line 328, in _run_case_worker\n    eng.segment(*S0, 1, 0.5, chunks=1, defer=True, budget=200)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/nf/lazy_model.py\", line 1305, in segment\n    dSID = put(\"SID\", SID); dXC = put(\"XC\", XC); dN = cuda.to_device(N)\n  File \"~/scratch/wt_m5/main/ezgillespz/nf/lazy_model.py\", line 1303, in <lambda>\n    put = lambda name, a: cuda.to_device(np.ascontiguousarray(a.T) if name in tr else a)\n                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 231, in _require_cuda_context\n    with _runtime.ensure_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/anaconda3/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 121, in ensure_context\n    with driver.get_active_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 499, in __enter__\n    driver.cuCtxGetCurrent(byref(hctx))\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 295, in __getattr__\n    raise CudaSupportError(\"Error at driver init: \\n%s:\" %\n                           self.initialization_error)\nnumba.cuda.cudadrv.error.CudaSupportError: Error at driver init: \n\nCUDA driver library cannot be found.\nIf you are sure that a CUDA driver is installed,\ntry setting environment variable NUMBA_CUDA_DRIVER\nwith the file path of the CUDA driver shared library.\n:\n"
+    }
+  ],
+  "cases": [
+    {
+      "case": "nf_lazy/fceri_x1",
+      "main_mevs": null,
+      "pr_mevs": 277.72,
+      "pr_med_s": 0.00866,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "da6493deb5dc3aba",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

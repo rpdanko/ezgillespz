@@ -1,0 +1,43 @@
+# Repressilator: three genes, each transcribed at a Hill-function rate of its repressor's protein count (BioNetGen functions).
+# Created by BioNetGen 2.9.3
+begin parameters
+    1 a0    0.5  # Constant
+    2 a     40  # Constant
+    3 Kd    60  # Constant
+    4 n     3  # Constant
+    5 kt    4  # Constant
+    6 dmr   1.0  # Constant
+    7 dpr   0.25  # Constant
+end parameters
+begin functions
+    1 synA() a0+(a/(1+((PC/Kd)^n)))
+    2 synB() a0+(a/(1+((PA/Kd)^n)))
+    3 synC() a0+(a/(1+((PB/Kd)^n)))
+end functions
+begin species
+    1 mA() 20
+    2 mB() 2
+    3 mC() 2
+    4 pA() 300
+    5 pB() 20
+    6 pC() 20
+end species
+begin reactions
+    1 0 1 synA #_R1
+    2 0 2 synB #_R2
+    3 0 3 synC #_R3
+    4 1 1,4 kt #_R4
+    5 2 2,5 kt #_R5
+    6 3 3,6 kt #_R6
+    7 1 0 dmr #_R7
+    8 2 0 dmr #_R8
+    9 3 0 dmr #_R9
+   10 4 0 dpr #_R10
+   11 5 0 dpr #_R11
+   12 6 0 dpr #_R12
+end reactions
+begin groups
+    1 PA                   4
+    2 PB                   5
+    3 PC                   6
+end groups

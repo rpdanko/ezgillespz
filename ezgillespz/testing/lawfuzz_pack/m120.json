@@ -1,0 +1,52 @@
+{
+ "name": "m120",
+ "family": 7,
+ "family_name": "trimolecular",
+ "species": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "x0": {
+  "A": 6,
+  "B": 2,
+  "C": 3,
+  "D": 0
+ },
+ "reactions": [
+  [
+   {
+    "A": 1,
+    "B": 1,
+    "C": 1
+   },
+   {
+    "D": 1
+   },
+   1.3527
+  ],
+  [
+   {
+    "D": 1
+   },
+   {
+    "A": 1,
+    "B": 1,
+    "C": 1
+   },
+   1.176
+  ]
+ ],
+ "cap": 40,
+ "T": 4.233744370189934,
+ "t1": 0.42337443701899347,
+ "t2": 4.233744370189934,
+ "events": 20.00000000000026,
+ "lost": 1.8540724511240114e-14,
+ "pruned": 0.0,
+ "states": 3,
+ "attempts": 1,
+ "outcomes": 9,
+ "convention": "mass action: c * prod falling factorial, no 1/nu! (BioNetGen .net)"
+}

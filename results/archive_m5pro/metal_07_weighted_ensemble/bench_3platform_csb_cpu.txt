@@ -1,0 +1,7 @@
+=== pr95_full | device=cpu | Linux-5.15.0-202-generic-x86_64-with-glibc2.35 ===
+  schlogl/generated/rect               main=  33.75 ms  pr=  28.29 ms  speedup=1.193x
+  erk_activation/compact/rect          main=  16.46 ms  pr=  17.45 ms  speedup=0.943x
+  erk_activation/generated/voronoi     main=  12.49 ms  pr=  14.38 ms  speedup=0.869x
+  fceri_ji/species-centred/rect        main=  33.89 ms  pr=  33.12 ms  speedup=1.023x
+  fceri_ji/species-centred/voronoi     main=  42.52 ms  pr=  43.65 ms  speedup=0.974x
+  fceri_ji/compact/voronoi             main=  61.37 ms  pr=  53.20 ms  speedup=1.154x

@@ -1,0 +1,262 @@
+Whole weighted-ensemble loop: WESTPA driving bngsim or NFsim, against this project's loop.
+All runs below: Linux sandbox on the desktop, 2 cores of the Ryzen 7 9700X. WESTPA 2022.16, bngsim 0.16.0 (its built-in NFsim), Python 3.10, Numba 0.68.
+Same case for every loop: same starting state, same segment length, 100 walkers per bin, artificial bins that always fill.
+
+--- WESTPA (steady iterations: full ensemble, first iteration left out)
+BCR x0.1               bngsim   2 process(es) |   1000 walkers |  5322 events per segment |   15.41 s per iteration (3 iterations) | whole loop  0.345 million events/s | simulator alone  5.56 us per event | everything else  0.62 ms per walker
+BCR x0.1               bngsim   2 process(es) |   1000 walkers |   538 events per segment |    2.07 s per iteration (4 iterations) | whole loop  0.260 million events/s | simulator alone  6.25 us per event | everything else  0.39 ms per walker
+EGFR x1                bngsim   2 process(es) |   1000 walkers |  5566 events per segment |    3.76 s per iteration (3 iterations) | whole loop  1.481 million events/s | simulator alone  1.20 us per event | everything else  0.42 ms per walker
+EGFR x1                bngsim   2 process(es) |  10000 walkers |  5565 events per segment |   56.93 s per iteration (1 iterations) | whole loop  0.977 million events/s | simulator alone  1.89 us per event | everything else  0.43 ms per walker
+EGFR x1                bngsim   2 process(es) |   1000 walkers |   555 events per segment |    1.07 s per iteration (4 iterations) | whole loop  0.520 million events/s | simulator alone  1.78 us per event | everything else  0.57 ms per walker
+EGFR x1                bngsim   2 process(es) |  10000 walkers |   556 events per segment |   15.84 s per iteration (2 iterations) | whole loop  0.351 million events/s | simulator alone  3.57 us per event | everything else  0.59 ms per walker
+FceRI x100             bngsim   2 process(es) |   1000 walkers |  6107 events per segment |   16.98 s per iteration (3 iterations) | whole loop  0.360 million events/s | simulator alone  5.35 us per event | everything else  0.64 ms per walker
+FceRI x100             bngsim   2 process(es) |   1000 walkers |   611 events per segment |    3.84 s per iteration (4 iterations) | whole loop  0.159 million events/s | simulator alone 10.89 us per event | everything else  0.51 ms per walker
+FceRI x1               bngsim   2 process(es) |   1000 walkers |  6454 events per segment |   16.18 s per iteration (4 iterations) | whole loop  0.399 million events/s | simulator alone  4.83 us per event | everything else  0.59 ms per walker
+FceRI x1               bngsim   2 process(es) |   1000 walkers |   621 events per segment |    3.76 s per iteration (5 iterations) | whole loop  0.165 million events/s | simulator alone 10.47 us per event | everything else  0.51 ms per walker
+FceRI x1               bngsim   2 process(es) |  10000 walkers |   615 events per segment |   38.32 s per iteration (2 iterations) | whole loop  0.160 million events/s | simulator alone 10.48 us per event | everything else  0.61 ms per walker
+FceRI x1               bngsim   2 process(es) |   2975 walkers |   614 events per segment |   10.97 s per iteration (4 iterations) | whole loop  0.167 million events/s | simulator alone 10.40 us per event | everything else  0.50 ms per walker
+FceRI x1               bngsim   2 process(es) |  30000 walkers |   615 events per segment |  114.12 s per iteration (1 iterations) | whole loop  0.162 million events/s | simulator alone 10.64 us per event | everything else  0.53 ms per walker
+FceRI x1               nfsim    1 process(es) |    300 walkers |  6402 events per segment |   13.67 s per iteration (3 iterations) | whole loop  0.141 million events/s | simulator alone  7.01 us per event | everything else  0.66 ms per walker
+FceRI x1               nfsim    1 process(es) |    300 walkers |   630 events per segment |    3.48 s per iteration (4 iterations) | whole loop  0.054 million events/s | simulator alone 17.38 us per event | everything else  0.66 ms per walker
+gene switch (ExMISA)   bngsim   2 process(es) |   1000 walkers |  1843 events per segment |    0.70 s per iteration (4 iterations) | whole loop  2.636 million events/s | simulator alone  0.15 us per event | everything else  0.56 ms per walker
+gene switch (ExMISA)   bngsim   2 process(es) |  10000 walkers |  2006 events per segment |   10.90 s per iteration (4 iterations) | whole loop  1.840 million events/s | simulator alone  0.15 us per event | everything else  0.94 ms per walker
+gene switch (ExMISA)   bngsim   2 process(es) |  28200 walkers |  3975 events per segment |   35.83 s per iteration (1 iterations) | whole loop  3.128 million events/s | simulator alone  0.11 us per event | everything else  1.05 ms per walker
+FceRI x1               nfsim    1 process(es) |   1000 walkers |   630 events per segment | 8.92, 10.90, 12.07, 13.99, 14.13 s per iteration (iterations 2 to 6) | whole loop 0.071 falling to 0.045 million events/s | memory 2.36 GB
+(BCR x0.1 at 5,322 events: iteration 2 took 23.3 s, iterations 3 and 4 took 11.5 s each: 0.46 million events/s once steady)
+
+--- NFsim propagator, per iteration (restore the parent's snapshot, simulate, save the walker's snapshot)
+nf1_5000_3:
+opened and evolved to the start in 6.6 s (1215294 events)
+iteration 1: 100 segments, restore 0.3 s, simulate 3.5 s, save 0.3 s, 100 snapshots made, memory 464 MB
+iteration 2: 300 segments, restore 1.3 s, simulate 10.6 s, save 0.9 s, 300 snapshots made, memory 832 MB
+iteration 3: 300 segments, restore 1.6 s, simulate 10.8 s, save 1.2 s, 313 snapshots made, memory 866 MB
+iteration 4: 300 segments, restore 1.7 s, simulate 10.8 s, save 1.5 s, 314 snapshots made, memory 867 MB
+nf1_500_3:
+opened and evolved to the start in 6.6 s (1215294 events)
+iteration 1: 100 segments, restore 0.2 s, simulate 0.4 s, save 0.2 s, 100 snapshots made, memory 463 MB
+iteration 2: 300 segments, restore 0.8 s, simulate 1.1 s, save 0.8 s, 302 snapshots made, memory 835 MB
+iteration 3: 300 segments, restore 1.0 s, simulate 1.2 s, save 1.0 s, 311 snapshots made, memory 863 MB
+iteration 4: 300 segments, restore 1.2 s, simulate 1.1 s, save 1.2 s, 316 snapshots made, memory 867 MB
+iteration 5: 300 segments, restore 1.3 s, simulate 1.1 s, save 1.3 s, 316 snapshots made, memory 868 MB
+nf1_500_10:
+opened and evolved to the start in 6.7 s (1215294 events)
+iteration 1: 100 segments, restore 0.2 s, simulate 0.3 s, save 0.2 s, 100 snapshots made, memory 463 MB
+iteration 2: 1000 segments, restore 2.7 s, simulate 3.6 s, save 2.4 s, 1000 snapshots made, memory 2106 MB
+iteration 3: 1000 segments, restore 3.7 s, simulate 3.9 s, save 3.1 s, 1113 snapshots made, memory 2331 MB
+iteration 4: 1000 segments, restore 4.2 s, simulate 3.8 s, save 3.8 s, 1113 snapshots made, memory 2357 MB
+iteration 5: 1000 segments, restore 4.8 s, simulate 3.9 s, save 5.0 s, 1113 snapshots made, memory 2357 MB
+iteration 6: 1000 segments, restore 4.8 s, simulate 3.9 s, save 5.1 s, 1113 snapshots made, memory 2358 MB
+
+--- This project's loop on the same 2 cores (whole loop, million events per second)
+  model, amounts, events per segment, walkers | CPU rule-level | CPU compact
+  FceRI x1, 5000 events, 1000 walkers |    26.1 |    24.5
+  FceRI x1, 5000 events, 3000 walkers |    26.2 |    25.2
+  FceRI x1, 5000 events, 10000 walkers |    26.5 |    25.1
+  model, amounts, events per segment, walkers | CPU rule-level | CPU compact
+  FceRI x1, 500 events, 1000 walkers |    25.3 |    24.4
+  FceRI x1, 500 events, 3000 walkers |    26.1 |    23.4
+  FceRI x1, 500 events, 10000 walkers |    26.1 |    23.1
+  FceRI x1, 500 events, 30000 walkers |    25.9 |    23.2
+  model, amounts, events per segment, walkers | CPU rule-level | CPU compact
+  FceRI x100, 5000 events, 1000 walkers |    29.9 |    31.1
+  FceRI x100, 5000 events, 10000 walkers |    29.1 |    30.9
+  FceRI x100, 500 events, 1000 walkers |    25.4 |    25.3
+  FceRI x100, 500 events, 10000 walkers |    24.8 |    23.5
+  model, amounts, events per segment, walkers | CPU rule-level | CPU compact
+  EGFR x1, 5000 events, 1000 walkers |    26.8 |    22.8
+  EGFR x1, 5000 events, 10000 walkers |    28.2 |    23.2
+  EGFR x1, 500 events, 1000 walkers |    24.0 |    21.1
+  EGFR x1, 500 events, 10000 walkers |    23.3 |    20.1
+  model, amounts, events per segment, walkers | CPU rule-level | CPU compact
+  BCR x0.1, 5000 events, 1000 walkers |    32.6 |    28.1
+  BCR x0.1, 5000 events, 10000 walkers |    31.3 |    29.3
+  BCR x0.1, 500 events, 1000 walkers |    31.6 |    29.7
+  BCR x0.1, 500 events, 10000 walkers |    27.9 |    28.5
+exmisa: 8 species, 16 reactions; segment length 100; device cpu; CPU threads 2
+    1000 walkers,  2058 events per walker [generated]:    15.80 ms per iteration (kernel 15.51); whole loop 130.3 million events/s
+   10000 walkers,  2212 events per walker [generated]:   175.14 ms per iteration (kernel 169.96); whole loop 126.3 million events/s
+   30000 walkers,  4217 events per walker [generated]:   954.39 ms per iteration (kernel 940.43); whole loop 132.6 million events/s
+
+--- Same answer? (gene switch, 10,000 walkers; FceRI x1, 10,000 walkers)
+weighted mean copy number at the end of each iteration: WESTPA + bngsim (one run) | our loop (mean of 5 runs, with the run-to-run spread of one run)
+  iteration 1: A() 4.33 | 4.04 (spread 0.22); B() 3.76 | 3.92 (spread 0.22); GeneB_00() 0.53 | 0.57 (spread 0.08); GeneA_00() 0.62 | 0.56 (spread 0.07); GeneB_01() 0.47 | 0.43 (spread 0.08); GeneA_01() 0.37 | 0.44 (spread 0.07)
+  iteration 2: A() 4.22 | 4.10 (spread 0.03); B() 4.07 | 4.13 (spread 0.10); GeneB_00() 0.56 | 0.54 (spread 0.00); GeneA_00() 0.55 | 0.55 (spread 0.01); GeneB_01() 0.44 | 0.45 (spread 0.01); GeneA_01() 0.44 | 0.45 (spread 0.01)
+  iteration 3: A() 4.26 | 4.15 (spread 0.02); B() 4.15 | 4.22 (spread 0.08); GeneB_00() 0.55 | 0.54 (spread 0.00); GeneA_00() 0.55 | 0.54 (spread 0.01); GeneB_01() 0.44 | 0.44 (spread 0.01); GeneA_01() 0.43 | 0.45 (spread 0.01)
+  iteration 4: A() 4.34 | 4.20 (spread 0.04); B() 4.21 | 4.24 (spread 0.08); GeneB_00() 0.53 | 0.54 (spread 0.00); GeneA_00() 0.53 | 0.54 (spread 0.00); GeneB_01() 0.46 | 0.44 (spread 0.01); GeneA_01() 0.45 | 0.45 (spread 0.01)
+  iteration 5: A() 4.36 | 4.26 (spread 0.01); B() 4.26 | 4.33 (spread 0.12); GeneB_00() 0.53 | 0.53 (spread 0.01); GeneA_00() 0.53 | 0.53 (spread 0.01); GeneB_01() 0.45 | 0.45 (spread 0.01); GeneA_01() 0.45 | 0.45 (spread 0.01)
+  iteration 6: A() 4.43 | 4.29 (spread 0.02); B() 4.33 | 4.39 (spread 0.09); GeneB_00() 0.53 | 0.53 (spread 0.01); GeneA_00() 0.53 | 0.53 (spread 0.01); GeneB_01() 0.44 | 0.44 (spread 0.01); GeneA_01() 0.44 | 0.45 (spread 0.01)
+weighted mean copy number at the end of each iteration: WESTPA + bngsim (one run) | our loop (mean of 3 runs, with the run-to-run spread of one run)
+  iteration 1: Lig(l,l) 5800.00 | 5800.00 (spread 0.00); Syk(a~Y,l~Y,tSH2) 292.02 | 292.11 (spread 0.09); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~Y) 127.33 | 127.33 (spread 0.12); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~pY!3).Syk(a~Y,l~Y,tSH2!3) 40.92 | 41.07 (spread 0.11); Lyn(SH2,U) 5.19 | 5.18 (spread 
+  iteration 2: Lig(l,l) 5800.00 | 5800.00 (spread 0.00); Syk(a~Y,l~Y,tSH2) 291.17 | 291.16 (spread 0.06); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~Y) 127.22 | 127.30 (spread 0.05); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~pY!3).Syk(a~Y,l~Y,tSH2!3) 41.14 | 41.09 (spread 0.04); Lyn(SH2,U) 5.10 | 5.09 (spread 
+  iteration 3: Lig(l,l) 5800.00 | 5800.00 (spread 0.00); Syk(a~Y,l~Y,tSH2) 290.45 | 290.41 (spread 0.05); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~Y) 127.16 | 127.22 (spread 0.07); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~pY!3).Syk(a~Y,l~Y,tSH2!3) 41.16 | 41.16 (spread 0.02); Lyn(SH2,U) 5.06 | 5.06 (spread 
+  iteration 4: Lig(l,l) 5800.00 | 5800.00 (spread 0.00); Syk(a~Y,l~Y,tSH2) 289.82 | 289.81 (spread 0.04); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~Y) 127.13 | 127.18 (spread 0.06); Lig(l!1,l!2).Rec(a!2,b~Y,g~Y,g~Y).Rec(a!1,b~Y,g~Y,g~pY!3).Syk(a~Y,l~Y,tSH2!3) 41.25 | 41.19 (spread 0.01); Lyn(SH2,U) 5.05 | 5.03 (spread 
+
+--- Every WESTPA iteration
+w_run: 67.8 s, exit code 0
+bngsim, tau 0.16267023471249825, 30 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |     591 |    23.41 |    23.25 (1.23) |   0.00 |   0.06 |   0.10 |    0.003 |  41.48 | 221.808
+    2 |   2900 |     606 |    10.83 |     9.42 (9.18) |   0.03 |   1.18 |   0.20 |    0.162 |  10.45 |  0.568
+    3 |   3000 |     612 |    11.40 |     9.99 (9.72) |   0.09 |   1.09 |   0.24 |    0.161 |  10.60 |  0.559
+    4 |   3000 |     617 |    10.69 |     9.78 (9.53) |   0.09 |   0.68 |   0.14 |    0.173 |  10.29 |  0.389
+    5 |   3000 |     622 |    10.96 |     9.81 (9.56) |   0.06 |   1.05 |   0.04 |    0.170 |  10.25 |  0.466
+west.h5: 3.0 MB after 5 iterations
+w_run: 68.3 s, exit code 0
+bngsim, tau 1.6267023471249824, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    6202 |     3.20 |     3.11 (2.45) |   0.01 |   0.04 |   0.04 |    0.194 |   7.91 |  7.433
+    2 |   1000 |    6396 |    16.55 |    16.06 (15.81) |   0.01 |   0.40 |   0.08 |    0.387 |   4.94 |  0.738
+    3 |   1000 |    6450 |    16.15 |    15.67 (15.56) |   0.03 |   0.33 |   0.12 |    0.399 |   4.82 |  0.588
+    4 |   1000 |    6484 |    15.84 |    15.52 (15.31) |   0.03 |   0.23 |   0.06 |    0.409 |   4.72 |  0.533
+    5 |   1000 |    6488 |    16.17 |    15.78 (15.68) |   0.03 |   0.32 |   0.03 |    0.401 |   4.83 |  0.489
+west.h5: 1.1 MB after 5 iterations
+w_run: 103.4 s, exit code 0
+bngsim, tau 0.16267023471249825, 100 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |     586 |     2.04 |     1.76 (1.13) |   0.01 |   0.10 |   0.17 |    0.029 |  38.61 |  9.073
+    2 |   6200 |     606 |    23.09 |    20.22 (19.74) |   0.07 |   2.33 |   0.47 |    0.163 |  10.51 |  0.540
+    3 |  10000 |     613 |    39.23 |    33.00 (32.23) |   0.18 |   4.02 |   2.02 |    0.156 |  10.52 |  0.700
+    4 |  10000 |     617 |    37.40 |    33.08 (32.23) |   0.33 |   3.88 |   0.12 |    0.165 |  10.44 |  0.517
+west.h5: 6.6 MB after 4 iterations
+w_run: 22.5 s, exit code 0
+nfsim, tau 0.16267023471249825, 3 bins x 100 walkers, 1 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 1 workers) | reading parents
+    1 |    100 |     623 |     7.65 |     7.64 (0.81) |   0.00 |   0.00 |   0.01 |    0.008 |  12.98 | 68.454
+    2 |    300 |     629 |     2.88 |     2.87 (2.70) |   0.00 |   0.01 |   0.01 |    0.065 |  14.29 |  0.621
+    3 |    300 |     630 |     3.38 |     3.37 (3.18) |   0.00 |   0.01 |   0.01 |    0.056 |  16.80 |  0.673
+    4 |    300 |     631 |     3.74 |     3.72 (3.53) |   0.00 |   0.01 |   0.01 |    0.051 |  18.66 |  0.682
+    5 |    300 |     630 |     3.93 |     3.93 (3.74) |   0.00 |   0.01 |   0.00 |    0.048 |  19.77 |  0.659
+west.h5: 0.2 MB after 5 iterations
+opened and evolved to the start in 6.6 s (1215294 events)
+iteration 1: 100 segments, restore 0.2 s, simulate 0.4 s, save 0.2 s, 100 snapshots made, memory 463 MB
+iteration 2: 300 segments, restore 0.8 s, simulate 1.1 s, save 0.8 s, 302 snapshots made, memory 835 MB
+iteration 3: 300 segments, restore 1.0 s, simulate 1.2 s, save 1.0 s, 311 snapshots made, memory 863 MB
+iteration 4: 300 segments, restore 1.2 s, simulate 1.1 s, save 1.2 s, 316 snapshots made, memory 867 MB
+iteration 5: 300 segments, restore 1.3 s, simulate 1.1 s, save 1.3 s, 316 snapshots made, memory 868 MB
+w_run: 52.7 s, exit code 0
+nfsim, tau 1.6267023471249824, 3 bins x 100 walkers, 1 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 1 workers) | reading parents
+    1 |    100 |    6304 |    10.89 |    10.88 (4.03) |   0.00 |   0.01 |   0.01 |    0.058 |   6.39 | 68.647
+    2 |    300 |    6334 |    13.07 |    13.05 (12.87) |   0.00 |   0.01 |   0.01 |    0.145 |   6.77 |  0.648
+    3 |    300 |    6412 |    13.73 |    13.72 (13.53) |   0.00 |   0.01 |   0.01 |    0.140 |   7.03 |  0.678
+    4 |    300 |    6460 |    14.21 |    14.20 (14.01) |   0.00 |   0.01 |   0.00 |    0.136 |   7.23 |  0.658
+west.h5: 0.2 MB after 4 iterations
+opened and evolved to the start in 6.6 s (1215294 events)
+iteration 1: 100 segments, restore 0.3 s, simulate 3.5 s, save 0.3 s, 100 snapshots made, memory 464 MB
+iteration 2: 300 segments, restore 1.3 s, simulate 10.6 s, save 0.9 s, 300 snapshots made, memory 832 MB
+iteration 3: 300 segments, restore 1.6 s, simulate 10.8 s, save 1.2 s, 313 snapshots made, memory 866 MB
+iteration 4: 300 segments, restore 1.7 s, simulate 10.8 s, save 1.5 s, 314 snapshots made, memory 867 MB
+w_run: 70.7 s, exit code 0
+nfsim, tau 0.16267023471249825, 10 bins x 100 walkers, 1 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 1 workers) | reading parents
+    1 |    100 |     623 |     7.75 |     7.73 (0.80) |   0.00 |   0.01 |   0.01 |    0.008 |  12.78 | 69.504
+    2 |   1000 |     629 |     8.92 |     8.90 (8.71) |   0.00 |   0.02 |   0.01 |    0.071 |  13.84 |  0.215
+    3 |   1000 |     630 |    10.90 |    10.87 (10.66) |   0.00 |   0.02 |   0.01 |    0.058 |  16.92 |  0.235
+    4 |   1000 |     631 |    12.07 |    12.04 (11.84) |   0.00 |   0.02 |   0.01 |    0.052 |  18.75 |  0.237
+    5 |   1000 |     630 |    13.99 |    13.96 (13.74) |   0.00 |   0.02 |   0.01 |    0.045 |  21.81 |  0.254
+    6 |   1000 |     632 |    14.13 |    14.10 (13.89) |   0.00 |   0.02 |   0.01 |    0.045 |  21.97 |  0.234
+west.h5: 0.5 MB after 6 iterations
+opened and evolved to the start in 6.7 s (1215294 events)
+iteration 1: 100 segments, restore 0.2 s, simulate 0.3 s, save 0.2 s, 100 snapshots made, memory 463 MB
+iteration 2: 1000 segments, restore 2.7 s, simulate 3.6 s, save 2.4 s, 1000 snapshots made, memory 2106 MB
+iteration 3: 1000 segments, restore 3.7 s, simulate 3.9 s, save 3.1 s, 1113 snapshots made, memory 2331 MB
+iteration 4: 1000 segments, restore 4.2 s, simulate 3.8 s, save 3.8 s, 1113 snapshots made, memory 2357 MB
+iteration 5: 1000 segments, restore 4.8 s, simulate 3.9 s, save 5.0 s, 1113 snapshots made, memory 2357 MB
+iteration 6: 1000 segments, restore 4.8 s, simulate 3.9 s, save 5.1 s, 1113 snapshots made, memory 2358 MB
+w_run: 55.8 s, exit code 0
+bngsim, tau 0.014913549311775643, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    6108 |     3.53 |     3.38 (2.57) |   0.01 |   0.06 |   0.08 |    0.173 |   8.41 |  9.658
+    2 |   1000 |    6101 |    17.15 |    16.58 (16.39) |   0.03 |   0.45 |   0.09 |    0.356 |   5.37 |  0.759
+    3 |   1000 |    6105 |    17.17 |    16.62 (16.44) |   0.04 |   0.37 |   0.14 |    0.356 |   5.39 |  0.724
+    4 |   1000 |    6115 |    16.63 |    16.43 (16.20) |   0.03 |   0.16 |   0.01 |    0.368 |   5.30 |  0.428
+west.h5: 1.9 MB after 4 iterations
+w_run: 17.7 s, exit code 0
+bngsim, tau 0.0014913549311775642, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |     614 |     1.95 |     1.82 (1.20) |   0.01 |   0.05 |   0.08 |    0.031 |  38.95 |  7.576
+    2 |   1000 |     611 |     3.74 |     3.50 (3.40) |   0.02 |   0.16 |   0.06 |    0.163 |  11.14 |  0.337
+    3 |   1000 |     610 |     4.12 |     3.61 (3.50) |   0.04 |   0.35 |   0.12 |    0.148 |  11.49 |  0.612
+    4 |   1000 |     612 |     3.75 |     3.25 (3.16) |   0.03 |   0.39 |   0.08 |    0.163 |  10.33 |  0.589
+    5 |   1000 |     610 |     3.74 |     3.33 (3.24) |   0.04 |   0.34 |   0.03 |    0.163 |  10.61 |  0.508
+west.h5: 2.5 MB after 5 iterations
+w_run: 15.5 s, exit code 0
+bngsim, tau 0.020344460916351115, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    5565 |     3.91 |     3.82 (0.35) |   0.00 |   0.04 |   0.04 |    0.142 |   1.27 | 35.540
+    2 |   1000 |    5565 |     3.81 |     3.43 (3.36) |   0.01 |   0.26 |   0.11 |    1.461 |   1.21 |  0.449
+    3 |   1000 |    5564 |     3.78 |     3.46 (3.39) |   0.02 |   0.19 |   0.10 |    1.473 |   1.22 |  0.385
+    4 |   1000 |    5570 |     3.69 |     3.35 (3.28) |   0.01 |   0.31 |   0.02 |    1.509 |   1.18 |  0.414
+west.h5: 1.2 MB after 4 iterations
+w_run: 5.9 s, exit code 0
+bngsim, tau 0.0020344460916351115, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |     559 |     0.25 |     0.15 (0.05) |   0.03 |   0.03 |   0.04 |    0.224 |   1.83 |  1.983
+    2 |   1000 |     555 |     1.38 |     1.02 (0.50) |   0.00 |   0.25 |   0.12 |    0.401 |   1.81 |  0.882
+    3 |   1000 |     554 |     0.81 |     0.61 (0.51) |   0.02 |   0.09 |   0.08 |    0.682 |   1.83 |  0.306
+    4 |   1000 |     556 |     1.06 |     0.70 (0.47) |   0.02 |   0.25 |   0.10 |    0.522 |   1.70 |  0.592
+    5 |   1000 |     556 |     1.01 |     0.73 (0.49) |   0.01 |   0.24 |   0.02 |    0.551 |   1.77 |  0.517
+west.h5: 1.5 MB after 5 iterations
+w_run: 141.9 s, exit code 0
+bngsim, tau 0.14652321321951867, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    5367 |    95.30 |    95.10 (2.67) |   0.02 |   0.05 |   0.14 |    0.006 |   9.96 | 926.320
+    2 |   1000 |    5321 |    23.27 |    22.60 (22.45) |   0.04 |   0.56 |   0.07 |    0.229 |   8.44 |  0.822
+    3 |   1000 |    5322 |    11.48 |    11.01 (10.86) |   0.02 |   0.32 |   0.14 |    0.464 |   4.08 |  0.619
+    4 |   1000 |    5323 |    11.49 |    11.16 (11.06) |   0.02 |   0.30 |   0.02 |    0.463 |   4.16 |  0.433
+west.h5: 0.5 MB after 4 iterations
+w_run: 9.3 s, exit code 0
+bngsim, tau 0.014652321321951866, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |     547 |     0.72 |     0.64 (0.39) |   0.03 |   0.04 |   0.02 |    0.076 |  14.12 |  3.375
+    2 |   1000 |     541 |     2.18 |     1.85 (1.76) |   0.01 |   0.26 |   0.06 |    0.249 |   6.48 |  0.422
+    3 |   1000 |     538 |     2.10 |     1.73 (1.65) |   0.02 |   0.24 |   0.10 |    0.256 |   6.14 |  0.446
+    4 |   1000 |     537 |     2.12 |     1.73 (1.65) |   0.02 |   0.29 |   0.08 |    0.253 |   6.13 |  0.474
+    5 |   1000 |     535 |     1.87 |     1.74 (1.67) |   0.01 |   0.10 |   0.02 |    0.285 |   6.26 |  0.202
+west.h5: 0.6 MB after 5 iterations
+w_run: 3.3 s, exit code 0
+bngsim, tau 100.0, 10 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    1823 |     0.15 |     0.09 (0.02) |   0.02 |   0.02 |   0.02 |    1.234 |   0.17 |  1.323
+    2 |   1000 |    1815 |     0.87 |     0.57 (0.14) |   0.01 |   0.22 |   0.07 |    2.089 |   0.15 |  0.730
+    3 |   1000 |    1829 |     0.41 |     0.24 (0.13) |   0.01 |   0.07 |   0.08 |    4.458 |   0.14 |  0.278
+    4 |   1000 |    1856 |     0.83 |     0.52 (0.15) |   0.01 |   0.23 |   0.08 |    2.240 |   0.17 |  0.675
+    5 |   1000 |    1874 |     0.69 |     0.49 (0.13) |   0.01 |   0.17 |   0.02 |    2.718 |   0.14 |  0.557
+west.h5: 0.5 MB after 5 iterations
+w_run: 51.0 s, exit code 0
+bngsim, tau 100.0, 100 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    1811 |     0.22 |     0.07 (0.01) |   0.02 |   0.05 |   0.09 |    0.822 |   0.11 |  2.107
+    2 |   6000 |    1808 |     6.45 |     4.80 (0.85) |   0.06 |   1.28 |   0.31 |    1.682 |   0.16 |  0.933
+    3 |  10000 |    1938 |    11.10 |     8.44 (1.48) |   0.07 |   2.21 |   0.39 |    1.745 |   0.15 |  0.962
+    4 |  10000 |    2001 |    10.85 |     8.24 (1.54) |   0.05 |   2.16 |   0.40 |    1.843 |   0.15 |  0.931
+    5 |  10000 |    2024 |    10.59 |     9.08 (1.49) |   0.08 |   1.15 |   0.29 |    1.911 |   0.15 |  0.910
+    6 |  10000 |    2061 |    11.06 |     8.64 (1.53) |   0.15 |   2.14 |   0.12 |    1.864 |   0.15 |  0.953
+west.h5: 4.1 MB after 6 iterations
+w_run: 82.9 s, exit code 0
+bngsim, tau 0.020344460916351115, 100 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |    5568 |     0.63 |     0.47 (0.38) |   0.01 |   0.06 |   0.10 |    0.877 |   1.36 |  2.564
+    2 |   6500 |    5562 |    24.15 |    22.15 (21.83) |   0.06 |   1.57 |   0.38 |    1.497 |   1.21 |  0.358
+    3 |  10000 |    5565 |    56.93 |    53.56 (52.61) |   0.11 |   2.80 |   0.46 |    0.977 |   1.89 |  0.432
+west.h5: 6.3 MB after 3 iterations
+w_run: 43.7 s, exit code 0
+bngsim, tau 0.0020344460916351115, 100 bins x 100 walkers, 2 worker(s)
+iteration | walkers | events per walker | whole iteration s | propagation s (simulator alone: sum over segments 2 worker
+    1 |    100 |     554 |     0.63 |     0.29 (0.12) |   0.04 |   0.10 |   0.20 |    0.088 |   4.19 |  5.120
+    2 |   6200 |     556 |    10.24 |     7.35 (6.37) |   0.25 |   1.84 |   0.80 |    0.337 |   3.70 |  0.624
+    3 |  10000 |     556 |    15.39 |    12.39 (9.51) |   0.28 |   2.27 |   0.44 |    0.361 |   3.42 |  0.588
+    4 |  10000 |     556 |    16.28 |    12.78 (10.35) |   0.17 |   3.11 |   0.23 |    0.341 |   3.73 |  0.593
+west.h5: 9.6 MB after 4 iterations
+
+--- Same answer, settled (gene switch, 10 bins x 100 walkers, weighted means at the end of each iteration, mean +- standard error)
+The single-run check above compares one WESTPA run with 5 of ours, which understates how much runs scatter. Repeated:
+  WESTPA + bngsim: 8 runs; our loop: 32 runs; reference: plain bngsim simulation, 30,000 trajectories (cloud).
+          A: WESTPA | ours | plain                       GeneB_10 (switched): WESTPA | ours | plain
+  it 1:  4.020+-0.068 | 4.079+-0.041 | 4.059+-0.013       0.0037+-0.0018 | 0.0060+-0.0011 | 0.0052+-0.0004
+  it 2:  4.127+-0.032 | 4.088+-0.019 | 4.165+-0.014       0.0082+-0.0022 | 0.0103+-0.0011 | 0.0098+-0.0006
+  it 3:  4.178+-0.055 | 4.169+-0.018 | 4.208+-0.015       0.0113+-0.0020 | 0.0143+-0.0012 | 0.0143+-0.0007
+  it 4:  4.208+-0.035 | 4.216+-0.017 | 4.276+-0.016       0.0152+-0.0014 | 0.0181+-0.0012 | 0.0191+-0.0008
+  it 5:  4.297+-0.022 | 4.298+-0.023 | 4.291+-0.017       0.0200+-0.0019 | 0.0224+-0.0012 | 0.0232+-0.0009
+  it 6:  4.356+-0.035 | 4.348+-0.026 | 4.354+-0.018       0.0235+-0.0023 | 0.0272+-0.0012 | 0.0269+-0.0009
+All three agree within about two standard errors. FceRI x1 (single runs, above) agrees to within the run-to-run spread.

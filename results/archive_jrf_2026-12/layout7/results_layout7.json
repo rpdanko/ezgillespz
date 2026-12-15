@@ -1,0 +1,951 @@
+{
+ "package": "afb31c4a89f3",
+ "results": {
+  "fceri:1": {
+   "rule default": {
+    "Mev_s": 1403.5976326299779,
+    "events": [
+     417556024.0,
+     417596543.0,
+     417621918.0
+    ],
+    "resolved": "soa",
+    "chunks": 14,
+    "probe_chunks": 1
+   },
+   "rule aos": {
+    "Mev_s": 737.8644679688757,
+    "events": [
+     417556024.0,
+     417596543.0,
+     417621918.0
+    ],
+    "resolved": "aos",
+    "chunks": 14,
+    "probe_chunks": 2
+   },
+   "rule soa": {
+    "Mev_s": 1384.2853898511266,
+    "events": [
+     417556024.0,
+     417596543.0,
+     417621918.0
+    ],
+    "resolved": "soa",
+    "chunks": 14,
+    "probe_chunks": 1
+   },
+   "rule sums": {
+    "Mev_s": 950.1537160702734,
+    "events": [
+     417556024.0,
+     417596543.0,
+     417621918.0
+    ],
+    "resolved": "sums",
+    "chunks": 14,
+    "probe_chunks": 8
+   },
+   "rule slots": {
+    "Mev_s": 1395.1082007000925,
+    "events": [
+     417556024.0,
+     417596543.0,
+     417621918.0
+    ],
+    "resolved": "slots",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact default": {
+    "Mev_s": 393.0005470489862,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "core",
+    "chunks": 14,
+    "probe_chunks": 9
+   },
+   "compact rows": {
+    "Mev_s": 269.0273536035463,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "rows",
+    "chunks": 14,
+    "probe_chunks": 5
+   },
+   "compact sums": {
+    "Mev_s": 284.6036998292502,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "sums",
+    "chunks": 14,
+    "probe_chunks": 5
+   },
+   "compact scan": {
+    "Mev_s": 297.4496327962375,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "scan",
+    "chunks": 14,
+    "probe_chunks": 5
+   },
+   "compact slots": {
+    "Mev_s": 304.7243489246598,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "slots",
+    "chunks": 14,
+    "probe_chunks": 14
+   },
+   "compact core": {
+    "Mev_s": 392.85106168982077,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "core",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact all": {
+    "Mev_s": 392.95700629466035,
+    "events": [
+     417506670.0,
+     417593459.0,
+     417463770.0
+    ],
+    "resolved": "all",
+    "chunks": 14,
+    "probe_chunks": 9
+   },
+   "compact rows@tau/20": {
+    "Mev_s": 278.34670857710876,
+    "events": [
+     20876365.0,
+     20880576.0,
+     20866884.0
+    ]
+   }
+  },
+  "fceri:10": {
+   "rule default": {
+    "Mev_s": 712.6525753559293,
+    "events": [
+     421740240.0,
+     421716032.0,
+     421734782.0
+    ],
+    "resolved": "sums",
+    "chunks": 14,
+    "probe_chunks": 8
+   },
+   "rule aos": {
+    "Mev_s": 611.2436908541263,
+    "events": [
+     421740240.0,
+     421716032.0,
+     421734782.0
+    ],
+    "resolved": "aos",
+    "chunks": 14,
+    "probe_chunks": 14
+   },
+   "rule soa": {
+    "Mev_s": 731.4427641014033,
+    "events": [
+     421740240.0,
+     421716032.0,
+     421734782.0
+    ],
+    "resolved": "soa",
+    "chunks": 14,
+    "probe_chunks": 2
+   },
+   "rule sums": {
+    "Mev_s": 716.4942057026022,
+    "events": [
+     421740240.0,
+     421716032.0,
+     421734782.0
+    ],
+    "resolved": "sums",
+    "chunks": 14,
+    "probe_chunks": 3
+   },
+   "rule slots": {
+    "Mev_s": 682.4597393294894,
+    "events": [
+     421740240.0,
+     421716032.0,
+     421734782.0
+    ],
+    "resolved": "slots",
+    "chunks": 14,
+    "probe_chunks": 7
+   },
+   "compact default": {
+    "Mev_s": 354.85757930534044,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "scan",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact rows": {
+    "Mev_s": 325.83053261795584,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "rows",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact sums": {
+    "Mev_s": 355.2130141449033,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "sums",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact scan": {
+    "Mev_s": 355.598782995075,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "scan",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact slots": {
+    "Mev_s": 324.47389769930277,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "slots",
+    "chunks": 14,
+    "probe_chunks": 4
+   },
+   "compact core": {
+    "Mev_s": 340.45882512088014,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "core",
+    "chunks": 14,
+    "probe_chunks": 8
+   },
+   "compact all": {
+    "Mev_s": 337.59786962782084,
+    "events": [
+     421733258.0,
+     421723005.0,
+     421698575.0
+    ],
+    "resolved": "all",
+    "chunks": 14,
+    "probe_chunks": 4
+   }
+  },
+  "fceri:100": {
+   "rule default": {
+    "Mev_s": 460.6074909474271,
+    "events": [
+     390384990.0,
+     390333170.0,
+     390386405.0
+    ],
+    "resolved": "sums",
+    "chunks": 17,
+    "probe_chunks": 3
+   },
+   "rule aos": {
+    "Mev_s": 423.345438108211,
+    "events": [
+     390384990.0,
+     390333170.0,
+     390386405.0
+    ],
+    "resolved": "aos",
+    "chunks": 17,
+    "probe_chunks": 17
+   },
+   "rule soa": {
+    "Mev_s": 314.6818069803858,
+    "events": [
+     390384990.0,
+     390333170.0,
+     390386405.0
+    ],
+    "resolved": "soa",
+    "chunks": 17,
+    "probe_chunks": 5
+   },
+   "rule sums": {
+    "Mev_s": 459.8127505408299,
+    "events": [
+     390384990.0,
+     390333170.0,
+     390386405.0
+    ],
+    "resolved": "sums",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "rule slots": {
+    "Mev_s": 296.94392336605324,
+    "events": [
+     390384990.0,
+     390333170.0,
+     390386405.0
+    ],
+    "resolved": "slots",
+    "chunks": 17,
+    "probe_chunks": 8
+   },
+   "compact default": {
+    "Mev_s": 381.25468309736607,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "scan",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "compact rows": {
+    "Mev_s": 354.87741613372384,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "rows",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "compact sums": {
+    "Mev_s": 382.6314546955706,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "sums",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "compact scan": {
+    "Mev_s": 396.72429301706103,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "scan",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "compact slots": {
+    "Mev_s": 342.0234282008042,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "slots",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "compact core": {
+    "Mev_s": 351.1425170969355,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "core",
+    "chunks": 17,
+    "probe_chunks": 4
+   },
+   "compact all": {
+    "Mev_s": 351.12213983659876,
+    "events": [
+     390358605.0,
+     390431703.0,
+     390374562.0
+    ],
+    "resolved": "all",
+    "chunks": 17,
+    "probe_chunks": 5
+   }
+  },
+  "egfr:0.01": {
+   "rule default": {
+    "Mev_s": 1620.279637775908,
+    "events": [
+     342629102.0,
+     342687199.0,
+     342566608.0
+    ],
+    "resolved": "soa",
+    "chunks": 7,
+    "probe_chunks": 2
+   },
+   "rule aos": {
+    "Mev_s": 971.7256103344391,
+    "events": [
+     342629102.0,
+     342687199.0,
+     342566608.0
+    ],
+    "resolved": "aos",
+    "chunks": 7,
+    "probe_chunks": 3
+   },
+   "rule soa": {
+    "Mev_s": 1615.3221359629829,
+    "events": [
+     342629102.0,
+     342687199.0,
+     342566608.0
+    ],
+    "resolved": "soa",
+    "chunks": 7,
+    "probe_chunks": 2
+   },
+   "rule sums": {
+    "Mev_s": 1432.3866867164725,
+    "events": [
+     342629102.0,
+     342687199.0,
+     342566608.0
+    ],
+    "resolved": "sums",
+    "chunks": 7,
+    "probe_chunks": 2
+   },
+   "rule slots": {
+    "Mev_s": 1507.166008685817,
+    "events": [
+     342629102.0,
+     342687199.0,
+     342566608.0
+    ],
+    "resolved": "slots",
+    "chunks": 7,
+    "probe_chunks": 2
+   },
+   "compact default": {
+    "Mev_s": 1850.1540198247094,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "core",
+    "chunks": 7,
+    "probe_chunks": 1
+   },
+   "compact rows": {
+    "Mev_s": 824.3637486543281,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "rows",
+    "chunks": 7,
+    "probe_chunks": 7
+   },
+   "compact sums": {
+    "Mev_s": 892.8903982992574,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "sums",
+    "chunks": 7,
+    "probe_chunks": 2
+   },
+   "compact scan": {
+    "Mev_s": 888.6268625928593,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "scan",
+    "chunks": 7,
+    "probe_chunks": 2
+   },
+   "compact slots": {
+    "Mev_s": 1304.4162925223065,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "slots",
+    "chunks": 7,
+    "probe_chunks": 1
+   },
+   "compact core": {
+    "Mev_s": 1840.8993869663002,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "core",
+    "chunks": 7,
+    "probe_chunks": 1
+   },
+   "compact all": {
+    "Mev_s": 1849.5437353577722,
+    "events": [
+     342725354.0,
+     342625549.0,
+     342595610.0
+    ],
+    "resolved": "all",
+    "chunks": 7,
+    "probe_chunks": 1
+   }
+  },
+  "egfr:1": {
+   "rule default": {
+    "Mev_s": 444.8787079333755,
+    "events": [
+     355990385.0,
+     355965155.0,
+     355931336.0
+    ],
+    "resolved": "sums",
+    "chunks": 16,
+    "probe_chunks": 4
+   },
+   "rule aos": {
+    "Mev_s": 479.18519570250885,
+    "events": [
+     355990385.0,
+     355965155.0,
+     355931336.0
+    ],
+    "resolved": "aos",
+    "chunks": 16,
+    "probe_chunks": 16
+   },
+   "rule soa": {
+    "Mev_s": 360.69766710486334,
+    "events": [
+     355990385.0,
+     355965155.0,
+     355931336.0
+    ],
+    "resolved": "soa",
+    "chunks": 16,
+    "probe_chunks": 9
+   },
+   "rule sums": {
+    "Mev_s": 443.9035599928874,
+    "events": [
+     355990385.0,
+     355965155.0,
+     355931336.0
+    ],
+    "resolved": "sums",
+    "chunks": 16,
+    "probe_chunks": 4
+   },
+   "rule slots": {
+    "Mev_s": 333.09973770180676,
+    "events": [
+     355990385.0,
+     355965155.0,
+     355931336.0
+    ],
+    "resolved": "slots",
+    "chunks": 16,
+    "probe_chunks": 11
+   },
+   "compact default": {
+    "Mev_s": 195.90720714370914,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "scan",
+    "chunks": 16,
+    "probe_chunks": 6
+   },
+   "compact rows": {
+    "Mev_s": 181.405409642447,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "rows",
+    "chunks": 16,
+    "probe_chunks": 6
+   },
+   "compact sums": {
+    "Mev_s": 195.83414170237276,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "sums",
+    "chunks": 16,
+    "probe_chunks": 6
+   },
+   "compact scan": {
+    "Mev_s": 195.81566707736556,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "scan",
+    "chunks": 16,
+    "probe_chunks": 6
+   },
+   "compact slots": {
+    "Mev_s": 217.19030756833217,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "slots",
+    "chunks": 16,
+    "probe_chunks": 5
+   },
+   "compact core": {
+    "Mev_s": 216.5677386529734,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "core",
+    "chunks": 16,
+    "probe_chunks": 6
+   },
+   "compact all": {
+    "Mev_s": 216.3837165293559,
+    "events": [
+     355969684.0,
+     355998807.0,
+     355979019.0
+    ],
+    "resolved": "all",
+    "chunks": 16,
+    "probe_chunks": 6
+   }
+  },
+  "bcr:0.01": {
+   "rule default": {
+    "Mev_s": 1436.6046741610874,
+    "events": [
+     319071007.0,
+     319017893.0,
+     319065970.0
+    ],
+    "resolved": "soa",
+    "chunks": 5,
+    "probe_chunks": 2
+   },
+   "rule aos": {
+    "Mev_s": 734.3899507733726,
+    "events": [
+     319071007.0,
+     319017893.0,
+     319065970.0
+    ],
+    "resolved": "aos",
+    "chunks": 5,
+    "probe_chunks": 2
+   },
+   "rule soa": {
+    "Mev_s": 1442.231006162128,
+    "events": [
+     319071007.0,
+     319017893.0,
+     319065970.0
+    ],
+    "resolved": "soa",
+    "chunks": 5,
+    "probe_chunks": 1
+   },
+   "rule sums": {
+    "Mev_s": 1207.6271815742498,
+    "events": [
+     319071007.0,
+     319017893.0,
+     319065970.0
+    ],
+    "resolved": "sums",
+    "chunks": 5,
+    "probe_chunks": 2
+   },
+   "rule slots": {
+    "Mev_s": 1341.660716675552,
+    "events": [
+     319071007.0,
+     319017893.0,
+     319065970.0
+    ],
+    "resolved": "slots",
+    "chunks": 5,
+    "probe_chunks": 2
+   },
+   "compact default": {
+    "Mev_s": 2987.6150531421904,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "core",
+    "chunks": 5,
+    "probe_chunks": 1
+   },
+   "compact rows": {
+    "Mev_s": 775.3561328023192,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "rows",
+    "chunks": 5,
+    "probe_chunks": 5
+   },
+   "compact sums": {
+    "Mev_s": 792.3140912358709,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "sums",
+    "chunks": 5,
+    "probe_chunks": 2
+   },
+   "compact scan": {
+    "Mev_s": 798.7266750196433,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "scan",
+    "chunks": 5,
+    "probe_chunks": 2
+   },
+   "compact slots": {
+    "Mev_s": 1517.929267720665,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "slots",
+    "chunks": 5,
+    "probe_chunks": 1
+   },
+   "compact core": {
+    "Mev_s": 2872.680710159268,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "core",
+    "chunks": 5,
+    "probe_chunks": 1
+   },
+   "compact all": {
+    "Mev_s": 3019.73228233164,
+    "events": [
+     319076690.0,
+     319143199.0,
+     319082697.0
+    ],
+    "resolved": "all",
+    "chunks": 5,
+    "probe_chunks": 1
+   }
+  },
+  "bcr:0.1": {
+   "rule default": {
+    "Mev_s": 1415.3790429400653,
+    "events": [
+     340931267.0,
+     340939875.0,
+     340910064.0
+    ],
+    "resolved": "soa",
+    "chunks": 13,
+    "probe_chunks": 2
+   },
+   "rule aos": {
+    "Mev_s": 740.0032579720358,
+    "events": [
+     340931267.0,
+     340939875.0,
+     340910064.0
+    ],
+    "resolved": "aos",
+    "chunks": 13,
+    "probe_chunks": 5
+   },
+   "rule soa": {
+    "Mev_s": 1436.2398842080015,
+    "events": [
+     340931267.0,
+     340939875.0,
+     340910064.0
+    ],
+    "resolved": "soa",
+    "chunks": 13,
+    "probe_chunks": 1
+   },
+   "rule sums": {
+    "Mev_s": 1206.2006721171151,
+    "events": [
+     340931267.0,
+     340939875.0,
+     340910064.0
+    ],
+    "resolved": "sums",
+    "chunks": 13,
+    "probe_chunks": 2
+   },
+   "rule slots": {
+    "Mev_s": 1336.4656633583909,
+    "events": [
+     340931267.0,
+     340939875.0,
+     340910064.0
+    ],
+    "resolved": "slots",
+    "chunks": 13,
+    "probe_chunks": 3
+   },
+   "compact default": {
+    "Mev_s": 2333.326989562329,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "core",
+    "chunks": 13,
+    "probe_chunks": 1
+   },
+   "compact rows": {
+    "Mev_s": 672.3597263627465,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "rows",
+    "chunks": 13,
+    "probe_chunks": 13
+   },
+   "compact sums": {
+    "Mev_s": 742.0033936658723,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "sums",
+    "chunks": 13,
+    "probe_chunks": 2
+   },
+   "compact scan": {
+    "Mev_s": 771.900454423615,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "scan",
+    "chunks": 13,
+    "probe_chunks": 2
+   },
+   "compact slots": {
+    "Mev_s": 1432.954552671742,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "slots",
+    "chunks": 13,
+    "probe_chunks": 1
+   },
+   "compact core": {
+    "Mev_s": 2392.9191557250547,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "core",
+    "chunks": 13,
+    "probe_chunks": 1
+   },
+   "compact all": {
+    "Mev_s": 2375.070832026873,
+    "events": [
+     340917466.0,
+     340947632.0,
+     340842140.0
+    ],
+    "resolved": "all",
+    "chunks": 13,
+    "probe_chunks": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+repro_hash: 4096 walkers, ~2000 events per segment, 3 segments; devices cpu,gpu; commit 48d780723a62
+
+=== birth_death (1 species, 2 reactions): tau 50.379, scale 2^50
+  generated         cpu  30e701cbc6b2467b      24682428 events     0.02 s  
+  generated         gpu  30e701cbc6b2467b      24682428 events     0.50 s  = cpu
+  compact           cpu  8fb82e62d0d53ef3      24679357 events     8.59 s  
+  compact           gpu  8fb82e62d0d53ef3      24679357 events     5.22 s  = cpu
+  species-centred   cpu  810b81d31fba4619      24685712 events     7.52 s  
+  species-centred   gpu  810b81d31fba4619      24685712 events     3.76 s  = cpu
+  reaction-centred  cpu  30e701cbc6b2467b      24682428 events     3.53 s  
+  reaction-centred  gpu  30e701cbc6b2467b      24682428 events     1.39 s  = cpu
+
+=== exmisa (8 species, 16 reactions): tau 110.447, scale 2^50
+  generated         cpu  5cec6e48b493d9de      24700143 events     0.04 s  
+  generated         gpu  5cec6e48b493d9de      24700143 events     0.84 s  = cpu
+  compact           cpu  4af3921173b66433      24680576 events     0.09 s  
+  compact           gpu  4af3921173b66433      24680576 events     5.79 s  = cpu
+  species-centred   cpu  5509a05ad3ee2f23      24786693 events     0.20 s  
+  species-centred   gpu  5509a05ad3ee2f23      24786693 events     3.72 s  = cpu
+  reaction-centred  cpu  5cec6e48b493d9de      24700143 events     0.12 s  
+  reaction-centred  gpu  5cec6e48b493d9de      24700143 events     1.32 s  = cpu
+
+=== erk_activation (34 species, 65 reactions): tau 3.4116, scale 2^46
+  generated         cpu  d1a2085b21293fe7      26464043 events     0.10 s  
+  generated         gpu  d1a2085b21293fe7      26464043 events     3.14 s  = cpu
+  compact           cpu  6e83a5460c2be5f3      26465565 events     0.12 s  
+  compact           gpu  6e83a5460c2be5f3      26465565 events     5.27 s  = cpu
+  species-centred   cpu  536bf32baa3ff1ca      26463995 events     0.26 s  
+  species-centred   gpu  536bf32baa3ff1ca      26463995 events     4.28 s  = cpu
+  reaction-centred  cpu  d1a2085b21293fe7      26464043 events     0.13 s  
+  reaction-centred  gpu  d1a2085b21293fe7      26464043 events     1.35 s  = cpu
+
+=== Motivating_example (78 species, 354 reactions): tau 1.11228, scale 2^44
+  generated         cpu  0cd6b278b4865cbf      18784258 events     0.29 s  
+  generated         gpu  0cd6b278b4865cbf      18784258 events    22.64 s  = cpu
+  compact           cpu  8bf3996a260ff44a      18777965 events     0.12 s  
+  compact           gpu  8bf3996a260ff44a      18777965 events     5.22 s  = cpu
+  species-centred   cpu  13801bbd1617a8d4      18779553 events     0.27 s  
+  species-centred   gpu  13801bbd1617a8d4      18779553 events     3.76 s  = cpu
+  reaction-centred  cpu  0cd6b278b4865cbf      18784258 events     0.23 s  
+  reaction-centred  gpu  0cd6b278b4865cbf      18784258 events     1.44 s  = cpu
+
+=== metapop_sir_100 (300 species, 600 reactions): tau 0.10321, scale 2^38
+  compact           cpu  3eb5564f1771b324      24366930 events     0.10 s  
+  compact           gpu  3eb5564f1771b324      24366930 events     5.29 s  = cpu
+  species-centred   cpu  87a48e524cf093f3      24390568 events     0.25 s  
+  species-centred   gpu  87a48e524cf093f3      24390568 events     5.40 s  = cpu
+  reaction-centred  cpu  9d4e5f6a69c14465      24440050 events     0.17 s  
+  reaction-centred  gpu  9d4e5f6a69c14465      24440050 events     1.43 s  = cpu
+
+=== toggle2_fn (2 species, 4 reactions): tau 17.7602, scale 2^48
+  generated         cpu  56c4d3e701a901ff      27005061 events     0.04 s  
+  generated         gpu  56c4d3e701a901ff      27005061 events     0.72 s  = cpu
+  compact           cpu  5eb9e940d6fd1806      27008823 events    10.79 s  
+  compact           gpu  5eb9e940d6fd1806      27008823 events     5.73 s  = cpu
+
+=== fceri_ji_fn (354 species, 3680 reactions): tau 3.56737, scale 2^46
+  compact           cpu  165b13e4eb47b902      25505639 events     0.15 s  
+  compact           gpu  165b13e4eb47b902      25505639 events     5.77 s  = cpu
+
+=== fceri_ji (354 species, 3680 reactions): tau 3.56737, scale 2^46
+  compact           cpu  e1bcec31c24c50c4      25541628 events     0.12 s  
+  compact           gpu  e1bcec31c24c50c4      25541628 events     5.32 s  = cpu
+  species-centred   cpu  3523af2175a3eb8c      25546702 events     0.27 s  
+  species-centred   gpu  3523af2175a3eb8c      25546702 events     4.14 s  = cpu
+  reaction-centred  cpu  583fb4f09948ce21      25533675 events     1.31 s  
+  reaction-centred  gpu  583fb4f09948ce21      25533675 events     1.77 s  = cpu
+
+=== egfr_net (356 species, 3749 reactions): tau 0.846503, scale 2^44
+  compact           cpu  330dbf6c31c3825d      21548279 events     0.13 s  
+  compact           gpu  330dbf6c31c3825d      21548279 events     5.31 s  = cpu
+  species-centred   cpu  3744fa74aceaa8ad      21548398 events     0.34 s  
+  species-centred   gpu  3744fa74aceaa8ad      21548398 events     3.95 s  = cpu
+  reaction-centred  cpu  a464855927f5d91e      21544361 events     0.38 s  
+  reaction-centred  gpu  a464855927f5d91e      21544361 events     3.22 s  = cpu
+
+=== multisite_phos (1026 species, 7680 reactions): tau 0.210088, scale 2^34
+  compact           cpu  64572d5afe9525d0      22601642 events     0.18 s  
+  compact           gpu  64572d5afe9525d0      22601642 events     5.44 s  = cpu
+  species-centred   cpu  83cf693e9c726d33      22596820 events     0.32 s  
+  species-centred   gpu  83cf693e9c726d33      22596820 events     3.91 s  = cpu
+
+=== fceri_gamma (3744 species, 58276 reactions): tau 3.53122, scale 2^45
+  compact           cpu  c4271f20fe1c9746      45046521 events     0.34 s  
+  compact           gpu  c4271f20fe1c9746      45046521 events     5.58 s  = cpu
+  species-centred   cpu  b4f466c3b1985257      44974684 events     0.70 s  
+  species-centred   gpu  b4f466c3b1985257      44974684 events     6.01 s  = cpu
+
+Summary: 32 cases on more than one device here, 0 differ
+Wrote hpc\reference\repro_rtx5060.json

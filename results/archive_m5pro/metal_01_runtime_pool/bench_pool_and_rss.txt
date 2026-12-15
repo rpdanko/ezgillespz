@@ -1,0 +1,13 @@
+Metal port step 1 MTLBuffer Pool Benchmark (reuse_workspace=False, Paired AB/BA vs main d4dc306)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | Apple M5 Pro Metal
+Model/Kernel                         Wlk   main ms   pool ms   Speedup   Parity
+------------------------------------------------------------------------------
+fceri_gamma/compact                 4096    226.64    149.32     1.52x    EXACT
+fceri_ji/reaction-centred           4096     45.93     35.47     1.29x    EXACT
+egfr_net/reaction-centred           4096     17.84     10.58     1.69x    EXACT
+fceri_ji/compact                    4096     19.96     15.92     1.25x    EXACT
+erk_activation/species-centred      4096      5.48      4.27     1.29x    EXACT
+
+=== 500-Cycle RSS Drift & Pool Hit Rate (reuse_workspace=False) ===
+RSS start: 309.39 MiB | RSS end: 312.27 MiB | Drift: 2.88 MiB
+Pool hits: 7500 | misses: 0 | hit rate: 100.00% | pool bytes after release: 0

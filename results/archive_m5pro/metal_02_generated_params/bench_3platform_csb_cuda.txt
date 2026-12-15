@@ -1,0 +1,9 @@
+=== pr90 | device=cuda | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  gen/schlogl                      main= 8637.22 M/s  pr= 8637.22 M/s  speedup=1.000x  parity=EXACT
+  gen/toggle2_fn                   main= 9558.39 M/s  pr= 9758.98 M/s  speedup=1.021x  parity=EXACT
+  gen/exmisa                       main= 5022.53 M/s  pr= 4878.72 M/s  speedup=0.971x  parity=EXACT
+  gen/erk_activation               main= 4430.73 M/s  pr= 4427.62 M/s  speedup=0.999x  parity=EXACT
+  gen/Motivating_example           main=  133.03 M/s  pr=  132.61 M/s  speedup=0.997x  parity=EXACT
+  gp/exmisa                        main=   0.20 ms   pr=   0.19 ms   speedup=1.010x  parity=EXACT
+  gp/erk_activation                main=   0.44 ms   pr=   0.22 ms   speedup=1.984x  parity=EXACT
+  gp/toggle2_fn                    main= 4732.28 M/s  pr= 4926.73 M/s  speedup=1.041x  parity=EXACT

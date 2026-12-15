@@ -1,0 +1,225 @@
+{
+  "pr": "pr90",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "gen/schlogl",
+      "main_mevs": 143.41,
+      "pr_mevs": 142.84,
+      "main_med_s": 0.04454,
+      "pr_med_s": 0.04472,
+      "speedup": 0.996,
+      "parity": true,
+      "main_sha": "a5d55875f3129ce9",
+      "pr_sha": "a5d55875f3129ce9",
+      "main_times": [
+        0.075311,
+        0.044486,
+        0.039422,
+        0.075725,
+        0.044598,
+        0.039439
+      ],
+      "pr_times": [
+        0.076123,
+        0.044682,
+        0.039426,
+        0.07644,
+        0.04476,
+        0.0394
+      ]
+    },
+    {
+      "case": "gen/toggle2_fn",
+      "main_mevs": 134.64,
+      "pr_mevs": 134.68,
+      "main_med_s": 0.04838,
+      "pr_med_s": 0.04836,
+      "speedup": 1.0,
+      "parity": true,
+      "main_sha": "ee99a5b5851d1d6d",
+      "pr_sha": "ee99a5b5851d1d6d",
+      "main_times": [
+        0.085871,
+        0.048282,
+        0.048306,
+        0.085561,
+        0.048434,
+        0.048317
+      ],
+      "pr_times": [
+        0.084931,
+        0.048332,
+        0.048245,
+        0.085805,
+        0.048363,
+        0.048356
+      ]
+    },
+    {
+      "case": "gen/exmisa",
+      "main_mevs": 99.14,
+      "pr_mevs": 99.12,
+      "main_med_s": 0.06055,
+      "pr_med_s": 0.06056,
+      "speedup": 1.0,
+      "parity": true,
+      "main_sha": "1a837c10a6bcebe1",
+      "pr_sha": "1a837c10a6bcebe1",
+      "main_times": [
+        0.070998,
+        0.060568,
+        0.060529,
+        0.071628,
+        0.060099,
+        0.059848
+      ],
+      "pr_times": [
+        0.070937,
+        0.060571,
+        0.060542,
+        0.071568,
+        0.060164,
+        0.060504
+      ]
+    },
+    {
+      "case": "gen/erk_activation",
+      "main_mevs": 54.13,
+      "pr_mevs": 54.14,
+      "main_med_s": 0.10187,
+      "pr_med_s": 0.10185,
+      "speedup": 1.0,
+      "parity": true,
+      "main_sha": "21b747b7408f8a5e",
+      "pr_sha": "21b747b7408f8a5e",
+      "main_times": [
+        0.113393,
+        0.101825,
+        0.08893,
+        0.111321,
+        0.101813,
+        0.101919
+      ],
+      "pr_times": [
+        0.113544,
+        0.101842,
+        0.101867,
+        0.121815,
+        0.100521,
+        0.079234
+      ]
+    },
+    {
+      "case": "gen/Motivating_example",
+      "main_mevs": 18.95,
+      "pr_mevs": 18.95,
+      "main_med_s": 0.2782,
+      "pr_med_s": 0.27819,
+      "speedup": 1.0,
+      "parity": true,
+      "main_sha": "ed922837d60c7465",
+      "pr_sha": "ed922837d60c7465",
+      "main_times": [
+        0.425033,
+        0.284757,
+        0.268859,
+        0.44891,
+        0.271646,
+        0.268603
+      ],
+      "pr_times": [
+        0.461912,
+        0.287274,
+        0.269099,
+        0.434672,
+        0.267697,
+        0.269019
+      ]
+    },
+    {
+      "case": "gp/exmisa",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 6e-05,
+      "pr_med_s": 7e-05,
+      "speedup": 0.954,
+      "parity": true,
+      "main_sha": "1f6f8010c97b07e2",
+      "pr_sha": "1f6f8010c97b07e2",
+      "main_times": [
+        7.9e-05,
+        5.6e-05,
+        5.7e-05,
+        6.1e-05,
+        7.3e-05,
+        6.3e-05
+      ],
+      "pr_times": [
+        6.6e-05,
+        6.8e-05,
+        5.7e-05,
+        6.9e-05,
+        6.4e-05,
+        5.9e-05
+      ]
+    },
+    {
+      "case": "gp/erk_activation",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.00018,
+      "pr_med_s": 0.0002,
+      "speedup": 0.929,
+      "parity": true,
+      "main_sha": "1cccd76b8b37d6f3",
+      "pr_sha": "1cccd76b8b37d6f3",
+      "main_times": [
+        0.000199,
+        0.000183,
+        0.000185,
+        0.000199,
+        0.000171,
+        0.00018
+      ],
+      "pr_times": [
+        0.000206,
+        0.000209,
+        0.00019,
+        0.000206,
+        0.000188,
+        0.000186
+      ]
+    },
+    {
+      "case": "gp/toggle2_fn",
+      "main_mevs": 61.85,
+      "pr_mevs": 61.31,
+      "main_med_s": 0.03468,
+      "pr_med_s": 0.03499,
+      "speedup": 0.991,
+      "parity": true,
+      "main_sha": "c218c5dd13e74fc5",
+      "pr_sha": "c218c5dd13e74fc5",
+      "main_times": [
+        0.036883,
+        0.034633,
+        0.026236,
+        0.037011,
+        0.034728,
+        0.026238
+      ],
+      "pr_times": [
+        0.036989,
+        0.034998,
+        0.026313,
+        0.036861,
+        0.034975,
+        0.02792
+      ]
+    }
+  ]
+}

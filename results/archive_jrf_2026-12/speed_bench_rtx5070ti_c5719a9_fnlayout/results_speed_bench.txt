@@ -1,0 +1,131 @@
+# suite: paper  | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 + PATCHED fn-auto-layout.patch:cc8f550cec72 | run rtx5070ti_c5719a99a88c+fnlayout | step nf_speed
+Speed bench 2026-10-20 20:01: 120 models. GPU 16384 walkers (lanes 1, core 0), CPU 4096 walkers on 16 cores, NFsim yes on 16 cores
+Warm timing: GPU 20 s, CPU 15 s per model; NFsim runs shortened to about 2e+07 events, as many in parallel as fit in 34 GB. Rates are events per second; traj/h = trajectories to t_end per hour on the whole machine.
+t_end: each model's first simulate action (* = none found, 10 assumed).
+model                                          spec   ev/traj |  GPU ev/s  GPU tr/h   cold s |  CPU ev/s  CPU tr/h |   NF ev/s   NF tr/h |  GPU/NF  CPU/NF
+Hat_2016_d9b3989a                                48     2.97G |      515M       624    61.12 |      140M       169 |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+egfr_net_red_1_f2b29bf5                          40       50G |      666M        48     60.3 |      189M      13.7 |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+atg_model_v2_be236665                           136      787M |      688M     3.15k    61.36 |      154M       704 |      168k      12.3 |    256x   57.2x
+Model_V600E_BRAF_v4_fe020cd5                     29     5.11G |      198M       139    61.26 |     65.7M      46.2 |     60.3k     0.679 |    205x     68x
+V600E_BRAF_v1_ab62e8f8                           11     4.66G |      433M       334     60.5 |      107M      82.3 |      120k      1.49 |    225x   55.4x
+Model_V600E_BRAF_v5_326ab954                     54     4.27G |      200M       169     60.2 |     65.7M      55.4 |       60k     0.809 |    209x   68.5x
+degradation_test_2_873a2fc1                       8      363M |     2.41G     23.9k    61.72 |      215M     2.13k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+RasSosGDP_v3_copy_fit11_3a0d0f51                 27     2.39G |      598M       900    60.45 |     94.1M       142 |         -         - |       -       -  [NFsim: too large for NFsim here (1.23e+08 molecules, about 138 GB per run)]
+rab_rab7_ox_6643e7bc                             32     2.73G |     1.26G     1.67k    60.23 |      208M       275 |      384k     0.507 | 3.29e+03x    542x
+Rab_v5_4_18416e24                                36      222M |      689M     11.2k    61.09 |      146M     2.37k |      141k      18.3 |    610x    130x
+Rab_endosome_dynamics_3a451d82                   14      797M |      565M     2.55k    61.33 |      190M       860 |      198k      14.3 |    179x   60.2x
+MS2007_tryptophan_operon_cf18bf0b                 4     5.09G |      830M       587    61.41 |      109M      77.4 |         -         - |       -       -  [NFsim:   Undefined token "func_v1" found at position 0.]
+junk_babef7f3                                    30      569M |      456M     2.89k    60.27 |     93.1M       589 |         -         - |       -       -  [NFsim: too large for NFsim here (1.33e+09 molecules, about 1493 GB per run)]
+ml_q_learning_9fb2c5dd                            6      288M |      216M      2.7k    60.73 |      114M     1.42k |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+RAS_effectors_v2_90e14515                       139      117M |      109M     3.36k    60.75 |     54.7M     1.69k |         -         - |       -       -  [NFsim: too large for NFsim here (1.43e+08 molecules, about 161 GB per run)]
+scaling_example_535c1170                         10      264M |     2.76G     37.6k    61.23 |      273M     3.72k |         -         - |       -       -  [NFsim: too large for NFsim here (3.31e+08 molecules, about 372 GB per run)]
+model_phase1_SVD_v1_fc0eb959                      8      239M |     3.81G     57.3k     60.5 |      293M     4.41k |         -         - |       -       -  [NFsim: too large for NFsim here (2.84e+08 molecules, about 320 GB per run)]
+model_step1_v1_e49b1272                          11      187M |     1.39G     26.8k     61.1 |      213M     4.09k |         -         - |       -       -  [NFsim: too large for NFsim here (2.54e+08 molecules, about 286 GB per run)]
+model_NAC_phase1_v6_fe015ca6                      9      188M |      934M     17.9k    61.29 |      233M     4.45k |         -         - |       -       -  [NFsim: too large for NFsim here (2.54e+08 molecules, about 286 GB per run)]
+model_tofit_gen212ind104_a6c4c15c                23      208M |     1.46G     25.2k    60.12 |      182M     3.14k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+vaccine_v01_0dbcdc51                             28      160M |      763M     17.1k    60.62 |      164M     3.68k |      182k      24.5 |    700x    150x
+Rag_Ragulator_assembly_v4_2c172470               15      106M |     1.01G     34.3k    60.88 |      162M     5.53k |      131k      62.7 |    546x   88.2x
+simple_Syk_tuning_phos_70f61c98                 118      153M |      641M       15k    61.43 |      197M     4.62k |      111k      41.6 |    362x    111x
+nfkb_8f271f4a                                    23     49.1M |      554M     40.6k    61.45 |      134M     9.78k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+detailed_balance_2009b0d4                         5       11M |     2.29G      748k    60.08 |      188M     61.5k |      268k       175 | 4.27e+03x    351x
+MTORC1_assembly_v3_08f7823e                     330     61.6M |      680M     39.8k    60.05 |      162M     9.49k |     84.6k      79.2 |    502x    120x
+MAPK_v1_b08228e3                                287     93.9M |      713M     27.3k    61.44 |      170M     6.54k |      135k      82.6 |    331x   79.1x
+Pekalski_2013_004b1f8d                           30     69.9M |      299M     15.4k    61.35 |      153M     7.85k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+ErrNoFrees_46583be5                               7     64.8M |      3.1G      172k    61.47 |      241M     13.4k |      251k      83.6 | 2.06e+03x    160x
+test_933b1a88                                    42     67.3M |      761M     40.7k    60.11 |     84.3M     4.51k |     82.4k      13.2 | 3.08e+03x    341x
+Kocieniewski_2012_348bc8a2                       85     42.9M |      593M     49.8k    60.25 |      161M     13.6k |      118k       159 |    314x   85.6x
+RAS_module_5724dd9d                              12     50.7M |      320M     22.7k    61.41 |     61.9M     4.39k |      111k       126 |    180x   34.8x
+190127_CHO_EGFR_best-fit_467d4272                75       85M |      685M       29k     60.8 |      152M     6.45k |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+egfr_simple_4b7eb1d1                              5     6.68M |     3.41G     1.84M    32.56 |      232M      125k |      943k     8.13k |    226x   15.4x
+fixedabundance_a2a478e0                          16     38.5M |     1.72G      161k    60.72 |      226M     21.1k |      595k       278 |    579x     76x
+population_scaling_1dddade1                       9     3.94M |     2.46G     2.25M    26.19 |      209M      191k |      278k     4.07k |    552x   46.8x
+model2_1_b7252b38                                14     16.4M |     1.64G      360k    60.41 |      118M     25.9k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+IgE_v3_it_works_fbe6a2e0                         63     28.3M |      423M     53.8k    60.61 |      118M     14.9k |     60.4k      69.1 |    778x    216x
+calcium2_10051214                                 3     29.4M |     1.17G      143k     60.1 |      242M     29.6k |         -         - |       -       -  [NFsim: time]
+Blinov_2006_80d5ca99                            356     25.9M |      542M     75.4k    60.36 |      137M     19.1k |     64.7k       135 |    559x    141x
+THEM_6c1aae3d                                     8     20.4M |     2.01G      355k    60.22 |      163M     28.7k |       71k        50 | 7.09e+03x    574x
+ATG_update_mTORC1_assembly_v1_6d4b5e89           14      179k |      1.2G       24M     3.58 |      174M     3.48M |      112k       36k |    667x   96.9x
+eff_val_v4_55a43cb8                              15     20.8M |      355M     61.2k    60.03 |      126M     21.8k |       66k       103 |    596x    212x
+ExampleModel3_9de7d627                          130      588k |      863M     5.28M    11.51 |      158M      970k |         -         - |       -       -  [NFsim: Sim time: 0.000000e+00	CPU time (total): 0.000000e+00s	 events (step): 0]
+synaptic-plasticity-ltp_68a31b8a                 10     20.1M |     5.81G     1.04M    55.62 |      321M     57.7k |      990k     2.84k |    367x   20.3x
+BP_theory_DCT_ae8eb7df                           10     14.7M |      776M      190k    60.77 |      178M     43.8k |      182k       134 | 1.42e+03x    326x
+trafficking_v2_72db02d8                           5     18.2M |     3.33G      658k    60.19 |      266M     52.5k |      585k       231 | 2.85e+03x    227x
+NsrR_NO_60437e6b                                 21     1.07M |      879M     2.95M    21.02 |      135M      451k |     84.9k     4.55k |    647x   99.1x
+basal_receptor_signaling_e41ba248               355     13.8M |     1.62G      423k     61.0 |      222M     57.8k |         -         - |       -       -  [NFsim: too large for NFsim here (1e+09 molecules, about 1126 GB per run)]
+IgE_v3_restructOnly_f70bf101                     27     15.1M |      408M       97k    60.79 |      111M     26.4k |     97.5k       372 |    261x   71.1x
+egfr_path_1_252d73cf                             18     14.7M |      1.3G      319k    60.85 |      133M     32.6k |      125k       492 |    650x   66.3x
+IgE_v3_naturalOnly_72b91e1f                      36     12.9M |      795M      221k    61.31 |      169M       47k |     66.6k       296 |    746x    159x
+MTORC1_assembly_v2_00c442a9                       9     1.38M |     1.32G     3.46M    17.33 |      143M      374k |      122k     5.09k |    679x   73.5x
+Ras_WT_in_vitro_3718f96f                         13     11.3M |     1.76G      563k    60.18 |      138M       44k |         -         - |       -       -  [NFsim: too large for NFsim here (1.2e+08 molecules, about 135 GB per run)]
+CaM_KRas4B_PI3K_v1_25a1c8ce                      10     12.8M |     1.21G      341k    61.12 |      159M     44.8k |      208k       935 |    364x   47.9x
+Ras_bistability_v2_ea9bd011                      17     9.82M |      758M      278k    60.83 |      107M     39.1k |         -         - |       -       -  [NFsim: too large for NFsim here (1.2e+08 molecules, about 135 GB per run)]
+t3_6bdae4a2                                      10     7.63M |     1.32G      622k    60.23 |      225M      106k |      308k     2.32k |    267x   45.7x
+AMPK_assembly_v1_ce5c581e                        37      650k |      915M     5.06M    11.88 |      155M      858k |      113k       10k |    506x   85.7x
+mCaMKII_Ca_Spike_2b9434cc                       372     12.4M |      335M     97.3k    61.37 |     91.5M     26.6k |         -         - |       -       -  [NFsim: molecule limit (-gml 200000)]
+test2_5cd7e6a9                                   18     7.49M |      203M     97.5k    60.43 |     79.2M     38.1k |      319k     2.45k |   39.7x   15.5x
+IgE_5f9bd70f                                      9     7.62M |     1.79G      847k    60.74 |      172M     81.5k |      175k     1.33k |    639x   61.5x
+sensitivity_1_9074c5f3                           12     3.52M |      745M      763k    60.81 |      148M      152k |      166k     2.72k |    281x   55.8x
+simple1_4ac7bc8c                                  9       12M |     1.06G      318k    61.19 |      190M     57.2k |      167k       800 |    398x   71.5x
+file_16ea21b3                                     8     2.28M |     3.24G     5.13M    11.82 |      246M      389k |      294k     7.44k |    690x   52.3x
+voodoo_8f936052                                   7      682k |     1.39G     7.36M    10.83 |      251M     1.33M |      171k     14.4k |    511x   92.1x
+MWC_v1_ca75c1d3                                  11     4.95M |     1.47G     1.07M    54.58 |      160M      116k |     51.2k       597 | 1.79e+03x    195x
+SOS_with_4_PRS_sites_eff09ac7                    90     1.37M |      500M     1.31M    38.25 |      121M      317k |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+sensitivity_23ef3293                             48     24.3M |      478M       71k    60.27 |      137M     20.4k |      229k       544 |    130x   37.4x
+compression_v1_eecf2e6f                           8      900k |     1.82G     7.28M     8.76 |      182M      726k |      183k     7.31k |    996x   99.3x
+MI_demo_v2_569320ee                               4      612k |     2.61G     15.3M     4.36 |      185M     1.09M |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+oscSystem_f765aef6                                6      611k |     1.72G     10.1M     8.73 |      289M      1.7M |     1.69M      159k |   63.6x   10.7x
+compartments_ad1c0ec0                            21     8.06M |      682M      305k     61.1 |      155M     69.1k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+ERK_model_f5d13158                               34     48.8M |      610M       45k    61.21 |      166M     12.3k |      271k        80 |    563x    153x
+PushPull_5bb11cc1                                 6     3.17M |     2.55G      2.9M    20.46 |      224M      255k |      917k     16.7k |    174x   15.3x
+ATG_model_v12_ae913750                           10      449k |     1.59G     12.8M     8.48 |      250M     2.01M |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+after_scaling_4f84c182                           19       53M |     1.42G     96.3k    60.07 |      261M     17.7k |         -         - |       -       -  [NFsim: DOR rxn should never directly call a local function.]
+stiff_76e2c69c                                    4      200k |     4.23G     76.1M     1.21 |      357M     6.43M |      648k      187k |    407x   34.4x
+CaM_Ca_interaction_v1_1_9fa31684                  4     7.91M |     1.44G      657k    61.39 |      210M     95.8k |      478k       435 | 1.51e+03x    220x
+MI_2nd_demo_v1_75fef66a*                         19      2.3M |     1.76G     2.76M     22.8 |      209M      327k |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+MI_2nd_demo_v2b_b9675186*                        21      759k |     1.28G     6.08M     10.6 |      176M      835k |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+debug_708f44b2                                    7      862k |     2.93G     12.3M     5.76 |      283M     1.18M |      425k     28.4k |    432x   41.6x
+e4_5fd24ab8                                     258      1.9M |      298M      565k    60.51 |      107M      202k |      268k     8.11k |   69.7x     25x
+e3_a0f2c79f                                      66      1.9M |      448M      848k    60.34 |      124M      234k |      365k       11k |   76.9x   21.2x
+e2_8c9e4266                                      18     1.91M |      998M     1.89M    31.54 |      158M      299k |      530k       16k |    118x   18.6x
+e5_c7aad551                                    1026      1.9M |      325M      616k    60.85 |     90.3M      171k |      218k      6.6k |   93.4x   25.9x
+agentCellSystem_9458cd08*                        57     1.58M |      771M     1.75M    35.45 |      198M      449k |      321k     11.7k |    150x   38.5x
+kp_407f301e                                      29     2.38M |     2.06G     3.11M    19.02 |      165M      249k |      118k     2.84k | 1.09e+03x   87.6x
+before_scaling_f0a0d12d                          28     50.9M |     1.43G      101k    60.33 |      257M     18.2k |         -         - |       -       -  [NFsim: DOR rxn should never directly call a local function.]
+Compressed_model_Hela_659fbeee                  577     16.3M |      162M     35.7k    60.25 |     74.6M     16.4k |         -         - |       -       -  [NFsim: too large for NFsim here (7.67e+07 molecules, about 86 GB per run)]
+check_scaling_a8831455                           10     10.6M |      999M      339k    60.25 |      146M     49.4k |      298k     1.62k |    210x   30.6x
+Rab_v15.mlrules_1c34724a                         12      283k |      374M     4.76M    15.49 |      126M     1.61M |      513k      104k |   45.6x   15.4x
+vilar_2002c_c7cec272                             12     1.31M |      1.2G      3.3M    18.06 |      211M      582k |      888k     39.1k |   84.4x   14.9x
+meta_formal_molecular_clock_d3a86c3b              4        1M |     4.49G     16.2M     3.81 |      280M     1.01M |     2.17M      125k |    130x   8.07x
+TRIAD_with_drugs_c63e8d28                        13      592k |     1.41G     8.57M    10.04 |      201M     1.23M |      425k     41.3k |    207x   29.6x
+McMillen_2002_5892007c                            5      365k |     1.03G     10.2M      8.9 |      233M      2.3M |     2.18M      344k |   29.5x   6.69x
+before_bunching_0d95470a                        593     1.97M |      268M      489k    60.59 |      112M      204k |      111k       202 | 2.43e+03x 1.01e+03x
+after_bunching_7e4a9b2c                          97     2.46M |      460M      674k    60.07 |      161M      237k |      206k       302 | 2.23e+03x    784x
+vilar_2002b_f2357821                             10      1.1M |     1.33G     4.35M    13.88 |      230M      752k |     1.04M     54.4k |     80x   13.8x
+v02_a63c2651                                      6      662k |     2.75G       15M      4.5 |      243M     1.32M |      565k     49.2k |    305x   26.9x
+CircadianOscillator_50d21094                      9      631k |     1.31G     7.48M     8.22 |      229M     1.31M |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+IGF1R_model_v1_7acba73c                      error: time (child over 300 s)
+Models_c_45411bba                               543      1.1M |      458M      1.5M    60.18 |      148M      486k |       94k     4.93k |    305x   98.5x
+fceri_ji_0a89f087                               310     1.05M |      646M     2.22M    28.02 |      166M      573k |      126k     6.96k |    319x   82.3x
+fcr_9545f089                                    257     1.14M |      599M     1.89M    34.58 |      164M      518k |      130k     6.56k |    288x     79x
+Susan_55fdaf0f                                  174      284k |      613M     7.77M     8.17 |      172M     2.18M |      144k     29.1k |    267x     75x
+fceri_ji_red_3_34b6ff7a                         144      216k |      687M     11.5M     5.86 |      178M     2.97M |      162k     43.3k |    265x   68.6x
+Hawse_full_03aae680                             102     1.32k |      110M      301M    11.23 |      163M      443M |      487k     21.2M |   14.1x   20.9x
+L_plus_R_v3b_1af5284a                            96     2.14M |      514M      865k    61.18 |      176M      296k |      282k     3.33k |    260x     89x
+fgf-signaling-pathway_27d2d903                   86     7.71k |      326M      152M     0.49 |      144M     67.3M |      326k     2.44M |   62.6x   27.6x
+v07_0046be3c                                     79      124k |     1.64G     47.6M     1.41 |      212M     6.17M |      138k     64.1k |    742x   96.3x
+JNKmodel_180724_bnf_gen43ind6_de21d360           60       68k |      445M     23.6M     5.88 |      160M     8.47M |      272k      230k |    102x   36.8x
+egfr-signaling-pathway_07f35a28                  66     10.3k |      514M      179M      0.7 |      141M     49.1M |      263k     1.46M |    122x   33.5x
+gas6-axl-signaling_8cbdf6ba                      51     51.2k |      640M       45M     4.03 |      210M     14.8M |      518k      583k |   77.2x   25.4x
+study_849fbac1                                   46      151k |      649M     15.5M     3.84 |      170M     4.06M |      434k      166k |   93.4x   24.5x
+stat3-mediated-transcription_1391b516            43     45.6k |      985M     77.7M      1.1 |      194M     15.3M |      543k      685k |    113x   22.4x
+Lin_TCR_2019_5b3012f5                            26     84.6M |      381M     16.2k    80.29 |      174M     7.39k |      164k       111 |    146x   66.3x
+sp_image_convolution_c8ee5ead                    36     15.2k |      645M      153M     2.88 |      317M     75.1M |      241k      913k |    167x   82.3x
+wnt-beta-catenin-signaling_6b09f44f              33     92.1k |     1.69G     66.2M      1.3 |      253M      9.9M |     1.14M      710k |   93.2x     14x
+il6-jak-stat-pathway_d179f813                    28     11.9k |      455M      138M     2.75 |      224M     67.8M |      579k     2.81M |   49.1x   24.1x
+IGF1R_fit_all_gen20ind12_01454b9c                11     42.2k |     1.47G      125M     0.82 |      260M     22.2M |      346k      472k |    265x     47x
+
+GPU against NFsim (all 16 cores), trajectories to t_end per hour: geometric mean 321x, median 305x, range 14.1x to 7.09e+03x over 86 models
+CPU engine against NFsim (both on all cores): geometric mean 61.8x, median 68x over 86 models
+NFsim could not run 33 of these models: Hat_2016_d9b3989a, egfr_net_red_1_f2b29bf5, degradation_test_2_873a2fc1, RasSosGDP_v3_copy_fit11_3a0d0f51, MS2007_tryptophan_operon_cf18bf0b, junk_babef7f3, ml_q_learning_9fb2c5dd, RAS_effectors_v2_90e14515, scaling_example_535c1170, model_phase1_SVD_v1_fc0eb959, model_step1_v1_e49b1272, model_NAC_phase1_v6_fe015ca6, model_tofit_gen212ind104_a6c4c15c, nfkb_8f271f4a, Pekalski_2013_004b1f8d, 190127_CHO_EGFR_best-fit_467d4272, model2_1_b7252b38, calcium2_10051214, ExampleModel3_9de7d627, basal_receptor_signaling_e41ba248, Ras_WT_in_vitro_3718f96f, Ras_bistability_v2_ea9bd011, mCaMKII_Ca_Spike_2b9434cc, SOS_with_4_PRS_sites_eff09ac7, MI_demo_v2_569320ee, compartments_ad1c0ec0, ATG_model_v12_ae913750, after_scaling_4f84c182, MI_2nd_demo_v1_75fef66a, MI_2nd_demo_v2b_b9675186, before_scaling_f0a0d12d, Compressed_model_Hela_659fbeee, CircadianOscillator_50d21094
+Our engine did not finish its timing on 1: IGF1R_model_v1_7acba73c
+Finished 2026-10-21 01:03 (302 min).

@@ -1,0 +1,28 @@
+{
+  "pr": "pr94",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 589, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 582, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 274, in _run_case_worker\n    eng = gr.GrowthEngine(m, mass=\"Mass\", m_ref=40, divide_at=80, device=dev)\n  File \"~/scratch/wt_m5/main/ezgillespz/growth.py\", line 138, in __init__\n    raise ValueError(\"device must be 'cpu' or 'gpu' (CUDA)\")\nValueError: device must be 'cpu' or 'gpu' (CUDA)\n"
+    },
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 589, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 582, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 274, in _run_case_worker\n    eng = gr.GrowthEngine(m, mass=\"Mass\", m_ref=40, divide_at=80, device=dev)\n  File \"~/scratch/wt_m5/main/ezgillespz/growth.py\", line 138, in __init__\n    raise ValueError(\"device must be 'cpu' or 'gpu' (CUDA)\")\nValueError: device must be 'cpu' or 'gpu' (CUDA)\n"
+    }
+  ],
+  "cases": [
+    {
+      "case": "growth/growing_cell",
+      "main_mevs": null,
+      "pr_mevs": 53.59,
+      "pr_med_s": 0.00888,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "2c270e5d8dc57ffc",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

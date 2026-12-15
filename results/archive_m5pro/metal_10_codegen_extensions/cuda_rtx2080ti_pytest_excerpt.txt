@@ -1,0 +1,42 @@
+=== Metal port steps 10-12 CUDA VERIFICATION: HOST & GPU INFO ===
+HOST=g006 DATE=2026-11-29T16:00:16Z JOB=58178167
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+=== 1. PYTEST (Metal port steps 10-12 SUITES + PTX) ===
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
+tests/test_codegen_features.py::test_parameter_table_equals_literal_kernel_cpu PASSED [  0%]
+tests/test_codegen_features.py::test_parameter_table_rejects_bad_index_and_shape PASSED [  1%]
+tests/test_codegen_features.py::test_parameter_table_gpu_equals_cpu PASSED [  2%]
+tests/test_codegen_features.py::test_time_varying_rates_match_exact_means_cpu PASSED [  3%]
+tests/test_codegen_features.py::test_schedule_validation PASSED          [  3%]
+tests/test_codegen_features.py::test_time_varying_rates_gpu_equals_cpu PASSED [  4%]
+SKIPPED [1] tests/test_sbml.py:12: could not import 'libsbml': No module named 'libsbml'
+SKIPPED [12] tests/test_ptx.py:195: the rule engine rbe is not installed
+================= 121 passed, 13 skipped in 806.94s (0:13:26) ==================
+PYTEST RC=0
+=== 2. 3-WAY PARITY FINGERPRINT (CUDA) ===
+=== 3. PTX AUDIT (CUDA) ===
+PTX_AUDIT RC=0
+=== SUMMARY RCS: PYT=0 FP=0 PTX=0 ===
+
+--- Job 58179065 (with python-libsbml 5.21.2 installed) ---
+=== Metal port steps 10-12 SBML CUDA + 3-WAY PARITY ===
+HOST=g006 DATE=2026-11-29T16:22:27Z JOB=58179065
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+=== 1. PYTEST test_sbml.py (CUDA) ===
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
+tests/test_sbml.py::test_reads_the_models PASSED                         [ 10%]
+tests/test_sbml.py::test_state_and_time_events_match_the_exact_cme PASSED [ 20%]
+tests/test_sbml.py::test_rule_concentrations_and_functional_law_match_the_exact_cme PASSED [ 30%]
+tests/test_sbml.py::test_event_walker_is_the_generated_walker_plus_inserted_lines PASSED [ 40%]
+tests/test_sbml.py::test_triggers_become_integer_comparisons PASSED      [ 50%]
+tests/test_sbml.py::test_unsupported_constructs_are_refused_by_name PASSED [ 60%]
+tests/test_sbml.py::test_law_that_fires_without_its_reactants_is_refused_by_name PASSED [ 70%]
+tests/test_sbml.py::test_gpu_equals_cpu[reset] PASSED                    [ 80%]
+tests/test_sbml.py::test_gpu_equals_cpu[mm] PASSED                       [ 90%]
+tests/test_sbml.py::test_sbml_test_suite_stochastic_cases SKIPPED (S...) [100%]
+SKIPPED [1] tests/test_sbml.py:289: SBML Test Suite not given (EZGILLESPZ_SBML_SUITE)
+========================= 9 passed, 1 skipped in 8.42s =========================
+SBML_RC=0
+=== 2. 13-CASE 3-WAY PARITY FINGERPRINT (CUDA + Linux CPU) ===

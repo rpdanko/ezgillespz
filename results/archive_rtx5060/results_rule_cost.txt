@@ -1,0 +1,45 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. Times are nanoseconds of wall time per event (1,000 / million events per second), best of 3.
+
+=== FceRI x 1: 22 rules, 27 patterns; up to 34 species present per walker (134 slots)
+  CPU, 16000 walkers. A. stages (table rates, scan): clock only 0.46 | + all rule rates 3.17 | + choice of rule 3.97 | + choice of species 5.42 | + dictionary 6.35 | + update (full event) 9.63
+      share of the full event: clock 5%, rule rates 28%, rule choice 8%, species choice 15%, dictionary 10%, update 34%
+      B. full event: table rates, scan 9.57 (105 million events/s, 1.00x) | generated rates, scan 7.66 (131 million events/s, 1.25x) | table rates, bitmap 10.01 (100 million events/s, 0.96x) | table rates, blocks 10.31 (97 million events/s, 0.93x) | generated rates, blocks 8.42 (119 million events/s, 1.14x) | identical results: True
+  GPU, 64000 walkers. A. stages (table rates, scan): clock only 0.04 | + all rule rates 1.73 | + choice of rule 2.25 | + choice of species 3.94 | + dictionary 4.08 | + update (full event) 7.87
+      share of the full event: clock 0%, rule rates 21%, rule choice 7%, species choice 21%, dictionary 2%, update 48%
+      B. full event: table rates, scan 7.89 (127 million events/s, 1.00x) | generated rates, scan 3.49 (287 million events/s, 2.26x) | table rates, bitmap 10.47 (95 million events/s, 0.75x) | table rates, blocks 17.08 (59 million events/s, 0.46x) | generated rates, blocks 11.61 (86 million events/s, 0.68x) | identical results: True
+
+=== FceRI x 100: 22 rules, 27 patterns; up to 201 species present per walker (635 slots)
+  CPU, 16000 walkers. A. stages (table rates, scan): clock only 0.45 | + all rule rates 3.12 | + choice of rule 3.81 | + choice of species 11.18 | + dictionary 12.84 | + update (full event) 14.93
+      share of the full event: clock 3%, rule rates 18%, rule choice 5%, species choice 49%, dictionary 11%, update 14%
+      B. full event: table rates, scan 14.82 (67 million events/s, 1.00x) | generated rates, scan 12.51 (80 million events/s, 1.18x) | table rates, bitmap 12.16 (82 million events/s, 1.22x) | table rates, blocks 9.90 (101 million events/s, 1.50x) | generated rates, blocks 8.15 (123 million events/s, 1.82x) | identical results: True
+  GPU, 64000 walkers. A. stages (table rates, scan): clock only 0.03 | + all rule rates 1.72 | + choice of rule 2.26 | + choice of species 15.05 | + dictionary 15.20 | + update (full event) 14.52
+      share of the full event: clock 0%, rule rates 12%, rule choice 4%, species choice 88%, dictionary 1%, update -5%
+      B. full event: table rates, scan 14.48 (69 million events/s, 1.00x) | generated rates, scan 12.86 (78 million events/s, 1.13x) | table rates, bitmap 11.77 (85 million events/s, 1.23x) | table rates, blocks 14.11 (71 million events/s, 1.03x) | generated rates, blocks 10.47 (96 million events/s, 1.38x) | identical results: True
+
+=== EGFR x 0.01: 39 rules, 55 patterns; up to 15 species present per walker (77 slots)
+  CPU, 16000 walkers. A. stages (table rates, scan): clock only 0.46 | + all rule rates 5.40 | + choice of rule 5.87 | + choice of species 6.45 | + dictionary 6.95 | + update (full event) 8.59
+      share of the full event: clock 5%, rule rates 58%, rule choice 5%, species choice 7%, dictionary 6%, update 19%
+      B. full event: table rates, scan 8.58 (117 million events/s, 1.00x) | generated rates, scan 6.49 (154 million events/s, 1.32x) | table rates, bitmap 8.62 (116 million events/s, 1.00x) | table rates, blocks 9.19 (109 million events/s, 0.93x) | generated rates, blocks 7.00 (143 million events/s, 1.23x) | identical results: True
+  GPU, 64000 walkers. A. stages (table rates, scan): clock only 0.04 | + all rule rates 5.59 | + choice of rule 5.82 | + choice of species 7.53 | + dictionary 7.49 | + update (full event) 10.05
+      share of the full event: clock 0%, rule rates 55%, rule choice 2%, species choice 17%, dictionary -0%, update 25%
+      B. full event: table rates, scan 10.04 (100 million events/s, 1.00x) | generated rates, scan 2.33 (428 million events/s, 4.30x) | table rates, bitmap 8.85 (113 million events/s, 1.14x) | table rates, blocks 14.97 (67 million events/s, 0.67x) | generated rates, blocks 4.53 (221 million events/s, 2.22x) | identical results: True
+
+=== EGFR x 1: 39 rules, 55 patterns; up to 285 species present per walker (356 slots)
+  CPU, 16000 walkers. A. stages (table rates, scan): clock only 0.48 | + all rule rates 5.38 | + choice of rule 6.00 | + choice of species 9.61 | + dictionary 10.40 | + update (full event) 13.43
+      share of the full event: clock 4%, rule rates 37%, rule choice 5%, species choice 27%, dictionary 6%, update 23%
+      B. full event: table rates, scan 13.39 (75 million events/s, 1.00x) | generated rates, scan 10.52 (95 million events/s, 1.27x) | table rates, bitmap 11.53 (87 million events/s, 1.16x) | table rates, blocks 11.65 (86 million events/s, 1.15x) | generated rates, blocks 9.33 (107 million events/s, 1.43x) | identical results: True
+  GPU, 64000 walkers. A. stages (table rates, scan): clock only 0.03 | + all rule rates 6.62 | + choice of rule 6.63 | + choice of species 11.13 | + dictionary 11.31 | + update (full event) 13.48
+      share of the full event: clock 0%, rule rates 49%, rule choice 0%, species choice 33%, dictionary 1%, update 16%
+      B. full event: table rates, scan 13.53 (74 million events/s, 1.00x) | generated rates, scan 7.45 (134 million events/s, 1.82x) | table rates, bitmap 11.39 (88 million events/s, 1.19x) | table rates, blocks 24.77 (40 million events/s, 0.55x) | generated rates, blocks 15.47 (65 million events/s, 0.87x) | identical results: True
+
+=== BCR x 0.1: 59 rules, 79 patterns; up to 17 species present per walker (83 slots)
+  CPU, 16000 walkers. A. stages (table rates, scan): clock only 0.46 | + all rule rates 7.41 | + choice of rule 8.87 | + choice of species 11.13 | + dictionary 10.31 | + update (full event) 13.42
+      share of the full event: clock 3%, rule rates 52%, rule choice 11%, species choice 17%, dictionary -6%, update 23%
+      B. full event: table rates, scan 12.66 (79 million events/s, 1.00x) | generated rates, scan 8.45 (118 million events/s, 1.50x) | table rates, bitmap 12.07 (83 million events/s, 1.05x) | table rates, blocks 13.33 (75 million events/s, 0.95x) | generated rates, blocks 9.04 (111 million events/s, 1.40x) | identical results: True
+  GPU, 64000 walkers. A. stages (table rates, scan): clock only 0.03 | + all rule rates 11.16 | + choice of rule 11.62 | + choice of species 13.63 | + dictionary 13.62 | + update (full event) 17.99
+      share of the full event: clock 0%, rule rates 62%, rule choice 3%, species choice 11%, dictionary -0%, update 24%
+      B. full event: table rates, scan 17.98 (56 million events/s, 1.00x) | generated rates, scan 3.00 (333 million events/s, 5.99x) | table rates, bitmap 15.43 (65 million events/s, 1.17x) | table rates, blocks 29.56 (34 million events/s, 0.61x) | generated rates, blocks 13.52 (74 million events/s, 1.33x) | identical results: True
+
+All variants gave identical results.
+Wrote results_rule_cost.txt

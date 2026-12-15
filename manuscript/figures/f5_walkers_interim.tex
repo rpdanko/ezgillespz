@@ -1,0 +1,70 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{lbl/.style={font=\scriptsize, anchor=south, yshift=2pt}}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.2cm, height=6.4cm,
+  xmode=log, ymode=log,
+  xmin=300, xmax=2.5e9, ymin=200, ymax=1.5e5,
+  xlabel={Trajectories in the ensemble},
+  ylabel={Million events per second},
+  label style={font=\small}, tick label style={font=\footnotesize},
+  legend style={font=\footnotesize, draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+  legend cell align=left,
+]
+\addplot[thick, color=blue!70!black, mark=*, mark size=1.5pt] table[x index=0, y index=1] {
+768 480.5
+1536 973.4
+3200 1928.4
+6400 4628.3
+32000 16321.8
+64000 27228.7
+128000 32720.0
+256000 40392.7
+512000 42678.3
+1024000 44229.7
+2048000 27916.9
+4096000 32689.3
+8192000 21571.7
+16384000 21532.8
+32768000 29871.4
+65536000 23232.0
+131072000 19691.9
+262144000 14944.3
+};
+\addlegendentry{GPU, per-model kernel}
+\addplot[thick, color=orange!85!black, mark=square*, mark size=1.4pt] table[x index=0, y index=1] {
+768 449.2
+1536 460.7
+3200 517.9
+6400 476.4
+32000 427.2
+64000 471.6
+128000 501.9
+256000 500.1
+512000 478.1
+1024000 504.2
+2048000 501.9
+4096000 472.7
+8192000 473.3
+16384000 491.8
+32768000 493.5
+};
+\addlegendentry{CPU, 16 threads}
+\node[lbl, anchor=south] (l107) at (axis cs:600,1500) {1.07$\times$};
+\draw[gray, thin] (l107.south) -- (axis cs:760,560);
+\node[lbl] at (axis cs:6400,4628.3) {9.7$\times$};
+\node[lbl] at (axis cs:32000,16321.8) {38$\times$};
+\node[lbl] at (axis cs:1024000,44229.7) {88$\times$};
+\node[lbl] at (axis cs:32768000,29871.4) {61$\times$};
+\draw[dashed, gray] (axis cs:511793600,200) -- (axis cs:511793600,1.5e5);
+\node[font=\scriptsize, gray, rotate=90, anchor=north east] at (axis cs:511793600,1.4e5) {GPU memory full};
+\node[font=\scriptsize, anchor=north east, align=right] (hm) at (axis cs:6.0e7,4500) {largest run:\\ host memory};
+\draw[-stealth, gray] (hm.east) -- (axis cs:2.3e8,13200);
+\end{axis}
+\end{tikzpicture}
+\end{document}

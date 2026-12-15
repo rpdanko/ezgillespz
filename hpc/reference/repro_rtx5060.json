@@ -1,0 +1,898 @@
+{
+ "version": 1,
+ "settings": {
+  "walkers": 4096,
+  "events": 2000.0,
+  "segments": 3,
+  "devices": [
+   "cpu",
+   "gpu"
+  ],
+  "reference": null
+ },
+ "env": {
+  "time": "2026-10-08 12:10:39 -0400",
+  "git": {
+   "branch": "hpc-bench",
+   "commit": "48d780723a620e5c657904a434472831a69dec05",
+   "describe": "48d7807",
+   "dirty": false
+  },
+  "packages": {
+   "python": "3.13.16",
+   "executable": "<project>\\gpu\\.venv\\Scripts\\python.exe",
+   "numpy": "2.4.6",
+   "numba": "0.68.0",
+   "numba_cuda": "0.30.4",
+   "llvmlite": "0.50.0",
+   "bngsim": "0.16.0",
+   "rbe": "?",
+   "westpa": null,
+   "scipy": null
+  },
+  "cpu": {
+   "machine": "AMD64",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+   "logical_cpus": 16,
+   "hostname": "desktop",
+   "numba_threads": 16
+  },
+  "gpu": {
+   "CUDA_VISIBLE_DEVICES": null,
+   "nvidia_smi": [
+    "0, NVIDIA GeForce RTX 5060, GPU-043824d8-836b-fa27-847c-c0c9bcc5ad95, 591.55, 8151 MiB, 3090 MHz, 14001 MHz, 145.00 W, [N/A], [N/A], Default, 00000000:01:00.0"
+   ],
+   "nvidia_smi_q": "\n==============NVSMI LOG==============\n\nTimestamp                                              : Thu Oct  8 12:10:40 2026\nDriver Version                                         : 591.55\nCUDA Version                                           : 13.1\n\nAttached GPUs                                          : 1\nGPU 00000000:01:00.0\n    Product Name                                       : NVIDIA GeForce RTX 5060\n    Product Brand                                      : GeForce\n    Product Architecture                               : Blackwell\n    Display Mode                                       : Requested functionality has been deprecated\n    Display Attached                                   : Yes\n    Display Active                                     : Enabled\n    Persistence Mode                                   : N/A\n    Addressing Mode                                    : N/A\n    MIG Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    Accounting Mode                                    : Disabled\n    Accounting Mode Buffer Size                        : 4000\n    Driver Model\n        Current                                        : WDDM\n        Pending                                        : WDDM\n    Serial Number                                      : 0\n    GPU UUID                                           : GPU-043824d8-836b-fa27-847c-c0c9bcc5ad95\n    GPU PDI                                            : 0xf97240af2f47630\n    Minor Number                                       : N/A\n    VBIOS Version                                      : 98.06.40.00.65\n    MultiGPU Board                                     : No\n    Board ID                                           : 0x100\n    Board Part Number                                  : N/A\n    GPU Part Number                                    : 2D05-250-A1\n    FRU Part Number                                    : N/A\n    Platform Info\n        Chassis Serial Number                          : \n        Slot Number                                    : 0\n        Tray Index                                     : 0\n        Host ID                                        : 1\n        Peer Type                                      : Direct Connected\n        Module Id                                      : 1\n        GPU Fabric GUID                                : 0x0000000000000000\n    Inforom Version\n        Image Version                                  : G005.0000.98.01\n        OEM Object                                     : 2.1\n        ECC Object                                     : N/A\n        Power Management Object                        : N/A\n    Inforom BBX Object Flush\n        Latest Timestamp                               : 2026/10/06 08:49:12.107\n        Latest Duration                                : 12394 us\n    GPU Operation Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    GPU C2C Mode                                       : Disabled\n    GPU Virtualization Mode\n        Virtualization Mode                            : None\n        Host VGPU Mode                                 : N/A\n        vGPU Heterogeneous Mode                        : N/A\n    GPU Recovery Action                                : None\n    GSP Firmware Version                               : N/A\n    IBMNPU\n        Relaxed Ordering Mode                          : N/A\n    PCI\n        Bus                                            : 0x01\n        Device                                         : 0x00\n        Domain                                         : 0x0000\n        Device Id                                      : 0x2D0510DE\n        Bus Id                                         : 00000000:01:00.0\n        Sub System Id                                  : 0x8E6C103C\n        GPU Link Info\n            PCIe Generation\n                Max                                    : 5\n                Current                                : 5\n                Device Current                         : 5\n                Device Max                             : 5\n                Host Max                               : 5\n            Link Width\n                Max                                    : 16x\n                Current                                : 8x\n        Bridge Chip\n            Type                                       : N/A\n            Firmware                                   : N/A\n        Replays Since Reset                            : 73\n        Replay Number Rollovers                        : 0\n        Tx Throughput                                  : 2536 KB/s\n        Rx Throughput                                  : 2156 KB/s\n        Atomic Caps Outbound                           : N/A\n        Atomic Caps Inbound                            : FETCHADD_32 FETCHADD_64 SWAP_32 SWAP_64 CAS_32 CAS_64 \n    Fan Speed                                          : 30 %\n    Performance State                                  : P0\n    Clocks Event Reasons\n        Idle                                           : Not Active\n        Applications Clocks Setting                    : Not Active\n        SW Power Cap                                   : Not Active\n        HW Slowdown                                    : Not Active\n            HW Thermal Slowdown                        : Not Active\n            HW Power Brake Slowdown                    : Not Active\n        Sync Boost                                     : Not Active\n        SW Thermal Slowdown                            : Not Active\n        Display Clock Setting                          : Not Active\n    Clocks Event Reasons Counters\n        SW Power Capping                               : 1801719139 us\n        Sync Boost                                     : 0 us\n        SW Thermal Slowdown                            : 0 us\n        HW Thermal Slowdown                            : 0 us\n        HW Power Braking                               : 0 us\n    Sparse Operation Mode                              : N/A\n    FB Memory Usage\n        Total                                          : 8151 MiB\n        Reserved                                       : 256 MiB\n        Used                                           : 2389 MiB\n        Free                                           : 5507 MiB\n    BAR1 Memory Usage\n        Total                                          : 8192 MiB\n        Used                                           : 8164 MiB\n        Free                                           : 28 MiB\n    Conf Compute Protected Memory Usage\n        Total                                          : N/A\n        Used                                           : N/A\n        Free                                           : N/A\n    Compute Mode                                       : Default\n    Utilization\n        GPU                                            : 0 %\n        Memory                                         : 0 %\n        Encoder                                        : 0 %\n        Decoder                                        : 0 %\n        JPEG                                           : 0 %\n        OFA                                            : 0 %\n    Encoder Stats\n        Active Sessions                                : 0\n        Average FPS                                    : 0\n        Average Latency                                : 0\n    FBC Stats\n        Active Sessions                                : 0\n        Average FPS                                    : 0\n        Average Latency                                : 0\n    DRAM Encryption Mode\n        Current                                        : Disabled\n        Pending                                        : Disabled\n    ECC Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    ECC Errors\n        Volatile\n            SRAM Correctable                           : N/A\n            SRAM Uncorrectable Parity                  : N/A\n            SRAM Uncorrectable SEC-DED                 : N/A\n            DRAM Correctable                           : N/A\n            DRAM Uncorrectable                         : N/A\n        Aggregate\n            SRAM Correctable                           : N/A\n            SRAM Uncorrectable Parity                  : N/A\n            SRAM Uncorrectable SEC-DED                 : N/A\n            DRAM Correctable                           : N/A\n            DRAM Uncorrectable                         : N/A\n            SRAM Threshold Exceeded                    : N/A\n        Aggregate Uncorrectable SRAM Sources\n            SRAM L2                                    : N/A\n            SRAM SM                                    : N/A\n            SRAM Microcontroller                       : N/A\n            SRAM PCIE                                  : N/A\n            SRAM Other                                 : N/A\n        Channel Repair Pending                         : No\n        TPC Repair Pending                             : No\n        Unrepairable Memory                            : N/A\n    Retired Pages\n        Single Bit ECC                                 : N/A\n        Double Bit ECC                                 : N/A\n        Pending Page Blacklist                         : N/A\n    Remapped Rows                                      : N/A\n    Temperature\n        GPU Current Temp                               : 33 C\n        GPU T.Limit Temp                               : 56 C\n        GPU Shutdown T.Limit Temp                      : -5 C\n        GPU Slowdown T.Limit Temp                      : -2 C\n        GPU Max Operating T.Limit Temp                 : 0 C\n        GPU Target Temperature                         : N/A\n        Memory Current Temp                            : N/A\n        Memory Max Operating T.Limit Temp              : N/A\n    GPU Power Readings\n        Average Power Draw                             : 24.13 W\n        Instantaneous Power Draw                       : 26.89 W\n        Current Power Limit                            : 145.00 W\n        Requested Power Limit                          : 145.00 W\n        Default Power Limit                            : 145.00 W\n        Min Power Limit                                : 123.00 W\n        Max Power Limit                                : 145.00 W\n    GPU Memory Power Readings \n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n    Module Power Readings\n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n        Current Power Limit                            : N/A\n        Requested Power Limit                          : N/A\n        Default Power Limit                            : N/A\n        Min Power Limit                                : N/A\n        Max Power Limit                                : N/A\n    Power Smoothing                                    : N/A\n    Workload Power Profiles\n        Requested Profiles                             : N/A\n        Enforced Profiles                              : N/A\n    EDPp Multiplier                                    : N/A\n    Clocks\n        Graphics                                       : 2520 MHz\n        SM                                             : 2520 MHz\n        Memory                                         : 14001 MHz\n        Video                                          : 2167 MHz\n    Applications Clocks\n        Graphics                                       : Requested functionality has been deprecated\n        Memory                                         : Requested functionality has been deprecated\n    Default Applications Clocks\n        Graphics                                       : Requested functionality has been deprecated\n        Memory                                         : Requested functionality has been deprecated\n    Deferred Clocks\n        Memory                                         : N/A\n    Max Clocks\n        Graphics                                       : 3090 MHz\n        SM                                             : 3090 MHz\n        Memory                                         : 14001 MHz\n        Video                                          : 3090 MHz\n    Max Customer Boost Clocks\n        Graphics                                       : N/A\n    Clock Policy\n        Auto Boost                                     : N/A\n        Auto Boost Default                             : N/A\n    Fabric\n        State                                          : N/A\n        Status                                         : N/A\n        CliqueId                                       : N/A\n        ClusterUUID                                    : N/A\n        Health\n            Summary                                    : N/A\n            Bandwidth                                  : N/A\n            Route Recovery in progress                 : N/A\n            Route Unhealthy                            : N/A\n            Access Timeout Recovery                    : N/A\n            Incorrect Configuration                    : N/A\n    Processes : (omitted from the public copy)\n    Capabilities\n        EGM                                            : disabled\n\n",
+   "numba_devices": [
+    {
+     "name": "NVIDIA GeForce RTX 5060",
+     "compute_capability": "12.0",
+     "multiprocessors": 30,
+     "memory_total_GB": 7.95953369140625,
+     "memory_free_GB": 6.8544921875
+    }
+   ],
+   "cuda_runtime": "12.9",
+   "cuda_driver": [
+    13,
+    1
+   ],
+   "simulator": false
+  },
+  "slurm": {},
+  "site": {
+   "HPC_TAG": "rtx5060"
+  },
+  "env": {
+   "NUMBA_NUM_THREADS": null,
+   "OMP_NUM_THREADS": null,
+   "NUMBA_CACHE_DIR": null,
+   "EZGILLESPZ_RESULTS": null,
+   "NUMBA_ENABLE_CUDASIM": null
+  }
+ },
+ "models": {
+  "birth_death": {
+   "kernels": {
+    "generated": {
+     "cpu": {
+      "sha256": "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4",
+      "per_segment": [
+       "4e7c81679e904191d6f13a258d4fa3e5c8b7b43dd57828cefa569928f613acf6",
+       "b4945652472c618c70b274d477ca6a3c40bae23eec8de780ac2d5435a3958939",
+       "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4"
+      ],
+      "events": 24682428,
+      "seconds": 0.0216462999524083
+     },
+     "gpu": {
+      "sha256": "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4",
+      "per_segment": [
+       "4e7c81679e904191d6f13a258d4fa3e5c8b7b43dd57828cefa569928f613acf6",
+       "b4945652472c618c70b274d477ca6a3c40bae23eec8de780ac2d5435a3958939",
+       "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4"
+      ],
+      "events": 24682428,
+      "seconds": 0.500255599967204
+     }
+    },
+    "compact": {
+     "cpu": {
+      "sha256": "8fb82e62d0d53ef3f288e4902d754e45fdc1b57ba31903d381d9113d116b46b5",
+      "per_segment": [
+       "76947beac2035b9fba1cf29e205df88891c1604ae250f8c0604d4b94e2027e80",
+       "35f0313368e7fe73627331996d71619d7186b5ec558c3006eb4679d1fd7649ab",
+       "8fb82e62d0d53ef3f288e4902d754e45fdc1b57ba31903d381d9113d116b46b5"
+      ],
+      "events": 24679357,
+      "seconds": 8.590680200024508
+     },
+     "gpu": {
+      "sha256": "8fb82e62d0d53ef3f288e4902d754e45fdc1b57ba31903d381d9113d116b46b5",
+      "per_segment": [
+       "76947beac2035b9fba1cf29e205df88891c1604ae250f8c0604d4b94e2027e80",
+       "35f0313368e7fe73627331996d71619d7186b5ec558c3006eb4679d1fd7649ab",
+       "8fb82e62d0d53ef3f288e4902d754e45fdc1b57ba31903d381d9113d116b46b5"
+      ],
+      "events": 24679357,
+      "seconds": 5.224222799995914
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "810b81d31fba46198ed80eeac0920299692b0a0875c63bef9f81b5ff894e20da",
+      "per_segment": [
+       "724ea55b016a9133f09c0d6ef1d148d16cf9cd945c0e07516eb07c1a2b185329",
+       "9f981305d19a4c2018cd252fcd294abcda07f436ed972e39e1929bce64fcd5e0",
+       "810b81d31fba46198ed80eeac0920299692b0a0875c63bef9f81b5ff894e20da"
+      ],
+      "events": 24685712,
+      "seconds": 7.523168999992777
+     },
+     "gpu": {
+      "sha256": "810b81d31fba46198ed80eeac0920299692b0a0875c63bef9f81b5ff894e20da",
+      "per_segment": [
+       "724ea55b016a9133f09c0d6ef1d148d16cf9cd945c0e07516eb07c1a2b185329",
+       "9f981305d19a4c2018cd252fcd294abcda07f436ed972e39e1929bce64fcd5e0",
+       "810b81d31fba46198ed80eeac0920299692b0a0875c63bef9f81b5ff894e20da"
+      ],
+      "events": 24685712,
+      "seconds": 3.760486100014532
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4",
+      "per_segment": [
+       "4e7c81679e904191d6f13a258d4fa3e5c8b7b43dd57828cefa569928f613acf6",
+       "b4945652472c618c70b274d477ca6a3c40bae23eec8de780ac2d5435a3958939",
+       "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4"
+      ],
+      "events": 24682428,
+      "seconds": 3.530654400034109
+     },
+     "gpu": {
+      "sha256": "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4",
+      "per_segment": [
+       "4e7c81679e904191d6f13a258d4fa3e5c8b7b43dd57828cefa569928f613acf6",
+       "b4945652472c618c70b274d477ca6a3c40bae23eec8de780ac2d5435a3958939",
+       "30e701cbc6b2467b153f5000c1b46309ab70dbf338297d079059621effce2cf4"
+      ],
+      "events": 24682428,
+      "seconds": 1.386203000030946
+     }
+    }
+   },
+   "reactions": 2,
+   "species": 1,
+   "prepare_tau": 50.37902343411762,
+   "prepare_scale_bits": 50,
+   "tau": 50.37902343411762,
+   "scale_bits": 50
+  },
+  "exmisa": {
+   "kernels": {
+    "generated": {
+     "cpu": {
+      "sha256": "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c",
+      "per_segment": [
+       "f7dbfe622b9722de4e6ad2cc7a3ffd8d159e66ec3ae1c492d3bd2d3a37216686",
+       "914b2ca2dbbc6f6874f87b9b367e68cea0baa7824a008c2c266d6453eca86639",
+       "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c"
+      ],
+      "events": 24700143,
+      "seconds": 0.04474889999255538
+     },
+     "gpu": {
+      "sha256": "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c",
+      "per_segment": [
+       "f7dbfe622b9722de4e6ad2cc7a3ffd8d159e66ec3ae1c492d3bd2d3a37216686",
+       "914b2ca2dbbc6f6874f87b9b367e68cea0baa7824a008c2c266d6453eca86639",
+       "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c"
+      ],
+      "events": 24700143,
+      "seconds": 0.8418662000040058
+     }
+    },
+    "compact": {
+     "cpu": {
+      "sha256": "4af3921173b664338cc31cb8937b6c11214f220d7f4452e8abbd71612d278593",
+      "per_segment": [
+       "667a5829fadcb467bb1a680642cead1a0adc40a70bf36e3a0c0d455b05ec7cef",
+       "b435adc1a155b584e268096ab5c4bf7e8ec1682e01577bda97c29d4fa29e8f66",
+       "4af3921173b664338cc31cb8937b6c11214f220d7f4452e8abbd71612d278593"
+      ],
+      "events": 24680576,
+      "seconds": 0.09224629998789169
+     },
+     "gpu": {
+      "sha256": "4af3921173b664338cc31cb8937b6c11214f220d7f4452e8abbd71612d278593",
+      "per_segment": [
+       "667a5829fadcb467bb1a680642cead1a0adc40a70bf36e3a0c0d455b05ec7cef",
+       "b435adc1a155b584e268096ab5c4bf7e8ec1682e01577bda97c29d4fa29e8f66",
+       "4af3921173b664338cc31cb8937b6c11214f220d7f4452e8abbd71612d278593"
+      ],
+      "events": 24680576,
+      "seconds": 5.7930342000036035
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "5509a05ad3ee2f233d8352fc0af777d6e915dd520cf12e4c8750ead27c9d7b7f",
+      "per_segment": [
+       "0fe5406a57efe145d16112bfbbed2d8057c002c139fffe31617c674a221e822a",
+       "bc7474b89f80a7c0c9e23a28327caf04f83c037136d28a54def279912213d17d",
+       "5509a05ad3ee2f233d8352fc0af777d6e915dd520cf12e4c8750ead27c9d7b7f"
+      ],
+      "events": 24786693,
+      "seconds": 0.20017890000599436
+     },
+     "gpu": {
+      "sha256": "5509a05ad3ee2f233d8352fc0af777d6e915dd520cf12e4c8750ead27c9d7b7f",
+      "per_segment": [
+       "0fe5406a57efe145d16112bfbbed2d8057c002c139fffe31617c674a221e822a",
+       "bc7474b89f80a7c0c9e23a28327caf04f83c037136d28a54def279912213d17d",
+       "5509a05ad3ee2f233d8352fc0af777d6e915dd520cf12e4c8750ead27c9d7b7f"
+      ],
+      "events": 24786693,
+      "seconds": 3.721804800006794
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c",
+      "per_segment": [
+       "f7dbfe622b9722de4e6ad2cc7a3ffd8d159e66ec3ae1c492d3bd2d3a37216686",
+       "914b2ca2dbbc6f6874f87b9b367e68cea0baa7824a008c2c266d6453eca86639",
+       "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c"
+      ],
+      "events": 24700143,
+      "seconds": 0.12003930000355467
+     },
+     "gpu": {
+      "sha256": "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c",
+      "per_segment": [
+       "f7dbfe622b9722de4e6ad2cc7a3ffd8d159e66ec3ae1c492d3bd2d3a37216686",
+       "914b2ca2dbbc6f6874f87b9b367e68cea0baa7824a008c2c266d6453eca86639",
+       "5cec6e48b493d9de3fa4ea184dcd45c7e5e446598c2926c8f509eb03dc91419c"
+      ],
+      "events": 24700143,
+      "seconds": 1.315478099975735
+     }
+    }
+   },
+   "reactions": 16,
+   "species": 8,
+   "prepare_tau": 110.44733944427033,
+   "prepare_scale_bits": 50,
+   "tau": 110.44733944427033,
+   "scale_bits": 50
+  },
+  "erk_activation": {
+   "kernels": {
+    "generated": {
+     "cpu": {
+      "sha256": "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93",
+      "per_segment": [
+       "880de166d9bac1bfa2b1cf380faf5d25314dab84267de6868975401264b488cb",
+       "9d873694227443cdc6cebfd69729c7ee8a91113bd6cfa33a3aff49b8655f2766",
+       "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93"
+      ],
+      "events": 26464043,
+      "seconds": 0.09586950001539662
+     },
+     "gpu": {
+      "sha256": "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93",
+      "per_segment": [
+       "880de166d9bac1bfa2b1cf380faf5d25314dab84267de6868975401264b488cb",
+       "9d873694227443cdc6cebfd69729c7ee8a91113bd6cfa33a3aff49b8655f2766",
+       "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93"
+      ],
+      "events": 26464043,
+      "seconds": 3.1422134999884292
+     }
+    },
+    "compact": {
+     "cpu": {
+      "sha256": "6e83a5460c2be5f320ae439fbb12c9731ac61d199f03d6b89072b6e977fc7096",
+      "per_segment": [
+       "79b8e22a0d373f89b73ebb77252190b6131ffae9a17c34a46287061296b73b47",
+       "95b3e9628eb47927d1b8919e2e528f5031e2d3d19f5ad97a2d10bdc9c482db73",
+       "6e83a5460c2be5f320ae439fbb12c9731ac61d199f03d6b89072b6e977fc7096"
+      ],
+      "events": 26465565,
+      "seconds": 0.12006010004552081
+     },
+     "gpu": {
+      "sha256": "6e83a5460c2be5f320ae439fbb12c9731ac61d199f03d6b89072b6e977fc7096",
+      "per_segment": [
+       "79b8e22a0d373f89b73ebb77252190b6131ffae9a17c34a46287061296b73b47",
+       "95b3e9628eb47927d1b8919e2e528f5031e2d3d19f5ad97a2d10bdc9c482db73",
+       "6e83a5460c2be5f320ae439fbb12c9731ac61d199f03d6b89072b6e977fc7096"
+      ],
+      "events": 26465565,
+      "seconds": 5.272420900000725
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "536bf32baa3ff1cad24a27d1b1c82b42fc1416c9b89405970c23beeea6df354d",
+      "per_segment": [
+       "237a52ce388f8408c6bba0426ac3fde788775e7fb424f3aa3cbafe0ebf617509",
+       "403c75336b2d9d964db6a15df63c524419b26e90d6dee521162a864e0e743bf5",
+       "536bf32baa3ff1cad24a27d1b1c82b42fc1416c9b89405970c23beeea6df354d"
+      ],
+      "events": 26463995,
+      "seconds": 0.2553463000222109
+     },
+     "gpu": {
+      "sha256": "536bf32baa3ff1cad24a27d1b1c82b42fc1416c9b89405970c23beeea6df354d",
+      "per_segment": [
+       "237a52ce388f8408c6bba0426ac3fde788775e7fb424f3aa3cbafe0ebf617509",
+       "403c75336b2d9d964db6a15df63c524419b26e90d6dee521162a864e0e743bf5",
+       "536bf32baa3ff1cad24a27d1b1c82b42fc1416c9b89405970c23beeea6df354d"
+      ],
+      "events": 26463995,
+      "seconds": 4.275933099997928
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93",
+      "per_segment": [
+       "880de166d9bac1bfa2b1cf380faf5d25314dab84267de6868975401264b488cb",
+       "9d873694227443cdc6cebfd69729c7ee8a91113bd6cfa33a3aff49b8655f2766",
+       "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93"
+      ],
+      "events": 26464043,
+      "seconds": 0.13454239998827688
+     },
+     "gpu": {
+      "sha256": "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93",
+      "per_segment": [
+       "880de166d9bac1bfa2b1cf380faf5d25314dab84267de6868975401264b488cb",
+       "9d873694227443cdc6cebfd69729c7ee8a91113bd6cfa33a3aff49b8655f2766",
+       "d1a2085b21293fe74481a71d7d5356c65fe4218c8a4a452cb34c41d4c8b14c93"
+      ],
+      "events": 26464043,
+      "seconds": 1.3485875999904238
+     }
+    }
+   },
+   "reactions": 65,
+   "species": 34,
+   "prepare_tau": 3.4116002404112042,
+   "prepare_scale_bits": 46,
+   "tau": 3.4116002404112042,
+   "scale_bits": 46
+  },
+  "Motivating_example": {
+   "kernels": {
+    "generated": {
+     "cpu": {
+      "sha256": "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629",
+      "per_segment": [
+       "a80d388c9959936354090deaecaa261968ef5870450c54601fc6c187866ea366",
+       "39e2da053a503e3ea5fa87341e5fb7691aebfc2f6dadeac3b80c99d5f467a73b",
+       "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629"
+      ],
+      "events": 18784258,
+      "seconds": 0.2927078999928199
+     },
+     "gpu": {
+      "sha256": "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629",
+      "per_segment": [
+       "a80d388c9959936354090deaecaa261968ef5870450c54601fc6c187866ea366",
+       "39e2da053a503e3ea5fa87341e5fb7691aebfc2f6dadeac3b80c99d5f467a73b",
+       "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629"
+      ],
+      "events": 18784258,
+      "seconds": 22.641515300027095
+     }
+    },
+    "compact": {
+     "cpu": {
+      "sha256": "8bf3996a260ff44a97d2c97cedd394afd85fede77ef878f86389db33572b8787",
+      "per_segment": [
+       "858ecad1af69962c28355ce915ddf6a82e3918f16b75cbe56b8716e40c38e83c",
+       "f44dec6f7e720e5b72b8cc094b57b1d4b914c26c69b9d4b2ac03fbca73c381ff",
+       "8bf3996a260ff44a97d2c97cedd394afd85fede77ef878f86389db33572b8787"
+      ],
+      "events": 18777965,
+      "seconds": 0.12051989999599755
+     },
+     "gpu": {
+      "sha256": "8bf3996a260ff44a97d2c97cedd394afd85fede77ef878f86389db33572b8787",
+      "per_segment": [
+       "858ecad1af69962c28355ce915ddf6a82e3918f16b75cbe56b8716e40c38e83c",
+       "f44dec6f7e720e5b72b8cc094b57b1d4b914c26c69b9d4b2ac03fbca73c381ff",
+       "8bf3996a260ff44a97d2c97cedd394afd85fede77ef878f86389db33572b8787"
+      ],
+      "events": 18777965,
+      "seconds": 5.220566400006646
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "13801bbd1617a8d4a76e8725045077347abd2dc207385f01d6aad9bad57cfcfc",
+      "per_segment": [
+       "83ee92803459e7a4d34a8e08357571af2d0269deea2cd959c4ad03231426da81",
+       "dd45e2ee24b7e4b6df7d2813114bd2b3c0e8c238cf0de9d1cbc27986ab837e05",
+       "13801bbd1617a8d4a76e8725045077347abd2dc207385f01d6aad9bad57cfcfc"
+      ],
+      "events": 18779553,
+      "seconds": 0.2663063000072725
+     },
+     "gpu": {
+      "sha256": "13801bbd1617a8d4a76e8725045077347abd2dc207385f01d6aad9bad57cfcfc",
+      "per_segment": [
+       "83ee92803459e7a4d34a8e08357571af2d0269deea2cd959c4ad03231426da81",
+       "dd45e2ee24b7e4b6df7d2813114bd2b3c0e8c238cf0de9d1cbc27986ab837e05",
+       "13801bbd1617a8d4a76e8725045077347abd2dc207385f01d6aad9bad57cfcfc"
+      ],
+      "events": 18779553,
+      "seconds": 3.762362800014671
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629",
+      "per_segment": [
+       "a80d388c9959936354090deaecaa261968ef5870450c54601fc6c187866ea366",
+       "39e2da053a503e3ea5fa87341e5fb7691aebfc2f6dadeac3b80c99d5f467a73b",
+       "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629"
+      ],
+      "events": 18784258,
+      "seconds": 0.23215090000303462
+     },
+     "gpu": {
+      "sha256": "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629",
+      "per_segment": [
+       "a80d388c9959936354090deaecaa261968ef5870450c54601fc6c187866ea366",
+       "39e2da053a503e3ea5fa87341e5fb7691aebfc2f6dadeac3b80c99d5f467a73b",
+       "0cd6b278b4865cbf125fd642a641953063ddb492c5e5d5830ca44559e8b2c629"
+      ],
+      "events": 18784258,
+      "seconds": 1.443487999989884
+     }
+    }
+   },
+   "reactions": 354,
+   "species": 78,
+   "prepare_tau": 1.1122837570207182,
+   "prepare_scale_bits": 44,
+   "tau": 1.1122837570207182,
+   "scale_bits": 44
+  },
+  "metapop_sir_100": {
+   "kernels": {
+    "compact": {
+     "cpu": {
+      "sha256": "3eb5564f1771b324cfef74f9dd513696d855bd37134c051c0d410afadc061a43",
+      "per_segment": [
+       "caaa8be18123bd946313ea482bd68b6dce0bf0d48a4d5a0130aedcac774731b0",
+       "56c0db160579ea94a0bca43248faa976085885092e22c88905e2194725bb07d1",
+       "3eb5564f1771b324cfef74f9dd513696d855bd37134c051c0d410afadc061a43"
+      ],
+      "events": 24366930,
+      "seconds": 0.10444279998773709
+     },
+     "gpu": {
+      "sha256": "3eb5564f1771b324cfef74f9dd513696d855bd37134c051c0d410afadc061a43",
+      "per_segment": [
+       "caaa8be18123bd946313ea482bd68b6dce0bf0d48a4d5a0130aedcac774731b0",
+       "56c0db160579ea94a0bca43248faa976085885092e22c88905e2194725bb07d1",
+       "3eb5564f1771b324cfef74f9dd513696d855bd37134c051c0d410afadc061a43"
+      ],
+      "events": 24366930,
+      "seconds": 5.286371800000779
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "87a48e524cf093f38a2b04f5f0682894cc1c07c2cec1fc2607859a2b461505a6",
+      "per_segment": [
+       "0c01bbc403fdd9cdf3e8c8763cba59d04f7e67e29315cfcdb7b655c6fc2006f6",
+       "caf6f2697fd21a1af94127095a328da9751280ec1be6b82a4a24c90c93225416",
+       "87a48e524cf093f38a2b04f5f0682894cc1c07c2cec1fc2607859a2b461505a6"
+      ],
+      "events": 24390568,
+      "seconds": 0.24690930001088418
+     },
+     "gpu": {
+      "sha256": "87a48e524cf093f38a2b04f5f0682894cc1c07c2cec1fc2607859a2b461505a6",
+      "per_segment": [
+       "0c01bbc403fdd9cdf3e8c8763cba59d04f7e67e29315cfcdb7b655c6fc2006f6",
+       "caf6f2697fd21a1af94127095a328da9751280ec1be6b82a4a24c90c93225416",
+       "87a48e524cf093f38a2b04f5f0682894cc1c07c2cec1fc2607859a2b461505a6"
+      ],
+      "events": 24390568,
+      "seconds": 5.3960659999575
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "9d4e5f6a69c144656f42f88b133b2d8c3de59580cd116011d7e799e671bbcc6e",
+      "per_segment": [
+       "c6b78367bec2d1ce7a4f969deee2fd95c1519bd6c9ce32b70655d0d6b2ab0d57",
+       "5126b9382608d90f5deabc0cd59f3ba713f10feb7ff07b1daf7a19dd27ec978f",
+       "9d4e5f6a69c144656f42f88b133b2d8c3de59580cd116011d7e799e671bbcc6e"
+      ],
+      "events": 24440050,
+      "seconds": 0.17297239997424185
+     },
+     "gpu": {
+      "sha256": "9d4e5f6a69c144656f42f88b133b2d8c3de59580cd116011d7e799e671bbcc6e",
+      "per_segment": [
+       "c6b78367bec2d1ce7a4f969deee2fd95c1519bd6c9ce32b70655d0d6b2ab0d57",
+       "5126b9382608d90f5deabc0cd59f3ba713f10feb7ff07b1daf7a19dd27ec978f",
+       "9d4e5f6a69c144656f42f88b133b2d8c3de59580cd116011d7e799e671bbcc6e"
+      ],
+      "events": 24440050,
+      "seconds": 1.4258734999748413
+     }
+    }
+   },
+   "reactions": 600,
+   "species": 300,
+   "prepare_tau": 0.1032098730445863,
+   "prepare_scale_bits": 38,
+   "tau": 0.1032098730445863,
+   "scale_bits": 38
+  },
+  "toggle2_fn": {
+   "kernels": {
+    "generated": {
+     "cpu": {
+      "sha256": "56c4d3e701a901ff82d975b6a9961b86a810c028d04c943b80a55d7f01f00fdc",
+      "per_segment": [
+       "3487ab115dbb3b7482093d809da250594c73d50447bb5bce85c8625601ba6b24",
+       "eb679eb11a5d23f1ed68d6acf5ed892c0b7314b272af1b13172584bb1956a065",
+       "56c4d3e701a901ff82d975b6a9961b86a810c028d04c943b80a55d7f01f00fdc"
+      ],
+      "events": 27005061,
+      "seconds": 0.04145090002566576
+     },
+     "gpu": {
+      "sha256": "56c4d3e701a901ff82d975b6a9961b86a810c028d04c943b80a55d7f01f00fdc",
+      "per_segment": [
+       "3487ab115dbb3b7482093d809da250594c73d50447bb5bce85c8625601ba6b24",
+       "eb679eb11a5d23f1ed68d6acf5ed892c0b7314b272af1b13172584bb1956a065",
+       "56c4d3e701a901ff82d975b6a9961b86a810c028d04c943b80a55d7f01f00fdc"
+      ],
+      "events": 27005061,
+      "seconds": 0.7199104000173975
+     }
+    },
+    "compact": {
+     "cpu": {
+      "sha256": "5eb9e940d6fd1806e5afd3bfe1e5d91350423494012f378be5e324fa2cfa9349",
+      "per_segment": [
+       "8982f00bf9400db045d53fa91537dc644c34390558d11fe1fb7388947fe3b812",
+       "319a28a811ee3b9b077c169504fc875b6391d98cc2f3dfcd1bd7e6c247d6af30",
+       "5eb9e940d6fd1806e5afd3bfe1e5d91350423494012f378be5e324fa2cfa9349"
+      ],
+      "events": 27008823,
+      "seconds": 10.790875200007576
+     },
+     "gpu": {
+      "sha256": "5eb9e940d6fd1806e5afd3bfe1e5d91350423494012f378be5e324fa2cfa9349",
+      "per_segment": [
+       "8982f00bf9400db045d53fa91537dc644c34390558d11fe1fb7388947fe3b812",
+       "319a28a811ee3b9b077c169504fc875b6391d98cc2f3dfcd1bd7e6c247d6af30",
+       "5eb9e940d6fd1806e5afd3bfe1e5d91350423494012f378be5e324fa2cfa9349"
+      ],
+      "events": 27008823,
+      "seconds": 5.725751799996942
+     }
+    }
+   },
+   "reactions": 4,
+   "species": 2,
+   "prepare_tau": 17.760169404692785,
+   "prepare_scale_bits": 48,
+   "tau": 17.760169404692785,
+   "scale_bits": 48
+  },
+  "fceri_ji_fn": {
+   "kernels": {
+    "compact": {
+     "cpu": {
+      "sha256": "165b13e4eb47b902ca050fa5294ba4534cb5bec38daada1b49f8866d649f99d8",
+      "per_segment": [
+       "0dfbaffc91907fe4aa8453ca673a473c71eb5610fa685316f8d6050b2703cec9",
+       "a6e3846ba4654d0a8b2a49ab21d6ca998ccd08e8f71b15319467416df63eadfa",
+       "165b13e4eb47b902ca050fa5294ba4534cb5bec38daada1b49f8866d649f99d8"
+      ],
+      "events": 25505639,
+      "seconds": 0.15388170001097023
+     },
+     "gpu": {
+      "sha256": "165b13e4eb47b902ca050fa5294ba4534cb5bec38daada1b49f8866d649f99d8",
+      "per_segment": [
+       "0dfbaffc91907fe4aa8453ca673a473c71eb5610fa685316f8d6050b2703cec9",
+       "a6e3846ba4654d0a8b2a49ab21d6ca998ccd08e8f71b15319467416df63eadfa",
+       "165b13e4eb47b902ca050fa5294ba4534cb5bec38daada1b49f8866d649f99d8"
+      ],
+      "events": 25505639,
+      "seconds": 5.770485899964115
+     }
+    }
+   },
+   "reactions": 3680,
+   "species": 354,
+   "prepare_tau": 3.5673665058357056,
+   "prepare_scale_bits": 46,
+   "tau": 3.5673665058357056,
+   "scale_bits": 46
+  },
+  "fceri_ji": {
+   "kernels": {
+    "compact": {
+     "cpu": {
+      "sha256": "e1bcec31c24c50c42755f288975e0b8b60632687b11c2996557ec5718b309878",
+      "per_segment": [
+       "11a1cf76b6eab7864cf0851c54af8e8c5454801bc04f73eb17271034933acf12",
+       "7288f0634221df71565dac183543d1c21bef31f95ba63fc0bff2df728840d88a",
+       "e1bcec31c24c50c42755f288975e0b8b60632687b11c2996557ec5718b309878"
+      ],
+      "events": 25541628,
+      "seconds": 0.11796040000626817
+     },
+     "gpu": {
+      "sha256": "e1bcec31c24c50c42755f288975e0b8b60632687b11c2996557ec5718b309878",
+      "per_segment": [
+       "11a1cf76b6eab7864cf0851c54af8e8c5454801bc04f73eb17271034933acf12",
+       "7288f0634221df71565dac183543d1c21bef31f95ba63fc0bff2df728840d88a",
+       "e1bcec31c24c50c42755f288975e0b8b60632687b11c2996557ec5718b309878"
+      ],
+      "events": 25541628,
+      "seconds": 5.316974800021853
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "3523af2175a3eb8c2cfbf37a845da54d0b0cd05190de9aefbf915799f3925779",
+      "per_segment": [
+       "b8318ba1462ac6f7d29edc3dcfd960d1b87c38ef6e3fc1b4cbc740061c30cf47",
+       "04f854134b14950b62238f0c03a55a1cbc425319f3a0ad527a364a2929190bf4",
+       "3523af2175a3eb8c2cfbf37a845da54d0b0cd05190de9aefbf915799f3925779"
+      ],
+      "events": 25546702,
+      "seconds": 0.26980289997300133
+     },
+     "gpu": {
+      "sha256": "3523af2175a3eb8c2cfbf37a845da54d0b0cd05190de9aefbf915799f3925779",
+      "per_segment": [
+       "b8318ba1462ac6f7d29edc3dcfd960d1b87c38ef6e3fc1b4cbc740061c30cf47",
+       "04f854134b14950b62238f0c03a55a1cbc425319f3a0ad527a364a2929190bf4",
+       "3523af2175a3eb8c2cfbf37a845da54d0b0cd05190de9aefbf915799f3925779"
+      ],
+      "events": 25546702,
+      "seconds": 4.142203799972776
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "583fb4f09948ce21c22bf5ad8b66e1fa8e913c7e84238997089e7cc02137a76b",
+      "per_segment": [
+       "3996e024785424789669ee1ec3dabd1ae65965dc4b1cd3efd4cce6cdd047d516",
+       "9cff5d533b6322c3d9cc78efac1fe3df43e14d42cc2002c0e536bb60abc9cc72",
+       "583fb4f09948ce21c22bf5ad8b66e1fa8e913c7e84238997089e7cc02137a76b"
+      ],
+      "events": 25533675,
+      "seconds": 1.307602399989264
+     },
+     "gpu": {
+      "sha256": "583fb4f09948ce21c22bf5ad8b66e1fa8e913c7e84238997089e7cc02137a76b",
+      "per_segment": [
+       "3996e024785424789669ee1ec3dabd1ae65965dc4b1cd3efd4cce6cdd047d516",
+       "9cff5d533b6322c3d9cc78efac1fe3df43e14d42cc2002c0e536bb60abc9cc72",
+       "583fb4f09948ce21c22bf5ad8b66e1fa8e913c7e84238997089e7cc02137a76b"
+      ],
+      "events": 25533675,
+      "seconds": 1.7721293999929912
+     }
+    }
+   },
+   "reactions": 3680,
+   "species": 354,
+   "prepare_tau": 3.5673665058357056,
+   "prepare_scale_bits": 46,
+   "tau": 3.5673665058357056,
+   "scale_bits": 46
+  },
+  "egfr_net": {
+   "kernels": {
+    "compact": {
+     "cpu": {
+      "sha256": "330dbf6c31c3825d2c5445bb98c146d105b311e80a6da9383faff90f78b997a8",
+      "per_segment": [
+       "5ad074e208e8409abfb9ccf6b14716d53fa56ba5c150fd971694908b570cecb4",
+       "c013fa374edf3b299e5c47ad7d9dea139bd1382b32721040453c54cf20ac577c",
+       "330dbf6c31c3825d2c5445bb98c146d105b311e80a6da9383faff90f78b997a8"
+      ],
+      "events": 21548279,
+      "seconds": 0.12597530000493862
+     },
+     "gpu": {
+      "sha256": "330dbf6c31c3825d2c5445bb98c146d105b311e80a6da9383faff90f78b997a8",
+      "per_segment": [
+       "5ad074e208e8409abfb9ccf6b14716d53fa56ba5c150fd971694908b570cecb4",
+       "c013fa374edf3b299e5c47ad7d9dea139bd1382b32721040453c54cf20ac577c",
+       "330dbf6c31c3825d2c5445bb98c146d105b311e80a6da9383faff90f78b997a8"
+      ],
+      "events": 21548279,
+      "seconds": 5.306550299981609
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "3744fa74aceaa8ad625397e8d020a9ab845304d84d4e470ad1b63b78466fd2db",
+      "per_segment": [
+       "1ff55742226731e2570122a40b582ea30f9353523f1a833f8a17bd7d780e184f",
+       "c7bc7a56f8ca45e461f873f8d1f0da1802c34cfce8e1507018edd76f0e360673",
+       "3744fa74aceaa8ad625397e8d020a9ab845304d84d4e470ad1b63b78466fd2db"
+      ],
+      "events": 21548398,
+      "seconds": 0.34121019998565316
+     },
+     "gpu": {
+      "sha256": "3744fa74aceaa8ad625397e8d020a9ab845304d84d4e470ad1b63b78466fd2db",
+      "per_segment": [
+       "1ff55742226731e2570122a40b582ea30f9353523f1a833f8a17bd7d780e184f",
+       "c7bc7a56f8ca45e461f873f8d1f0da1802c34cfce8e1507018edd76f0e360673",
+       "3744fa74aceaa8ad625397e8d020a9ab845304d84d4e470ad1b63b78466fd2db"
+      ],
+      "events": 21548398,
+      "seconds": 3.9465005999663845
+     }
+    },
+    "reaction-centred": {
+     "cpu": {
+      "sha256": "a464855927f5d91e503ec19a1b72be715b1219d0379315ebd83477c3841a257a",
+      "per_segment": [
+       "969987ff4bb9a0f1dde42e0700f1d71802d3f80703c985bd759fccb0bc96bfb6",
+       "875f2efea1b6c8d85957af01630c91620857d74e108d7ec9d0cde6706741c0e2",
+       "a464855927f5d91e503ec19a1b72be715b1219d0379315ebd83477c3841a257a"
+      ],
+      "events": 21544361,
+      "seconds": 0.3780348000000231
+     },
+     "gpu": {
+      "sha256": "a464855927f5d91e503ec19a1b72be715b1219d0379315ebd83477c3841a257a",
+      "per_segment": [
+       "969987ff4bb9a0f1dde42e0700f1d71802d3f80703c985bd759fccb0bc96bfb6",
+       "875f2efea1b6c8d85957af01630c91620857d74e108d7ec9d0cde6706741c0e2",
+       "a464855927f5d91e503ec19a1b72be715b1219d0379315ebd83477c3841a257a"
+      ],
+      "events": 21544361,
+      "seconds": 3.2224016999825835
+     }
+    }
+   },
+   "reactions": 3749,
+   "species": 356,
+   "prepare_tau": 0.8465026395882012,
+   "prepare_scale_bits": 44,
+   "tau": 0.8465026395882012,
+   "scale_bits": 44
+  },
+  "multisite_phos": {
+   "kernels": {
+    "compact": {
+     "cpu": {
+      "sha256": "64572d5afe9525d041f864154a2a76a70482330c32328237e3448188e2ede9a2",
+      "per_segment": [
+       "2bb0a9b169a0c293ed60f948fe16f4cff4e857f202bb65be367ecfa9dbbeeb05",
+       "f353fd9ca090d0a767f0aee264750deae1417434d702fd2f949305484ad37731",
+       "64572d5afe9525d041f864154a2a76a70482330c32328237e3448188e2ede9a2"
+      ],
+      "events": 22601642,
+      "seconds": 0.18151809999835677
+     },
+     "gpu": {
+      "sha256": "64572d5afe9525d041f864154a2a76a70482330c32328237e3448188e2ede9a2",
+      "per_segment": [
+       "2bb0a9b169a0c293ed60f948fe16f4cff4e857f202bb65be367ecfa9dbbeeb05",
+       "f353fd9ca090d0a767f0aee264750deae1417434d702fd2f949305484ad37731",
+       "64572d5afe9525d041f864154a2a76a70482330c32328237e3448188e2ede9a2"
+      ],
+      "events": 22601642,
+      "seconds": 5.4370147999725305
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "83cf693e9c726d336d7179fa68c4309a6492e5da8af2eaa075a3ca4092a61571",
+      "per_segment": [
+       "4a11dae1a3aa73090d45095119f1bbdba683026446659ab9e94b92c59a96849e",
+       "0de601dbfb96eeabdbdece3cb4e13f5df262dbe10b14348a690f95e933b73c3e",
+       "83cf693e9c726d336d7179fa68c4309a6492e5da8af2eaa075a3ca4092a61571"
+      ],
+      "events": 22596820,
+      "seconds": 0.3165302999841515
+     },
+     "gpu": {
+      "sha256": "83cf693e9c726d336d7179fa68c4309a6492e5da8af2eaa075a3ca4092a61571",
+      "per_segment": [
+       "4a11dae1a3aa73090d45095119f1bbdba683026446659ab9e94b92c59a96849e",
+       "0de601dbfb96eeabdbdece3cb4e13f5df262dbe10b14348a690f95e933b73c3e",
+       "83cf693e9c726d336d7179fa68c4309a6492e5da8af2eaa075a3ca4092a61571"
+      ],
+      "events": 22596820,
+      "seconds": 3.9091218000103254
+     }
+    }
+   },
+   "reactions": 7680,
+   "species": 1026,
+   "prepare_tau": 0.21008768240548054,
+   "prepare_scale_bits": 34,
+   "tau": 0.21008768240548054,
+   "scale_bits": 34
+  },
+  "fceri_gamma": {
+   "kernels": {
+    "compact": {
+     "cpu": {
+      "sha256": "c4271f20fe1c9746a33c3bb9ef7694b23b9822291c95b29221d81abdc11e55dc",
+      "per_segment": [
+       "94dc1c09bb2da1189d2056a9a45193b9018a24766590864d053d85a0aba718fa",
+       "ed1c3b754f023d89dcbb7ad53dc5a59b52f30bfe99022421439c5dee18161bff",
+       "c4271f20fe1c9746a33c3bb9ef7694b23b9822291c95b29221d81abdc11e55dc"
+      ],
+      "events": 45046521,
+      "seconds": 0.33996370001113974
+     },
+     "gpu": {
+      "sha256": "c4271f20fe1c9746a33c3bb9ef7694b23b9822291c95b29221d81abdc11e55dc",
+      "per_segment": [
+       "94dc1c09bb2da1189d2056a9a45193b9018a24766590864d053d85a0aba718fa",
+       "ed1c3b754f023d89dcbb7ad53dc5a59b52f30bfe99022421439c5dee18161bff",
+       "c4271f20fe1c9746a33c3bb9ef7694b23b9822291c95b29221d81abdc11e55dc"
+      ],
+      "events": 45046521,
+      "seconds": 5.577359900024021
+     }
+    },
+    "species-centred": {
+     "cpu": {
+      "sha256": "b4f466c3b198525715c3202673cb4c0fa8237f0137a5b679df561791ed159945",
+      "per_segment": [
+       "cd0026227541f9fbaaf9044dfd0106d9f0a0a2163688be6034224b057a244e3e",
+       "d569bfe69634b541b1d893b1ea17520cf3c63ab654e99ba9c6bee10d49b397b0",
+       "b4f466c3b198525715c3202673cb4c0fa8237f0137a5b679df561791ed159945"
+      ],
+      "events": 44974684,
+      "seconds": 0.6956804000365082
+     },
+     "gpu": {
+      "sha256": "b4f466c3b198525715c3202673cb4c0fa8237f0137a5b679df561791ed159945",
+      "per_segment": [
+       "cd0026227541f9fbaaf9044dfd0106d9f0a0a2163688be6034224b057a244e3e",
+       "d569bfe69634b541b1d893b1ea17520cf3c63ab654e99ba9c6bee10d49b397b0",
+       "b4f466c3b198525715c3202673cb4c0fa8237f0137a5b679df561791ed159945"
+      ],
+      "events": 44974684,
+      "seconds": 6.008231199986767
+     }
+    }
+   },
+   "reactions": 58276,
+   "species": 3744,
+   "prepare_tau": 3.531219511794666,
+   "prepare_scale_bits": 45,
+   "tau": 3.531219511794666,
+   "scale_bits": 45
+  }
+ },
+ "summary": {
+  "cases_multi_device": 32,
+  "differ_within": [],
+  "reference_comparisons": 0,
+  "reference_differ": 0,
+  "errors": 0
+ }
+}

@@ -1,0 +1,26 @@
+# Line endings. The repository stores text with LF; Windows checkouts get the native ending for everything
+# except the files below, whose consumers care. Without this, a Windows checkout shows every file as modified
+# once an editor has saved it with CRLF (docs/KNOWN_ISSUES.md, TOOL_REGISTRY §8 "CRLF").
+*               text=auto
+
+# Scripts that other programs read: bash on the clusters fails on CRLF, cmd.exe wants CRLF.
+*.sh            text eol=lf
+.githooks/*     text eol=lf
+*.sbatch        text eol=lf
+*.env           text eol=lf
+*.bat           text eol=crlf
+*.ps1           text eol=crlf
+
+# Recorded results are archived unchanged: never normalise them.
+results/archive_rtx5060/**  -text
+results/archive_nf/**       -text
+# The lawfuzz gate's pack is md5-checked byte for byte against its pack.json (ezgillespz.testing.lawfuzz_gate).
+ezgillespz/testing/lawfuzz_pack/**  -text
+hpc/reference/**            -text
+
+# Binary data.
+*.zip           binary
+*.tgz           binary
+*.npy           binary
+*.npz           binary
+*.whl           binary

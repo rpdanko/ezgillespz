@@ -1,0 +1,83 @@
+=== JOB 1: HOST & GPU INFO ===
+HOST=g007 DATE=2026-11-28T12:45:57Z JOB=58112987
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+=== PART 1A: test_gpu.py (29 items) ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /scr/58112987/src
+configfile: pyproject.toml
+collecting ... collected 30 items / 1 deselected / 29 selected
+
+tests/test_gpu.py::test_gpu_equals_cpu[generated] PASSED                 [  3%]
+tests/test_gpu.py::test_gpu_equals_cpu[compact] PASSED                   [  6%]
+tests/test_gpu.py::test_gpu_equals_cpu[species-centred] PASSED           [ 10%]
+tests/test_gpu.py::test_gpu_equals_cpu[reaction-centred] PASSED          [ 13%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[sums] PASSED               [ 17%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[scan] PASSED               [ 20%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[slots] PASSED              [ 24%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[core] PASSED               [ 27%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[all] PASSED                [ 31%]
+tests/test_gpu.py::test_gpu_sorted_slots_equal_cpu PASSED                [ 34%]
+tests/test_gpu.py::test_gpu_functional_rates[generated] PASSED           [ 37%]
+tests/test_gpu.py::test_gpu_functional_rates[compact] PASSED             [ 41%]
+tests/test_gpu.py::test_gpu_wrap_guard_equals_cpu[exmisa] PASSED         [ 44%]
+tests/test_gpu.py::test_gpu_wrap_guard_equals_cpu[toggle2_fn] PASSED     [ 48%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[birth_death] PASSED [ 51%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[schlogl] PASSED [ 55%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[exmisa] PASSED [ 58%]
+tests/test_gpu.py::test_gpu_more_models[schlogl] PASSED                  [ 62%]
+tests/test_gpu.py::test_gpu_more_models[schlogl_fn] PASSED               [ 65%]
+tests/test_gpu.py::test_gpu_more_models[Motivating_example] PASSED       [ 68%]
+tests/test_gpu.py::test_gpu_engine_selection PASSED                      [ 72%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[scan-generated] PASSED [ 75%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[bitmap-generated] PASSED [ 79%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[scan-incr] PASSED      [ 82%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[bitmap-incr] PASSED    [ 86%]
+tests/test_gpu.py::test_gpu_rule_level_segment_slots_equals_cpu[scan] PASSED [ 89%]
+tests/test_gpu.py::test_gpu_rule_level_segment_slots_equals_cpu[bitmap] PASSED [ 93%]
+tests/test_gpu.py::test_gpu_we_max_launch_events[species-centred] PASSED [ 96%]
+tests/test_gpu.py::test_gpu_we_max_launch_events[generated] PASSED       [100%]
+
+================ 29 passed, 1 deselected in 1143.70s (0:19:03) =================
+=== PART 1B: rule_kernel + workspaces + trees + nrt + netobs ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /scr/58112987/src
+configfile: pyproject.toml
+collecting ... collected 35 items
+
+tests/test_rule_kernel.py::test_krate_is_the_exactly_rounded_shifted_product PASSED [  2%]
+tests/test_rule_kernel.py::test_small_rate_constants_are_kept_precise PASSED [  5%]
+tests/test_rule_kernel.py::test_rate_tolerance_off_restores_the_plain_constants PASSED [  8%]
+tests/test_rule_kernel.py::test_incremental_rates_equal_recomputed_rates[scan] PASSED [ 11%]
+tests/test_rule_kernel.py::test_incremental_rates_equal_recomputed_rates[bitmap] PASSED [ 14%]
+tests/test_rule_kernel.py::test_the_two_rule_kernels_agree[generated-scan] PASSED [ 17%]
+tests/test_rule_kernel.py::test_the_two_rule_kernels_agree[incr-bitmap] PASSED [ 20%]
+tests/test_rule_kernel.py::test_the_two_rule_kernels_agree_on_the_gpu PASSED [ 22%]
+tests/test_rule_kernel.py::test_incremental_rates_memory PASSED          [ 25%]
+tests/test_gpu_species_workspace.py::test_species_workspace_reuse_resets_state_and_returns_snapshots PASSED [ 28%]
+tests/test_gpu_reaction_workspace.py::test_reaction_workspace_reuse_resets_state_and_returns_snapshots PASSED [ 31%]
+tests/test_generated_workspace.py::test_generated_workspace_reuses_exact_shape_and_keeps_host_snapshots PASSED [ 34%]
+tests/test_generated_workspace.py::test_generated_workspace_disabled_keeps_allocating_per_segment PASSED [ 37%]
+tests/test_generated_workspace.py::test_generated_gpu_workspace_matches_cpu_and_sync_across_reuse PASSED [ 40%]
+tests/test_generated_workspace.py::test_generated_thinning_subclass_forwards_workspace_option PASSED [ 42%]
+tests/test_reaction_workspace.py::test_exact_shape_reuse_resets_accumulators_and_counted_call_preserves_cache PASSED [ 45%]
+tests/test_reaction_workspace.py::test_shape_replacement_failure_preserves_old_workspace_and_release_drops_it PASSED [ 48%]
+tests/test_reaction_workspace.py::test_reaction_cpu_rejects_gpu_workspace_option PASSED [ 51%]
+tests/test_species_workspace.py::test_counted_workspace_does_not_replace_uncounted_cache PASSED [ 54%]
+tests/test_species_workspace.py::test_failed_shape_replacement_keeps_old_workspace_and_release_drops_it PASSED [ 57%]
+tests/test_species_trees.py::test_default_builds_no_tree PASSED          [ 60%]
+tests/test_species_trees.py::test_tree_layout PASSED                     [ 62%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[birth_death] PASSED [ 65%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[erk_activation] PASSED [ 68%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[Motivating_example] PASSED [ 71%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[fceri_ji] PASSED [ 74%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[egfr_net] PASSED [ 77%]
+tests/test_species_trees.py::test_two_level_tree PASSED                  [ 80%]
+tests/test_species_trees.py::test_guard_refuses_trees PASSED             [ 82%]
+tests/test_species_trees.py::test_gate_decide PASSED                     [ 85%]
+tests/test_species_trees.py::test_gate_owner_stats_cpu PASSED            [ 88%]
+tests/test_species_nrt.py::test_cpu_nrt_off_equals_nrt_on slurmstepd: error: *** JOB 58112987 ON g007 CANCELLED AT 2026-11-28T08:11:11 DUE TO TIME LIMIT ***

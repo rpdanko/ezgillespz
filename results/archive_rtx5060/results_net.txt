@@ -1,0 +1,113 @@
+Python 3.13.16, numba 0.68.0, numpy 2.4.6, CPU threads 16, Windows-11-10.0.26200-SP0
+bngsim: 0.16.0
+GPU 0: NVIDIA GeForce RTX 5060, 6.9 GB free
+
+=== exmisa
+    8 species, 16 reactions; a firing touches 5.0 reactions on average (max 7)
+    segment length 280.9 -> about 5018 events per walker; fixed point 2^50, rate constants rounded by at most 3.8e-11
+    CPU, this kernel, 16 threads: 286.95 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 163.56 M events/s on 16 processes, 9.28 M on one; its fixed cost per call (0.03 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 5093.3 vs 5110.6 (z -0.3); species counts: 8 compared, max |z| 1.9, 0.00% beyond 3; firing counts: 14 reactions, max |z| 0.8, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:    151.94 M events/s (  0.5x best CPU), 1 launches, 0.03 s; tree build 0.000 s
+    GPU, 16 children per node,   4000 walkers:    558.84 M events/s (  1.9x best CPU), 1 launches, 0.04 s; tree build 0.000 s
+    GPU, 16 children per node,  16000 walkers:   1376.42 M events/s (  4.8x best CPU), 1 launches, 0.06 s; tree build 0.000 s
+    GPU, 16 children per node,  64000 walkers:   1466.55 M events/s (  5.1x best CPU), 1 launches, 0.22 s; tree build 0.000 s
+    GPU, 16 children per node, 256000 walkers:   1619.40 M events/s (  5.6x best CPU), 2 launches, 0.81 s; tree build 0.001 s
+    GPU,  4 children per node,  16000 walkers:   1303.63 M events/s (  4.5x best CPU), 1 launches, 0.06 s; tree build 0.000 s
+    GPU, 64 children per node,  16000 walkers:   1249.23 M events/s (  4.4x best CPU), 1 launches, 0.07 s; tree build 0.000 s
+
+=== erk_activation
+    34 species, 65 reactions; a firing touches 6.8 reactions on average (max 15)
+    segment length 7.247 -> about 4304 events per walker; fixed point 2^46, rate constants rounded by at most 5.8e-06
+    CPU, this kernel, 16 threads: 193.21 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 124.49 M events/s on 16 processes, 13.80 M on one; its fixed cost per call (0.02 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 4326.0 vs 4320.7 (z +0.7); species counts: 17 compared, max |z| 1.9, 0.00% beyond 3; firing counts: 23 reactions, max |z| 2.6, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:    147.55 M events/s (  0.8x best CPU), 1 launches, 0.03 s; tree build 0.000 s
+    GPU, 16 children per node,   4000 walkers:    382.42 M events/s (  2.0x best CPU), 1 launches, 0.05 s; tree build 0.000 s
+    GPU, 16 children per node,  16000 walkers:    688.68 M events/s (  3.6x best CPU), 1 launches, 0.10 s; tree build 0.000 s
+    GPU, 16 children per node,  64000 walkers:    598.86 M events/s (  3.1x best CPU), 1 launches, 0.46 s; tree build 0.001 s
+    GPU, 16 children per node, 256000 walkers:    640.03 M events/s (  3.3x best CPU), 3 launches, 1.73 s; tree build 0.005 s
+    GPU,  4 children per node,  16000 walkers:    454.65 M events/s (  2.4x best CPU), 1 launches, 0.15 s; tree build 0.000 s
+    GPU, 64 children per node,  16000 walkers:    684.53 M events/s (  3.5x best CPU), 1 launches, 0.10 s; tree build 0.000 s
+
+=== Motivating_example
+    78 species, 354 reactions; a firing touches 18.6 reactions on average (max 34)
+    segment length 3.39 -> about 4637 events per walker; fixed point 2^45, rate constants rounded by at most 9.1e-13
+    CPU, this kernel, 16 threads: 63.52 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 45.99 M events/s on 16 processes, 4.69 M on one; its fixed cost per call (0.04 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 4646.8 vs 4652.4 (z -1.0); species counts: 62 compared, max |z| 2.1, 0.00% beyond 3; firing counts: 310 reactions, max |z| 3.5, 0.32% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:     25.57 M events/s (  0.4x best CPU), 1 launches, 0.18 s; tree build 0.000 s
+    GPU, 16 children per node,   4000 walkers:     87.36 M events/s (  1.4x best CPU), 1 launches, 0.21 s; tree build 0.000 s
+    GPU, 16 children per node,  16000 walkers:    140.33 M events/s (  2.2x best CPU), 2 launches, 0.53 s; tree build 0.001 s
+    GPU, 16 children per node,  64000 walkers:     78.35 M events/s (  1.2x best CPU), 3 launches, 3.80 s; tree build 0.006 s
+    GPU, 16 children per node, 256000 walkers:     74.08 M events/s (  1.2x best CPU), 11 launches, 16.09 s; tree build 0.027 s
+    GPU,  4 children per node,  16000 walkers:     96.00 M events/s (  1.5x best CPU), 1 launches, 0.78 s; tree build 0.001 s
+    GPU, 64 children per node,  16000 walkers:    168.31 M events/s (  2.6x best CPU), 1 launches, 0.44 s; tree build 0.001 s
+
+=== metapop_sir_100
+    300 species, 600 reactions; a firing touches 6.3 reactions on average (max 8)
+    segment length 0.2643 -> about 5496 events per walker; fixed point 2^39, rate constants rounded by at most 2.2e-11
+    CPU, this kernel, 16 threads: 154.95 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 122.39 M events/s on 16 processes, 11.88 M on one; its fixed cost per call (0.06 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 5182.2 vs 5135.8 (z +0.4); species counts: 124 compared, max |z| 3.7, 0.81% beyond 3; firing counts: 246 reactions, max |z| 3.3, 0.81% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:     60.60 M events/s (  0.4x best CPU), 1 launches, 0.09 s; tree build 0.000 s
+    GPU, 16 children per node,   4000 walkers:    217.56 M events/s (  1.4x best CPU), 1 launches, 0.09 s; tree build 0.000 s
+    GPU, 16 children per node,  16000 walkers:    356.43 M events/s (  2.3x best CPU), 1 launches, 0.23 s; tree build 0.002 s
+    GPU, 16 children per node,  64000 walkers:    162.44 M events/s (  1.0x best CPU), 2 launches, 2.03 s; tree build 0.011 s
+    GPU, 16 children per node, 256000 walkers:    250.59 M events/s (  1.6x best CPU), 6 launches, 5.26 s; tree build 0.045 s
+    GPU,  4 children per node,  16000 walkers:    249.83 M events/s (  1.6x best CPU), 1 launches, 0.33 s; tree build 0.002 s
+    GPU, 64 children per node,  16000 walkers:    439.38 M events/s (  2.8x best CPU), 1 launches, 0.19 s; tree build 0.002 s
+
+=== fceri_ji
+    354 species, 3680 reactions; a firing touches 113.2 reactions on average (max 374)
+    segment length 8.918 -> about 5113 events per walker; fixed point 2^46, rate constants rounded by at most 7.3e-09
+    CPU, this kernel, 16 threads: 6.15 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 2.03 M events/s on 16 processes, 0.26 M on one; its fixed cost per call (0.14 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 5129.0 vs 5098.1 (z +1.8); species counts: 73 compared, max |z| 2.2, 0.00% beyond 3; firing counts: 782 reactions, max |z| 3.2, 0.13% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:      3.53 M events/s (  0.6x best CPU), 3 launches, 1.45 s; tree build 0.002 s
+    GPU, 16 children per node,   4000 walkers:      9.58 M events/s (  1.6x best CPU), 8 launches, 2.14 s; tree build 0.003 s
+    GPU, 16 children per node,  16000 walkers:     21.60 M events/s (  3.5x best CPU), 12 launches, 3.79 s; tree build 0.010 s
+    GPU, 16 children per node,  64000 walkers:     19.71 M events/s (  3.2x best CPU), 20 launches, 16.61 s; tree build 0.065 s
+    GPU, 16 children per node, 256000 walkers: skipped, needs 7.9 GB
+    GPU,  4 children per node,  16000 walkers:     20.77 M events/s (  3.4x best CPU), 3 launches, 3.94 s; tree build 0.012 s
+    GPU, 64 children per node,  16000 walkers:     22.29 M events/s (  3.6x best CPU), 3 launches, 3.67 s; tree build 0.010 s
+
+=== egfr_net
+    356 species, 3749 reactions; a firing touches 163.1 reactions on average (max 785)
+    segment length 2.513 -> about 5182 events per walker; fixed point 2^45, rate constants rounded by at most 1.7e-09
+    CPU, this kernel, 16 threads: 37.82 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 20.11 M events/s on 16 processes, 1.99 M on one; its fixed cost per call (0.15 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 5199.4 vs 5194.8 (z +0.6); species counts: 282 compared, max |z| 2.6, 0.00% beyond 3; firing counts: 1621 reactions, max |z| 4.0, 0.37% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:      8.30 M events/s (  0.2x best CPU), 1 launches, 0.63 s; tree build 0.002 s
+    GPU, 16 children per node,   4000 walkers:     26.45 M events/s (  0.7x best CPU), 4 launches, 0.79 s; tree build 0.003 s
+    GPU, 16 children per node,  16000 walkers:     64.12 M events/s (  1.7x best CPU), 5 launches, 1.30 s; tree build 0.011 s
+    GPU, 16 children per node,  64000 walkers:     68.17 M events/s (  1.8x best CPU), 7 launches, 4.88 s; tree build 0.069 s
+    GPU, 16 children per node, 256000 walkers: skipped, needs 8.0 GB
+    GPU,  4 children per node,  16000 walkers:     50.08 M events/s (  1.3x best CPU), 1 launches, 1.66 s; tree build 0.013 s
+    GPU, 64 children per node,  16000 walkers:     69.38 M events/s (  1.8x best CPU), 1 launches, 1.20 s; tree build 0.010 s
+
+=== multisite_phos
+    1026 species, 7680 reactions; a firing touches 1292.3 reactions on average (max 1299)
+    segment length 0.58 -> about 5051 events per walker; fixed point 2^35, rate constants rounded by at most 1.7e-11
+    CPU, this kernel, 16 threads: 1.64 M events/s (256 walkers); tree consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 0.47 M events/s on 16 processes, 0.06 M on one; its fixed cost per call (0.30 ms) is excluded
+    this kernel vs bngsim, 400 replicates each: events per replicate 5057.8 vs 5064.2 (z -0.7); species counts: 382 compared, max |z| 3.2, 0.26% beyond 3; firing counts: 2485 reactions, max |z| 3.8, 0.16% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU, 16 children per node,   1000 walkers:      0.54 M events/s (  0.3x best CPU), 8 launches, 9.32 s; tree build 0.004 s
+    GPU, 16 children per node,   4000 walkers: skipped, projected 48 s
+    GPU, 16 children per node,  16000 walkers: skipped, projected 194 s
+    GPU, 16 children per node,  64000 walkers: skipped, needs 4.2 GB
+    GPU, 16 children per node, 256000 walkers: skipped, needs 16.6 GB
+    GPU,  4 children per node,  16000 walkers:      4.24 M events/s (  2.6x best CPU), 9 launches, 19.13 s; tree build 0.026 s
+    GPU, 64 children per node,  16000 walkers:      5.22 M events/s (  3.2x best CPU), 8 launches, 15.51 s; tree build 0.021 s
+
+=== fceri_gamma
+    3744 species, 58276 reactions; a firing touches 1104.5 reactions on average (max 4131)
+    segment length 5.394 -> about 3858 events per walker; fixed point 2^45, rate constants rounded by at most 5.0e-09
+    CPU, this kernel, 16 threads: 0.77 M events/s (256 walkers); tree consistent after run: True

@@ -1,0 +1,27 @@
+# TLBR, sol side of the gel point: Flory-Stockmayer target p = 0.5 (gel point p = 0.707)
+# K = kf/kr = 0.00222222 per molecule count; K_c = 0.00915849; K/K_c = 0.243
+begin model
+begin parameters
+    L_tot  160
+    R_tot  240
+    kf     0.0041666667
+    kr     1.0
+end parameters
+begin molecule types
+    L(r,r,r)
+    R(l,l)
+end molecule types
+begin seed species
+    L(r,r,r)  L_tot
+    R(l,l)    R_tot
+end seed species
+begin observables
+    Molecules  L_bound_sites  L(r!+)
+    Molecules  L_free         L(r,r,r)
+    Species    Aggregates     L(r!+)
+end observables
+begin reaction rules
+    L(r) + R(l) <-> L(r!1).R(l!1)  kf, kr
+end reaction rules
+end model
+writeXML()

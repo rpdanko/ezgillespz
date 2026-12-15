@@ -1,0 +1,5 @@
+=== pr91 | device=cpu | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  species/erk_activation           main=   21.27 M/s  pr=   21.23 M/s  speedup=0.998x  parity=EXACT
+  species/fceri_ji                 main=   18.42 M/s  pr=   18.38 M/s  speedup=0.998x  parity=EXACT
+  species/egfr_net                 main=   14.02 M/s  pr=   14.03 M/s  speedup=1.001x  parity=EXACT
+  species/multisite_phos           main=   13.18 M/s  pr=   13.16 M/s  speedup=0.999x  parity=EXACT

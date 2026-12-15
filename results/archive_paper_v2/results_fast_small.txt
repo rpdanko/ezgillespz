@@ -1,0 +1,21 @@
+# suite: paper  | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 | run rtx5070ti_c5719a99a88c | step fast_small
+# fast_small 1 (20 Oct 2026): fast_bench section C at 32-768 walkers (+1,536, 3,200), GPU vs all CPU threads | package tree <project>\bench_suite\runs\rtx5070ti_c5719a99a88c\tree | fast_bench <project>\bench_suite\runs\rtx5070ti_c5719a99a88c\tree\benchmarks\fast_bench.py
+GPU 0: NVIDIA GeForce RTX 5070 Ti | CPU threads (numba) 16
+section A (Schlogl, generated kernel): one chain 0.43 microseconds per event; full GPU 63370 million events/s; half speed at 27077 walkers
+
+=== C (small). Schlogl chain, walkers spread evenly over X = 85 ... 395 (as bins of a weighted-ensemble run fill), sorted by rate
+    (times here include the cost of the launch itself, as an iteration pays it; GPU best of 3, CPU best of 3, tau 0.25)
+    walkers | fastest / mean rate | GPU: measured ms, model ms, million events/s | CPU, all threads: ms, million events/s | GPU / CPU
+         32 |                2.21 |    0.725,    0.670,       27 |    0.038,      522 | 0.05x
+         64 |                2.31 |    0.753,    0.666,       50 |    0.072,      526 | 0.10x
+        128 |                2.48 |    0.868,    0.736,       91 |    0.135,      581 | 0.16x
+        256 |                2.60 |    0.890,    0.755,      174 |    0.259,      601 | 0.29x
+        384 |                2.41 |    0.882,    0.733,      268 |    0.401,      588 | 0.45x
+        512 |                2.53 |    0.911,    0.761,      345 |    0.571,      548 | 0.63x
+        768 |                2.61 |    0.947,    0.782,      500 |    0.885,      528 | 0.93x
+       1536 |                2.72 |    0.956,    0.814,      985 |    1.843,      507 | 1.93x
+       3200 |                2.97 |    1.020,    0.903,     1924 |    3.608,      544 | 3.54x
+
+crossover: the GPU is ahead of all CPU threads from 1536 walkers (behind at 32, 64, 128, 256, 384, 512, 768)
+VERDICT: PASS
+Wrote <project>\bench_suite\runs\rtx5070ti_c5719a99a88c/results_fast_small.txt

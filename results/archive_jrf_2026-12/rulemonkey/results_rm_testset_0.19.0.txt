@@ -1,0 +1,77 @@
+# rm_testset.py 2026-12-09 08:28 | machine desktop | bngsim 0.19.0 (<project>\external_bench\_rm019_venv\Lib\site-packages\bngsim) | RuleMonkey test set 6bf764a Tue Dec 8 18:37:33 2026 -0700 (<project>\external_bench\_upstream\RuleMonkey\tests\reference\nfsim) | 70 models x 10 reps, 16 procs
+# setup: RuleMonkeySession(molecule_limit=None, block_same_complex_binding=True) - rulemonkey_bench.py's; z = (RM mean - ref mean)/(ref sd sqrt(1/N + 1/100)); PASS if max |z| <= max(5, noise floor tz_max_n10)
+# wall 631 s
+model                               reps   max|z|    floor  result  worst (observable @ t) / message
+ANx                                   10     3.88     5.93    PASS  RD_R @ t=32: RM 495.6 vs ref 497.4
+ANx_noActivity                        10     2.61     3.95    PASS  RD_B @ t=39: RM 496.1 vs ref 497.4
+A_plus_A                              10     2.46     4.92    PASS  A_1 @ t=1.9: RM 531.4 vs ref 517.4
+A_plus_A_mixed_1                      10      2.7      4.4    PASS  AP_1 @ t=28.8: RM 43.3 vs ref 48.96
+A_plus_A_mixed_2                      10     4.38     4.65    PASS  AAP_1 @ t=6.9: RM 1.2 vs ref 0.4
+A_plus_B_rings                        10     4.73     3.48    PASS  B_1 @ t=9.613: RM 1002 vs ref 1001
+BLBR                                  10     3.73     4.23    PASS  R2 @ t=6.4: RM 3.2 vs ref 1.69
+CaMKII_holo                           10      inf      7.4    FAIL  Ca @ t=0: RM 1 vs ref 0
+PushPull                              10     2.41     5.47    PASS  S_unphos @ t=3400: RM 3.9 vs ref 2.28
+Tutorial_Example                      10     1.88     3.59    PASS  R_phos_1 @ t=2.7: RM 116.8 vs ref 120.1
+basicTLBR                             10      inf     4.14    FAIL  Lfree @ t=0: RM 422 vs ref 421
+bench_blbr_cooperativity_posner200    10      inf      4.4    FAIL  Obs_L_tot @ t=0: RM 1807 vs ref 1806
+bench_blbr_cooperativity_posner200    10      inf     5.71    FAIL  Obs_L_tot @ t=0: RM 1807 vs ref 1806
+bench_blbr_dembo1978                  10     1.41     4.04    PASS  Obs_Free_R @ t=40: RM 1006 vs ref 990.2
+bench_blbr_dembo1978_monovalent_in    10     3.26        4    PASS  Obs_Free_B @ t=300: RM 2.963e+05 vs ref 2.963e+05
+bench_blbr_heterogeneity_goldstein    10     2.67     4.05    PASS  Obs_NCL_R1 @ t=8: RM 10.4 vs ref 12.2
+bench_blbr_rings_posner1995           10      3.3     3.73    PASS  Obs_Cyclic_Dimer @ t=670: RM 1156 vs ref 1173
+bench_blbr_rings_posner1995_no_rin    10     1.41     4.31    PASS  Obs_Free_R @ t=40: RM 1006 vs ref 990.2
+bench_tlbr_solution_macken1982        10      inf      3.9    FAIL  Obs_Agg_3R_1L @ t=476: RM 0.1 vs ref 0
+bench_tlbr_yang2008                   10     3.28     4.64    PASS  Obs_Free_L @ t=2260: RM 3921 vs ref 3933
+blbr_rings_posner1995                 10      3.3      3.7    PASS  Obs_Cyclic_Dimer @ t=670: RM 1156 vs ref 1173
+e1                                    10     2.69     5.25    PASS  Ffree @ t=52: RM 10.1 vs ref 7.05
+e2                                    10     2.64     3.68    PASS  S1P @ t=8: RM 286 vs ref 328.4
+e3                                    10     3.65     4.62    PASS  Efree @ t=196: RM 1.1 vs ref 0.33
+e4                                    10     3.38     3.81    PASS  Ffree @ t=200: RM 9.5 vs ref 5.99
+e5                                    10     3.73     4.26    PASS  Ffree @ t=38: RM 9.3 vs ref 5.75
+e6                                    10     4.62     4.34    PASS  Efree @ t=6: RM 0.7 vs ref 0.15
+e7                                    10     3.51     4.62    PASS  Efree @ t=154: RM 0.5 vs ref 0.12
+e8                                    10     3.52        6    PASS  Efree @ t=160: RM 0.6 vs ref 0.15
+e9                                    10     2.71     4.86    PASS  Efree @ t=94: RM 0.4 vs ref 0.1
+egfr_net                              10     3.61     4.68    PASS  R_ShcP_1 @ t=84: RM 55 vs ref 47.01
+egfr_nf_iter5p12h10                   10      inf     5.88    FAIL  EGFRfree @ t=0: RM 903 vs ref 902
+ensemble                              10     2.72      4.2    PASS  ste20_bound_ste4 @ t=7.5: RM 14.3 vs ref 18.27
+example2_fit                          10      inf     4.69    FAIL  EGFRfree @ t=0: RM 903 vs ref 902
+example3_fit                          10     1.66     2.81    PASS  L_free @ t=500: RM 3898 vs ref 3901
+example4_fit                          10     3.71     5.45    PASS  TCR_pY199_E @ t=11.57: RM 22.3 vs ref 17.5
+example6_ground_truth                 10     2.29     3.58    PASS  pR @ t=7: RM 52.5 vs ref 46.68
+fceri_ji                              10     3.89     4.72    PASS  LynFree_1 @ t=116: RM 9.2 vs ref 6.86
+gene_expr_func                        10     8.14      4.9    FAIL  mRNA_Total @ t=770: RM 0.4 vs ref 0.02
+isingspin_localfcn                    10     3.52     3.86    PASS  Misaligned @ t=4950: RM 6.4 vs ref 2.84
+lat                                   10     3.27     4.07    PASS  Sosfree_1 @ t=2.3: RM 1.251e+04 vs ref 1.26e+04
+machine                               10     2.99     4.49    PASS  G_act @ t=0.14: RM 0.2 vs ref 0.03
+mlnr                                  10      inf     9.09    FAIL  Size_8 @ t=387: RM 0.2 vs ref 0
+nfsim_aggregation_gelation            10      inf     6.11    FAIL  Monomers @ t=7.75: RM 0.1 vs ref 0
+nfsim_coarse_graining                 10     2.99     6.49    PASS  Size_Large @ t=130: RM 2.6 vs ref 1.38
+nfsim_dynamic_compartments            10      1.5     3.64    PASS  LargeCells @ t=7: RM 18.7 vs ref 16.21
+nfsim_hybrid_particle_field           10      inf     5.86    FAIL  P_at_0 @ t=4: RM 0.1 vs ref 0
+nfsim_ring_closure_polymer            10      inf     5.97    FAIL  Monomers @ t=2.5: RM 0.2 vs ref 0
+oscSystem                             10     2.57     4.91    PASS  NucRNA @ t=183: RM 277.4 vs ref 69.66
+pltr                                  10      inf     9.09    FAIL  Size_8 @ t=387: RM 0.2 vs ref 0
+poly                                  10     3.23     3.96    PASS  Asubunit @ t=99: RM 2997 vs ref 2998
+receptor_nf_iter36p0h3                10     1.96     3.29    PASS  pR @ t=26: RM 208.6 vs ref 218.7
+rm_blbr                               10      inf     4.33    FAIL  Size7_1 @ t=0.3: RM 0.1 vs ref 0
+rm_tlbr                               10      inf     9.11    FAIL  Size_7 @ t=452: RM 0.2 vs ref 0
+rm_tlbr_rings                         10      inf     7.96    FAIL  Size_17 @ t=350: RM 0.1 vs ref 0
+simple_nfsim                          10     4.29     4.32    PASS  XY @ t=72: RM 499.6 vs ref 499.9
+simple_system                         10     4.29     5.31    PASS  XY @ t=72: RM 499.6 vs ref 499.9
+st                                    10     1.98     4.03    PASS  uY_1 @ t=4.8: RM 368.4 vs ref 359.5
+st_multi_1                            10     2.13     4.12    PASS  AP_1 @ t=9.2: RM 1632 vs ref 1656
+st_multi_2                            10     2.63     4.38    PASS  UUP_1 @ t=5.8: RM 3310 vs ref 3351
+stiff                                 10     2.24     3.45    PASS  AU_1 @ t=0.2: RM 8.179e+04 vs ref 8.188e+04
+t3                                    10     3.31     4.79    PASS  R2 @ t=71: RM 304.8 vs ref 321.3
+tcr                                   10     2.98     5.61    PASS  TCR_pY111 @ t=30: RM 152.9 vs ref 164.2
+tcr_gen20ind9                         10     2.87     4.54    PASS  PLCG1_pY783 @ t=0.25: RM 2.7 vs ref 4.62
+tcr_gen27ind33                        10     3.46     5.25    PASS  PLCG1_pY783 @ t=0.783333: RM 2.9 vs ref 5.51
+tcr_iter28p4h2                        10     2.89      4.6    PASS  DOK2_pY299 @ t=0.235: RM 3.2 vs ref 5.21
+tcr_iter9p44                          10      3.1     6.18    PASS  PTPN6_pY566 @ t=0.391667: RM 22.2 vs ref 27.43
+testcase2a                            10      inf     8.91    FAIL  Size_7 @ t=452: RM 0.2 vs ref 0
+tlbr                                  10     3.91     5.43    PASS  Rfree @ t=180: RM 22.6 vs ref 16
+toy_jim                               10     3.42     4.43    PASS  RecDim_1 @ t=52: RM 381.8 vs ref 364.4
+
+totals: FAIL 17, PASS 53
+VERDICT: JUDGE

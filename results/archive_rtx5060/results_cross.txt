@@ -1,0 +1,182 @@
+GPU 0: NVIDIA GeForce RTX 5060, 6.9 GB free; numba 0.68.0; CPU threads 16
+Rates are million events per second. 'generated' is the generated-code kernel; the general kernels are 'compact',
+'species-centred' and 'reaction-centred'.
+
+=== exmisa
+    8 species, 16 reactions; 4 species present per walker; segment length 167.9 -> about 4976 events per walker; fixed point 2^49, rate constants rounded by at most 3.8e-11
+    CPU, 16 threads: compact 173.2, reaction-centred 209.0, generated 434.2
+    GPU generated:       set-up and compile 1 s; against the compact kernel on CPU, 4000 walkers each: events z +0.2; 8 species compared, max |z| 1.0, 0 beyond 3; GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers identical
+    GPU generated           4000 walkers:    3144.0  (1 launches, 0.01 s)
+    GPU generated          16000 walkers:    8315.3  (1 launches, 0.01 s)
+    GPU generated          64000 walkers:   13891.1; unsorted 10080.4  (1 launches, 0.02 s)
+    GPU generated         256000 walkers:   16830.8  (1 launches, 0.07 s)
+    GPU generated        1000000 walkers:   17772.7  (1 launches, 0.27 s)
+    GPU compact:         set-up and compile 3 s
+    GPU compact             4000 walkers:     358.3  (1 launches, 0.05 s)
+    GPU compact            16000 walkers:     839.9  (1 launches, 0.09 s)
+    GPU compact            64000 walkers:    1291.5; unsorted 1082.6  (1 launches, 0.24 s)
+    GPU compact           256000 walkers:    1444.1  (2 launches, 0.86 s)
+    GPU compact          1000000 walkers:    1459.7  (5 launches, 3.34 s)
+    GPU species-centred: set-up and compile 4 s
+    GPU species-centred     4000 walkers:     454.8  (1 launches, 0.04 s)
+    GPU species-centred    16000 walkers:     982.0  (1 launches, 0.08 s)
+    GPU species-centred    64000 walkers:    1630.2; unsorted 1317.1  (1 launches, 0.19 s)
+    GPU species-centred   256000 walkers:    1816.8  (2 launches, 0.69 s)
+    GPU species-centred  1000000 walkers:    1855.0  (4 launches, 2.63 s)
+    GPU reaction-centred: set-up and compile 1 s
+    GPU reaction-centred    4000 walkers:     490.2  (1 launches, 0.04 s)
+    GPU reaction-centred   16000 walkers:    1232.7  (1 launches, 0.06 s)
+    GPU reaction-centred   64000 walkers:    2092.3; unsorted 1809.1  (1 launches, 0.15 s)
+    GPU reaction-centred  256000 walkers:    2425.4  (1 launches, 0.51 s)
+    GPU reaction-centred 1000000 walkers:    2531.2  (3 launches, 1.92 s)
+
+=== erk_activation
+    34 species, 65 reactions; 28 species present per walker; segment length 0.06098 -> about 4127 events per walker; fixed point 2^40, rate constants rounded by at most 4.4e-04
+    CPU, 16 threads: compact 154.3, reaction-centred 147.3, generated 254.1
+    GPU generated:       set-up and compile 2 s; against the compact kernel on CPU, 4000 walkers each: events z +0.2; 32 species compared, max |z| 1.2, 0 beyond 3; GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers identical
+    GPU generated           4000 walkers:    1835.6  (1 launches, 0.01 s)
+    GPU generated          16000 walkers:    3492.7  (1 launches, 0.02 s)
+    GPU generated          64000 walkers:    4500.4; unsorted 4492.2  (1 launches, 0.06 s)
+    GPU generated         256000 walkers:    5217.3  (1 launches, 0.20 s)
+    GPU generated        1000000 walkers:    5396.9  (2 launches, 0.76 s)
+    GPU compact:         set-up and compile 0 s
+    GPU compact             4000 walkers:     265.6  (1 launches, 0.06 s)
+    GPU compact            16000 walkers:     562.3  (1 launches, 0.12 s)
+    GPU compact            64000 walkers:     767.6; unsorted 712.6  (1 launches, 0.34 s)
+    GPU compact           256000 walkers:     843.6  (2 launches, 1.24 s)
+    GPU compact          1000000 walkers:     841.2  (7 launches, 4.87 s)
+    GPU species-centred: set-up and compile 0 s
+    GPU species-centred     4000 walkers:     269.2  (1 launches, 0.06 s)
+    GPU species-centred    16000 walkers:     580.2  (1 launches, 0.11 s)
+    GPU species-centred    64000 walkers:     818.8; unsorted 750.9  (1 launches, 0.32 s)
+    GPU species-centred   256000 walkers:     899.3  (2 launches, 1.17 s)
+    GPU species-centred  1000000 walkers:     908.8  (6 launches, 4.51 s)
+    GPU reaction-centred: set-up and compile 0 s
+    GPU reaction-centred    4000 walkers:     234.1  (1 launches, 0.07 s)
+    GPU reaction-centred   16000 walkers:     739.9  (1 launches, 0.09 s)
+    GPU reaction-centred   64000 walkers:     623.9; unsorted 621.6  (1 launches, 0.42 s)
+    GPU reaction-centred  256000 walkers:     718.4  (2 launches, 1.46 s)
+    GPU reaction-centred 1000000 walkers:     764.8  (8 launches, 5.36 s)
+
+=== sir_ring_20
+    60 species, 120 reactions; 40 species present per walker; segment length 3.965 -> about 4196 events per walker; fixed point 2^46, rate constants rounded by at most 5.1e-13
+    CPU, 16 threads: compact 246.5, reaction-centred 157.3, generated 160.6
+    GPU generated:       set-up and compile 4 s; against the compact kernel on CPU, 4000 walkers each: events z +0.6; 40 species compared, max |z| 1.5, 0 beyond 3; GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers identical
+    GPU generated           4000 walkers:    1295.7  (1 launches, 0.01 s)
+    GPU generated          16000 walkers:    1833.6  (1 launches, 0.04 s)
+    GPU generated          64000 walkers:    2427.3; unsorted 2505.1  (1 launches, 0.11 s)
+    GPU generated         256000 walkers:    2641.6  (1 launches, 0.41 s)
+    GPU generated        1000000 walkers:    2595.4  (3 launches, 1.62 s)
+    GPU compact:         set-up and compile 0 s
+    GPU compact             4000 walkers:     495.1  (1 launches, 0.03 s)
+    GPU compact            16000 walkers:     991.1  (1 launches, 0.07 s)
+    GPU compact            64000 walkers:    1290.8; unsorted 1276.6  (1 launches, 0.21 s)
+    GPU compact           256000 walkers:    1474.0  (2 launches, 0.73 s)
+    GPU compact          1000000 walkers:    1495.8  (4 launches, 2.80 s)
+    GPU species-centred: set-up and compile 0 s
+    GPU species-centred     4000 walkers:     316.9  (1 launches, 0.05 s)
+    GPU species-centred    16000 walkers:     672.9  (1 launches, 0.10 s)
+    GPU species-centred    64000 walkers:     994.4; unsorted 1013.0  (1 launches, 0.27 s)
+    GPU species-centred   256000 walkers:    1139.2  (2 launches, 0.94 s)
+    GPU species-centred  1000000 walkers:    1143.4  (5 launches, 3.67 s)
+    GPU reaction-centred: set-up and compile 0 s
+    GPU reaction-centred    4000 walkers:     284.5  (1 launches, 0.06 s)
+    GPU reaction-centred   16000 walkers:     869.2  (1 launches, 0.08 s)
+    GPU reaction-centred   64000 walkers:     343.6; unsorted 344.7  (1 launches, 0.78 s)
+    GPU reaction-centred  256000 walkers:     366.5  (2 launches, 2.93 s)
+    GPU reaction-centred 1000000 walkers:     370.1  (7 launches, 11.33 s)
+
+=== sir_ring_40
+    120 species, 240 reactions; 80 species present per walker; segment length 1.647 -> about 4683 events per walker; fixed point 2^45, rate constants rounded by at most 9.1e-13
+    CPU, 16 threads: compact 241.9, reaction-centred 169.6, generated 78.0
+    GPU generated:       set-up and compile 13 s; against the compact kernel on CPU, 4000 walkers each: events z -0.8; 80 species compared, max |z| 0.9, 0 beyond 3; GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers identical
+    GPU generated           4000 walkers:     399.2  (1 launches, 0.05 s)
+    GPU generated          16000 walkers:     794.5  (1 launches, 0.09 s)
+    GPU generated          64000 walkers:    1179.2; unsorted 1157.2  (1 launches, 0.25 s)
+    GPU generated         256000 walkers:    1231.8  (2 launches, 0.97 s)
+    GPU generated        1000000 walkers:    1224.5  (5 launches, 3.83 s)
+    GPU compact:         set-up and compile 0 s
+    GPU compact             4000 walkers:     417.7  (1 launches, 0.04 s)
+    GPU compact            16000 walkers:     615.5  (1 launches, 0.12 s)
+    GPU compact            64000 walkers:     778.3; unsorted 778.3  (1 launches, 0.39 s)
+    GPU compact           256000 walkers:     852.0  (3 launches, 1.41 s)
+    GPU compact          1000000 walkers:     869.5  (8 launches, 5.39 s)
+    GPU species-centred: set-up and compile 0 s
+    GPU species-centred     4000 walkers:     276.6  (1 launches, 0.07 s)
+    GPU species-centred    16000 walkers:     405.2  (1 launches, 0.19 s)
+    GPU species-centred    64000 walkers:     540.8; unsorted 534.5  (1 launches, 0.55 s)
+    GPU species-centred   256000 walkers:     580.8  (3 launches, 2.06 s)
+    GPU species-centred  1000000 walkers:     587.6  (11 launches, 7.97 s)
+    GPU reaction-centred: set-up and compile 0 s
+    GPU reaction-centred    4000 walkers:     258.3  (1 launches, 0.07 s)
+    GPU reaction-centred   16000 walkers:     408.1  (1 launches, 0.18 s)
+    GPU reaction-centred   64000 walkers:     267.3; unsorted 266.1  (1 launches, 1.12 s)
+    GPU reaction-centred  256000 walkers:     278.6  (4 launches, 4.30 s)
+    GPU reaction-centred 1000000 walkers:     279.3  (15 launches, 16.77 s)
+
+=== Motivating_example
+    78 species, 354 reactions; 46 species present per walker; segment length 3.39 -> about 4490 events per walker; fixed point 2^46, rate constants rounded by at most 9.1e-13
+    CPU, 16 threads: compact 119.7, reaction-centred 68.8, generated 63.6
+    GPU generated:       set-up and compile 17 s; against the compact kernel on CPU, 4000 walkers each: events z +1.0; 77 species compared, max |z| 2.3, 0 beyond 3; GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers identical
+    GPU generated           4000 walkers:     540.2  (1 launches, 0.03 s)
+    GPU generated          16000 walkers:     897.2  (1 launches, 0.08 s)
+    GPU generated          64000 walkers:    1110.2; unsorted 1117.0  (1 launches, 0.26 s)
+    GPU generated         256000 walkers:    1142.7  (2 launches, 1.01 s)
+    GPU generated        1000000 walkers:    1115.7  (6 launches, 4.02 s)
+    GPU compact:         set-up and compile 0 s
+    GPU compact             4000 walkers:     129.0  (1 launches, 0.14 s)
+    GPU compact            16000 walkers:     238.2  (1 launches, 0.30 s)
+    GPU compact            64000 walkers:     351.0; unsorted 351.2  (2 launches, 0.82 s)
+    GPU compact           256000 walkers:     384.6  (5 launches, 2.99 s)
+    GPU compact          1000000 walkers:     382.0  (16 launches, 11.75 s)
+    GPU species-centred: set-up and compile 0 s
+    GPU species-centred     4000 walkers:     129.2  (1 launches, 0.14 s)
+    GPU species-centred    16000 walkers:     227.4  (1 launches, 0.32 s)
+    GPU species-centred    64000 walkers:     323.8; unsorted 323.7  (2 launches, 0.89 s)
+    GPU species-centred   256000 walkers:     372.7  (5 launches, 3.08 s)
+    GPU species-centred  1000000 walkers:     385.1  (16 launches, 11.66 s)
+    GPU reaction-centred: set-up and compile 0 s
+    GPU reaction-centred    4000 walkers:      92.3  (1 launches, 0.19 s)
+    GPU reaction-centred   16000 walkers:     152.0  (2 launches, 0.47 s)
+    GPU reaction-centred   64000 walkers:      93.8; unsorted 93.8  (3 launches, 3.06 s)
+    GPU reaction-centred  256000 walkers:      99.1  (10 launches, 11.59 s)
+    GPU reaction-centred 1000000 walkers: skipped, projected 38 s
+
+=== metapop_sir_100
+    300 species, 600 reactions; 185 species present per walker; segment length 0.2643 -> about 5990 events per walker; fixed point 2^39, rate constants rounded by at most 2.2e-11
+    CPU, 16 threads: compact 202.8, reaction-centred 136.8 (generated kernel not compiled for the CPU above 400 reactions)
+    GPU generated:       set-up and compile 120 s; against the compact kernel on CPU, 4000 walkers each: events z +0.3; 247 species compared, max |z| 1.5, 0 beyond 3
+    GPU generated           4000 walkers:     116.8  (1 launches, 0.21 s)
+    GPU generated          16000 walkers:     149.7  (2 launches, 0.65 s)
+    GPU generated          64000 walkers:     158.0; unsorted 151.9  (4 launches, 2.47 s)
+    GPU generated         256000 walkers:     117.1  (13 launches, 13.34 s)
+    GPU generated        1000000 walkers: skipped, projected 49 s
+    GPU compact:         set-up and compile 3 s
+    GPU compact             4000 walkers:     226.3  (1 launches, 0.11 s)
+    GPU compact            16000 walkers:     399.6  (1 launches, 0.24 s)
+    GPU compact            64000 walkers:     563.0; unsorted 560.6  (2 launches, 0.69 s)
+    GPU compact           256000 walkers:     601.9  (4 launches, 2.59 s)
+    GPU compact          1000000 walkers: skipped, needs 8.7 GB
+    GPU species-centred: set-up and compile 0 s
+    GPU species-centred     4000 walkers:     171.0  (1 launches, 0.14 s)
+    GPU species-centred    16000 walkers:     254.7  (1 launches, 0.38 s)
+    GPU species-centred    64000 walkers:     365.9; unsorted 358.1  (2 launches, 1.07 s)
+    GPU species-centred   256000 walkers:     393.5  (6 launches, 3.97 s)
+    GPU species-centred  1000000 walkers: skipped, needs 6.3 GB
+    GPU reaction-centred: set-up and compile 0 s
+    GPU reaction-centred    4000 walkers:     171.0  (1 launches, 0.14 s)
+    GPU reaction-centred   16000 walkers:     386.8  (1 launches, 0.25 s)
+    GPU reaction-centred   64000 walkers:     238.6; unsorted 230.5  (2 launches, 1.64 s)
+    GPU reaction-centred  256000 walkers:     343.9  (6 launches, 4.54 s)
+    GPU reaction-centred 1000000 walkers: skipped, needs 6.4 GB
+
+Summary, evolved ensembles, best over ensemble sizes (million events per second)
+    model                reactions |   generated  best general (which)                ratio |  best CPU, all
+    exmisa                      16 |     17772.7        2531.2 (reaction-centred)     7.02x |          434.2
+    erk_activation              65 |      5396.9         908.8 (species-centred)      5.94x |          254.1
+    sir_ring_20                120 |      2641.6        1495.8 (compact)              1.77x |          246.5
+    sir_ring_40                240 |      1231.8         869.5 (compact)              1.42x |          241.9
+    Motivating_example         354 |      1142.7         385.1 (species-centred)      2.97x |          119.7
+    metapop_sir_100            600 |       158.0         601.9 (compact)              0.26x |          202.8
+
+Wrote <project>\gpu\results_cross.json

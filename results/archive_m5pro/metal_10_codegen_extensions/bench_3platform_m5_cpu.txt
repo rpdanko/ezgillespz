@@ -1,0 +1,3 @@
+=== pr100 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  tv/exmisa                        main=  262.86 M/s  pr=  388.72 M/s  speedup=1.479x  parity=EXACT
+  tv/erk_activation                main=  154.53 M/s  pr=  216.61 M/s  speedup=1.402x  parity=EXACT

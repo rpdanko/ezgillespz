@@ -1,0 +1,61 @@
+# results_speed_stack.txt - release gate step 7 for akutuva21's Metal stack (#89 runtime, #92 compact layout)
+# written 2026-12-03 13:25 by speed_stack.py --collate; GPU: NVIDIA GeForce RTX 5070 Ti
+# main  <project>\speed_pr92_20261203\wt_main
+# pr92  <project>\speed_pr92_20261203\wt_pr92
+# M events/s, best of main 3/pr92 3 rounds (interleaved, one process per copy and round); GPU 64,000 walkers, CPU 16,384 (all threads);
+# evolved ensembles, ~5,000 events per walker (fn: ~2,000), launches ~1 s, compilation excluded.
+# I1 GPU=CPU: 256 walkers, same seeds and launch split (CPU rows: two runs equal). I2 fp: that run's fingerprint vs main's.
+
+     model              kernel                        main      pr92  92/main  I1    I2 (fp = main)
+net  Motivating_example CPU compact                   96.2     141.2    1.468  yes   pr92 same
+net  Motivating_example GPU compact                  331.7     291.0    0.877  yes   pr92 same
+net  Motivating_example GPU compact rows             352.4     348.1    0.988  yes   pr92 same
+net  Motivating_example GPU compact u                336.8     334.3    0.993  yes   pr92 same
+net  Motivating_example GPU species-centred          570.8     570.9    1.000  yes   pr92 same
+net  egfr_net           CPU compact                  116.7     142.0    1.217  yes   pr92 same
+net  egfr_net           GPU compact                  422.3     424.0    1.004  yes   pr92 same
+net  egfr_net           GPU compact rows             284.3     275.5    0.969  yes   pr92 same
+net  egfr_net           GPU compact u                446.1     437.1    0.980  yes   pr92 same
+net  egfr_net           GPU species-centred          441.6     430.8    0.976  yes   pr92 same
+net  exmisa             CPU compact                  201.8     223.6    1.108  yes   pr92 same
+net  exmisa             GPU compact                 2577.0    2675.1    1.038  yes   pr92 same
+net  exmisa             GPU compact rows            1842.1    2056.7    1.116  yes   pr92 same
+net  exmisa             GPU compact u               2710.4    2671.8    0.986  yes   pr92 same
+net  exmisa             GPU species-centred         2875.4    3106.1    1.080  yes   pr92 same
+net  fceri_ji           CPU compact                  104.0      95.2    0.915  yes   pr92 same
+net  fceri_ji           GPU compact                  985.5     987.2    1.002  yes   pr92 same
+net  fceri_ji           GPU compact rows             430.6     417.9    0.970  yes   pr92 same
+net  fceri_ji           GPU compact u               1005.5    1014.5    1.009  yes   pr92 same
+net  fceri_ji           GPU species-centred          477.3     477.5    1.000  yes   pr92 same
+net  metapop_sir_100    CPU compact                  112.1     131.2    1.170  yes   pr92 same
+net  metapop_sir_100    GPU compact                  757.9     766.7    1.012  yes   pr92 same
+net  metapop_sir_100    GPU compact rows             706.4     710.0    1.005  yes   pr92 same
+net  metapop_sir_100    GPU compact u                754.7     748.2    0.991  yes   pr92 same
+net  metapop_sir_100    GPU species-centred          692.8     712.2    1.028  yes   pr92 same
+net  multisite_phos     CPU compact                   52.1      61.9    1.188  yes   pr92 same
+net  multisite_phos     GPU compact                  186.7     182.5    0.978  yes   pr92 same
+net  multisite_phos     GPU compact rows             177.4     172.7    0.974  yes   pr92 same
+net  multisite_phos     GPU compact u                188.3     184.1    0.978  yes   pr92 same
+net  multisite_phos     GPU species-centred          358.4     350.8    0.979  yes   pr92 same
+fn   fceri_ji_fn        GPU compact (computed)       489.6     489.3    0.999  yes   pr92 same
+fn   fceri_ji_fn        GPU compact (tables)         495.6     468.1    0.945  yes   pr92 same
+fn   fn_test            GPU compact (computed)      1039.1    1050.4    1.011  yes   pr92 same
+fn   fn_test            GPU compact (tables)        1167.4    1597.9    1.369  yes   pr92 same
+fn   fn_test            GPU generated (computed)    3355.4    3324.4    0.991  yes   pr92 same
+fn   fn_test            GPU generated (tables)     26721.1   26743.2    1.001  yes   pr92 same
+fn   repressilator_fn   GPU compact (computed)      3631.5    4160.6    1.146  yes   pr92 same
+fn   repressilator_fn   GPU compact (tables)        3754.1    3312.6    0.882  yes   pr92 same
+fn   repressilator_fn   GPU generated (computed)    2917.1    2854.7    0.979  yes   pr92 same
+fn   repressilator_fn   GPU generated (tables)     25217.4   24909.4    0.988  yes   pr92 same
+fn   schlogl_fn         GPU compact (computed)      1005.4    1023.4    1.018  yes   pr92 same
+fn   schlogl_fn         GPU compact (tables)        1159.8    1093.1    0.943  yes   pr92 same
+fn   schlogl_fn         GPU generated (computed)    4005.8    4061.0    1.014  yes   pr92 same
+fn   schlogl_fn         GPU generated (tables)      8282.1    8224.1    0.993  yes   pr92 same
+fn   toggle2_fn         GPU compact (computed)      2416.4    2505.8    1.037  yes   pr92 same
+fn   toggle2_fn         GPU compact (tables)        2849.3    3060.2    1.074  yes   pr92 same
+fn   toggle2_fn         GPU generated (computed)    2905.2    3337.6    1.149  yes   pr92 same
+fn   toggle2_fn         GPU generated (tables)     42360.4   42671.6    1.007  yes   pr92 same
+
+# pr92 / main over 48 rows: geometric mean 1.027, min 0.877, max 1.468
+# speed: no threshold (RELEASE_GATE step 7): the owner answers ready / not
+VERDICT: PASS (identity I1, I2 on every row; speed table for the owner)

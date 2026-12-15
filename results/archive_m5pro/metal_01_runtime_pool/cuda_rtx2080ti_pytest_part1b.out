@@ -1,0 +1,35 @@
+=== JOB 1B: HOST & GPU INFO ===
+HOST=g007 DATE=2026-11-28T13:12:06Z JOB=58114087
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /scr/58114087/src
+configfile: pyproject.toml
+collecting ... collected 15 items
+
+tests/test_species_trees.py::test_default_builds_no_tree PASSED          [  6%]
+tests/test_species_trees.py::test_tree_layout PASSED                     [ 13%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[birth_death] PASSED [ 20%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[erk_activation] PASSED [ 26%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[Motivating_example] PASSED [ 33%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[fceri_ji] PASSED [ 40%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[egfr_net] PASSED [ 46%]
+tests/test_species_trees.py::test_two_level_tree PASSED                  [ 53%]
+tests/test_species_trees.py::test_guard_refuses_trees PASSED             [ 60%]
+tests/test_species_trees.py::test_gate_decide PASSED                     [ 66%]
+tests/test_species_trees.py::test_gate_owner_stats_cpu PASSED            [ 73%]
+tests/test_species_nrt.py::test_cpu_nrt_off_equals_nrt_on PASSED         [ 80%]
+tests/test_netobs.py::test_rnet_marks_only_reactions_that_leave_every_rate_expression_unchanged PASSED [ 86%]
+tests/test_netobs.py::test_netobs_on_and_off_give_identical_walkers_cpu PASSED [ 93%]
+tests/test_netobs.py::test_netobs_gpu_equals_cpu PASSED                  [100%]
+
+=============================== warnings summary ===============================
+tests/test_species_trees.py::test_trees_on_equal_trees_off[erk_activation]
+  /scr/58114087/src/tests/test_species_trees.py:59: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 300)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 15 passed, 1 warning in 291.32s (0:04:51) ===================
+=== JOB 1B DONE RC=0 ===

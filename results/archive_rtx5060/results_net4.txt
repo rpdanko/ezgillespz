@@ -1,0 +1,246 @@
+Python 3.13.16, numba 0.68.0, numpy 2.4.6, CPU threads 16, Windows-11-10.0.26200-SP0
+bngsim: 0.16.0
+GPU 0: NVIDIA GeForce RTX 5060, 6.9 GB free
+
+=== exmisa
+    8 species, 16 reactions; a firing touches 5.0 reactions on average (max 7); memory per walker: reaction-centred 0.5 KB, species-centred 0.6 KB
+  -- start of the run: 4 species present per walker; segment length 280.9 -> about 5149 events per walker; fixed point 2^50, rate constants rounded by at most 3.8e-11
+    CPU, 16 threads: reaction-centred 171.06 M events/s, species-centred 85.73 M (0.5x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 134.35 M events/s on 16 processes, 14.80 M on one; its fixed cost per call (0.02 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 5120.3 vs 5092.6 (z +0.5); species counts: 8 compared, max |z| 1.7, 0.00% beyond 3; firing counts: 14 reactions, max |z| 1.0, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:    129.41 M events/s (  0.8x best CPU), 1 launches, 0.04 s
+    GPU species-centred          , 64 children,   4000 walkers:    482.95 M events/s (  2.8x best CPU), 1 launches, 0.04 s
+    GPU species-centred          , 64 children,  16000 walkers:    997.85 M events/s (  5.8x best CPU), 1 launches, 0.08 s
+    GPU species-centred          , 64 children,  64000 walkers:   1346.29 M events/s (  7.9x best CPU), 1 launches, 0.24 s
+    GPU species-centred          , 64 children, 256000 walkers:   1481.39 M events/s (  8.7x best CPU), 2 launches, 0.88 s
+    GPU species-centred          , 16 children,  16000 walkers:   1010.83 M events/s (  5.9x best CPU), 1 launches, 0.08 s
+    GPU species-centred, previous, 64 children,  64000 walkers:   1333.78 M events/s (  7.8x best CPU), 1 launches, 0.25 s
+    GPU reaction-centred         , 64 children,  16000 walkers:   1283.63 M events/s (  7.5x best CPU), 1 launches, 0.06 s
+  -- evolved, after 20 segments: 4 species present per walker; segment length 167.9 -> about 4991 events per walker; fixed point 2^49, rate constants rounded by at most 3.8e-11
+    CPU, 16 threads: reaction-centred 262.41 M events/s, species-centred 122.69 M (0.5x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 130.51 M events/s on 16 processes, 10.87 M on one; its fixed cost per call (0.02 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 5007.2 vs 4490.0 (z +1.5); species counts: 8 compared, max |z| 1.6, 0.00% beyond 3; firing counts: 13 reactions, max |z| 1.6, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    938.14 M events/s (  3.6x best CPU), 1 launches, 0.08 s
+    GPU species-centred          , 64 children,  64000 walkers:   1375.72 M events/s (  5.2x best CPU), 1 launches, 0.23 s
+    GPU species-centred          , 64 children, 256000 walkers:   1490.70 M events/s (  5.7x best CPU), 2 launches, 0.84 s
+    GPU species-centred          , 16 children,  16000 walkers:    986.60 M events/s (  3.8x best CPU), 1 launches, 0.08 s
+    GPU species-centred, previous, 64 children,  64000 walkers:   1356.19 M events/s (  5.2x best CPU), 1 launches, 0.23 s
+    GPU reaction-centred         , 64 children,  16000 walkers:   1239.47 M events/s (  4.7x best CPU), 1 launches, 0.06 s
+
+=== erk_activation
+    34 species, 65 reactions; a firing touches 6.8 reactions on average (max 15); memory per walker: reaction-centred 1.6 KB, species-centred 1.0 KB
+  -- start of the run: 9 species present per walker; segment length 7.247 -> about 4335 events per walker; fixed point 2^46, rate constants rounded by at most 5.8e-06
+    CPU, 16 threads: reaction-centred 224.55 M events/s, species-centred 75.76 M (0.3x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 136.97 M events/s on 16 processes, 11.40 M on one; its fixed cost per call (0.02 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 4331.9 vs 4326.4 (z +0.7); species counts: 17 compared, max |z| 1.8, 0.00% beyond 3; firing counts: 22 reactions, max |z| 1.7, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:    129.09 M events/s (  0.6x best CPU), 1 launches, 0.03 s
+    GPU species-centred          , 64 children,   4000 walkers:    372.48 M events/s (  1.7x best CPU), 1 launches, 0.05 s
+    GPU species-centred          , 64 children,  16000 walkers:    635.06 M events/s (  2.8x best CPU), 1 launches, 0.11 s
+    GPU species-centred          , 64 children,  64000 walkers:   1007.72 M events/s (  4.5x best CPU), 1 launches, 0.27 s
+    GPU species-centred          , 64 children, 256000 walkers:   1136.07 M events/s (  5.1x best CPU), 2 launches, 0.98 s
+    GPU species-centred          , 16 children,  16000 walkers:    634.04 M events/s (  2.8x best CPU), 1 launches, 0.11 s
+    GPU species-centred, previous, 64 children,  64000 walkers:   1032.11 M events/s (  4.6x best CPU), 1 launches, 0.27 s
+    GPU reaction-centred         , 64 children,  16000 walkers:   1346.55 M events/s (  6.0x best CPU), 1 launches, 0.05 s
+  -- evolved, after 20 segments: 27 species present per walker; segment length 0.06098 -> about 4132 events per walker; fixed point 2^40, rate constants rounded by at most 4.4e-04
+    CPU, 16 threads: reaction-centred 180.38 M events/s, species-centred 83.71 M (0.5x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 76.43 M events/s on 16 processes, 8.32 M on one; its fixed cost per call (0.04 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 4088.1 vs 4084.9 (z +0.1); species counts: 31 compared, max |z| 2.2, 0.00% beyond 3; firing counts: 45 reactions, max |z| 2.7, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    526.78 M events/s (  2.9x best CPU), 1 launches, 0.12 s
+    GPU species-centred          , 64 children,  64000 walkers:    768.22 M events/s (  4.3x best CPU), 1 launches, 0.34 s
+    GPU species-centred          , 64 children, 256000 walkers:    882.45 M events/s (  4.9x best CPU), 2 launches, 1.19 s
+    GPU species-centred          , 16 children,  16000 walkers:    549.95 M events/s (  3.0x best CPU), 1 launches, 0.12 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    786.26 M events/s (  4.4x best CPU), 1 launches, 0.33 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    797.34 M events/s (  4.4x best CPU), 1 launches, 0.08 s
+
+=== Motivating_example
+    78 species, 354 reactions; a firing touches 18.6 reactions on average (max 34); memory per walker: reaction-centred 3.8 KB, species-centred 2.5 KB
+  -- start of the run: 6 species present per walker; segment length 3.39 -> about 4652 events per walker; fixed point 2^45, rate constants rounded by at most 9.1e-13
+    CPU, 16 threads: reaction-centred 74.65 M events/s, species-centred 49.88 M (0.7x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 47.44 M events/s on 16 processes, 4.80 M on one; its fixed cost per call (0.04 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 4649.1 vs 4658.0 (z -1.5); species counts: 63 compared, max |z| 3.0, 0.00% beyond 3; firing counts: 310 reactions, max |z| 2.9, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:     43.45 M events/s (  0.6x best CPU), 1 launches, 0.11 s
+    GPU species-centred          , 64 children,   4000 walkers:    159.79 M events/s (  2.1x best CPU), 1 launches, 0.12 s
+    GPU species-centred          , 64 children,  16000 walkers:    299.77 M events/s (  4.0x best CPU), 1 launches, 0.25 s
+    GPU species-centred          , 64 children,  64000 walkers:    428.72 M events/s (  5.7x best CPU), 2 launches, 0.69 s
+    GPU species-centred          , 64 children, 256000 walkers:    491.20 M events/s (  6.6x best CPU), 4 launches, 2.43 s
+    GPU species-centred          , 16 children,  16000 walkers:    335.22 M events/s (  4.5x best CPU), 1 launches, 0.22 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    436.40 M events/s (  5.8x best CPU), 1 launches, 0.68 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    217.12 M events/s (  2.9x best CPU), 1 launches, 0.34 s
+  -- evolved, after 20 segments: 46 species present per walker; segment length 3.39 -> about 4492 events per walker; fixed point 2^46, rate constants rounded by at most 9.1e-13
+    CPU, 16 threads: reaction-centred 41.67 M events/s, species-centred 55.77 M (1.3x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 36.75 M events/s on 16 processes, 4.37 M on one; its fixed cost per call (0.04 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 4492.3 vs 4495.8 (z -0.3); species counts: 77 compared, max |z| 2.7, 0.00% beyond 3; firing counts: 353 reactions, max |z| 2.7, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    227.93 M events/s (  4.1x best CPU), 1 launches, 0.32 s
+    GPU species-centred          , 64 children,  64000 walkers:    319.64 M events/s (  5.7x best CPU), 2 launches, 0.90 s
+    GPU species-centred          , 64 children, 256000 walkers:    370.11 M events/s (  6.6x best CPU), 5 launches, 3.11 s
+    GPU species-centred          , 16 children,  16000 walkers:    269.13 M events/s (  4.8x best CPU), 1 launches, 0.27 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    327.83 M events/s (  5.9x best CPU), 1 launches, 0.88 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    151.15 M events/s (  2.7x best CPU), 1 launches, 0.48 s
+
+=== metapop_sir_100
+    300 species, 600 reactions; a firing touches 6.3 reactions on average (max 8); memory per walker: reaction-centred 6.7 KB, species-centred 6.6 KB
+  -- start of the run: 101 species present per walker; segment length 0.2643 -> about 5205 events per walker; fixed point 2^39, rate constants rounded by at most 2.2e-11
+    CPU, 16 threads: reaction-centred 148.47 M events/s, species-centred 97.04 M (0.7x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 116.03 M events/s on 16 processes, 11.56 M on one; its fixed cost per call (0.07 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 5263.0 vs 5226.5 (z +0.3); species counts: 125 compared, max |z| 2.9, 0.00% beyond 3; firing counts: 247 reactions, max |z| 3.1, 0.40% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:     69.68 M events/s (  0.5x best CPU), 1 launches, 0.07 s
+    GPU species-centred          , 64 children,   4000 walkers:    245.22 M events/s (  1.7x best CPU), 1 launches, 0.08 s
+    GPU species-centred          , 64 children,  16000 walkers:    494.73 M events/s (  3.3x best CPU), 1 launches, 0.17 s
+    GPU species-centred          , 64 children,  64000 walkers:    709.66 M events/s (  4.8x best CPU), 1 launches, 0.46 s
+    GPU species-centred          , 64 children, 256000 walkers:    673.26 M events/s (  4.5x best CPU), 3 launches, 1.96 s
+    GPU species-centred          , 16 children,  16000 walkers:    499.81 M events/s (  3.4x best CPU), 1 launches, 0.16 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    632.93 M events/s (  4.3x best CPU), 1 launches, 0.52 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    686.61 M events/s (  4.6x best CPU), 1 launches, 0.12 s
+  -- evolved, after 20 segments: 185 species present per walker; segment length 0.2643 -> about 6081 events per walker; fixed point 2^39, rate constants rounded by at most 2.2e-11
+    CPU, 16 threads: reaction-centred 128.61 M events/s, species-centred 84.76 M (0.7x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 104.93 M events/s on 16 processes, 10.99 M on one; its fixed cost per call (0.07 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 6454.2 vs 6086.8 (z +1.4); species counts: 244 compared, max |z| 3.3, 0.41% beyond 3; firing counts: 440 reactions, max |z| 3.5, 0.68% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    257.00 M events/s (  2.0x best CPU), 1 launches, 0.38 s
+    GPU species-centred          , 64 children,  64000 walkers:    353.89 M events/s (  2.8x best CPU), 2 launches, 1.10 s
+    GPU species-centred          , 64 children, 256000 walkers:    377.95 M events/s (  2.9x best CPU), 6 launches, 4.13 s
+    GPU species-centred          , 16 children,  16000 walkers:    302.75 M events/s (  2.4x best CPU), 1 launches, 0.32 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    334.90 M events/s (  2.6x best CPU), 1 launches, 1.16 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    376.89 M events/s (  2.9x best CPU), 1 launches, 0.26 s
+
+=== fceri_ji
+    354 species, 3680 reactions; a firing touches 113.2 reactions on average (max 374); memory per walker: reaction-centred 30.9 KB, species-centred 7.7 KB
+  -- start of the run: 4 species present per walker; segment length 8.918 -> about 5121 events per walker; fixed point 2^46, rate constants rounded by at most 7.3e-09
+    CPU, 16 threads: reaction-centred 20.27 M events/s, species-centred 79.83 M (3.9x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 2.02 M events/s on 16 processes, 0.27 M on one; its fixed cost per call (0.13 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 5109.1 vs 5129.8 (z -1.2); species counts: 76 compared, max |z| 2.2, 0.00% beyond 3; firing counts: 796 reactions, max |z| 2.9, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:     86.03 M events/s (  1.1x best CPU), 1 launches, 0.06 s
+    GPU species-centred          , 64 children,   4000 walkers:    292.91 M events/s (  3.7x best CPU), 1 launches, 0.07 s
+    GPU species-centred          , 64 children,  16000 walkers:    525.50 M events/s (  6.6x best CPU), 1 launches, 0.16 s
+    GPU species-centred          , 64 children,  64000 walkers:    818.00 M events/s ( 10.2x best CPU), 1 launches, 0.40 s
+    GPU species-centred          , 64 children, 256000 walkers:    900.49 M events/s ( 11.3x best CPU), 3 launches, 1.45 s
+    GPU species-centred          , 16 children,  16000 walkers:    510.74 M events/s (  6.4x best CPU), 1 launches, 0.16 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    775.92 M events/s (  9.7x best CPU), 1 launches, 0.42 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    150.13 M events/s (  1.9x best CPU), 1 launches, 0.54 s
+  -- evolved, after 20 segments: 18 species present per walker; segment length 2.761 -> about 5000 events per walker; fixed point 2^45, rate constants rounded by at most 4.6e-08
+    CPU, 16 threads: reaction-centred 38.52 M events/s, species-centred 75.10 M (1.9x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 10.71 M events/s on 16 processes, 1.42 M on one; its fixed cost per call (0.14 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 5052.5 vs 4977.2 (z +1.2); species counts: 104 compared, max |z| 2.3, 0.00% beyond 3; firing counts: 1071 reactions, max |z| 2.7, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    175.38 M events/s (  2.3x best CPU), 1 launches, 0.46 s
+    GPU species-centred          , 64 children,  64000 walkers:    215.41 M events/s (  2.9x best CPU), 3 launches, 1.49 s
+    GPU species-centred          , 64 children, 256000 walkers:    232.48 M events/s (  3.1x best CPU), 8 launches, 5.51 s
+    GPU species-centred          , 16 children,  16000 walkers:    171.49 M events/s (  2.3x best CPU), 1 launches, 0.47 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    213.95 M events/s (  2.8x best CPU), 1 launches, 1.50 s
+    GPU reaction-centred         , 64 children,  16000 walkers:     64.73 M events/s (  0.9x best CPU), 1 launches, 1.24 s
+
+=== egfr_net
+    356 species, 3749 reactions; a firing touches 163.1 reactions on average (max 785); memory per walker: reaction-centred 31.4 KB, species-centred 7.8 KB
+  -- start of the run: 6 species present per walker; segment length 2.513 -> about 5191 events per walker; fixed point 2^45, rate constants rounded by at most 1.7e-09
+    CPU, 16 threads: reaction-centred 49.21 M events/s, species-centred 66.41 M (1.3x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 16.66 M events/s on 16 processes, 2.01 M on one; its fixed cost per call (0.14 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 5199.4 vs 5204.1 (z -0.6); species counts: 280 compared, max |z| 3.0, 0.36% beyond 3; firing counts: 1625 reactions, max |z| 3.7, 0.43% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:     43.61 M events/s (  0.7x best CPU), 1 launches, 0.12 s
+    GPU species-centred          , 64 children,   4000 walkers:    158.31 M events/s (  2.4x best CPU), 1 launches, 0.13 s
+    GPU species-centred          , 64 children,  16000 walkers:    243.45 M events/s (  3.7x best CPU), 1 launches, 0.34 s
+    GPU species-centred          , 64 children,  64000 walkers:    324.85 M events/s (  4.9x best CPU), 2 launches, 1.02 s
+    GPU species-centred          , 64 children, 256000 walkers:    358.80 M events/s (  5.4x best CPU), 6 launches, 3.71 s
+    GPU species-centred          , 16 children,  16000 walkers:    220.31 M events/s (  3.3x best CPU), 1 launches, 0.38 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    326.49 M events/s (  4.9x best CPU), 1 launches, 1.02 s
+    GPU reaction-centred         , 64 children,  16000 walkers:    155.95 M events/s (  2.3x best CPU), 1 launches, 0.53 s
+  -- evolved, after 20 segments: 50 species present per walker; segment length 1.787 -> about 5003 events per walker; fixed point 2^45, rate constants rounded by at most 1.7e-09
+    CPU, 16 threads: reaction-centred 41.87 M events/s, species-centred 42.72 M (1.0x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 9.51 M events/s on 16 processes, 1.33 M on one; its fixed cost per call (0.14 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 5004.4 vs 5011.6 (z -0.5); species counts: 193 compared, max |z| 2.2, 0.00% beyond 3; firing counts: 1155 reactions, max |z| 2.8, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    169.40 M events/s (  4.0x best CPU), 1 launches, 0.47 s
+    GPU species-centred          , 64 children,  64000 walkers:    226.67 M events/s (  5.3x best CPU), 3 launches, 1.41 s
+    GPU species-centred          , 64 children, 256000 walkers:    253.67 M events/s (  5.9x best CPU), 8 launches, 5.04 s
+    GPU species-centred          , 16 children,  16000 walkers:    144.90 M events/s (  3.4x best CPU), 1 launches, 0.55 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    225.55 M events/s (  5.3x best CPU), 1 launches, 1.42 s
+    GPU reaction-centred         , 64 children,  16000 walkers:     83.08 M events/s (  1.9x best CPU), 2 launches, 0.96 s
+
+=== multisite_phos
+    1026 species, 7680 reactions; a firing touches 1292.3 reactions on average (max 1299); memory per walker: reaction-centred 65.6 KB, species-centred 21.2 KB
+  -- start of the run: 3 species present per walker; segment length 0.58 -> about 5072 events per walker; fixed point 2^35, rate constants rounded by at most 1.7e-11
+    CPU, 16 threads: reaction-centred 4.80 M events/s, species-centred 62.86 M (13.1x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 0.46 M events/s on 16 processes, 0.07 M on one; its fixed cost per call (0.28 ms) is excluded
+    species-centred kernel vs bngsim, 400 replicates each: events per replicate 5072.0 vs 5056.0 (z +1.8); species counts: 371 compared, max |z| 2.7, 0.00% beyond 3; firing counts: 2426 reactions, max |z| 3.5, 0.16% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:     34.19 M events/s (  0.5x best CPU), 1 launches, 0.15 s
+    GPU species-centred          , 64 children,   4000 walkers:    124.25 M events/s (  2.0x best CPU), 1 launches, 0.16 s
+    GPU species-centred          , 64 children,  16000 walkers:    189.73 M events/s (  3.0x best CPU), 1 launches, 0.43 s
+    GPU species-centred          , 64 children,  64000 walkers:    253.83 M events/s (  4.0x best CPU), 3 launches, 1.28 s
+    GPU species-centred          , 64 children, 256000 walkers: skipped, needs 5.2 GB
+    GPU species-centred          , 16 children,  16000 walkers:    179.37 M events/s (  2.9x best CPU), 1 launches, 0.45 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    210.73 M events/s (  3.4x best CPU), 1 launches, 1.54 s
+    GPU reaction-centred         , 64 children,  16000 walkers:     22.18 M events/s (  0.4x best CPU), 2 launches, 3.65 s
+  -- evolved, after 20 segments: 87 species present per walker; segment length 0.58 -> about 5523 events per walker; fixed point 2^40, rate constants rounded by at most 2.6e-13
+    CPU, 16 threads: reaction-centred 3.85 M events/s, species-centred 55.90 M (14.5x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 0.48 M events/s on 16 processes, 0.07 M on one; its fixed cost per call (0.28 ms) is excluded
+    species-centred kernel vs bngsim, 96 replicates each: events per replicate 5532.1 vs 5534.0 (z -0.1); species counts: 428 compared, max |z| 2.9, 0.00% beyond 3; firing counts: 3020 reactions, max |z| 3.7, 0.17% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:    121.60 M events/s (  2.2x best CPU), 1 launches, 0.73 s
+    GPU species-centred          , 64 children,  64000 walkers:    157.92 M events/s (  2.8x best CPU), 4 launches, 2.24 s
+    GPU species-centred          , 64 children, 256000 walkers: skipped, needs 5.2 GB
+    GPU species-centred          , 16 children,  16000 walkers:    118.23 M events/s (  2.1x best CPU), 1 launches, 0.75 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    137.00 M events/s (  2.5x best CPU), 1 launches, 2.58 s
+    GPU reaction-centred         , 64 children,  16000 walkers:     13.30 M events/s (  0.2x best CPU), 5 launches, 6.64 s
+
+=== fceri_gamma
+    3744 species, 58276 reactions; a firing touches 1104.5 reactions on average (max 4131); memory per walker: reaction-centred 478.6 KB, species-centred 74.4 KB
+  -- start of the run: 4 species present per walker; segment length 5.394 -> about 3811 events per walker; fixed point 2^45, rate constants rounded by at most 5.0e-09
+    CPU, 16 threads: reaction-centred 2.55 M events/s, species-centred 70.06 M (27.5x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 0.18 M events/s on 16 processes, 0.03 M on one; its fixed cost per call (1.72 ms) is excluded
+    species-centred kernel vs bngsim, 32 replicates each: events per replicate 3873.8 vs 3715.0 (z +1.3); species counts: 89 compared, max |z| 2.7, 0.00% beyond 3; firing counts: 2288 reactions, max |z| 3.1, 0.13% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,   1000 walkers:     34.63 M events/s (  0.5x best CPU), 1 launches, 0.11 s
+    GPU species-centred          , 64 children,   4000 walkers:    133.13 M events/s (  1.9x best CPU), 1 launches, 0.11 s
+    GPU species-centred          , 64 children,  16000 walkers:    237.43 M events/s (  3.4x best CPU), 1 launches, 0.26 s
+    GPU species-centred          , 64 children,  64000 walkers:    327.49 M events/s (  4.7x best CPU), 2 launches, 0.74 s
+    GPU species-centred          , 64 children, 256000 walkers: skipped, needs 18.2 GB
+    GPU species-centred          , 16 children,  16000 walkers:    279.55 M events/s (  4.0x best CPU), 1 launches, 0.22 s
+    GPU species-centred, previous, 64 children,  64000 walkers:    138.33 M events/s (  2.0x best CPU), 1 launches, 1.76 s
+    GPU reaction-centred         , 64 children,  16000 walkers: skipped, needs 7.3 GB
+  -- evolved, after 20 segments: 27 species present per walker; segment length 1.246 -> about 4959 events per walker; fixed point 2^44, rate constants rounded by at most 5.0e-09
+    CPU, 16 threads: reaction-centred 17.98 M events/s, species-centred 52.89 M (2.9x); internal state consistent after run: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 1.90 M events/s on 16 processes, 0.30 M on one; its fixed cost per call (1.75 ms) is excluded
+    species-centred kernel vs bngsim, 32 replicates each: events per replicate 4974.5 vs 4955.3 (z +0.2); species counts: 194 compared, max |z| 2.0, 0.00% beyond 3; firing counts: 4195 reactions, max |z| 2.7, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU species-centred          , 64 children,  16000 walkers:     91.09 M events/s (  1.7x best CPU), 1 launches, 0.87 s
+    GPU species-centred          , 64 children,  64000 walkers:    105.73 M events/s (  2.0x best CPU), 5 launches, 3.01 s
+    GPU species-centred          , 64 children, 256000 walkers: skipped, needs 18.2 GB
+    GPU species-centred          , 16 children,  16000 walkers:    102.37 M events/s (  1.9x best CPU), 1 launches, 0.78 s
+    GPU species-centred, previous, 64 children,  64000 walkers:     76.20 M events/s (  1.4x best CPU), 1 launches, 4.17 s
+    GPU reaction-centred         , 64 children,  16000 walkers: skipped, needs 7.3 GB
+
+Summary, from the start of the run (million events per second; CPU columns use all 16 threads)
+    model              reactions |   bngsim CPU react  CPU spec | GPU react GPU before  GPU spec | GPU/bngsim GPU/best CPU after/before
+    exmisa                    16 |   134.35    171.06     85.73 |   1283.63    1333.78   1481.39 |        11x         8.7x       1.01x
+    erk_activation            65 |   136.97    224.55     75.76 |   1346.55    1032.11   1136.07 |         8x         5.1x       0.98x
+    Motivating_example       354 |    47.44     74.65     49.88 |    217.12     436.40    491.20 |        10x         6.6x       0.98x
+    metapop_sir_100          600 |   116.03    148.47     97.04 |    686.61     632.93    709.66 |         6x         4.8x       1.12x
+    fceri_ji                3680 |     2.02     20.27     79.83 |    150.13     775.92    900.49 |       445x        11.3x       1.05x
+    egfr_net                3749 |    16.66     49.21     66.41 |    155.95     326.49    358.80 |        22x         5.4x       0.99x
+    multisite_phos          7680 |     0.46      4.80     62.86 |     22.18     210.73    253.83 |       554x         4.0x       1.20x
+    fceri_gamma            58276 |     0.18      2.55     70.06 |         -     138.33    327.49 |      1793x         4.7x       2.37x
+
+Summary, evolved, after 20 segments (million events per second; CPU columns use all 16 threads)
+    model              reactions |   bngsim CPU react  CPU spec | GPU react GPU before  GPU spec | GPU/bngsim GPU/best CPU after/before
+    exmisa                    16 |   130.51    262.41    122.69 |   1239.47    1356.19   1490.70 |        11x         5.7x       1.01x
+    erk_activation            65 |    76.43    180.38     83.71 |    797.34     786.26    882.45 |        12x         4.9x       0.98x
+    Motivating_example       354 |    36.75     41.67     55.77 |    151.15     327.83    370.11 |        10x         6.6x       0.98x
+    metapop_sir_100          600 |   104.93    128.61     84.76 |    376.89     334.90    377.95 |         4x         2.9x       1.06x
+    fceri_ji                3680 |    10.71     38.52     75.10 |     64.73     213.95    232.48 |        22x         3.1x       1.01x
+    egfr_net                3749 |     9.51     41.87     42.72 |     83.08     225.55    253.67 |        27x         5.9x       1.00x
+    multisite_phos          7680 |     0.48      3.85     55.90 |     13.30     137.00    157.92 |       330x         2.8x       1.15x
+    fceri_gamma            58276 |     1.90     17.98     52.89 |         -      76.20    105.73 |        56x         2.0x       1.39x
+    'react' is the reaction-centred kernel, 'spec' the species-centred one. GPU react and GPU before are one measurement each;
+    GPU spec is the best over ensemble sizes and tree shapes. 'GPU before' is the species-centred kernel as benchmarked last
+    time (it scanned every bitmap word); after/before compares the two at the same ensemble size.
+
+Wrote <project>\gpu\results_net4.json

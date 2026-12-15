@@ -1,0 +1,81 @@
+# net_check recount, 17 Oct 2026: the rule engine against BioNetGen 2's networks, corpus of 803 networks
+# package main 37bf490 (rbe 0.6.0-dev.2, built from nfengine/rust), x86_64, Python 3.13.16, numba 0.68.0; cloud Linux, CPU only
+# run for the engine_bench v02 draft
+# commands: EZGILLESPZ_RESULTS=<dir> python validation/nf/net_check.py --corpus   (64 feature models, networks in models/nf_corpus.zip)
+#           net_check.check(xml, net, by_value=True) on every model of models/nf_energy.zip (24, as feature_check.py part 4)
+
+RESULT: 758 of 803 networks exact (6 Oct record: 751). The 7 gained are the corpus models refused on 6 Oct only for
+energy patterns, which rbe 0.6 supports; each is now exact against its BioNetGen 2 network. 45 are refused at load,
+none silently wrong:
+  compartments                                                   32
+  a component with more than one bond                            7
+  rules with three or more reactant patterns                     5
+  a local function reading an observable globally (mixed scope)  1
+
+How the count is made. The networks of 689 of the 751 models exact on 6 Oct (all but the 62 feature models) are not kept (validation/nf/README.md:
+generated in the cloud session that built the corpus), so those are carried from results/archive_nf/net_check.json,
+not rerun. Rerun here: every network the repository holds - the 64 feature models and the 24 energy models.
+  feature models (64): {'ok': 63, 'refused': 1}
+    6 Oct: 62 exact, 2 refused. Now ft_energy_patterns is exact; person_v1 is still refused (mixed scope). The 62 others: exact, as recorded.
+  energy models (24): {'ok': 22, 'refused': 2}
+    refused: energy_example1_55498952 - model uses features the engine does not support yet: ['compartments']
+    refused: energy_transport_pump_019ab95f - model uses features the engine does not support yet: ['rule _R1 has 3 reactant patterns', 'rule _reverse__R1 has 
+  The 43 refused 6 Oct models with no network or XML in the repository were not rerun; each uses a feature the
+  current engine still refuses (rbengine.py: compartments, components with more than one bond; lazy_model.py: one or
+  two reactant patterns; local_law.py: mixed scope).
+
+Changed since 6 Oct (refused -> exact):
+  energy_allostery_mwc_d53c7ea7            species     7  reactions     14   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  energy_catalysis_mm_d2fa62c6             species     4  reactions      4   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  energy_cooperativity_adh_ddad7d5e        species     4  reactions      4   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  energy_linear_chain_03fa8287             species     3  reactions      4   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  ft_energy_patterns_d2f6f06a              species    16  reactions     64   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  genetic_bistability_energy_d093caca      species    12  reactions     36   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  isingspin_localfcn_a6f40785              species    64  reactions    496   6 Oct: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+
+Still refused (45), by the reason recorded on 6 Oct:
+  An_2009_80419166                               component with more than one bond: Activation~No!1!2
+  CaM_KRas4B_PI3K_v5_7b2bcb6e                    component with more than one bond: nSH2_p85!1!2
+  LRR_comp_88819477                              model uses features the engine does not support yet: ['compartments']
+  LR_comp_79b21750                               model uses features the engine does not support yet: ['compartments']
+  LV_comp_495ae8b2                               model uses features the engine does not support yet: ['compartments']
+  Lang_2024_ec1686d0                             model uses features the engine does not support yet: ['compartments']
+  Motivating_example_2_ec495ff0                  component with more than one bond: cargo!1!2
+  Motivating_example_b9f87cbb                    component with more than one bond: cargo!1!2
+  Motivating_example_cBNGL_15fcef9f              operation ChangeCompartment not understood (rule Rule3)
+  Motivating_example_cBNGL_2_5f36d60a            operation ChangeCompartment not understood (rule Rule3)
+  RasRaf_cBNGL_eBNGL_v3_2e8d8090                 model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments']
+  Rule_based_egfr_tutorial_78e79f7e              model uses features the engine does not support yet: ['compartments']
+  brusselator-oscillator_8e0ab4ed                model uses features the engine does not support yet: ['rule _R3 has 3 reactant patterns']
+  catalysis_93ebae89                             model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments']
+  cell-cycle-checkpoint_d58e2b2f                 species CDK(act~off,b!1,s~U).Cyclin(b!1!2).p21(b!2): a component with more than one bond (not supported)
+  compartment_endocytosis_77197f13               operation ChangeCompartment not understood (rule _R1)
+  compartment_membrane_bound_4ac6c3a5            operation ChangeCompartment not understood (rule _R1)
+  compartment_nested_transport_09bd0be6          operation ChangeCompartment not understood (rule _R1)
+  compartment_nuclear_transport_c4aba9c7         operation ChangeCompartment not understood (rule _R1)
+  compartment_organelle_exchange_9ce720bc        operation ChangeCompartment not understood (rule _R2)
+  db_3rd_order_EnergyBNGL_v1_0a3c6ee1            model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rule _R2 has 3 rea
+  eco_lotka_volterra_grid_4fca7e17               operation ChangeCompartment not understood (rule _R4)
+  energy_example1_55498952                       model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments']
+  energy_transport_pump_019ab95f                 model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rule _R1 has 3 reactant patterns',
+  feature_functional_rates_volume_bc9a80ea       model uses features the engine does not support yet: ['compartments']
+  gardner2000_toggle_swtich_4c2973da             model uses features the engine does not support yet: ['compartments']
+  genetic_turing_pattern_1d_aeb557ea             operation ChangeCompartment not understood (rule _R23)
+  insulin-glucose-homeostasis_1eb16380           operation ChangeCompartment not understood (rule _R5)
+  ire1a-xbp1-er-stress_f74c5a87                  model uses features the engine does not support yet: ['rule _R3 has 3 reactant patterns']
+  multi_bonds_dc65042b                           component with more than one bond: x!1!2
+  multiple_bonds_per_site_2861795e               component with more than one bond: s~2!1!2
+  mwc_54e6947a                                   model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments']
+  mwc_dc81ab66                                   model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments']
+  organelle_transport_38e3db6e                   model uses features the engine does not support yet: ['compartments']
+  organelle_transport_struct_8952423e            operation ChangeCompartment not understood (rule _R2)
+  person_v1_877ac374                             model uses features the engine does not support yet: ['local rate law: rule _R5: local function reads observable 
+  poly_6b9cf215                                  model uses features the engine does not support yet: ['rule _R4 has 4 reactant patterns']
+  simple_cBNGL_8044c2f8                          operation ChangeCompartment not understood (rule L_R_int)
+  temp_2cfab919                                  model uses features the engine does not support yet: ['rule _R1 has 3 reactant patterns']
+  test_synthesis_cBNGL_simple_ddfd63cd           model uses features the engine does not support yet: ['compartments']
+  test_synthesis_complex_0_cBNGL_3a9c9555        model uses features the engine does not support yet: ['compartments']
+  test_synthesis_complex_source_cBNGL_d0e49e51   model uses features the engine does not support yet: ['compartments']
+  tlr3-dsrna-sensing_1c8c8a11                    operation ChangeCompartment not understood (rule _R5)
+  univ_synth_29cc4e39                            model uses features the engine does not support yet: ['compartments']
+  wofsy_goldstein_d74172cf                       model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments']

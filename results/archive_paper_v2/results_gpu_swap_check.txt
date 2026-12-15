@@ -1,0 +1,30 @@
+GPU swap check, started Fri 10/09/2026 17:49:07.41 
+  
+A. the card 
+Machine desktop | Python 3.13.16 | numba 0.68.0 | numpy 2.4.6
+nvidia-smi:
+  index, name, driver_version, memory.total [MiB], compute_cap, display_active, pcie.link.gen.max, pcie.link.width.max
+  0, NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 12.0, Enabled, 5, 16
+CUDA devices seen by numba: 1
+  0: NVIDIA GeForce RTX 5070 Ti, compute capability 12.0, 70 multiprocessors
+net_bench.pick_device(None) picks 0: NVIDIA GeForce RTX 5070 Ti   (rdme_science and the research benches)
+bare --gpu scripts (ecoli_wc, check_*.py) use device 0: NVIDIA GeForce RTX 5070 Ti
+memory on the picked card: 17.1 GB, 15.8 GB free
+compute capability 12.0: same as the RTX 5060 (12.0): Numba's on-disk kernel caches are reused
+uint64 kernel (1048576 threads x 64 steps): GPU = CPU
+A: ready
+  
+B. reproducibility fingerprints vs CPU and vs the RTX 5060 reference 
+Summary: 32 cases on more than one device here, 0 differ
+         64 comparisons with the reference, 0 differ
+  
+C. E. coli runner on the GPU, 200 genes, 2 minutes simulated 
+ecoli_complexes_200.net: 1398 species, 1943 reactions (99 instantaneous), 0 heavy owner(s), 16 KB per walker; birth cell resolved in 15.2 s (94422 complexes formed), protein 2.172e+08 aa; 1024 lineages on the GPU
+  t     53 s: generations done [1024, 0, 0]; volume levels in use [1]; 4.2e+06 events/s over the last 2 segments (4.2e+06 overall); CPU segments 0 s, then waiting for the GPU 3 s
+  t    106 s: generations done [1024, 0, 0]; volume levels in use [1]; 1.35e+07 events/s over the last 2 segments (6.55e+06 overall); CPU segments 0 s, then waiting for the GPU 4 s
+1024 lineages (1024 GPU), 2 min simulated, 1.29e+08 events in 17 s = 7.36e+06 events/s, 0 cell-generations/hour; stopped with 0 of 1024 lineages through 2 generations
+  gen   cells   cycle min (CV) |  RNAP_free  RNAP_busy ribosomes_ ribosomes_   S30_free   S50_free mRNA_total protein_fr  complexes | active RNAP, ribosomes
+  birth cell (start): RNAP_free 2448 RNAP_busy 367 ribosomes_free 0 ribosomes_busy 3988 S30_free 0 S50_free 0 mRNA_total 608 protein_free 938418 complexes 55948
+  at division: means over the cells dividing in that generation (vEcoli doubling time 44 min; ParCa active fractions RNAP 0.2075, ribosomes 0.80)
+  
+finished Fri 10/09/2026 17:54:14.48, exit 0 (0 = all parts ran; read A and the B summary) 

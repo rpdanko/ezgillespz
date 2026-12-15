@@ -1,0 +1,22 @@
+=== PTX & REGISTER AUDIT: main vs PR92-v3 ===
+  exmisa/rows                  ptx_lines:3214->2438  mul.hi:0->2  popc:0->0  clz:0->1  regs:93->72  local:False->False
+  exmisa/rows+u                ptx_lines:2724->2270  mul.hi:0->2  popc:0->0  clz:0->1  regs:76->58  local:False->False
+  exmisa/core+u                ptx_lines:2799->2072  mul.hi:0->2  popc:0->0  clz:0->1  regs:72->56  local:False->False
+  Motivating_example/rows      ptx_lines:3214->2911  mul.hi:0->2  popc:0->12  clz:0->1  regs:93->79  local:False->False
+  Motivating_example/rows+u    ptx_lines:2724->2629  mul.hi:0->2  popc:0->12  clz:0->1  regs:76->72  local:False->False
+  Motivating_example/core+u    ptx_lines:2799->2706  mul.hi:0->2  popc:0->12  clz:0->1  regs:72->72  local:False->False
+  egfr_net/rows                ptx_lines:3214->2682  mul.hi:0->2  popc:0->12  clz:0->1  regs:93->89  local:False->False
+  egfr_net/rows+u              ptx_lines:2724->2266  mul.hi:0->2  popc:0->12  clz:0->1  regs:76->72  local:False->False
+  egfr_net/core+u              ptx_lines:2799->2336  mul.hi:0->2  popc:0->12  clz:0->1  regs:72->72  local:False->False
+  fceri_ji/rows                ptx_lines:3214->2589  mul.hi:0->2  popc:0->12  clz:0->1  regs:93->88  local:False->False
+  fceri_ji/rows+u              ptx_lines:2724->2199  mul.hi:0->2  popc:0->12  clz:0->1  regs:76->72  local:False->False
+  fceri_ji/core+u              ptx_lines:2799->2264  mul.hi:0->2  popc:0->12  clz:0->1  regs:72->70  local:False->False
+  metapop_sir_100/rows         ptx_lines:3214->2589  mul.hi:0->2  popc:0->12  clz:0->1  regs:93->88  local:False->False
+  metapop_sir_100/rows+u       ptx_lines:2724->2199  mul.hi:0->2  popc:0->12  clz:0->1  regs:76->72  local:False->False
+  metapop_sir_100/core+u       ptx_lines:2799->2264  mul.hi:0->2  popc:0->12  clz:0->1  regs:72->70  local:False->False
+  multisite_phos/rows          ptx_lines:3214->2357  mul.hi:0->2  popc:0->12  clz:0->1  regs:93->79  local:False->False
+  multisite_phos/rows+u        ptx_lines:2724->2203  mul.hi:0->2  popc:0->12  clz:0->1  regs:76->72  local:False->False
+  multisite_phos/core+u        ptx_lines:2799->2268  mul.hi:0->2  popc:0->12  clz:0->1  regs:72->70  local:False->False
+  toggle2_fn/rows              ptx_lines:3866->2990  mul.hi:0->2  popc:0->0  clz:0->1  regs:98->78  local:False->False
+  toggle2_fn/rows+u            ptx_lines:3241->2716  mul.hi:0->2  popc:0->0  clz:0->1  regs:76->71  local:False->False
+  toggle2_fn/core+u            ptx_lines:3332->2501  mul.hi:0->2  popc:0->0  clz:0->1  regs:72->66  local:False->False

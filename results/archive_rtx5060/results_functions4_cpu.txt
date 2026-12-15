@@ -1,0 +1,15 @@
+Functional rate laws: checks on the CPU
+bngsim 0.16.0
+
+=== 7. Speed (million events per second; evolved ensembles, about 2,000 events per walker)
+    CPU, 64000 walkers, best of 3
+    schlogl               4 reactions,   0 functional (fastest walker fires at 2.0x the median rate): generated 1163.6 | compact 295.9
+    schlogl_fn            2 reactions,   2 functional (fastest walker fires at 2.0x the median rate): generated (tables) 1460.9 | compact (tables) 122.2 | generated (computed) 1149.7 | compact (computed) 115.3
+    repressilator_fn     12 reactions,   3 functional (fastest walker fires at 1.4x the median rate): generated (tables) 674.4 | compact (tables) 199.4 | generated (computed) 549.1 | compact (computed) 189.8
+    fn_test               9 reactions,   6 functional (fastest walker fires at 2.0x the median rate): generated (tables) 720.5 | compact (tables) 90.1 | generated (computed) 590.5 | compact (computed) 83.9
+    toggle2_fn            4 reactions,   4 functional (fastest walker fires at 1.1x the median rate): generated (tables) 893.2 | compact (tables) 90.9 | generated (computed) 713.5 | compact (computed) 87.4
+    fceri_ji           3680 reactions,   0 functional (fastest walker fires at 2.0x the median rate): compact 162.8
+    fceri_ji_fn        3680 reactions, 128 functional (fastest walker fires at 1.7x the median rate): compact (tables) 83.2 | compact (computed) 80.5
+
+All checks passed.
+Wrote results_functions4_cpu.txt

@@ -1,0 +1,12 @@
+study_time_table 1: the whole Section 5 study on one desktop, per tool (an estimate from rates, not a run)
+date 2026-12-08 18:58; events from <project>/colony/results_colony_paper_panels_b.txt and <project>/colony/results_colony_paper_panels_c.txt; rates from results_bench_colony_tools.txt
+  fixed    4.710e+11 events, 1900 s recorded simulation time (RTX 4090)
+  dividing 1.002e+11 events, 658 s recorded simulation time (RTX 4090)
+  total 5.712e+11 events; recorded simulation time 2558 s = 42.6 min
+
+  tool                                   fixed ev/s  dividing ev/s      seconds      hours      days
+  colony module, GPU (RTX 5070 Ti)        7.028e+08      4.076e+08          916       0.25      0.01
+  colony module, CPU (16 threads)         3.573e+07      2.863e+07        16681       4.63      0.19
+  BioNetGen SSA, 16 cores ideal           1.130e+07      3.724e+06        68571      19.05      0.79
+  NFsim, 16 cores ideal                   6.591e+05      4.304e+03     23994879    6665.24    277.72
+RESULT: estimate recorded (no pass mark)

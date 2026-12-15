@@ -1,0 +1,16 @@
+vor/w1: 30 iterations, 42800 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w2: 30 iterations, 41400 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w3: 30 iterations, 41700 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w4: 30 iterations, 42400 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w5: 30 iterations, 42900 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w6: 30 iterations, 40400 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w7: 30 iterations, 41900 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w8: 30 iterations, 41600 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w9: 30 iterations, 43000 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w10: 30 iterations, 42100 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w11: 30 iterations, 41900 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w12: 30 iterations, 42700 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w13: 30 iterations, 41700 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w14: 30 iterations, 40400 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w15: 30 iterations, 40600 walkers checked, 31 centres at the end -> identical centres and bins
+vor/w16: 30 iterations, 42800 walkers checked, 31 centres at the end -> identical centres and bins

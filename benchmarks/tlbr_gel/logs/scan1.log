@@ -1,0 +1,10 @@
+### tlbr_sol_L20.xml walkers=8 dt=0.2 status=ok wall=532s
+    t=16559.400 events=95 wall=0.00s ev/s=2.39e+05 new_species=0 total=152846 engine_s=0.00 kernel_s=0.00 largest=16 slots_max=9
+    t=16559.600 events=98 wall=0.00s ev/s=2.96e+05 new_species=0 total=152846 engine_s=0.00 kernel_s=0.00 largest=17 slots_max=8
+    t=16559.800 events=83 wall=0.00s ev/s=2.46e+05 new_species=0 total=152846 engine_s=0.00 kernel_s=0.00 largest=15 slots_max=8
+    t=16560.000 events=96 wall=0.00s ev/s=3.02e+05 new_species=0 total=152846 engine_s=0.00 kernel_s=0.00 largest=17 slots_max=10
+### tlbr_gel_L20.xml walkers=8 dt=0.2 status=ok wall=72s
+    t=159.000 events=138 wall=0.05s ev/s=2.56e+03 new_species=2524 total=2550786 engine_s=0.05 kernel_s=0.00 largest=50 slots_max=4
+    t=159.200 events=152 wall=0.08s ev/s=1.86e+03 new_species=3066 total=2553852 engine_s=0.08 kernel_s=0.00 largest=50 slots_max=4
+    t=159.400 events=143 wall=0.07s ev/s=1.98e+03 new_species=2666 total=2556518 engine_s=0.07 kernel_s=0.00 largest=50 slots_max=4
+    t=159.600 events=152 wall=0.07s ev/s=2.17e+03 new_species=3069 total=2559587 engine_s=0.07 kernel_s=0.00 largest=49 slots_max=4

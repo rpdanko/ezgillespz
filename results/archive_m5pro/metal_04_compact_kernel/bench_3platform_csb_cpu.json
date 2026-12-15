@@ -1,0 +1,289 @@
+{
+  "label": "pr92_v3",
+  "device": "cpu",
+  "walkers": 16000,
+  "events": 3000.0,
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "cases": [
+    {
+      "case": "exmisa/u",
+      "walkers": 16000,
+      "cap": 16,
+      "events": 65116523,
+      "main_mevs": 62.79,
+      "pr_mevs": 76.6,
+      "main_best_mevs": 63.04,
+      "pr_best_mevs": 77.04,
+      "speedup": 1.22,
+      "speedup_best": 1.222,
+      "parity": true,
+      "main_sha": "bb35bd4da02f78e3:d490af6cb8acdf67",
+      "pr_sha": "bb35bd4da02f78e3:d490af6cb8acdf67",
+      "main_times": [
+        1.118528,
+        1.038169,
+        1.036099,
+        1.121005,
+        1.035393,
+        1.03296
+      ],
+      "pr_times": [
+        0.955461,
+        0.846247,
+        0.845185,
+        0.949017,
+        0.849786,
+        0.850348
+      ]
+    },
+    {
+      "case": "Motivating_example/u",
+      "walkers": 16000,
+      "cap": 80,
+      "events": 38932252,
+      "main_mevs": 37.62,
+      "pr_mevs": 47.36,
+      "main_best_mevs": 37.64,
+      "pr_best_mevs": 47.84,
+      "speedup": 1.259,
+      "speedup_best": 1.271,
+      "parity": true,
+      "main_sha": "b0e1b96082003c1f:b00475b6f2c531fb",
+      "pr_sha": "b0e1b96082003c1f:b00475b6f2c531fb",
+      "main_times": [
+        1.041643,
+        1.034231,
+        1.034414,
+        1.044021,
+        1.034596,
+        1.034912
+      ],
+      "pr_times": [
+        1.009659,
+        0.822558,
+        0.821587,
+        0.984578,
+        0.814606,
+        0.813734
+      ]
+    },
+    {
+      "case": "egfr_net/u",
+      "walkers": 16000,
+      "cap": 272,
+      "events": 62322159,
+      "main_mevs": 38.12,
+      "pr_mevs": 50.24,
+      "main_best_mevs": 38.24,
+      "pr_best_mevs": 50.61,
+      "speedup": 1.318,
+      "speedup_best": 1.323,
+      "parity": true,
+      "main_sha": "d4a62ed436d381dc:628e9755f6fee514",
+      "pr_sha": "d4a62ed436d381dc:628e9755f6fee514",
+      "main_times": [
+        1.635142,
+        1.633862,
+        1.62975,
+        1.638421,
+        1.634638,
+        1.635454
+      ],
+      "pr_times": [
+        1.368425,
+        1.241173,
+        1.233335,
+        1.360799,
+        1.231469,
+        1.239747
+      ]
+    },
+    {
+      "case": "fceri_ji/u",
+      "walkers": 16000,
+      "cap": 96,
+      "events": 141637416,
+      "main_mevs": 46.67,
+      "pr_mevs": 56.54,
+      "main_best_mevs": 47.31,
+      "pr_best_mevs": 59.11,
+      "speedup": 1.211,
+      "speedup_best": 1.249,
+      "parity": true,
+      "main_sha": "25fb143a8962334f:bceadde827953acd",
+      "pr_sha": "25fb143a8962334f:bceadde827953acd",
+      "main_times": [
+        3.022742,
+        2.993648,
+        3.021674,
+        3.056341,
+        3.049756,
+        3.046902
+      ],
+      "pr_times": [
+        2.674257,
+        2.52062,
+        2.489911,
+        2.604031,
+        2.413985,
+        2.396023
+      ]
+    },
+    {
+      "case": "metapop_sir_100/u",
+      "walkers": 16000,
+      "cap": 304,
+      "events": 55322235,
+      "main_mevs": 65.52,
+      "pr_mevs": 66.47,
+      "main_best_mevs": 65.88,
+      "pr_best_mevs": 77.85,
+      "speedup": 1.014,
+      "speedup_best": 1.182,
+      "parity": true,
+      "main_sha": "3c000eb074785431:e33f880c65a10058",
+      "pr_sha": "3c000eb074785431:e33f880c65a10058",
+      "main_times": [
+        0.85318,
+        0.840727,
+        0.846645,
+        0.855383,
+        0.839781,
+        0.841957
+      ],
+      "pr_times": [
+        0.898227,
+        0.71812,
+        0.710618,
+        0.906445,
+        0.84593,
+        0.818576
+      ]
+    },
+    {
+      "case": "multisite_phos/u",
+      "walkers": 16000,
+      "cap": 320,
+      "events": 43960104,
+      "main_mevs": 31.31,
+      "pr_mevs": 32.73,
+      "main_best_mevs": 31.39,
+      "pr_best_mevs": 36.92,
+      "speedup": 1.045,
+      "speedup_best": 1.176,
+      "parity": true,
+      "main_sha": "2a99ef0665144ea7:89879365a490efe4",
+      "pr_sha": "2a99ef0665144ea7:89879365a490efe4",
+      "main_times": [
+        1.410893,
+        1.407362,
+        1.403274,
+        1.404385,
+        1.400339,
+        1.402155
+      ],
+      "pr_times": [
+        1.373291,
+        1.202382,
+        1.190815,
+        1.37788,
+        1.342298,
+        1.343645
+      ]
+    },
+    {
+      "case": "rules:egfr:1/u",
+      "walkers": 16000,
+      "cap": 368,
+      "events": 27113904,
+      "main_mevs": 35.09,
+      "pr_mevs": 42.76,
+      "main_best_mevs": 35.37,
+      "pr_best_mevs": 48.27,
+      "speedup": 1.218,
+      "speedup_best": 1.365,
+      "parity": true,
+      "main_sha": "7e05a171ad9e140e:f8946d7a4b4e8584",
+      "pr_sha": "7e05a171ad9e140e:f8946d7a4b4e8584",
+      "main_times": [
+        0.78024,
+        0.767713,
+        0.776571,
+        0.779127,
+        0.76658,
+        0.768643
+      ],
+      "pr_times": [
+        0.765524,
+        0.571227,
+        0.57073,
+        0.766264,
+        0.561733,
+        0.69706
+      ]
+    },
+    {
+      "case": "fceri_ji_fn/u",
+      "walkers": 16000,
+      "cap": 96,
+      "events": 116370787,
+      "main_mevs": 20.48,
+      "pr_mevs": 22.2,
+      "main_best_mevs": 20.63,
+      "pr_best_mevs": 22.43,
+      "speedup": 1.084,
+      "speedup_best": 1.087,
+      "parity": true,
+      "main_sha": "450716e3e584538a:bd1be9ecdde2af96",
+      "pr_sha": "450716e3e584538a:bd1be9ecdde2af96",
+      "main_times": [
+        5.65967,
+        5.708435,
+        5.640408,
+        5.69341,
+        5.668877,
+        5.746648
+      ],
+      "pr_times": [
+        5.350293,
+        5.282929,
+        5.279347,
+        5.20614,
+        5.196293,
+        5.188451
+      ]
+    },
+    {
+      "case": "fceri_gamma/u",
+      "walkers": 16000,
+      "cap": 128,
+      "events": 338615706,
+      "main_mevs": 39.62,
+      "pr_mevs": 48.72,
+      "main_best_mevs": 40.05,
+      "pr_best_mevs": 49.5,
+      "speedup": 1.23,
+      "speedup_best": 1.236,
+      "parity": true,
+      "main_sha": "ca1191d932d2f0eb:34974be382e0beff",
+      "pr_sha": "ca1191d932d2f0eb:34974be382e0beff",
+      "main_times": [
+        8.576145,
+        8.530016,
+        8.560681,
+        8.455435,
+        8.533625,
+        8.57198
+      ],
+      "pr_times": [
+        6.924413,
+        6.840762,
+        6.951912,
+        7.070476,
+        6.948926,
+        7.005661
+      ]
+    }
+  ],
+  "geomean_speedup": 1.174
+}

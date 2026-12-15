@@ -1,0 +1,31 @@
+{
+  "title": "Metal port step 10 3-Way Parity \u2014 codegen_timevar & sbml.EventEngine",
+  "cpu_env": "Apple M5 Pro (macOS-27.0.1-arm64, Python 3.14.6, NumPy 2.4.6, Numba 0.68.0)",
+  "metal_env": "Apple M5 Pro (16 GPU cores, Metal 4)",
+  "cuda_env": "NVIDIA GeForce RTX 2080 Ti (CC 7.5, Linux x86_64, Python 3.11.10, NumPy 2.4.6, Numba 0.68.1, numba-cuda 0.30.4, jobs 58178167/58179065)",
+  "exact_count": 3,
+  "total_count": 3,
+  "cases": [
+    {
+      "case": "tv/chain_tv",
+      "cpu_sha256": "99f089e343ca2cae14200b4325bbfede349aa815a23f41f06530fb9b6f4b8ae3",
+      "metal_sha256": "99f089e343ca2cae14200b4325bbfede349aa815a23f41f06530fb9b6f4b8ae3",
+      "cuda_sha256": "99f089e343ca2cae14200b4325bbfede349aa815a23f41f06530fb9b6f4b8ae3",
+      "exact_3way": true
+    },
+    {
+      "case": "sbml/reset_model",
+      "cpu_sha256": "3049bd6be04a216fa9e33c5dd5300a4bc0010129529656fdd1840b6eaacf7ff8",
+      "metal_sha256": "3049bd6be04a216fa9e33c5dd5300a4bc0010129529656fdd1840b6eaacf7ff8",
+      "cuda_sha256": "3049bd6be04a216fa9e33c5dd5300a4bc0010129529656fdd1840b6eaacf7ff8",
+      "exact_3way": true
+    },
+    {
+      "case": "sbml/fn_multi_event",
+      "cpu_sha256": "1d499a2c82319fe03736d8a1a02b06e7038ef2cbaa3d6b5ba0481283be385f45",
+      "metal_sha256": "1d499a2c82319fe03736d8a1a02b06e7038ef2cbaa3d6b5ba0481283be385f45",
+      "cuda_sha256": "1d499a2c82319fe03736d8a1a02b06e7038ef2cbaa3d6b5ba0481283be385f45",
+      "exact_3way": true
+    }
+  ]
+}

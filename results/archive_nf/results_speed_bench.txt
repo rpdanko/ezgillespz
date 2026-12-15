@@ -1,0 +1,110 @@
+Speed bench 2026-10-06 13:42: 100 models. GPU 16384 walkers (lanes 8, core 0), CPU 4096 walkers on 16 cores, NFsim yes on 16 cores
+Warm timing: GPU 20 s, CPU 15 s per model; NFsim runs shortened to about 2e+07 events. Rates are events per second; traj/h = trajectories to t_end per hour on the whole machine.
+t_end: each model's first simulate action (* = none found, 10 assumed).
+model                                          spec   ev/traj |  GPU ev/s  GPU tr/h   cold s |  CPU ev/s  CPU tr/h |   NF ev/s   NF tr/h |  GPU/NF  CPU/NF
+egfr_net_red_1_f2b29bf5                          40     94.2G |     99.2M      3.79    61.03 |      184M      12.3 |         -         - |       -       -  [NFsim: Better luck next time!]
+atg_model_v2_be236665                           133      883M |      188M       767    61.45 |      170M       767 |      167k      12.4 |   61.9x   61.9x
+Model_V600E_BRAF_v4_fe020cd5                     29     9.01G |     29.4M      11.8    60.52 |     66.1M      46.2 |         -         - |       -       -  [NFsim: time]
+V600E_BRAF_v1_ab62e8f8                           11     6.94G |     67.3M      34.9    60.69 |      109M      82.5 |         -         - |       -       -  [NFsim: Better luck next time!]
+Model_V600E_BRAF_v5_326ab954                     53     7.79G |     31.7M      14.7    61.14 |     68.4M      57.5 |         -         - |       -       -  [NFsim: time]
+degradation_test_2_873a2fc1                       8      434M |      459M     3.81k    60.54 |      217M     1.96k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+RasSosGDP_v3_copy_fit11_3a0d0f51                 27     2.27G |      342M       543    60.72 |     92.5M       151 |         -         - |       -       -  [NFsim: Better luck next time!]
+rab_rab7_ox_6643e7bc                             30     2.71G |      387M       514    60.96 |      206M       272 |         -         - |       -       -  [NFsim: Better luck next time!]
+Rab_v5_4_18416e24                                31      570M |      345M     2.18k    60.64 |      145M     1.47k |         -         - |       -       -  [NFsim: Better luck next time!]
+Rab_endosome_dynamics_3a451d82                   14     71.9G |      215M      10.8    61.29 |      189M     1.01k |         -         - |       -       -  [NFsim: Better luck next time!]
+MS2007_tryptophan_operon_cf18bf0b            error: time (child over 300 s)
+junk_babef7f3                                    30      515M |      331M     2.31k    60.17 |     96.9M       697 |         -         - |       -       -  [NFsim: Better luck next time!]
+ml_q_learning_9fb2c5dd                            6      272M |     20.7M       275    61.02 |      128M     1.58k |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+RAS_effectors_v2_90e14515                       139      104M |      200M     6.91k    61.35 |     60.1M     1.98k |         -         - |       -       -  [NFsim: Better luck next time!]
+scaling_example_535c1170                         10      254M |      563M     7.97k    60.14 |      301M     4.25k |         -         - |       -       -  [NFsim: Better luck next time!]
+model_phase1_SVD_v1_fc0eb959                      8      236M |      617M      9.4k    61.39 |      311M     4.74k |         -         - |       -       -  [NFsim: Better luck next time!]
+model_step1_v1_e49b1272                          11      193M |      504M     9.41k    60.52 |      230M     4.32k |         -         - |       -       -  [NFsim: Better luck next time!]
+model_NAC_phase1_v6_fe015ca6                      9      193M |      185M     3.45k    60.72 |      238M     4.51k |         -         - |       -       -  [NFsim: Better luck next time!]
+model_tofit_gen212ind104_a6c4c15c                23      116M |      406M     12.6k    60.91 |      183M     4.95k |         -         - |       -       -  [NFsim: Better luck next time!]
+vaccine_v01_0dbcdc51                             25      158M |      251M     5.72k    60.66 |      178M     4.01k |         -         - |       -       -  [NFsim: Better luck next time!]
+Rag_Ragulator_assembly_v4_2c172470               15      131M |      431M     11.8k    60.94 |      173M     4.96k |         -         - |       -       -  [NFsim: Better luck next time!]
+simple_Syk_tuning_phos_70f61c98                 118      153M |      472M     11.1k    60.55 |      202M     4.75k |         -         - |       -       -  [NFsim: Better luck next time!]
+nfkb_8f271f4a                                    23     73.4M |     69.9M     3.43k    61.38 |      108M     7.23k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+detailed_balance_2009b0d4                         5       15M |      471M      113k    60.02 |      203M     52.7k |         -         - |       -       -  [NFsim: Better luck next time!]
+MTORC1_assembly_v3_08f7823e                     330     61.6M |      353M     20.7k    60.04 |      169M     9.97k |         -         - |       -       -  [NFsim: Better luck next time!]
+MAPK_v1_b08228e3                                280       91M |      368M     14.5k     60.5 |      191M     7.41k |         -         - |       -       -  [NFsim: Better luck next time!]
+ErrNoFrees_46583be5                               7     33.5M |      499M     53.7k     61.0 |      261M     23.7k |         -         - |       -       -  [NFsim: Better luck next time!]
+test_933b1a88                                    42       85M |      333M     14.1k    61.14 |     92.8M      3.7k |         -         - |       -       -  [NFsim: Better luck next time!]
+Kocieniewski_2012_348bc8a2                       85     43.1M |      377M     31.5k    61.48 |      174M     14.7k |         -         - |       -       -  [NFsim: Better luck next time!]
+RAS_module_5724dd9d                              12      107M |     32.6M      1.1k    60.74 |     67.5M     4.44k |         -         - |       -       -  [NFsim: Better luck next time!]
+190127_CHO_EGFR_best-fit_467d4272                75     64.9M |      352M     19.5k    61.16 |      167M     8.03k |         -         - |       -       -  [NFsim: Better luck next time!]
+egfr_simple_4b7eb1d1                              5     6.68M |      440M      237k    61.37 |      248M      134k |      929k     8.01k |   29.6x   16.7x
+fixedabundance_a2a478e0                          16     38.5M |      512M     47.8k    60.13 |      256M       24k |         -         - |       -       -  [NFsim: Better luck next time!]
+population_scaling_1dddade1                       9     5.32M |      470M      318k     61.5 |      240M      187k |         -         - |       -       -  [NFsim: Better luck next time!]
+model2_1_b7252b38                                14     18.2M |      368M     72.7k    61.21 |      142M     28.1k |         -         - |       -       -  [NFsim: keyword in such situations, as in this rule.  So go update your rule now.]
+IgE_v3_it_works_fbe6a2e0                         63     30.4M |     55.3M     6.54k    60.56 |      129M     16.4k |         -         - |       -       -  [NFsim: Better luck next time!]
+calcium2_10051214                                 3     20.1M |      139M     24.9k    60.89 |      270M     37.7k |         -         - |       -       -  [NFsim: Better luck next time!]
+Blinov_2006_80d5ca99                            356     24.6M |      372M     54.5k    60.74 |      156M       22k |         -         - |       -       -  [NFsim: Better luck next time!]
+THEM_6c1aae3d                                     8     23.2M |      464M       72k     61.3 |      195M     31.2k |         -         - |       -       -  [NFsim: Better luck next time!]
+ATG_update_mTORC1_assembly_v1_6d4b5e89           14      179k |      446M     8.95M     7.08 |      203M     4.07M |      115k     36.8k |    243x    111x
+eff_val_v4_55a43cb8                              15     21.5M |      121M     20.4k     60.2 |      145M     26.3k |         -         - |       -       -  [NFsim: Better luck next time!]
+ExampleModel3_9de7d627                          131      601k |      395M     2.36M    24.95 |      178M     1.09M |         -         - |       -       -  [NFsim: Better luck next time!]
+synaptic-plasticity-ltp_68a31b8a                 10     20.1M |      640M      115k    61.36 |      362M     65.1k |     1.08M      3.1k |   37.1x     21x
+BP_theory_DCT_ae8eb7df                           10       19M |      119M     22.5k    60.77 |      193M     44.4k |         -         - |       -       -  [NFsim: Better luck next time!]
+trafficking_v2_72db02d8                           5     16.9M |      538M      115k    60.05 |      298M     63.3k |         -         - |       -       -  [NFsim: Better luck next time!]
+NsrR_NO_60437e6b                                 21     15.4M |      386M     90.5k    46.34 |      140M     34.1k |         -         - |       -       -  [NFsim: Better luck next time!]
+basal_receptor_signaling_e41ba248               355     15.4M |      422M     98.5k    61.36 |      242M     58.8k |         -         - |       -       -  [NFsim: Better luck next time!]
+IgE_v3_restructOnly_f70bf101                     27     15.3M |     58.4M     13.7k    60.31 |      125M     29.8k |         -         - |       -       -  [NFsim: Better luck next time!]
+egfr_path_1_252d73cf                             18     14.6M |      378M     92.8k    60.54 |      142M     34.9k |         -         - |       -       -  [NFsim: Better luck next time!]
+IgE_v3_naturalOnly_72b91e1f                      36     12.9M |      439M      122k    61.32 |      181M     50.3k |         -         - |       -       -  [NFsim: Better luck next time!]
+MTORC1_assembly_v2_00c442a9                       9     1.86M |      413M      799k    54.75 |      159M      331k |      128k     5.34k |    150x     62x
+Ras_WT_in_vitro_3718f96f                         13     13.4M |      406M      109k    60.92 |      152M     42.2k |         -         - |       -       -  [NFsim: Better luck next time!]
+CaM_KRas4B_PI3K_v1_25a1c8ce                      10     12.7M |      450M      128k    60.42 |      182M     51.5k |      215k     1.02k |    125x   50.5x
+Ras_bistability_v2_ea9bd011                      17     11.7M |      349M      108k     60.7 |      117M     36.5k |         -         - |       -       -  [NFsim: Better luck next time!]
+t3_6bdae4a2                                      10     7.74M |      564M      262k    61.12 |      245M      115k |      319k     2.43k |    108x   47.1x
+AMPK_assembly_v1_ce5c581e                        37     1.31M |      387M     1.07M    27.55 |      169M      918k |         -         - |       -       -  [NFsim: Better luck next time!]
+mCaMKII_Ca_Spike_2b9434cc                       359       12M |     64.9M     19.5k    60.71 |      101M     29.4k |         -         - |       -       -  [NFsim: Better luck next time!]
+test2_5cd7e6a9                                   18       11M |     34.5M     11.3k    60.16 |     77.2M     37.1k |      312k     3.61k |   3.13x   10.3x
+IgE_5f9bd70f                                      9     7.18M |      452M      227k    60.11 |      188M     94.7k |         -         - |       -       -  [NFsim: Better luck next time!]
+sensitivity_1_9074c5f3                           12     3.49M |      364M      376k    61.48 |      157M      162k |      164k     2.66k |    142x   60.9x
+simple1_4ac7bc8c                                  9     10.6M |      396M      135k    60.86 |      203M     64.2k |         -         - |       -       -  [NFsim: Better luck next time!]
+file_16ea21b3                                     8     2.55M |      594M      838k    60.11 |      254M      371k |      289k     7.32k |    114x   50.7x
+voodoo_8f936052                                   7     3.94M |      300M      275k    40.18 |      251M     1.33M |         -         - |       -       -  [NFsim: Better luck next time!]
+MWC_v1_ca75c1d3                                  11     4.83M |      424M      316k    60.33 |      169M      125k |         -         - |       -       -  [NFsim: Better luck next time!]
+SOS_with_4_PRS_sites_eff09ac7                    90     2.03M |      294M      521k    61.04 |      128M      291k |         -         - |       -       -  [NFsim: Better luck next time!]
+sensitivity_23ef3293                             48     24.7M |      369M     53.9k     60.4 |      144M     21.2k |      222k       644 |   83.7x   32.9x
+compression_v1_eecf2e6f                           8     2.16M |      435M      725k    33.86 |      175M      493k |         -         - |       -       -  [NFsim: Better luck next time!]
+MI_demo_v2_569320ee                               4      638k |      447M     2.52M    22.66 |      192M     1.13M |         -         - |       -       -  [NFsim: Better luck next time!]
+Hat_2016_d9b3989a*                               44      266k |      221M     2.99M    25.45 |      132M     1.79M |         -         - |       -       -  [NFsim: Better luck next time!]
+oscSystem_f765aef6                                6      633k |      283M     1.61M    60.64 |      308M     1.81M |     1.66M      157k |   10.3x   11.5x
+compartments_ad1c0ec0                            21     6.12M |      115M     67.8k    60.91 |      161M     73.4k |         -         - |       -       -  [NFsim: Better luck next time!]
+ERK_model_f5d13158                               33     32.2M |      373M     41.7k    60.23 |      170M     13.8k |         -         - |       -       -  [NFsim: Better luck next time!]
+PushPull_5bb11cc1                                 6     3.39M |      475M      505k    60.26 |      222M      241k |      857k     15.6k |   32.4x   15.5x
+ATG_model_v12_ae913750                           10      449k |      398M     3.19M    22.61 |      268M     2.15M |         -         - |       -       -  [NFsim: references to observables.  You must put those in base level functions.]
+after_scaling_4f84c182                           19     33.7M |      542M       58k    60.37 |      281M     24.1k |         -         - |       -       -  [NFsim: Better luck next time!]
+stiff_76e2c69c                                    4      200k |      597M     10.7M     5.64 |      398M     7.17M |      639k      184k |   58.4x     39x
+CaM_Ca_interaction_v1_1_9fa31684                  4     3.26M |      328M      362k    60.32 |      224M      143k |         -         - |       -       -  [NFsim: Better luck next time!]
+MI_2nd_demo_v1_75fef66a*                         19     1.96M |      464M      850k    60.09 |      228M      397k |         -         - |       -       -  [NFsim: Better luck next time!]
+MI_2nd_demo_v2b_b9675186*                        21     1.04M |      459M     1.59M    27.29 |      190M      887k |         -         - |       -       -  [NFsim: Better luck next time!]
+debug_708f44b2                                    7      863k |      510M     2.13M    27.96 |      285M     1.19M |      437k       86k |   24.7x   13.9x
+e5_c7aad551                                    1026      1.9M |      267M      507k    60.84 |     97.4M      184k |      217k     6.56k |   77.2x   28.1x
+before_bunching_0d95470a                        593     1.82M |      270M      532k    61.14 |      117M      211k |         -         - |       -       -  [NFsim: Better luck next time!]
+IGF1R_model_v1_7acba73c                      error: time (child over 300 s)
+Compressed_model_Hela_659fbeee                  577     16.1M |      219M     49.2k    61.34 |     78.2M       17k |         -         - |       -       -  [NFsim: Better luck next time!]
+Models_c_45411bba                               543      963k |      331M     1.24M    61.09 |      152M      505k |         -         - |       -       -  [NFsim: Better luck next time!]
+fceri_ji_0a89f087                               310      947k |      347M     1.32M    51.15 |      169M      602k |      125k      6.6k |    200x   91.1x
+e4_5fd24ab8                                     258      1.9M |      289M      548k    60.55 |      111M      211k |      271k     8.17k |   67.1x   25.8x
+fcr_9545f089                                    257     1.05M |      347M     1.19M    58.16 |      165M      536k |      131k     6.27k |    190x   85.4x
+Susan_55fdaf0f                                  177      284k |      367M     4.64M    12.85 |      177M     2.24M |         -         - |       -       -  [NFsim: Better luck next time!]
+fceri_ji_red_3_34b6ff7a                         144      216k |      357M     5.96M    10.51 |      185M     3.09M |      162k     43.2k |    138x   71.6x
+Hawse_full_03aae680                             102     1.32k |     49.7M      136M    12.44 |      177M      482M |      511k     22.5M |   6.03x   21.4x
+after_bunching_7e4a9b2c                          97     2.23M |      365M      589k    60.56 |      162M      238k |         -         - |       -       -  [NFsim: Better luck next time!]
+L_plus_R_v3b_1af5284a                            96     1.98M |      396M      719k    60.34 |      179M      301k |         -         - |       -       -  [NFsim: Better luck next time!]
+fgf-signaling-pathway_27d2d903                   86     7.71k |      292M      136M     0.51 |      155M     72.4M |      358k     3.28M |   41.6x   22.1x
+v07_0046be3c                                     79      124k |      440M     12.8M      4.7 |      233M     6.79M |      138k     63.9k |    200x    106x
+JNKmodel_180724_bnf_gen43ind6_de21d360           60     68.1k |       83M     4.39M    17.13 |      158M     8.34M |      282k      328k |   13.4x   25.5x
+e3_a0f2c79f                                      66      1.9M |      340M      643k    60.58 |      137M      259k |      369k     11.2k |   57.7x   23.3x
+egfr-signaling-pathway_07f35a28                  66     10.3k |      292M      102M     0.87 |      173M     60.2M |      283k     1.64M |     62x   36.7x
+agentCellSystem_9458cd08*                        57     1.58M |      390M      889k    60.37 |      205M      466k |      316k     11.5k |   77.4x   40.6x
+gas6-axl-signaling_8cbdf6ba                      51     51.2k |      335M     23.6M      5.9 |      215M     15.2M |      577k      648k |   36.4x   23.4x
+
+GPU against NFsim (all 16 cores), trajectories to t_end per hour: geometric mean 56.7x, median 67.1x, range 3.13x to 243x over 28 models
+CPU engine against NFsim (both on all cores): geometric mean 34.8x, median 36.7x over 28 models
+NFsim could not run 70 of these models: egfr_net_red_1_f2b29bf5, Model_V600E_BRAF_v4_fe020cd5, V600E_BRAF_v1_ab62e8f8, Model_V600E_BRAF_v5_326ab954, degradation_test_2_873a2fc1, RasSosGDP_v3_copy_fit11_3a0d0f51, rab_rab7_ox_6643e7bc, Rab_v5_4_18416e24, Rab_endosome_dynamics_3a451d82, junk_babef7f3, ml_q_learning_9fb2c5dd, RAS_effectors_v2_90e14515, scaling_example_535c1170, model_phase1_SVD_v1_fc0eb959, model_step1_v1_e49b1272, model_NAC_phase1_v6_fe015ca6, model_tofit_gen212ind104_a6c4c15c, vaccine_v01_0dbcdc51, Rag_Ragulator_assembly_v4_2c172470, simple_Syk_tuning_phos_70f61c98, nfkb_8f271f4a, detailed_balance_2009b0d4, MTORC1_assembly_v3_08f7823e, MAPK_v1_b08228e3, ErrNoFrees_46583be5, test_933b1a88, Kocieniewski_2012_348bc8a2, RAS_module_5724dd9d, 190127_CHO_EGFR_best-fit_467d4272, fixedabundance_a2a478e0, population_scaling_1dddade1, model2_1_b7252b38, IgE_v3_it_works_fbe6a2e0, calcium2_10051214, Blinov_2006_80d5ca99, THEM_6c1aae3d, eff_val_v4_55a43cb8, ExampleModel3_9de7d627, BP_theory_DCT_ae8eb7df, trafficking_v2_72db02d8, NsrR_NO_60437e6b, basal_receptor_signaling_e41ba248, IgE_v3_restructOnly_f70bf101, egfr_path_1_252d73cf, IgE_v3_naturalOnly_72b91e1f, Ras_WT_in_vitro_3718f96f, Ras_bistability_v2_ea9bd011, AMPK_assembly_v1_ce5c581e, mCaMKII_Ca_Spike_2b9434cc, IgE_5f9bd70f, simple1_4ac7bc8c, voodoo_8f936052, MWC_v1_ca75c1d3, SOS_with_4_PRS_sites_eff09ac7, compression_v1_eecf2e6f, MI_demo_v2_569320ee, Hat_2016_d9b3989a, compartments_ad1c0ec0, ERK_model_f5d13158, ATG_model_v12_ae913750, after_scaling_4f84c182, CaM_Ca_interaction_v1_1_9fa31684, MI_2nd_demo_v1_75fef66a, MI_2nd_demo_v2b_b9675186, before_bunching_0d95470a, Compressed_model_Hela_659fbeee, Models_c_45411bba, Susan_55fdaf0f, after_bunching_7e4a9b2c, L_plus_R_v3b_1af5284a
+Our engine did not finish its timing on 2: MS2007_tryptophan_operon_cf18bf0b, IGF1R_model_v1_7acba73c
+Finished 2026-10-06 17:16 (214 min).

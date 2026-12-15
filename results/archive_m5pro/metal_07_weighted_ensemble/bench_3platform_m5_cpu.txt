@@ -1,0 +1,2 @@
+=== pr95 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  we/exmisa_rect                   main=   0.98 ms   pr=   0.94 ms   speedup=1.042x  parity=MISMATCH!

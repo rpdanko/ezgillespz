@@ -1,0 +1,60 @@
+Functional rate laws: checks on the GPU
+GPU 0: NVIDIA GeForce RTX 5060
+bngsim 0.16.0
+
+=== 1. Rates against bngsim at random states (largest relative difference)
+    fn_test                9 reactions,   6 with a functional rate, 3 observables read: 2.1e-16  ok
+    schlogl_fn             2 reactions,   2 with a functional rate, 1 observables read: 0.0e+00  ok
+    gate_fn                2 reactions,   2 with a functional rate, 1 observables read: 0.0e+00  ok
+    repressilator_fn      12 reactions,   3 with a functional rate, 3 observables read: 0.0e+00  ok
+    fceri_ji_fn         3680 reactions, 128 with a functional rate, 1 observables read: 2.2e-16  ok
+
+=== 2. Exact answer: distribution of the count at time T for one-species chains with functional rates
+    schlogl_fn  generated  1000000 walkers, 2495 events each: mean 86.9334 (exact 86.9091, z +1.5); chi-square 119 on 140 cells (z -1.2)  ok  [1 s]
+    schlogl_fn  compact    1000000 walkers, 2495 events each: mean 86.9152 (exact 86.9091, z +0.4); chi-square 169 on 140 cells (z +1.7)  ok  [37 s]
+    gate_fn     generated  1000000 walkers, 477 events each: mean 58.4080 (exact 58.4078, z +0.1); chi-square 23 on 20 cells (z +0.5)  ok  [0 s]
+    gate_fn     compact    1000000 walkers, 477 events each: mean 58.4097 (exact 58.4078, z +0.9); chi-square 14 on 20 cells (z -0.9)  ok  [25 s]
+
+=== 3. Species means and variances at time T against bngsim
+    fn_test           generated  400000 walkers (744 events each) against 20000 bngsim runs (1 s): largest |z| of a mean 1.0, of a variance 1.4  ok
+    fn_test           compact    400000 walkers (744 events each) against 20000 bngsim runs (1 s): largest |z| of a mean 1.4, of a variance 2.2  ok
+    repressilator_fn  generated  400000 walkers (2387 events each) against 20000 bngsim runs (2 s): largest |z| of a mean 1.1, of a variance 1.3  ok
+    repressilator_fn  compact    400000 walkers (2387 events each) against 20000 bngsim runs (2 s): largest |z| of a mean 0.9, of a variance 1.5  ok
+    fceri_ji_fn       compact    40000 walkers (18380 events each) against 4000 bngsim runs (70 s): largest |z| over the 10 observables 0.7; RecSykPS 4.567 against 4.584; firings of the 128 functional reactions per run 978.0 against 990.3 (z -1.6); species means beyond 3 standard errors: 0 of 31  ok
+
+=== 4. Compact kernel: observables and functional rates kept up to date (compared with a rebuild every few events, CPU)
+    fn_test           512 walkers, 300 comparisons, 4.1 events per walker between them: 0 mismatches  ok
+    repressilator_fn  512 walkers, 300 comparisons, 4.1 events per walker between them: 0 mismatches  ok
+    fceri_ji_fn       512 walkers, 300 comparisons, 6.3 events per walker between them: 0 mismatches  ok
+
+=== 5. GPU against CPU with the same seeds (256 walkers)
+    fn_test           generated  identical walkers 100.0%, event counts equal: True (744 events each)  ok
+    fn_test           compact    identical walkers 100.0%, event counts equal: True (744 events each)  ok
+    repressilator_fn  generated  identical walkers 100.0%, event counts equal: True (789 events each)  ok
+    repressilator_fn  compact    identical walkers 100.0%, event counts equal: True (789 events each)  ok
+    schlogl_fn        generated  identical walkers 100.0%, event counts equal: True (1225 events each)  ok
+    schlogl_fn        compact    identical walkers 100.0%, event counts equal: True (1236 events each)  ok
+    gate_fn           generated  identical walkers 100.0%, event counts equal: True (477 events each)  ok
+    gate_fn           compact    identical walkers 100.0%, event counts equal: True (477 events each)  ok
+    fceri_ji_fn       compact    identical walkers 100.0%, event counts equal: True (2997 events each)  ok
+
+=== 6. Weighted ensemble on the Schlogl model with functions: flux from X = 82 into X >= 400
+    generated  12 runs of 300 iterations (11 s): flux per iteration 4.937e-06 +- 2.4e-07, exact 4.971e-06 (-0.7%, z -0.1)  ok
+    compact    12 runs of 300 iterations (26 s): flux per iteration 4.824e-06 +- 1.2e-07, exact 4.971e-06 (-2.9%, z -1.2)  ok
+
+=== 7. Speed (million events per second; evolved ensembles, about 2,000 events per walker)
+    GPU, 64000 walkers; bngsim on 16 processes
+    schlogl               4 reactions,   0 functional: generated 20113.8 | compact 1864.1 | bngsim 198.5
+    schlogl_fn            2 reactions,   2 functional: generated 2466.2 | compact 668.7 | bngsim 183.2
+    repressilator_fn     12 reactions,   3 functional: generated 1492.1 | compact 1415.3 | bngsim 68.4
+    fn_test               9 reactions,   6 functional: generated 1703.2 | compact 485.5 | bngsim 52.3
+    fceri_ji           3680 reactions,   0 functional: compact 447.8 | bngsim 3.1
+    fceri_ji_fn        3680 reactions, 128 functional: compact 275.8 | bngsim 1.4
+
+=== 8. Models without functions: compact kernel before this change against the new one (GPU, 64000 walkers, million events per second, best of 3)
+    exmisa              before 935.5 | now 851.4 (-9%) | identical results: True  ok
+    Motivating_example  before 372.0 | now 369.8 (-1%) | identical results: True  ok
+    fceri_ji            before 475.1 | now 472.3 (-1%) | identical results: True  ok
+
+All checks passed.
+Wrote results_functions_gpu.txt

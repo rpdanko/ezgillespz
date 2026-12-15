@@ -1,0 +1,2 @@
+=== pr96 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  nf_lazy/fceri_x1                 main=  162.12 M/s  pr=  148.30 M/s  speedup=0.915x  parity=EXACT

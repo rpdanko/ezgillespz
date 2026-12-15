@@ -1,0 +1,37 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. Million events per second, best of 3; evolved ensembles, about 5000 events per walker.
+
+=== exmisa: 8 species, 16 reactions
+    CPU   16000 walkers: as is    162.4 | unsigned indices    212.0 (+31%) | identical results: True
+    GPU   64000 walkers: as is    601.1 | unsigned indices    684.6 (+14%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== Motivating_example: 78 species, 354 reactions
+    CPU   16000 walkers: as is     80.0 | unsigned indices    104.5 (+31%) | identical results: True
+    GPU   64000 walkers: as is    200.4 | unsigned indices    205.5 (+3%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== metapop_sir_100: 300 species, 600 reactions
+    CPU   16000 walkers: as is    118.5 | unsigned indices    156.5 (+32%) | identical results: True
+    GPU   64000 walkers: as is    318.0 | unsigned indices    399.4 (+26%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== fceri_ji: 354 species, 3680 reactions
+    CPU   16000 walkers: as is    117.0 | unsigned indices    138.0 (+18%) | identical results: True
+    GPU   64000 walkers: as is    446.3 | unsigned indices    444.1 (-0%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== egfr_net: 356 species, 3749 reactions
+    CPU   16000 walkers: as is    126.0 | unsigned indices    166.3 (+32%) | identical results: True
+    GPU   64000 walkers: as is    277.5 | unsigned indices    286.8 (+3%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== multisite_phos: 1026 species, 7680 reactions
+    CPU   16000 walkers: as is     88.8 | unsigned indices    118.6 (+33%) | identical results: True
+    GPU   64000 walkers: as is    105.3 | unsigned indices    107.3 (+2%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== fceri_gamma: 3744 species, 58276 reactions
+    CPU   16000 walkers: as is    119.1 | unsigned indices    131.5 (+10%) | identical results: True
+    GPU   64000 walkers: as is    230.3 | unsigned indices    230.4 (+0%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== fceri_ji_fn: 354 species, 3680 reactions, 128 with functional rates
+    CPU   16000 walkers: as is     56.7 | unsigned indices     62.3 (+10%) | identical results: True
+    GPU   64000 walkers: as is    234.6 | unsigned indices    242.1 (+3%) | identical results: True; GPU = CPU with the new kernel: True
+
+Every comparison gave identical results.
+Wrote results_index.txt

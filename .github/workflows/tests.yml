@@ -1,0 +1,124 @@
+# Tests.
+#
+# GitHub-hosted jobs only (no self-hosted runner). In a public repository the "hosted" set below runs on every pull
+# request and every push to main; in a private one it runs only on request (Actions > tests > Run workflow), because
+# the private hosted allowance is small. GPU tests need a CUDA machine: run tests/ there (README, "Tests").
+#   hosted:  cpu (ubuntu) and network-free (ubuntu, builds the Linux rbe wheel, GPU = CPU on the CUDA simulator);
+#            about 23 hosted minutes
+#   full:    the above plus Python 3.10, Windows and macOS, the CUDA simulator for tests/test_gpu.py, and the rbe wheel
+#            built and tested on Windows and macOS; about 190 hosted minutes, so before releases rather than for every
+#            change
+name: tests
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "results/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**", "results/**"]
+  workflow_dispatch:
+    inputs:
+      hosted:
+        description: "GitHub-hosted jobs too: cpu and network-free on Linux (about 23 hosted minutes)"
+        type: boolean
+        default: true
+      full:
+        description: "Full hosted matrix: also Python 3.10, Windows, macOS and the CUDA simulator (about 190 hosted minutes)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    name: cpu (${{ matrix.os }}, py${{ matrix.python }})
+    if: (github.event_name == 'workflow_dispatch' && (inputs.hosted || inputs.full)) ||
+        (github.event_name != 'workflow_dispatch' && !github.event.repository.private)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.full && '[{"os":"ubuntu-latest","python":"3.13"},{"os":"ubuntu-latest","python":"3.10"},{"os":"windows-latest","python":"3.13"},{"os":"macos-latest","python":"3.13"}]' || '[{"os":"ubuntu-latest","python":"3.13"}]') }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: python -m pip install "numpy>=2.0,<2.5" "numba>=0.61" pytest
+      - name: Tests
+        run: python -m pytest -q -rs
+
+  cuda-simulator:
+    name: cuda simulator (GPU = CPU)
+    if: github.event_name == 'workflow_dispatch' && inputs.full
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NUMBA_ENABLE_CUDASIM: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        # [cu12]: numba-cuda will not import without the CUDA runtime library, even for the simulator
+        run: python -m pip install "numpy>=2.0,<2.5" "numba>=0.61" "numba-cuda[cu12]==0.30.*" pytest
+      - name: Check the simulator is active
+        run: |
+          python -c "import ezgillespz as gg; assert gg.gpu_available(), 'CUDA simulator not active, the GPU tests would only skip'"
+      - name: GPU tests on the simulator
+        run: python -m pytest -q -rs tests/test_gpu.py
+
+  network-free:
+    name: network-free (${{ matrix.os }})
+    if: (github.event_name == 'workflow_dispatch' && (inputs.hosted || inputs.full)) ||
+        (github.event_name != 'workflow_dispatch' && !github.event.repository.private)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.full && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: nfengine/rust
+      - name: Build the rule engine (rbe wheel)
+        run: |
+          python -m pip install "maturin>=1.9,<2"
+          maturin build --release -m nfengine/rust/Cargo.toml -o dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: rbe-wheel-${{ runner.os }}
+          path: dist/*.whl
+          if-no-files-found: error
+      - name: Install
+        shell: bash
+        run: python -m pip install dist/*.whl "numpy>=2.0,<2.5" "numba>=0.61" "antlr4-python3-runtime==4.13.2" pytest
+      - name: Check the engine is found
+        run: |
+          python -c "import ezgillespz.nf as nf; assert nf.available(), nf.rbe_version(); print('rbe', nf.rbe_version())"
+      - name: Network-free tests (CPU)
+        run: python -m pytest -q -rs tests/test_nf.py
+      - name: Network-free GPU = CPU on the CUDA simulator
+        if: runner.os == 'Linux'
+        env:
+          NUMBA_ENABLE_CUDASIM: "1"
+        run: |
+          python -m pip install "numba-cuda[cu12]==0.30.*"
+          python -m pytest -q -rs tests/test_nf.py -k gpu

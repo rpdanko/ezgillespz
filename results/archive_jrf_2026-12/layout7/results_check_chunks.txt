@@ -1,0 +1,14 @@
+fceri x1, 8192 walkers, tau 0.1059, package worktree <project>\jim1203\main_afb31c4
+  chunks 4  rule     aos    events [494341, 494297, 494071]  same as first rule: True
+  chunks 4  rule     soa    events [494341, 494297, 494071]  same as first rule: True
+  chunks 4  rule     sums   events [494341, 494297, 494071]  same as first rule: True
+  chunks 4  rule     slots  events [494341, 494297, 494071]  same as first rule: True
+  chunks 4  compact  rows   events [494362, 495032, 494647]  same as first compact: True
+  chunks 4  compact  sums   events [494362, 495032, 494647]  same as first compact: True
+  chunks 4  compact  scan   events [494362, 495032, 494647]  same as first compact: True
+  chunks 4  compact  slots  events [494362, 495032, 494647]  same as first compact: True
+  chunks 4  compact  core   events [494362, 495032, 494647]  same as first compact: True
+  chunks 4  compact  all    events [494362, 495032, 494647]  same as first compact: True
+  rule     soa    chunks 1 [494708, 494367, 493708]  chunks 4 [494341, 494297, 494071]  differ: True
+  compact  rows   chunks 1 [494470, 495025, 495521]  chunks 4 [494362, 495032, 494647]  differ: True
+VERDICT: PASS - layouts agree at fixed chunks (C1); chunk count changes the events (C2)

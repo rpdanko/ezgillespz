@@ -1,0 +1,118 @@
+# layout7.py (3 Dec 2026)   2026-12-03 21:54
+# kernel copy: package afb31c4a89f3 (worktree <project>\jim1203\main_afb31c4); GPU NVIDIA GeForce RTX 5070 Ti; 64,000 walkers, best of 3
+
+=== fceri x 1: 32 species present at most, rule slots 80, compact capacity 112, tau 1.627
+  rule     default  -> soa                       1493.7 M ev/s   events [417526759, 417606211, 417632593]  same as rule default: True
+  rule     aos      -> aos                        468.9 M ev/s   events [417478729, 417616137, 417604769]  same as rule default: False
+  rule     soa      -> soa                        695.2 M ev/s   events [417475234, 417552651, 417601140]  same as rule default: False
+  rule     sums     -> sums                      1013.2 M ev/s   events [417475234, 417552651, 417601140]  same as rule default: False
+  rule     slots    -> slots                     1473.0 M ev/s   events [417495489, 417549104, 417584812]  same as rule default: False
+  compact  default  -> core                       420.6 M ev/s   events [417558565, 417600902, 417476245]  same as compact default: True
+  compact  rows     -> rows                       285.6 M ev/s   events [417543906, 417538831, 417515300]  same as compact default: False
+  compact  sums     -> sums                       300.8 M ev/s   events [417436378, 417620799, 417471206]  same as compact default: False
+  compact  scan     -> scan                       314.6 M ev/s   events [417543906, 417538831, 417515300]  same as compact default: False
+  compact  slots    -> slots                      322.0 M ev/s   events [417600001, 417584435, 417534719]  same as compact default: False
+  compact  core     -> core                       420.4 M ev/s   events [417558565, 417600902, 417476245]  same as compact default: True
+  compact  all      -> all                        419.8 M ev/s   events [417535522, 417589673, 417536436]  same as compact default: False
+  control  rows@tau/20, 1 chunk: 292.6 M ev/s (full-segment rows 285.6)
+  rule-level / compact at defaults: 3.55
+  rule-level / compact at each kernel's best layout: 3.55  (rule default against compact default)
+  paper (c5719a9) FceRI x1: rule 1309.4, compact 419.5 -> this run / paper: rule 1.14, compact 1.00
+
+=== fceri x 10: 116 species present at most, rule slots 248, compact capacity 368, tau 0.09196
+  rule     default  -> sums                       751.1 M ev/s   events [421745789, 421686813, 421718406]  same as rule default: True
+  rule     aos      -> aos                        636.8 M ev/s   events [421773329, 421695150, 421724486]  same as rule default: False
+  rule     soa      -> soa                        781.0 M ev/s   events [421745789, 421686813, 421718406]  same as rule default: True
+  rule     sums     -> sums                       750.4 M ev/s   events [421745789, 421686813, 421718406]  same as rule default: True
+  rule     slots    -> slots                      741.2 M ev/s   events [421773329, 421695150, 421724486]  same as rule default: False
+  compact  default  -> scan                       371.7 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  compact  rows     -> rows                       337.9 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  compact  sums     -> sums                       371.2 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  compact  scan     -> scan                       371.3 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  compact  slots    -> slots                      340.2 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  compact  core     -> core                       355.4 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  compact  all      -> all                        355.9 M ev/s   events [421748642, 421729200, 421723200]  same as compact default: True
+  rule-level / compact at defaults: 2.02
+  rule-level / compact at each kernel's best layout: 2.10  (rule soa against compact default)
+
+=== fceri x 100: 203 species present at most, rule slots 422, compact capacity 640, tau 0.0149
+  rule     default  -> sums                       476.7 M ev/s   events [390393427, 390371822, 390379459]  same as rule default: True
+  rule     aos      -> aos                        451.0 M ev/s   events [390381811, 390363281, 390368270]  same as rule default: False
+  rule     soa      -> soa                        376.9 M ev/s   events [390376370, 390347513, 390357482]  same as rule default: False
+  rule     sums     -> sums                       476.5 M ev/s   events [390393427, 390371822, 390379459]  same as rule default: True
+  rule     slots    -> slots                      343.7 M ev/s   events [390381811, 390363281, 390368270]  same as rule default: False
+  compact  default  -> scan                       401.9 M ev/s   events [390396202, 390380536, 390346167]  same as compact default: True
+  compact  rows     -> rows                       371.3 M ev/s   events [390394163, 390405722, 390403998]  same as compact default: False
+  compact  sums     -> sums                       402.7 M ev/s   events [390396202, 390380536, 390346167]  same as compact default: True
+  compact  scan     -> scan                       401.7 M ev/s   events [390396202, 390380536, 390346167]  same as compact default: True
+  compact  slots    -> slots                      344.5 M ev/s   events [390394163, 390405722, 390403998]  same as compact default: False
+  compact  core     -> core                       354.3 M ev/s   events [390394163, 390405722, 390403998]  same as compact default: False
+  compact  all      -> all                        354.2 M ev/s   events [390394163, 390405722, 390403998]  same as compact default: False
+  rule-level / compact at defaults: 1.19
+  rule-level / compact at each kernel's best layout: 1.18  (rule default against compact sums)
+
+=== egfr x 0.01: 15 species present at most, rule slots 46, compact capacity 64, tau 73.8
+  rule     default  -> soa                       1700.5 M ev/s   events [342616075, 342684505, 342655988]  same as rule default: True
+  rule     aos      -> aos                        970.4 M ev/s   events [342709330, 342591631, 342658362]  same as rule default: False
+  rule     soa      -> soa                       1748.8 M ev/s   events [342502675, 342622566, 342671071]  same as rule default: False
+  rule     sums     -> sums                      1480.3 M ev/s   events [342616075, 342684505, 342655988]  same as rule default: True
+  rule     slots    -> slots                     1581.1 M ev/s   events [342616075, 342684505, 342655988]  same as rule default: True
+  compact  default  -> core                      2077.9 M ev/s   events [342604364, 342583862, 342744271]  same as compact default: True
+  compact  rows     -> rows                       823.6 M ev/s   events [342612048, 342483367, 342703496]  same as compact default: False
+  compact  sums     -> sums                       870.1 M ev/s   events [342612048, 342483367, 342703496]  same as compact default: False
+  compact  scan     -> scan                       913.4 M ev/s   events [342612048, 342483367, 342703496]  same as compact default: False
+  compact  slots    -> slots                     1349.7 M ev/s   events [342604364, 342583862, 342744271]  same as compact default: True
+  compact  core     -> core                      1939.9 M ev/s   events [342604364, 342583862, 342744271]  same as compact default: True
+  compact  all      -> all                       1940.1 M ev/s   events [342604364, 342583862, 342744271]  same as compact default: True
+  rule-level / compact at defaults: 0.82
+  rule-level / compact at each kernel's best layout: 0.84  (rule soa against compact default)
+
+=== egfr x 1: 287 species present at most, rule slots 356, compact capacity 368, tau 0.02034
+  rule     default  -> sums                       459.0 M ev/s   events [355993308, 355965154, 355936147]  same as rule default: True
+  rule     aos      -> aos                        479.3 M ev/s   events [355990385, 355965155, 355931336]  same as rule default: False
+  rule     soa      -> soa                        380.7 M ev/s   events [355993308, 355965154, 355936147]  same as rule default: True
+  rule     sums     -> sums                       459.7 M ev/s   events [355993308, 355965154, 355936147]  same as rule default: True
+  rule     slots    -> slots                      344.8 M ev/s   events [355995785, 355966685, 355936475]  same as rule default: False
+  compact  default  -> scan                       196.1 M ev/s   events [355978540, 355997098, 355954190]  same as compact default: True
+  compact  rows     -> rows                       181.1 M ev/s   events [355978540, 355997098, 355954190]  same as compact default: True
+  compact  sums     -> sums                       195.7 M ev/s   events [355978540, 355997098, 355954190]  same as compact default: True
+  compact  scan     -> scan                       195.7 M ev/s   events [355978540, 355997098, 355954190]  same as compact default: True
+  compact  slots    -> slots                      218.9 M ev/s   events [355961189, 355981924, 355969546]  same as compact default: False
+  compact  core     -> core                       218.0 M ev/s   events [355961189, 355981924, 355969546]  same as compact default: False
+  compact  all      -> all                        218.0 M ev/s   events [355978540, 355997098, 355954190]  same as compact default: True
+  rule-level / compact at defaults: 2.34
+  rule-level / compact at each kernel's best layout: 2.19  (rule aos against compact slots)
+
+=== bcr x 0.01: 10 species present at most, rule slots 36, compact capacity 48, tau 13.47
+  rule     default  -> soa                       1503.4 M ev/s   events [319071736, 319080929, 319074162]  same as rule default: True
+  rule     aos      -> aos                        736.8 M ev/s   events [319086431, 319077010, 319064443]  same as rule default: False
+  rule     soa      -> soa                       1531.8 M ev/s   events [319085442, 319074029, 319018941]  same as rule default: False
+  rule     sums     -> sums                      1237.1 M ev/s   events [319071736, 319080929, 319074162]  same as rule default: True
+  rule     slots    -> slots                     1380.2 M ev/s   events [319071736, 319080929, 319074162]  same as rule default: True
+  compact  default  -> core                      3223.2 M ev/s   events [319033399, 319079378, 319088980]  same as compact default: True
+  compact  rows     -> rows                       770.9 M ev/s   events [319018514, 319095219, 319055241]  same as compact default: False
+  compact  sums     -> sums                       808.2 M ev/s   events [319018514, 319095219, 319055241]  same as compact default: False
+  compact  scan     -> scan                       819.9 M ev/s   events [319018514, 319095219, 319055241]  same as compact default: False
+  compact  slots    -> slots                     1522.8 M ev/s   events [319033399, 319079378, 319088980]  same as compact default: True
+  compact  core     -> core                      3213.5 M ev/s   events [319033399, 319079378, 319088980]  same as compact default: True
+  compact  all      -> all                       3197.9 M ev/s   events [319033399, 319079378, 319088980]  same as compact default: True
+  rule-level / compact at defaults: 0.47
+  rule-level / compact at each kernel's best layout: 0.48  (rule soa against compact default)
+
+=== bcr x 0.1: 16 species present at most, rule slots 48, compact capacity 64, tau 0.1465
+  rule     default  -> soa                       1519.3 M ev/s   events [340926750, 340932845, 340906263]  same as rule default: True
+  rule     aos      -> aos                        739.6 M ev/s   events [340924686, 340940517, 340904145]  same as rule default: False
+  rule     soa      -> soa                       1523.6 M ev/s   events [340927379, 340936945, 340906373]  same as rule default: False
+  rule     sums     -> sums                      1218.9 M ev/s   events [340926750, 340932845, 340906263]  same as rule default: True
+  rule     slots    -> slots                     1350.4 M ev/s   events [340926750, 340932845, 340906263]  same as rule default: True
+  compact  default  -> core                      2407.9 M ev/s   events [340880250, 340911029, 340930753]  same as compact default: True
+  compact  rows     -> rows                       711.9 M ev/s   events [340874020, 340924515, 340893877]  same as compact default: False
+  compact  sums     -> sums                       778.2 M ev/s   events [340874020, 340924515, 340893877]  same as compact default: False
+  compact  scan     -> scan                       797.8 M ev/s   events [340874020, 340924515, 340893877]  same as compact default: False
+  compact  slots    -> slots                     1448.9 M ev/s   events [340880250, 340911029, 340930753]  same as compact default: True
+  compact  core     -> core                      2390.1 M ev/s   events [340880250, 340911029, 340930753]  same as compact default: True
+  compact  all      -> all                       2370.5 M ev/s   events [340880250, 340911029, 340930753]  same as compact default: True
+  rule-level / compact at defaults: 0.63
+  rule-level / compact at each kernel's best layout: 0.63  (rule soa against compact default)
+
+VERDICT: FAIL I1 - fceri:1 rule aos vs rule default; fceri:1 rule soa vs rule default; fceri:1 rule sums vs rule default; fceri:1 rule slots vs rule default; fceri:1 compact rows vs compact default; fceri:1 compact sums vs compact default

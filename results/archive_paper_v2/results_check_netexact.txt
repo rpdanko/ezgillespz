@@ -1,0 +1,45 @@
+check_netexact | netexact 1 (19 Oct 2026): thinning for constants the scale rounds by more than tol; Lemire exact choice (option); generated kernel
+machine desktop | python 3.13.16 numba 0.68.0 numpy 2.4.6 | package <project>\ezgillespz | netexact.py sha256 2bacc49d1cc3
+
+A. identity with nothing thinned; which models have a constant rounded by more than 1e-6
+  A    PASS birth_death          scale 2^50: nothing thinned; source identical True, 256 walkers identical True (512466 events)
+  A    PASS schlogl              scale 2^45: nothing thinned; source identical True, 256 walkers identical True (539379 events)
+  A    PASS exmisa               scale 2^50: nothing thinned; source identical True, 256 walkers identical True (517957 events)
+  A    PASS erk_activation       scale 2^46: Plan(scale 2^46, tol 1e-06: 9 reactions thinned; largest constant rounding 5.84e-06 plain -> 5.21e-20 thinned)
+  A    PASS Motivating_example   scale 2^44: nothing thinned; source identical True, 256 walkers identical True (440554 events)
+  A    PASS sir_ring_20          scale 2^38: nothing thinned; source identical True, 256 walkers identical True (579894 events)
+  A    PASS sir_ring_40          scale 2^38: nothing thinned; source identical True, 256 walkers identical True (598003 events)
+  A    PASS toggle2_fn           scale 2^48: nothing thinned; source identical True, 256 walkers identical True (550076 events)
+  A    PASS gate_fn              scale 2^49: nothing thinned; source identical True, 256 walkers identical True (571709 events)
+  A    PASS fn_test              scale 2^50: nothing thinned; source identical True, 256 walkers identical True (566591 events)
+  A    PASS repressilator_fn     scale 2^46: nothing thinned; source identical True, 256 walkers identical True (510749 events)
+  A    PASS schlogl_fn           scale 2^45: nothing thinned; source identical True, 256 walkers identical True (540842 events)
+
+B. exact law at a forced coarse scale (plain = the package's rounded constant, thinned = netexact)
+  B1 0 -> A 20, A -> 0 0.7, scale 2^3: K = [160, 6], Plan(scale 2^3, tol 1e-06: 1 reactions thinned; largest constant rounding 0.0714 plain -> 3.87e-20 thinned)
+  B1   PASS plain    mean 20.7211 (exact 21.5258, z -109.7), chi2 12228.7 on 39 (p 0)  [plain must be off: it samples kd = 0.75]
+  B1   PASS thinned  mean 21.5410 (exact 21.5258, z +2.1), chi2 44.7 on 39 (p 0.245)
+  B2 0 -> A 10, A + A -> 0 0.013, scale 2^6: K = [640, 1], Plan(scale 2^6, tol 1e-06: 1 reactions thinned; largest constant rounding 0.202 plain -> 0 thinned)
+  B2   PASS plain    mean 16.7641 (exact 17.9279, z -197.2), chi2 40110.2 on 31 (p 0)
+  B2   PASS thinned  mean 17.9243 (exact 17.9279, z -0.6), chi2 33.9 on 31 (p 0.33)
+
+C. the exact draw: emitted Lemire lines vs the reference; law and walkers with exact_choice
+  C    PASS 20000 pairs against the reference: 0 differ (2384 with a redraw); totals >= 2^63: 0.375 of draws redrawn (expected ~(2^64 mod tot) / 2^64)
+  C    PASS B1 thinned + exact choice: mean 21.5410 (z +2.1), chi2 44.7 on 39 (p 0.245); 0.0000% of walkers differ from exact_choice=False (met a redraw)
+
+D. GPU = CPU
+  D    PASS B1 thinned         4096 walkers: GPU identical to the CPU (238658 events)
+  D    PASS B1 thinned+exact   4096 walkers: GPU identical to the CPU (238658 events)
+  D    PASS B2 thinned+exact   4096 walkers: GPU identical to the CPU (147446 events)
+  D    PASS erk_activation 2^40 (18 thinned) 4096 walkers: GPU identical to the CPU (7382620 events)
+  D    PASS erk_activation 2^40 (18 thinned) exact 4096 walkers: GPU identical to the CPU (7382118 events)
+
+E. speed on the CPU (16 threads), erk_activation, M events/s, best of 3
+  scale 2^46 (Plan(scale 2^46, tol 1e-06: 9 reactions thinned; largest constant rounding 5.84e-06 plain -> 5.21e-20 thinned)): plain 305.6, thinned 294.4 (0.96x), thinned + exact choice 243.8 (0.80x)
+  scale 2^40 (Plan(scale 2^40, tol 1e-06: 18 reactions thinned; largest constant rounding 0.000444 plain -> 5.27e-20 thinned)): plain 310.6, thinned 290.7 (0.94x), thinned + exact choice 284.7 (0.92x)
+
+E (GPU). erk_activation, 64,000 walkers, M events/s, best of 3 (launch split as the engines do)
+  scale 2^46 (9 thinned): plain 9817.1, thinned 8505.9 (0.87x), thinned + exact choice 9447.6 (0.96x)
+  scale 2^40 (18 thinned): plain 10078.8, thinned 590.0 (0.06x), thinned + exact choice 9821.2 (0.97x)
+
+VERDICT: PASS

@@ -1,0 +1,16 @@
+# tlbr_nfsim_long.py (4 Dec 2026; review Q16)   2026-12-05 03:33
+# NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe, 16 processes at once, -cb -bscb -oSteps 4, seeds 100-115; models from package <project>\jim1203\main_afb31c4; machine desktop
+
+=== sol_x1: NFsim -sim 12000, 16 processes
+  NFsim whole machine: 3.07e+06 ev/s (172922932 events; process CPU 41.4 - 56.3 s; wall 56.4 s)
+  engine whole machine (results_tlbr_subgel.txt, afb31c4): 6.45e+05 - 8.94e+05 ev/s, median 7.25e+05
+  NFsim / engine: 3.4 - 4.8 (median 4.2)
+  for comparison, -sim 40: NFsim 3.33e+06 ev/s, NFsim / engine 3.7 - 5.2 (median 4.6); long / short NFsim rate 0.92
+
+=== sol_x4: NFsim -sim 2000, 16 processes
+  NFsim whole machine: 1.8e+06 ev/s (115253706 events; process CPU 47.1 - 64.0 s; wall 64.0 s)
+  engine whole machine (results_tlbr_subgel.txt, afb31c4): 3.04e+05 - 6.43e+05 ev/s, median 5.18e+05
+  NFsim / engine: 2.8 - 5.9 (median 3.5)
+  for comparison, -sim 40: NFsim 1.79e+06 ev/s, NFsim / engine 2.8 - 5.9 (median 3.5); long / short NFsim rate 1.01
+
+VERDICT: PASS

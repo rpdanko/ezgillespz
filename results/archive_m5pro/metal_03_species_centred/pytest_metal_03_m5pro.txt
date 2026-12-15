@@ -1,0 +1,88 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m03
+configfile: pyproject.toml
+collecting ... collected 85 items / 25 deselected / 60 selected
+
+tests/test_metal_species.py::test_species_metal_direct_exact_across_networks[erk_activation] PASSED [  1%]
+tests/test_metal_species.py::test_species_metal_direct_exact_across_networks[fceri_ji] PASSED [  3%]
+tests/test_metal_species.py::test_species_metal_direct_exact_across_networks[egfr_net] PASSED [  5%]
+tests/test_metal_species.py::test_species_metal_direct_exact_across_networks[multisite_phos] PASSED [  6%]
+tests/test_metal_species.py::test_species_metal_direct_exact_across_networks[fceri_gamma] PASSED [  8%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[True-birth_death] PASSED [ 10%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[True-exmisa] PASSED [ 11%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[True-erk_activation] PASSED [ 13%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[True-fceri_gamma] PASSED [ 15%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[False-birth_death] PASSED [ 16%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[False-exmisa] PASSED [ 18%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[False-erk_activation] PASSED [ 20%]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[False-fceri_gamma] PASSED [ 21%]
+tests/test_metal_species.py::test_species_metal_obmap_boundary_owner_counts[63] PASSED [ 23%]
+tests/test_metal_species.py::test_species_metal_obmap_boundary_owner_counts[64] PASSED [ 25%]
+tests/test_metal_species.py::test_species_metal_obmap_boundary_owner_counts[65] PASSED [ 26%]
+tests/test_metal_species.py::test_species_metal_obmap_boundary_owner_counts[128] PASSED [ 28%]
+tests/test_metal_species.py::test_species_metal_obmap_boundary_owner_counts[256] PASSED [ 30%]
+tests/test_metal_species.py::test_species_metal_obmap_boundary_owner_counts[257] PASSED [ 31%]
+tests/test_metal_species.py::test_species_metal_gpu_sort_and_refill_exact PASSED [ 33%]
+tests/test_species_workspace.py::test_counted_workspace_does_not_replace_uncounted_cache PASSED [ 35%]
+tests/test_species_workspace.py::test_failed_shape_replacement_keeps_old_workspace_and_release_drops_it PASSED [ 36%]
+tests/test_gpu_species_workspace.py::test_species_workspace_reuse_resets_state_and_returns_snapshots PASSED [ 38%]
+tests/test_species_trees.py::test_default_builds_no_tree PASSED          [ 40%]
+tests/test_species_trees.py::test_tree_layout PASSED                     [ 41%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[birth_death] PASSED [ 43%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[erk_activation] PASSED [ 45%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[Motivating_example] PASSED [ 46%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[fceri_ji] PASSED [ 48%]
+tests/test_species_trees.py::test_trees_on_equal_trees_off[egfr_net] PASSED [ 50%]
+tests/test_species_trees.py::test_two_level_tree PASSED                  [ 51%]
+tests/test_species_trees.py::test_guard_refuses_trees PASSED             [ 53%]
+tests/test_species_trees.py::test_gate_decide PASSED                     [ 55%]
+tests/test_species_trees.py::test_gate_owner_stats_cpu PASSED            [ 56%]
+tests/test_species_wrapguard.py::test_wrap_cases[demo K1 7.68e17: 6 K1 < 2^62, must not f] PASSED [ 58%]
+tests/test_species_wrapguard.py::test_wrap_cases[demo K1 3.5e18: 6 K1 = 4.55 x 2^62 wraps] PASSED [ 60%]
+tests/test_species_wrapguard.py::test_wrap_cases[Prop. 5: partners at K 2^61+12345, incre] PASSED [ 61%]
+tests/test_species_wrapguard.py::test_wrap_cases[Prop. 5 without S1: early flags (negativ] PASSED [ 63%]
+tests/test_species_wrapguard.py::test_wrap_cases[pair term wraps at appearance: K x_B = 2] PASSED [ 65%]
+tests/test_species_wrapguard.py::test_wrap_cases[partner-pass increase wraps: x_A K = 2^6] PASSED [ 66%]
+tests/test_species_wrapguard.py::test_wrap_cases[partner-pass increase crosses 2^62 witho] PASSED [ 68%]
+tests/test_species_wrapguard.py::test_wrap_cases[homodimer leaf crosses 2^62] PASSED [ 70%]
+tests/test_species_wrapguard.py::test_wrap_cases[nine 0 -> X at 2^61: Zc wraps, flagged a] PASSED [ 71%]
+tests/test_species_wrapguard.py::test_wrap_cases[count line: 0 -> X from 2^31 - 3 must fl] PASSED [ 73%]
+tests/test_species_wrapguard.py::test_unguarded_misses_the_wrap PASSED   [ 75%]
+tests/test_species_wrapguard.py::test_count_line_off PASSED              [ 76%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[birth_death] PASSED [ 78%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[schlogl] PASSED [ 80%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[exmisa] PASSED [ 81%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[erk_activation] PASSED [ 83%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[growing_cell] PASSED [ 85%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[sir_ring_20] PASSED [ 86%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[Motivating_example] PASSED [ 88%]
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[fceri_ji] PASSED [ 90%]
+tests/test_species_wrapguard.py::test_default_is_off_and_make_engine_passes_it PASSED [ 91%]
+tests/test_gpu.py::test_gpu_equals_cpu[species-centred] PASSED           [ 93%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[birth_death] PASSED [ 95%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[schlogl] PASSED [ 96%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[exmisa] PASSED [ 98%]
+tests/test_gpu.py::test_gpu_we_max_launch_events[species-centred] PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_metal_species.py::test_species_metal_direct_exact_across_networks[erk_activation]
+  /private/tmp/wt-m03/tests/test_metal_species.py:38: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 250)
+
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[True-erk_activation]
+tests/test_metal_species.py::test_species_metal_guard_direct_exact[False-erk_activation]
+  /private/tmp/wt-m03/tests/test_metal_species.py:52: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 200)
+
+tests/test_species_trees.py::test_trees_on_equal_trees_off[erk_activation]
+  /private/tmp/wt-m03/tests/test_species_trees.py:59: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 300)
+
+tests/test_species_wrapguard.py::test_guarded_equals_unguarded[erk_activation]
+  /private/tmp/wt-m03/tests/test_species_wrapguard.py:139: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 300)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========== 60 passed, 25 deselected, 5 warnings in 80.07s (0:01:20) ===========

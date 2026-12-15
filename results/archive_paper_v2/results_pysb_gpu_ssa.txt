@@ -1,0 +1,49 @@
+pysb_gpu_ssa.py   2026-10-15 14:51
+Question: can PySB's GPU SSA (CudaSSASimulator, OpenCLSSASimulator) run EGFR and FceRI (the networks of results_pssalib_pinned_full.txt), and at how many events/s against our compact kernel? Request.
+Machine: desktop, Windows-11-10.0.26200-SP0, 16 hardware threads; GPU NVIDIA GeForce RTX 5070 Ti (sm_120), driver shared memory per block 49152 B (opt-in 101376 B), constant memory 65536 B
+PySB engine: pysb 1.17.0 (pip, in external_bench\_pysb_venv, Python 3.13.16); pycuda: NOT importable (No module named 'pycuda'); pyopencl 2026.1.4; mako 1.4.3; NVRTC from nvidia-cuda-nvrtc-cu12 12.9.86, curand headers nvidia-curand-cu12 10.3.10.19
+Our engine: not run here; GPU numbers from results_pssalib_pinned_full.txt (2026-10-12), kernel copy: trunk snapshot gpu\frozen\kernels_v2_2026-10-10 (pinned, MANIFEST.sha256 verified)
+Protocol: only kernel builds (no simulation launched); a build that succeeded would be timed per measure-and-record section 1. Deviation: PySB's CUDA kernel compiled with NVRTC (pycuda cannot be installed here) with empty <stdio.h>/<time.h> stubs; NumPy 2.5.4 printed in its 1.25 mode (PySB 1.17 renders the stoichiometry with repr(), which NumPy 2 turns into np.int64(...): neither kernel compiles otherwise).
+
+=== erk_activation   (control: a network small enough for PySB's kernels)
+    34 species, 65 reactions; PySB's kernels copy the dense stoichiometry matrix into on-chip shared memory: int[65 x 34] = 8840 B per block (device: 49152 B, opt-in 101376 B: fits); the char matrix it is copied from: 2210 B
+    PySB CudaSSASimulator kernel (11 kB of source), NVRTC -> sm_120 CUBIN: BUILT in 1.1 s
+    PySB OpenCLSSASimulator on NVIDIA GeForce RTX 5070 Ti (NVIDIA CUDA): BUILT in 0.2 s
+    ours (compact kernel, same GPU): evolved 1559.2 M events/s (64,000 walkers)
+
+=== egfr_net
+    356 species, 3749 reactions; PySB's kernels copy the dense stoichiometry matrix into on-chip shared memory: int[3749 x 356] = 5338576 B per block (device: 49152 B, opt-in 101376 B: 109x the limit); the char matrix it is copied from: 1334644 B
+    PySB CudaSSASimulator kernel (2780 kB of source), NVRTC -> sm_120 CUBIN: FAILED in 104.0 s
+        log: NVRTC_ERROR_COMPILATION; ptxas error : Entry function 'Gillespie_all_steps' uses too much shared data (0x5175d0 bytes, 0xc000 max)
+    PySB OpenCLSSASimulator: FAILED
+        RuntimeError: clBuildProgram failed: BUILD_PROGRAM_FAILURE - clBuildProgram failed: BUILD_PROGRAM_FAILURE - clBuildProgram failed: BUILD_PROGRAM_FAILURE Build on <pyopencl.Device 'NVIDIA GeForce RTX 5070 Ti' on 'NVIDIA CUDA' at 0x1f3cc784710>: <kernel>:7594:40: warning: braces around scalar initializer PREC propensities[num_reaction] = {{0.0}}; ^~~~~ <kernel>:7595:36: warning: braces around scalar initializer PREC param_vec[num_params] = {{0.0}}; ^~~~~ (): War ... led. ptxas error : Entry function 'Gillespie_all_steps' uses too much shared data (0x5175d4 bytes, 0x18c00 max) ptxas error : File uses too much global constant data (0x145d75 bytes, 0x10000 max) (options: -cl-denorms-are-zero -cl-no-signed-zeros -cl-finite-math-only -cl-mad-enable -I <project>\external_bench\_pysb_venv\Lib\site-packages\pysb\simulator -I <project>\external_bench\_pysb_venv\Lib\site-packages\pyopencl\cl)
+    ours (compact kernel, same GPU): evolved 520.6 M events/s (64,000 walkers, 3 launches per segment; GPU = CPU IDENTICAL); from start: not measured
+
+=== fceri_ji
+    354 species, 3680 reactions; PySB's kernels copy the dense stoichiometry matrix into on-chip shared memory: int[3680 x 354] = 5210880 B per block (device: 49152 B, opt-in 101376 B: 106x the limit); the char matrix it is copied from: 1302720 B
+    PySB CudaSSASimulator kernel (2714 kB of source), NVRTC -> sm_120 CUBIN: FAILED in 95.8 s
+        log: NVRTC_ERROR_COMPILATION; ptxas error : Entry function 'Gillespie_all_steps' uses too much shared data (0x4f8300 bytes, 0xc000 max)
+    PySB OpenCLSSASimulator: FAILED
+        RuntimeError: clBuildProgram failed: BUILD_PROGRAM_FAILURE - clBuildProgram failed: BUILD_PROGRAM_FAILURE - clBuildProgram failed: BUILD_PROGRAM_FAILURE Build on <pyopencl.Device 'NVIDIA GeForce RTX 5070 Ti' on 'NVIDIA CUDA' at 0x1f3cc784710>: <kernel>:7456:40: warning: braces around scalar initializer PREC propensities[num_reaction] = {{0.0}}; ^~~~~ <kernel>:7457:36: warning: braces around scalar initializer PREC param_vec[num_params] = {{0.0}}; ^~~~~ (): War ... led. ptxas error : Entry function 'Gillespie_all_steps' uses too much shared data (0x4f8304 bytes, 0x18c00 max) ptxas error : File uses too much global constant data (0x13e0c1 bytes, 0x10000 max) (options: -cl-denorms-are-zero -cl-no-signed-zeros -cl-finite-math-only -cl-mad-enable -I <project>\external_bench\_pysb_venv\Lib\site-packages\pysb\simulator -I <project>\external_bench\_pysb_venv\Lib\site-packages\pyopencl\cl)
+    ours (compact kernel, same GPU): evolved 874.1 M events/s (64,000 walkers, 2 launches per segment; GPU = CPU IDENTICAL); from start: not measured
+
+Reading:
+  PySB's GPU SSA cannot run EGFR or FceRI on this GPU, with either backend, so there is no PySB events/s (evolved or from
+  start) to put beside ours. Both kernels (templates\cuda_ssa.cu: `__shared__ int local_stoich_matrix[num_reaction*num_species]`;
+  templates\opencl_ssa.cl: `__local int local_stoich[...]` copied from a `__constant char` matrix) copy the DENSE
+  stoichiometry matrix into each block's on-chip memory. EGFR needs 5.3 MB, FceRI 5.2 MB, against 48 KB static shared
+  memory per block for CUDA (0xc000; 99 KB = 0x18c00 is what the OpenCL build was allowed) and 64 KB of constant memory:
+  ptxas refuses both kernels (errors above, verbatim). The design limit is species x reactions <= 12,288 (CUDA) or
+  <= 25,344 (OpenCL) on sm_120: about 110 species x 110 reactions; EGFR and FceRI are ~1.3 million. This is a property of
+  PySB's kernel design, not of the install: the control network (erk_activation, 2,210 entries) builds with both.
+  Installing it: PySB 1.17's CudaSSASimulator needs pycuda, which has no Windows wheel and needs MSVC + the CUDA toolkit's
+  nvcc to build (pip: "Microsoft Visual C++ 14.0 or greater is required"); its kernel was therefore compiled with NVRTC,
+  the same ptxas step. The OpenCL simulator is PySB's own class run unchanged (pyopencl wheel, NVIDIA's OpenCL driver).
+  PySB 1.17 also does not generate a compilable kernel under NumPy 2 at all (np.int64(...) in the source; worked around).
+  Making PySB run these networks would mean rewriting its kernel (sparse stoichiometry in global memory) - then it is no
+  longer the published tool, and is not done here.
+  For the paper: PySB GPU_SSA stays quoted by its published numbers, with the note that its kernels hold the dense
+  stoichiometry matrix in shared memory and cannot build networks of EGFR/FceRI size (species x reactions above ~12k on a
+  current NVIDIA GPU; measured 15 Oct 2026 on the RTX 5070 Ti). Ours on the same GPU (results_pssalib_pinned_full.txt,
+  trunk snapshot gpu\frozen\kernels_v2_2026-10-10): EGFR 520.6, FceRI 874.1 million events/s from evolved ensembles;
+  from-start numbers for ours were not measured because there is nothing of PySB's to compare them with.

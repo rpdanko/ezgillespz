@@ -1,0 +1,2 @@
+=== pr96 | device=cuda | Linux-5.15.0-203-generic-x86_64-with-glibc2.35 ===
+  nf_lazy/fceri_x1                 main=   20.31 M/s  pr=   27.27 M/s  speedup=1.343x  parity=EXACT

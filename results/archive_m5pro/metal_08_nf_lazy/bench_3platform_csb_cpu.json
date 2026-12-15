@@ -1,0 +1,36 @@
+{
+  "pr": "pr96",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "nf_lazy/fceri_x1",
+      "main_mevs": 34.06,
+      "pr_mevs": 50.06,
+      "main_med_s": 0.00878,
+      "pr_med_s": 0.00598,
+      "speedup": 1.47,
+      "parity": true,
+      "main_sha": "7b857962dd2b95de",
+      "pr_sha": "7b857962dd2b95de",
+      "main_times": [
+        0.070818,
+        0.008618,
+        0.008945,
+        0.063482,
+        0.006366,
+        0.00654
+      ],
+      "pr_times": [
+        0.059587,
+        0.006067,
+        0.005884,
+        0.058847,
+        0.005868,
+        0.005833
+      ]
+    }
+  ]
+}

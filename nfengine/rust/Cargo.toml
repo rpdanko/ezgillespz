@@ -1,0 +1,22 @@
+[package]
+name = "rbe"
+version = "0.6.0-dev.3"
+edition = "2021"
+description = "Rule engine for BioNetGen models: complexes, canonical keys, pattern matching, rule application"
+
+[lib]
+name = "rbe"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39", "generate-import-lib"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+numpy = "0.22"
+rayon = "1"
+mimalloc = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

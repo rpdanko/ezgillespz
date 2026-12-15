@@ -1,0 +1,126 @@
+{
+ "time": "2026-10-02 23:37:20",
+ "bins": 300,
+ "per_bin": 100,
+ "models": {
+  "exmisa": {
+   "engine": "generated",
+   "device": "cpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 360371271.9,
+   "ms_per_iteration": 891.8252300005406,
+   "ms": {
+    "propagate": 873.8346000202,
+    "kernel": 873.304559988901,
+    "pcoord_bins": 0.5704899318516254,
+    "resample": 16.934870067052543,
+    "gather": 0.4561799578368664
+   },
+   "kernel_events_per_s": 412652456.440374,
+   "loop_events_per_s": 404082840.19928604,
+   "probe": {
+    "generated": 404797208.8538451,
+    "compact": 182111299.94075412,
+    "reaction-centred": 199364826.96640053
+   }
+  },
+  "erk_activation": {
+   "engine": "generated",
+   "device": "cpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 1459771154.3,
+   "ms_per_iteration": 5985.76801000163,
+   "ms": {
+    "propagate": 5667.5895400112495,
+    "kernel": 5666.684069973417,
+    "pcoord_bins": 1.5266999835148454,
+    "resample": 6.441759970039129,
+    "gather": 1.8034600652754307
+   },
+   "kernel_events_per_s": 257605883.1363168,
+   "loop_events_per_s": 243873660.29904032,
+   "probe": {
+    "generated": 297268805.42968225,
+    "compact": 159869341.33961993,
+    "reaction-centred": 189259443.58031198
+   }
+  },
+  "Motivating_example": {
+   "engine": "compact",
+   "device": "cpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 134515415.2,
+   "ms_per_iteration": 1194.2697199992836,
+   "ms": {
+    "propagate": 1163.5319200111553,
+    "kernel": 1150.0578599981964,
+    "pcoord_bins": 17.568999994546175,
+    "resample": 6.530059990473092,
+    "gather": 6.0020700097084045
+   },
+   "kernel_events_per_s": 116964041.44415043,
+   "loop_events_per_s": 112634033.12283652,
+   "probe": {
+    "compact": 120699242.0625519,
+    "reaction-centred": 73254177.13295186
+   }
+  },
+  "fceri_ji": {
+   "engine": "compact",
+   "device": "cpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 439724163.3,
+   "ms_per_iteration": 3233.2818600116298,
+   "ms": {
+    "propagate": 3202.5486800121143,
+    "kernel": 3187.1782300062478,
+    "pcoord_bins": 17.542410036548972,
+    "resample": 6.688119960017502,
+    "gather": 5.885360040701926
+   },
+   "kernel_events_per_s": 137966606.05928463,
+   "loop_events_per_s": 135999328.95996216,
+   "probe": {
+    "compact": 123068227.79202619
+   }
+  },
+  "egfr_net": {
+   "engine": "compact",
+   "device": "cpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 210124078.7,
+   "ms_per_iteration": 1870.3963299980387,
+   "ms": {
+    "propagate": 1774.044240033254,
+    "kernel": 1730.9051899937913,
+    "pcoord_bins": 70.33302993513644,
+    "resample": 6.639190041460097,
+    "gather": 16.909569990821183
+   },
+   "kernel_events_per_s": 121395487.12125227,
+   "loop_events_per_s": 112342007.58949326,
+   "probe": {
+    "compact": 98487483.0021447
+   }
+  },
+  "fceri_gamma": {
+   "engine": "compact",
+   "device": "cpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 630800493.3,
+   "ms_per_iteration": 5533.99383998476,
+   "ms": {
+    "propagate": 5498.606750043109,
+    "kernel": 5475.341779971495,
+    "pcoord_bins": 21.22444997075945,
+    "resample": 6.8275400204584,
+    "gather": 6.587730022147298
+   },
+   "kernel_events_per_s": 115207510.07862818,
+   "loop_events_per_s": 113986482.73553865,
+   "probe": {
+    "compact": 113863547.17520455
+   }
+  }
+ }
+}

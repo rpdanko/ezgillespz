@@ -1,0 +1,5 @@
+=== pr91 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  species/erk_activation           main=  197.56 M/s  pr=  192.23 M/s  speedup=0.973x  parity=EXACT
+  species/fceri_ji                 main=  151.12 M/s  pr=  152.18 M/s  speedup=1.007x  parity=EXACT
+  species/egfr_net                 main=  107.15 M/s  pr=  105.58 M/s  speedup=0.985x  parity=EXACT
+  species/multisite_phos           main=  104.91 M/s  pr=  105.17 M/s  speedup=1.002x  parity=EXACT

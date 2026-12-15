@@ -1,0 +1,7 @@
+Metal port step 6 GrowthEngine Benchmark — Apple M5 Pro Metal vs 15-Core CPU (Metal step 6 184b1ef)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | NumPy 2.4.6
+Model                  Wlk    CPU ms  Metal ms   Speedup   CPU M/s   Met M/s   Parity
+------------------------------------------------------------------------------------
+growing_cell          4096    144.48    120.95     1.19x      31.7      37.9    EXACT
+erk_activation        4096     11.47      4.73     2.42x     164.3     397.9    EXACT
+fceri_ji              4096     15.28      5.90     2.59x     132.2     342.2    EXACT

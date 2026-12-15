@@ -1,0 +1,11 @@
+cpu: 200000 walkers, 131742592 accepted events, 38400575 null events (acceptance 77.4 %), 622.4 M draws/s
+    t =  2.0: A mean  25.529 exact  25.523 (z +0.5), var z -0.5 | B mean  24.822 exact  24.827 (z -0.4), var z +0.7
+    t =  4.0: A mean  12.523 exact  12.518 (z +0.7), var z -1.3 | B mean  28.146 exact  28.143 (z +0.3), var z -2.2
+    t =  8.0: A mean  12.760 exact  12.747 (z +1.7), var z -0.3 | B mean  34.901 exact  34.881 (z +1.5), var z +0.6
+    t = 12.0: A mean  12.745 exact  12.751 (z -0.8), var z -2.1 | B mean  35.878 exact  35.847 (z +2.4), var z +0.7
+gpu: 200000 walkers, 131742592 accepted events, 38400575 null events (acceptance 77.4 %), 437.8 M draws/s
+    t =  2.0: A mean  25.529 exact  25.523 (z +0.5), var z -0.5 | B mean  24.822 exact  24.827 (z -0.4), var z +0.7
+    t =  4.0: A mean  12.523 exact  12.518 (z +0.7), var z -1.3 | B mean  28.146 exact  28.143 (z +0.3), var z -2.2
+    t =  8.0: A mean  12.760 exact  12.747 (z +1.7), var z -0.3 | B mean  34.901 exact  34.881 (z +1.5), var z +0.6
+    t = 12.0: A mean  12.745 exact  12.751 (z -0.8), var z -2.1 | B mean  35.878 exact  35.847 (z +2.4), var z +0.7
+    GPU = CPU: True

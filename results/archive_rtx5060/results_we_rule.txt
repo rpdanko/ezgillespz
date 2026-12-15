@@ -1,0 +1,184 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. 100 walkers per bin. Rates in million events per second; times in ms per iteration.
+
+=== FceRI x 1: 3744 species, 58276 reactions, 22 rules; 21 species present per walker at the start
+  about 5000 events per walker per segment, 12 timed iterations
+     1000 walkers GPU rule-level [rule, soa]: kernel alone    58.1 | whole loop    57.0 ( 98%) | per iteration   114.7 ms = kernel 112.5 + hand-over 1.9 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers GPU compact    [compact]: kernel alone    43.0 | whole loop    41.9 ( 97%) | per iteration   155.7 ms = kernel 151.5 + hand-over 3.8 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU rule-level [rule]: kernel alone   141.5 | whole loop   139.9 ( 99%) | per iteration    46.6 ms = kernel 46.1 + hand-over 0.2 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU compact    [compact]: kernel alone   105.3 | whole loop   102.6 ( 97%) | per iteration    63.5 ms = kernel 61.9 + hand-over 1.2 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.1 + other 0.0
+     3000 walkers GPU rule-level [rule, soa]: kernel alone   172.9 | whole loop   165.7 ( 96%) | per iteration   118.2 ms = kernel 113.3 + hand-over 3.7 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.4 + other 0.1
+     3000 walkers GPU compact    [compact]: kernel alone   129.0 | whole loop   123.1 ( 95%) | per iteration   159.0 ms = kernel 151.7 + hand-over 6.0 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.5 + other 0.1
+     3000 walkers CPU rule-level [rule]: kernel alone   142.9 | whole loop   140.4 ( 98%) | per iteration   139.4 ms = kernel 136.9 + hand-over 1.0 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.5 + other 0.1
+     3000 walkers CPU compact    [compact]: kernel alone   116.7 | whole loop   113.7 ( 97%) | per iteration   171.7 ms = kernel 167.4 + hand-over 2.9 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.5 + other 0.1
+    10000 walkers GPU rule-level [rule, soa]: kernel alone   507.8 | whole loop   461.4 ( 91%) | per iteration   141.4 ms = kernel 128.5 + hand-over 9.3 + coordinate and bins 0.2 + resampling 1.9 + gathering 1.3 + other 0.2
+    10000 walkers GPU compact    [compact]: kernel alone   322.7 | whole loop   295.8 ( 92%) | per iteration   220.4 ms = kernel 202.0 + hand-over 14.4 + coordinate and bins 0.3 + resampling 1.9 + gathering 1.6 + other 0.2
+    10000 walkers CPU rule-level [rule]: kernel alone   139.8 | whole loop   137.7 ( 98%) | per iteration   473.7 ms = kernel 466.5 + hand-over 2.6 + coordinate and bins 0.3 + resampling 2.1 + gathering 1.9 + other 0.3
+    10000 walkers CPU compact    [compact]: kernel alone   118.8 | whole loop   116.0 ( 98%) | per iteration   561.8 ms = kernel 548.7 + hand-over 8.3 + coordinate and bins 0.3 + resampling 2.1 + gathering 2.1 + other 0.3
+    30000 walkers GPU rule-level [rule, soa]: kernel alone   716.0 | whole loop   631.5 ( 88%) | per iteration   309.7 ms = kernel 273.2 + hand-over 23.6 + coordinate and bins 0.6 + resampling 6.1 + gathering 5.5 + other 0.7
+    30000 walkers GPU compact    [compact]: kernel alone   250.9 | whole loop   236.0 ( 94%) | per iteration   829.0 ms = kernel 779.7 + hand-over 36.1 + coordinate and bins 0.6 + resampling 6.2 + gathering 5.7 + other 0.7
+    30000 walkers CPU rule-level [rule]: kernel alone   142.9 | whole loop   140.8 ( 99%) | per iteration  1389.0 ms = kernel 1368.6 + hand-over 6.2 + coordinate and bins 0.7 + resampling 6.6 + gathering 6.2 + other 0.7
+    30000 walkers CPU compact    [compact]: kernel alone   113.2 | whole loop   110.7 ( 98%) | per iteration  1767.1 ms = kernel 1727.1 + hand-over 24.8 + coordinate and bins 0.7 + resampling 7.0 + gathering 6.4 + other 0.9
+  about 500 events per walker per segment, 38 timed iterations
+     1000 walkers GPU rule-level [rule, soa]: kernel alone    54.8 | whole loop    46.6 ( 85%) | per iteration    13.8 ms = kernel 11.7 + hand-over 1.8 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.0 + other 0.0
+     1000 walkers GPU compact    [compact]: kernel alone    41.7 | whole loop    33.3 ( 80%) | per iteration    19.3 ms = kernel 15.4 + hand-over 3.6 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU rule-level [rule]: kernel alone   131.3 | whole loop   118.7 ( 90%) | per iteration     5.4 ms = kernel 4.9 + hand-over 0.2 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU compact    [compact]: kernel alone   113.7 | whole loop    92.8 ( 82%) | per iteration     6.9 ms = kernel 5.6 + hand-over 0.9 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     3000 walkers GPU rule-level [rule, soa]: kernel alone   174.0 | whole loop   120.2 ( 69%) | per iteration    16.0 ms = kernel 11.1 + hand-over 3.7 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.4 + other 0.1
+     3000 walkers GPU compact    [compact]: kernel alone   125.7 | whole loop    85.4 ( 68%) | per iteration    22.5 ms = kernel 15.3 + hand-over 5.9 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.5 + other 0.1
+     3000 walkers CPU rule-level [rule]: kernel alone   135.3 | whole loop   116.9 ( 86%) | per iteration    16.5 ms = kernel 14.2 + hand-over 0.9 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.5 + other 0.1
+     3000 walkers CPU compact    [compact]: kernel alone   105.1 | whole loop    85.4 ( 81%) | per iteration    22.6 ms = kernel 18.3 + hand-over 2.8 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.5 + other 0.1
+    10000 walkers GPU rule-level [rule, soa]: kernel alone   504.8 | whole loop   239.0 ( 47%) | per iteration    26.8 ms = kernel 12.7 + hand-over 10.3 + coordinate and bins 0.2 + resampling 2.0 + gathering 1.4 + other 0.3
+    10000 walkers GPU compact    [compact]: kernel alone   315.0 | whole loop   162.3 ( 52%) | per iteration    39.6 ms = kernel 20.4 + hand-over 14.9 + coordinate and bins 0.2 + resampling 2.0 + gathering 1.7 + other 0.3
+    10000 walkers CPU rule-level [rule]: kernel alone   136.3 | whole loop   119.2 ( 87%) | per iteration    53.8 ms = kernel 47.0 + hand-over 2.6 + coordinate and bins 0.2 + resampling 2.2 + gathering 1.6 + other 0.3
+    10000 walkers CPU compact    [compact]: kernel alone   111.6 | whole loop    91.0 ( 81%) | per iteration    70.6 ms = kernel 57.6 + hand-over 8.6 + coordinate and bins 0.2 + resampling 2.1 + gathering 1.9 + other 0.3
+    30000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   406.2 | whole loop   219.3 ( 54%) | per iteration    87.7 ms = kernel 47.4 + hand-over 26.5 + coordinate and bins 0.6 + resampling 6.4 + gathering 6.1 + other 0.7
+    30000 walkers GPU compact    [compact]: kernel alone   248.6 | whole loop   152.4 ( 61%) | per iteration   126.5 ms = kernel 77.5 + hand-over 35.7 + coordinate and bins 0.6 + resampling 6.1 + gathering 6.0 + other 0.7
+    30000 walkers CPU rule-level [rule]: kernel alone   139.0 | whole loop   121.3 ( 87%) | per iteration   158.7 ms = kernel 138.5 + hand-over 6.3 + coordinate and bins 0.6 + resampling 6.4 + gathering 6.2 + other 0.7
+    30000 walkers CPU compact    [compact]: kernel alone   112.8 | whole loop    91.7 ( 81%) | per iteration   210.2 ms = kernel 170.9 + hand-over 24.7 + coordinate and bins 0.6 + resampling 6.6 + gathering 6.6 + other 0.8
+
+=== FceRI x 100: 3744 species, 58276 reactions, 22 rules; 179 species present per walker at the start
+  about 5000 events per walker per segment, 12 timed iterations
+     1000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone    31.6 | whole loop    30.7 ( 97%) | per iteration   201.7 ms = kernel 196.2 + hand-over 4.4 + coordinate and bins 0.2 + resampling 0.2 + gathering 0.6 + other 0.1
+     1000 walkers GPU compact    [compact]: kernel alone    46.4 | whole loop    38.8 ( 84%) | per iteration   159.9 ms = kernel 133.6 + hand-over 25.3 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.6 + other 0.1 (the engine was rebuilt for more slots while timed)
+     1000 walkers CPU rule-level [rule+bitmap]: kernel alone   138.7 | whole loop   130.5 ( 94%) | per iteration    47.5 ms = kernel 44.7 + hand-over 1.6 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.7 + other 0.2
+     1000 walkers CPU compact    [compact]: kernel alone   118.8 | whole loop   109.7 ( 92%) | per iteration    56.5 ms = kernel 52.2 + hand-over 3.1 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.6 + other 0.1
+     3000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone    95.0 | whole loop    89.5 ( 94%) | per iteration   207.6 ms = kernel 195.8 + hand-over 8.6 + coordinate and bins 0.4 + resampling 0.6 + gathering 1.9 + other 0.4
+     3000 walkers GPU compact    [compact]: kernel alone   125.0 | whole loop   110.7 ( 89%) | per iteration   167.9 ms = kernel 148.8 + hand-over 16.3 + coordinate and bins 0.3 + resampling 0.6 + gathering 1.6 + other 0.3
+     3000 walkers CPU rule-level [rule+bitmap]: kernel alone   144.1 | whole loop   136.4 ( 95%) | per iteration   136.3 ms = kernel 129.0 + hand-over 3.9 + coordinate and bins 0.3 + resampling 0.7 + gathering 2.0 + other 0.4 (the engine was rebuilt for more slots while timed)
+     3000 walkers CPU compact    [compact]: kernel alone   105.3 | whole loop    96.8 ( 92%) | per iteration   192.1 ms = kernel 176.5 + hand-over 10.5 + coordinate and bins 1.3 + resampling 1.2 + gathering 2.2 + other 0.4
+    10000 walkers GPU rule-level [rule, sums]: kernel alone   228.0 | whole loop   205.3 ( 90%) | per iteration   301.9 ms = kernel 271.8 + hand-over 19.4 + coordinate and bins 1.1 + resampling 2.0 + gathering 6.5 + other 1.1
+    10000 walkers GPU compact    [compact]: kernel alone   246.2 | whole loop   202.1 ( 82%) | per iteration   306.6 ms = kernel 251.8 + hand-over 44.7 + coordinate and bins 0.8 + resampling 2.0 + gathering 6.2 + other 1.1
+    10000 walkers CPU rule-level [rule+bitmap]: kernel alone   142.6 | whole loop   135.1 ( 95%) | per iteration   458.6 ms = kernel 434.5 + hand-over 12.2 + coordinate and bins 0.9 + resampling 2.2 + gathering 7.5 + other 1.3
+    10000 walkers CPU compact    [compact]: kernel alone   136.5 | whole loop   125.6 ( 92%) | per iteration   493.4 ms = kernel 454.1 + hand-over 28.6 + coordinate and bins 0.9 + resampling 2.1 + gathering 6.6 + other 1.1
+    30000 walkers GPU rule-level [rule, sums]: kernel alone   298.5 | whole loop   263.3 ( 88%) | per iteration   706.2 ms = kernel 622.8 + hand-over 51.2 + coordinate and bins 2.5 + resampling 6.1 + gathering 20.3 + other 3.2
+    30000 walkers GPU compact    [compact]: kernel alone   203.4 | whole loop   171.2 ( 84%) | per iteration  1085.8 ms = kernel 914.0 + hand-over 140.6 + coordinate and bins 2.3 + resampling 6.1 + gathering 19.6 + other 3.1 (the engine was rebuilt for more slots while timed)
+    30000 walkers CPU rule-level [rule+bitmap]: kernel alone   151.1 | whole loop   143.1 ( 95%) | per iteration  1299.8 ms = kernel 1230.6 + hand-over 32.6 + coordinate and bins 2.6 + resampling 6.6 + gathering 23.9 + other 3.6
+    30000 walkers CPU compact    [compact]: kernel alone   140.4 | whole loop   128.7 ( 92%) | per iteration  1444.4 ms = kernel 1324.7 + hand-over 87.0 + coordinate and bins 2.4 + resampling 6.6 + gathering 20.5 + other 3.1
+  about 500 events per walker per segment, 38 timed iterations
+     1000 walkers GPU rule-level [rule, sums]: kernel alone    29.6 | whole loop    23.8 ( 80%) | per iteration    25.7 ms = kernel 20.6 + hand-over 3.9 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.6 + other 0.1
+     1000 walkers GPU compact    [compact]: kernel alone    42.8 | whole loop    21.2 ( 50%) | per iteration    28.8 ms = kernel 14.3 + hand-over 13.5 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.6 + other 0.1 (the engine was rebuilt for more slots while timed)
+     1000 walkers CPU rule-level [rule+bitmap]: kernel alone    97.6 | whole loop    68.1 ( 70%) | per iteration     9.0 ms = kernel 6.3 + hand-over 1.5 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.7 + other 0.1
+     1000 walkers CPU compact    [compact]: kernel alone   125.4 | whole loop    67.9 ( 54%) | per iteration     9.0 ms = kernel 4.9 + hand-over 3.0 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.6 + other 0.1
+     3000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone    95.9 | whole loop    59.8 ( 62%) | per iteration    30.6 ms = kernel 19.1 + hand-over 8.2 + coordinate and bins 0.3 + resampling 0.7 + gathering 2.0 + other 0.4
+     3000 walkers GPU compact    [compact]: kernel alone   115.2 | whole loop    52.0 ( 45%) | per iteration    35.2 ms = kernel 15.9 + hand-over 16.2 + coordinate and bins 0.3 + resampling 0.7 + gathering 1.8 + other 0.3
+     3000 walkers CPU rule-level [rule]: kernel alone   119.3 | whole loop    85.7 ( 72%) | per iteration    21.4 ms = kernel 15.4 + hand-over 2.9 + coordinate and bins 0.2 + resampling 0.7 + gathering 1.8 + other 0.4
+     3000 walkers CPU compact    [compact]: kernel alone   107.5 | whole loop    53.1 ( 49%) | per iteration    34.5 ms = kernel 17.0 + hand-over 14.2 + coordinate and bins 0.3 + resampling 0.7 + gathering 1.9 + other 0.4 (the engine was rebuilt for more slots while timed)
+    10000 walkers GPU rule-level [rule, sums]: kernel alone   240.5 | whole loop   111.9 ( 47%) | per iteration    54.6 ms = kernel 25.4 + hand-over 18.5 + coordinate and bins 1.0 + resampling 2.1 + gathering 6.4 + other 1.1
+    10000 walkers GPU compact    [compact]: kernel alone   240.7 | whole loop    69.4 ( 29%) | per iteration    87.9 ms = kernel 25.4 + hand-over 51.7 + coordinate and bins 0.9 + resampling 2.1 + gathering 6.8 + other 1.1 (the engine was rebuilt for more slots while timed)
+    10000 walkers CPU rule-level [rule+bitmap]: kernel alone   138.1 | whole loop    91.2 ( 66%) | per iteration    67.0 ms = kernel 44.2 + hand-over 10.9 + coordinate and bins 1.0 + resampling 2.2 + gathering 7.6 + other 1.2
+    10000 walkers CPU compact    [compact]: kernel alone   125.9 | whole loop    64.4 ( 51%) | per iteration    94.8 ms = kernel 48.5 + hand-over 35.6 + coordinate and bins 0.9 + resampling 2.0 + gathering 6.7 + other 1.1 (the engine was rebuilt for more slots while timed)
+    30000 walkers GPU rule-level [rule, sums]: kernel alone   322.6 | whole loop   131.4 ( 41%) | per iteration   139.4 ms = kernel 56.8 + hand-over 49.9 + coordinate and bins 2.2 + resampling 6.7 + gathering 20.7 + other 3.2
+    30000 walkers GPU compact    [compact]: kernel alone   203.7 | whole loop    74.7 ( 37%) | per iteration   245.3 ms = kernel 89.9 + hand-over 124.7 + coordinate and bins 2.3 + resampling 5.9 + gathering 19.3 + other 3.1 (the engine was rebuilt for more slots while timed)
+    30000 walkers CPU rule-level [rule+bitmap]: kernel alone   142.6 | whole loop    93.5 ( 66%) | per iteration   196.0 ms = kernel 128.5 + hand-over 32.2 + coordinate and bins 2.4 + resampling 6.4 + gathering 23.2 + other 3.3
+    30000 walkers CPU compact    [compact]: kernel alone   124.7 | whole loop    63.9 ( 51%) | per iteration   286.8 ms = kernel 146.9 + hand-over 107.2 + coordinate and bins 2.3 + resampling 6.4 + gathering 20.9 + other 3.1 (the engine was rebuilt for more slots while timed)
+
+=== EGFR x 1: 356 species, 3749 reactions, 39 rules; 271 species present per walker at the start
+  about 5000 events per walker per segment, 12 timed iterations
+     1000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone    48.2 | whole loop    45.8 ( 95%) | per iteration   121.9 ms = kernel 115.9 + hand-over 5.1 + coordinate and bins 0.2 + resampling 0.2 + gathering 0.5 + other 0.1
+     1000 walkers GPU compact    [compact]: kernel alone    17.1 | whole loop    16.8 ( 98%) | per iteration   333.2 ms = kernel 325.9 + hand-over 6.3 + coordinate and bins 0.2 + resampling 0.2 + gathering 0.5 + other 0.1
+     1000 walkers CPU rule-level [rule]: kernel alone   109.9 | whole loop   104.7 ( 95%) | per iteration    53.4 ms = kernel 50.8 + hand-over 1.5 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.5 + other 0.1
+     1000 walkers CPU compact    [compact]: kernel alone    95.3 | whole loop    90.2 ( 95%) | per iteration    61.9 ms = kernel 58.6 + hand-over 2.3 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.5 + other 0.1
+     3000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone   144.2 | whole loop   132.0 ( 92%) | per iteration   127.0 ms = kernel 116.3 + hand-over 8.1 + coordinate and bins 0.4 + resampling 0.6 + gathering 1.4 + other 0.3
+     3000 walkers GPU compact    [compact]: kernel alone    50.3 | whole loop    48.1 ( 96%) | per iteration   348.3 ms = kernel 333.4 + hand-over 12.4 + coordinate and bins 0.3 + resampling 0.6 + gathering 1.3 + other 0.3
+     3000 walkers CPU rule-level [rule+bitmap]: kernel alone   133.3 | whole loop   126.6 ( 95%) | per iteration   132.4 ms = kernel 125.8 + hand-over 3.8 + coordinate and bins 0.3 + resampling 0.7 + gathering 1.5 + other 0.3
+     3000 walkers CPU compact    [compact]: kernel alone    96.1 | whole loop    91.1 ( 95%) | per iteration   184.0 ms = kernel 174.3 + hand-over 6.8 + coordinate and bins 0.3 + resampling 0.7 + gathering 1.6 + other 0.3
+    10000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone   216.8 | whole loop   190.9 ( 88%) | per iteration   292.7 ms = kernel 257.7 + hand-over 26.2 + coordinate and bins 1.0 + resampling 1.9 + gathering 5.0 + other 0.9
+    10000 walkers GPU compact    [compact]: kernel alone   109.2 | whole loop   100.6 ( 92%) | per iteration   555.5 ms = kernel 511.7 + hand-over 35.1 + coordinate and bins 0.9 + resampling 1.8 + gathering 5.0 + other 0.9
+    10000 walkers CPU rule-level [rule+bitmap]: kernel alone   134.9 | whole loop   128.0 ( 95%) | per iteration   436.5 ms = kernel 414.3 + hand-over 12.6 + coordinate and bins 0.9 + resampling 2.2 + gathering 5.5 + other 1.0
+    10000 walkers CPU compact    [compact]: kernel alone    97.9 | whole loop    92.9 ( 95%) | per iteration   601.6 ms = kernel 570.9 + hand-over 20.8 + coordinate and bins 0.9 + resampling 2.1 + gathering 6.0 + other 1.0
+    30000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone   282.5 | whole loop   231.2 ( 82%) | per iteration   725.0 ms = kernel 593.4 + hand-over 104.2 + coordinate and bins 2.3 + resampling 6.1 + gathering 16.4 + other 2.5
+    30000 walkers GPU compact    [compact]: kernel alone   108.7 | whole loop   100.4 ( 92%) | per iteration  1669.7 ms = kernel 1542.4 + hand-over 99.7 + coordinate and bins 2.3 + resampling 5.9 + gathering 16.9 + other 2.5
+    30000 walkers CPU rule-level [rule+bitmap]: kernel alone   129.7 | whole loop   123.1 ( 95%) | per iteration  1361.9 ms = kernel 1292.8 + hand-over 38.4 + coordinate and bins 2.9 + resampling 6.9 + gathering 18.1 + other 2.8
+    30000 walkers CPU compact    [compact]: kernel alone    97.9 | whole loop    92.9 ( 95%) | per iteration  1804.2 ms = kernel 1711.5 + hand-over 63.1 + coordinate and bins 2.3 + resampling 6.5 + gathering 18.1 + other 2.7
+  about 500 events per walker per segment, 38 timed iterations
+     1000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone    46.4 | whole loop    31.0 ( 67%) | per iteration    18.0 ms = kernel 12.0 + hand-over 4.9 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.6 + other 0.1
+     1000 walkers GPU compact    [compact]: kernel alone    16.7 | whole loop    13.8 ( 82%) | per iteration    40.5 ms = kernel 33.3 + hand-over 6.2 + coordinate and bins 0.1 + resampling 0.2 + gathering 0.6 + other 0.1
+     1000 walkers CPU rule-level [rule+bitmap]: kernel alone   116.3 | whole loop    75.7 ( 65%) | per iteration     7.4 ms = kernel 4.8 + hand-over 1.6 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.5 + other 0.1
+     1000 walkers CPU compact    [compact]: kernel alone    89.3 | whole loop    58.9 ( 66%) | per iteration     9.4 ms = kernel 6.2 + hand-over 2.2 + coordinate and bins 0.1 + resampling 0.3 + gathering 0.5 + other 0.1
+     3000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone   137.9 | whole loop    73.1 ( 53%) | per iteration    22.8 ms = kernel 12.1 + hand-over 8.0 + coordinate and bins 0.3 + resampling 0.6 + gathering 1.5 + other 0.3
+     3000 walkers GPU compact    [compact]: kernel alone    49.4 | whole loop    33.6 ( 68%) | per iteration    49.8 ms = kernel 33.8 + hand-over 13.2 + coordinate and bins 0.3 + resampling 0.6 + gathering 1.6 + other 0.3
+     3000 walkers CPU rule-level [rule+bitmap]: kernel alone   120.2 | whole loop    81.0 ( 67%) | per iteration    20.6 ms = kernel 13.9 + hand-over 4.0 + coordinate and bins 0.2 + resampling 0.7 + gathering 1.5 + other 0.3
+     3000 walkers CPU compact    [compact]: kernel alone    93.0 | whole loop    60.4 ( 65%) | per iteration    27.6 ms = kernel 18.0 + hand-over 6.8 + coordinate and bins 0.2 + resampling 0.7 + gathering 1.7 + other 0.3
+    10000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone   208.1 | whole loop    88.5 ( 43%) | per iteration    62.9 ms = kernel 26.7 + hand-over 26.5 + coordinate and bins 0.9 + resampling 2.0 + gathering 5.8 + other 0.9
+    10000 walkers GPU compact    [compact]: kernel alone   108.3 | whole loop    55.9 ( 52%) | per iteration    99.5 ms = kernel 51.4 + hand-over 38.2 + coordinate and bins 0.9 + resampling 2.1 + gathering 6.0 + other 0.9
+    10000 walkers CPU rule-level [rule]: kernel alone   112.0 | whole loop    81.4 ( 73%) | per iteration    68.4 ms = kernel 49.7 + hand-over 9.6 + coordinate and bins 0.7 + resampling 2.2 + gathering 5.4 + other 0.9
+    10000 walkers CPU compact    [compact]: kernel alone    93.5 | whole loop    61.7 ( 66%) | per iteration    90.2 ms = kernel 59.5 + hand-over 21.2 + coordinate and bins 0.9 + resampling 2.2 + gathering 5.6 + other 0.9
+    30000 walkers GPU rule-level [rule+bitmap, sums]: kernel alone   278.5 | whole loop    88.3 ( 32%) | per iteration   189.0 ms = kernel 59.9 + hand-over 101.6 + coordinate and bins 2.4 + resampling 6.1 + gathering 16.5 + other 2.5
+    30000 walkers GPU compact    [compact]: kernel alone   110.8 | whole loop    60.1 ( 54%) | per iteration   277.9 ms = kernel 150.6 + hand-over 99.5 + coordinate and bins 2.3 + resampling 6.0 + gathering 16.8 + other 2.7
+    30000 walkers CPU rule-level [rule+bitmap]: kernel alone   127.6 | whole loop    86.4 ( 68%) | per iteration   193.3 ms = kernel 130.8 + hand-over 33.2 + coordinate and bins 2.3 + resampling 6.4 + gathering 17.9 + other 2.5
+    30000 walkers CPU compact    [compact]: kernel alone    94.7 | whole loop    62.1 ( 66%) | per iteration   268.7 ms = kernel 176.2 + hand-over 62.9 + coordinate and bins 2.2 + resampling 6.5 + gathering 18.3 + other 2.6
+
+=== BCR x 0.1: 1122 species, 24388 reactions, 59 rules; 12 species present per walker at the start
+  about 5000 events per walker per segment, 12 timed iterations
+     1000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   145.3 | whole loop   136.8 ( 94%) | per iteration    38.9 ms = kernel 36.6 + hand-over 2.0 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.0 + other 0.0
+     1000 walkers GPU compact    [compact]: kernel alone    63.5 | whole loop    61.5 ( 97%) | per iteration    86.6 ms = kernel 83.8 + hand-over 2.5 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU rule-level [rule+bitmap]: kernel alone   139.8 | whole loop   137.9 ( 99%) | per iteration    38.6 ms = kernel 38.1 + hand-over 0.2 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU compact    [compact]: kernel alone   120.0 | whole loop   117.7 ( 98%) | per iteration    45.3 ms = kernel 44.4 + hand-over 0.5 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.0 + other 0.0
+     3000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   441.4 | whole loop   404.4 ( 92%) | per iteration    39.5 ms = kernel 36.2 + hand-over 2.5 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.1 + other 0.0
+     3000 walkers GPU compact    [compact]: kernel alone   190.8 | whole loop   180.6 ( 95%) | per iteration    88.5 ms = kernel 83.7 + hand-over 3.8 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.2 + other 0.0
+     3000 walkers CPU rule-level [rule]: kernel alone   120.4 | whole loop   118.6 ( 99%) | per iteration   134.7 ms = kernel 132.8 + hand-over 1.0 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.2 + other 0.0
+     3000 walkers CPU compact    [compact]: kernel alone   116.5 | whole loop   114.6 ( 98%) | per iteration   139.4 ms = kernel 137.1 + hand-over 1.4 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.1 + other 0.0
+    10000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   598.2 | whole loop   536.1 ( 90%) | per iteration    99.4 ms = kernel 89.0 + hand-over 6.9 + coordinate and bins 0.1 + resampling 2.0 + gathering 1.1 + other 0.1
+    10000 walkers GPU compact    [compact]: kernel alone   416.5 | whole loop   383.1 ( 92%) | per iteration   139.0 ms = kernel 127.9 + hand-over 7.6 + coordinate and bins 0.2 + resampling 1.9 + gathering 1.3 + other 0.1
+    10000 walkers CPU rule-level [rule+bitmap]: kernel alone   136.8 | whole loop   134.4 ( 98%) | per iteration   396.3 ms = kernel 389.4 + hand-over 2.8 + coordinate and bins 0.2 + resampling 2.1 + gathering 1.7 + other 0.2
+    10000 walkers CPU compact    [compact]: kernel alone   117.4 | whole loop   115.5 ( 98%) | per iteration   461.4 ms = kernel 453.7 + hand-over 3.8 + coordinate and bins 0.2 + resampling 2.1 + gathering 1.5 + other 0.2
+    30000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   845.1 | whole loop   745.2 ( 88%) | per iteration   214.5 ms = kernel 189.1 + hand-over 14.6 + coordinate and bins 0.3 + resampling 5.9 + gathering 4.1 + other 0.4
+    30000 walkers GPU compact    [compact]: kernel alone   436.2 | whole loop   404.2 ( 93%) | per iteration   395.3 ms = kernel 366.3 + hand-over 18.0 + coordinate and bins 0.4 + resampling 5.8 + gathering 4.5 + other 0.4
+    30000 walkers CPU rule-level [rule+bitmap]: kernel alone   138.8 | whole loop   136.5 ( 98%) | per iteration  1170.3 ms = kernel 1151.0 + hand-over 7.0 + coordinate and bins 0.4 + resampling 6.4 + gathering 5.1 + other 0.4 (the engine was rebuilt for more slots while timed)
+    30000 walkers CPU compact    [compact]: kernel alone   119.2 | whole loop   117.2 ( 98%) | per iteration  1363.6 ms = kernel 1340.9 + hand-over 10.7 + coordinate and bins 0.4 + resampling 6.4 + gathering 4.9 + other 0.4
+  about 500 events per walker per segment, 38 timed iterations
+     1000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   124.7 | whole loop    79.4 ( 64%) | per iteration     6.7 ms = kernel 4.3 + hand-over 2.1 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.0 + other 0.0
+     1000 walkers GPU compact    [compact]: kernel alone    62.1 | whole loop    45.5 ( 73%) | per iteration    11.7 ms = kernel 8.6 + hand-over 2.8 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.1 + other 0.0
+     1000 walkers CPU rule-level [rule+bitmap]: kernel alone   135.8 | whole loop   121.8 ( 90%) | per iteration     4.4 ms = kernel 3.9 + hand-over 0.1 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.0 + other 0.0
+     1000 walkers CPU compact    [compact]: kernel alone   114.1 | whole loop    97.4 ( 85%) | per iteration     5.5 ms = kernel 4.7 + hand-over 0.5 + coordinate and bins 0.0 + resampling 0.2 + gathering 0.0 + other 0.0
+     3000 walkers GPU rule-level [rule, soa]: kernel alone   337.0 | whole loop   185.5 ( 55%) | per iteration     8.6 ms = kernel 4.7 + hand-over 3.1 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.1 + other 0.0
+     3000 walkers GPU compact    [compact]: kernel alone   178.3 | whole loop   108.4 ( 61%) | per iteration    14.7 ms = kernel 9.0 + hand-over 4.9 + coordinate and bins 0.1 + resampling 0.6 + gathering 0.2 + other 0.0
+     3000 walkers CPU rule-level [rule+bitmap]: kernel alone   133.6 | whole loop   115.5 ( 86%) | per iteration    13.8 ms = kernel 12.0 + hand-over 1.0 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.1 + other 0.0
+     3000 walkers CPU compact    [compact]: kernel alone   116.4 | whole loop   100.5 ( 86%) | per iteration    15.9 ms = kernel 13.7 + hand-over 1.3 + coordinate and bins 0.1 + resampling 0.7 + gathering 0.1 + other 0.0
+    10000 walkers GPU rule-level [rule, soa]: kernel alone   486.9 | whole loop   243.3 ( 50%) | per iteration    21.9 ms = kernel 10.9 + hand-over 7.5 + coordinate and bins 0.1 + resampling 2.0 + gathering 1.2 + other 0.1
+    10000 walkers GPU compact    [compact]: kernel alone   405.6 | whole loop   208.5 ( 51%) | per iteration    25.6 ms = kernel 13.1 + hand-over 8.5 + coordinate and bins 0.2 + resampling 2.0 + gathering 1.6 + other 0.1
+    10000 walkers CPU rule-level [rule+bitmap]: kernel alone   133.2 | whole loop   113.9 ( 86%) | per iteration    46.8 ms = kernel 40.0 + hand-over 2.6 + coordinate and bins 0.1 + resampling 2.2 + gathering 1.7 + other 0.1
+    10000 walkers CPU compact    [compact]: kernel alone   115.6 | whole loop    99.1 ( 86%) | per iteration    53.8 ms = kernel 46.1 + hand-over 3.7 + coordinate and bins 0.1 + resampling 2.1 + gathering 1.5 + other 0.1
+    30000 walkers GPU rule-level [rule+bitmap, soa]: kernel alone   793.4 | whole loop   333.6 ( 42%) | per iteration    47.9 ms = kernel 20.1 + hand-over 16.0 + coordinate and bins 0.3 + resampling 6.3 + gathering 4.8 + other 0.4
+    30000 walkers GPU compact    [compact]: kernel alone   440.1 | whole loop   238.1 ( 54%) | per iteration    67.1 ms = kernel 36.3 + hand-over 18.8 + coordinate and bins 0.4 + resampling 6.4 + gathering 4.9 + other 0.4
+    30000 walkers CPU rule-level [rule+bitmap]: kernel alone   134.1 | whole loop   115.8 ( 86%) | per iteration   138.0 ms = kernel 119.1 + hand-over 6.7 + coordinate and bins 0.4 + resampling 6.3 + gathering 5.0 + other 0.4
+    30000 walkers CPU compact    [compact]: kernel alone   116.7 | whole loop    99.9 ( 86%) | per iteration   159.9 ms = kernel 137.0 + hand-over 10.7 + coordinate and bins 0.4 + resampling 6.3 + gathering 5.1 + other 0.4
+
+Whole loop, million events per second:
+  model, amounts, events per segment, walkers | GPU rule-level | GPU compact | CPU rule-level | CPU compact | best GPU / best CPU
+  FceRI x1, 5000 events, 1000 walkers |    57.0 |    41.9 |   139.9 |   102.6 | 0.41x
+  FceRI x1, 5000 events, 3000 walkers |   165.7 |   123.1 |   140.4 |   113.7 | 1.18x
+  FceRI x1, 5000 events, 10000 walkers |   461.4 |   295.8 |   137.7 |   116.0 | 3.35x
+  FceRI x1, 5000 events, 30000 walkers |   631.5 |   236.0 |   140.8 |   110.7 | 4.48x
+  FceRI x1, 500 events, 1000 walkers |    46.6 |    33.3 |   118.7 |    92.8 | 0.39x
+  FceRI x1, 500 events, 3000 walkers |   120.2 |    85.4 |   116.9 |    85.4 | 1.03x
+  FceRI x1, 500 events, 10000 walkers |   239.0 |   162.3 |   119.2 |    91.0 | 2.01x
+  FceRI x1, 500 events, 30000 walkers |   219.3 |   152.4 |   121.3 |    91.7 | 1.81x
+  FceRI x100, 5000 events, 1000 walkers |    30.7 |    38.8 |   130.5 |   109.7 | 0.30x
+  FceRI x100, 5000 events, 3000 walkers |    89.5 |   110.7 |   136.4 |    96.8 | 0.81x
+  FceRI x100, 5000 events, 10000 walkers |   205.3 |   202.1 |   135.1 |   125.6 | 1.52x
+  FceRI x100, 5000 events, 30000 walkers |   263.3 |   171.2 |   143.1 |   128.7 | 1.84x
+  FceRI x100, 500 events, 1000 walkers |    23.8 |    21.2 |    68.1 |    67.9 | 0.35x
+  FceRI x100, 500 events, 3000 walkers |    59.8 |    52.0 |    85.7 |    53.1 | 0.70x
+  FceRI x100, 500 events, 10000 walkers |   111.9 |    69.4 |    91.2 |    64.4 | 1.23x
+  FceRI x100, 500 events, 30000 walkers |   131.4 |    74.7 |    93.5 |    63.9 | 1.41x
+  EGFR x1, 5000 events, 1000 walkers |    45.8 |    16.8 |   104.7 |    90.2 | 0.44x
+  EGFR x1, 5000 events, 3000 walkers |   132.0 |    48.1 |   126.6 |    91.1 | 1.04x
+  EGFR x1, 5000 events, 10000 walkers |   190.9 |   100.6 |   128.0 |    92.9 | 1.49x
+  EGFR x1, 5000 events, 30000 walkers |   231.2 |   100.4 |   123.1 |    92.9 | 1.88x
+  EGFR x1, 500 events, 1000 walkers |    31.0 |    13.8 |    75.7 |    58.9 | 0.41x
+  EGFR x1, 500 events, 3000 walkers |    73.1 |    33.6 |    81.0 |    60.4 | 0.90x
+  EGFR x1, 500 events, 10000 walkers |    88.5 |    55.9 |    81.4 |    61.7 | 1.09x
+  EGFR x1, 500 events, 30000 walkers |    88.3 |    60.1 |    86.4 |    62.1 | 1.02x
+  BCR x0.1, 5000 events, 1000 walkers |   136.8 |    61.5 |   137.9 |   117.7 | 0.99x
+  BCR x0.1, 5000 events, 3000 walkers |   404.4 |   180.6 |   118.6 |   114.6 | 3.41x
+  BCR x0.1, 5000 events, 10000 walkers |   536.1 |   383.1 |   134.4 |   115.5 | 3.99x
+  BCR x0.1, 5000 events, 30000 walkers |   745.2 |   404.2 |   136.5 |   117.2 | 5.46x
+  BCR x0.1, 500 events, 1000 walkers |    79.4 |    45.5 |   121.8 |    97.4 | 0.65x
+  BCR x0.1, 500 events, 3000 walkers |   185.5 |   108.4 |   115.5 |   100.5 | 1.61x
+  BCR x0.1, 500 events, 10000 walkers |   243.3 |   208.5 |   113.9 |    99.1 | 2.14x
+  BCR x0.1, 500 events, 30000 walkers |   333.6 |   238.1 |   115.8 |    99.9 | 2.88x
+
+Done.
+Wrote results_we_rule.txt

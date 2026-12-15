@@ -1,0 +1,97 @@
+GPU 0: NVIDIA GeForce RTX 5060; resident threads (multiprocessors x 1536): 46080
+
+=== A. Evolved ensembles (walkers at similar rates); about 5000 events per walker
+  fceri_ji: 64000 walkers, up to 25 species present; events per walker: mean 16237, busiest 22058 (1.4x the mean); 14 launches per segment
+    launch               436.7 M ev/s    1.00x   
+    launch asc           436.7 M ev/s    1.00x   
+    launch desc          435.7 M ev/s    1.00x   
+    call                 444.8 M ev/s    1.02x   identical to launch: True (46080 threads)
+    call asc             444.9 M ev/s    1.02x   identical to launch asc: True (46080 threads)
+    call desc            449.6 M ev/s    1.03x   identical to launch desc: True (46080 threads)
+  egfr_net: 64000 walkers, up to 61 species present; events per walker: mean 7048, busiest 7582 (1.1x the mean); 6 launches per segment
+    launch               268.1 M ev/s    1.00x   
+    launch asc           268.2 M ev/s    1.00x   
+    launch desc          268.0 M ev/s    1.00x   
+    call                 270.0 M ev/s    1.01x   identical to launch: True (46080 threads)
+    call asc             270.4 M ev/s    1.01x   identical to launch asc: True (46080 threads)
+    call desc            270.7 M ev/s    1.01x   identical to launch desc: True (46080 threads)
+  fceri_gamma: 64000 walkers, up to 34 species present; events per walker: mean 21673, busiest 27171 (1.3x the mean); 19 launches per segment
+    launch               221.9 M ev/s    1.00x   
+    launch asc           224.4 M ev/s    1.01x   
+    launch desc          224.0 M ev/s    1.01x   
+    call                 226.9 M ev/s    1.02x   identical to launch: True (46080 threads)
+    call asc             228.9 M ev/s    1.03x   identical to launch asc: True (46080 threads)
+    call desc            225.5 M ev/s    1.02x   identical to launch desc: True (46080 threads)
+  multisite_phos: 64000 walkers, up to 110 species present; events per walker: mean 5514, busiest 5948 (1.1x the mean); 11 launches per segment
+    launch               105.5 M ev/s    1.00x   
+    launch asc           105.4 M ev/s    1.00x   
+    launch desc          105.6 M ev/s    1.00x   
+    call                 106.1 M ev/s    1.01x   identical to launch: True (46080 threads)
+    call asc             106.3 M ev/s    1.01x   identical to launch asc: True (46080 threads)
+    call desc            106.3 M ev/s    1.01x   identical to launch desc: True (46080 threads)
+
+=== B. Schlogl chain, walkers at X = 82, some at X = 564 (17 times the rate), scattered
+  64 fast walkers: 64000 walkers, up to 1 species present; events per walker: mean 1048, busiest 19463 (18.6x the mean); 1 launch per segment
+    launch              1001.5 M ev/s    1.00x   
+    launch asc           797.2 M ev/s    0.80x   
+    launch desc          977.8 M ev/s    0.98x   
+    call                1022.7 M ev/s    1.02x   identical to launch: True (46080 threads)
+    call asc             824.5 M ev/s    0.82x   identical to launch asc: True (46080 threads)
+    call desc            965.4 M ev/s    0.96x   identical to launch desc: True (46080 threads)
+  640 fast walkers: 64000 walkers, up to 1 species present; events per walker: mean 1188, busiest 21771 (18.3x the mean); 1 launch per segment
+    launch               458.7 M ev/s    1.00x   
+    launch asc           864.7 M ev/s    1.88x   
+    launch desc         1017.4 M ev/s    2.22x   
+    call                 728.1 M ev/s    1.59x   identical to launch: True (46080 threads)
+    call asc             874.8 M ev/s    1.91x   identical to launch asc: True (46080 threads)
+    call desc           1025.5 M ev/s    2.23x   identical to launch desc: True (46080 threads)
+  6400 fast walkers: 64000 walkers, up to 1 species present; events per walker: mean 2591, busiest 21771 (8.4x the mean); 1 launch per segment
+    launch               618.9 M ev/s    1.00x   
+    launch asc          1194.1 M ev/s    1.93x   
+    launch desc         1676.7 M ev/s    2.71x   
+    call                 643.6 M ev/s    1.04x   identical to launch: True (46080 threads)
+    call asc            1233.4 M ev/s    1.99x   identical to launch asc: True (46080 threads)
+    call desc           1547.2 M ev/s    2.50x   identical to launch desc: True (46080 threads)
+
+=== C. Schlogl chain, walkers spread evenly over X = 85 ... 395, random order (weighted-ensemble bins)
+  spread: 64000 walkers, up to 1 species present; events per walker: mean 5236, busiest 19161 (3.7x the mean); 1 launch per segment
+    launch              1232.9 M ev/s    1.00x   
+    launch asc          1559.5 M ev/s    1.27x   
+    launch desc         1651.8 M ev/s    1.34x   
+    call                1302.4 M ev/s    1.06x   identical to launch: True (46080 threads)
+    call asc            1662.5 M ev/s    1.35x   identical to launch asc: True (46080 threads)
+    call desc           1727.6 M ev/s    1.40x   identical to launch desc: True (46080 threads)
+
+=== D. A real WEBNG ensemble: ExMISA, iteration 40 (3,400 walkers), copied to 64000, random order
+  WEBNG ExMISA: 64000 walkers, up to 4 species present; events per walker: mean 5002, busiest 7465 (1.5x the mean); 1 launch per segment
+    launch              1536.8 M ev/s    1.00x   
+    launch asc          1833.8 M ev/s    1.19x   
+    launch desc         1832.1 M ev/s    1.19x   
+    call                1545.2 M ev/s    1.01x   identical to launch: True (46080 threads)
+    call asc            1884.0 M ev/s    1.23x   identical to launch asc: True (46080 threads)
+    call desc           1865.0 M ev/s    1.21x   identical to launch desc: True (46080 threads)
+
+=== E. EGFR x1 (rule-derived network): half the walkers evolved 20 segments, half 200, random order
+  EGFR x1 mixed: 64000 walkers, up to 287 species present; events per walker: mean 4907, busiest 5849 (1.2x the mean); 6 launches per segment
+    launch               174.3 M ev/s    1.00x   
+    launch asc           156.9 M ev/s    0.90x   
+    launch desc          167.7 M ev/s    0.96x   
+    call                 183.2 M ev/s    1.05x   identical to launch: True (46080 threads)
+    call asc             157.9 M ev/s    0.91x   identical to launch asc: True (46080 threads)
+    call desc            168.3 M ev/s    0.97x   identical to launch desc: True (46080 threads)
+
+Speed-up against the kernel as it is (launch, walkers in the order given):
+  ensemble               |     launch asc |    launch desc |           call |       call asc |      call desc
+  A fceri_ji             |          1.00x |          1.00x |          1.02x |          1.02x |          1.03x
+  A egfr_net             |          1.00x |          1.00x |          1.01x |          1.01x |          1.01x
+  A fceri_gamma          |          1.01x |          1.01x |          1.02x |          1.03x |          1.02x
+  A multisite_phos       |          1.00x |          1.00x |          1.01x |          1.01x |          1.01x
+  B 64 fast              |          0.80x |          0.98x |          1.02x |          0.82x |          0.96x
+  B 640 fast             |          1.88x |          2.22x |          1.59x |          1.91x |          2.23x
+  B 6400 fast            |          1.93x |          2.71x |          1.04x |          1.99x |          2.50x
+  C spread               |          1.27x |          1.34x |          1.06x |          1.35x |          1.40x
+  D WEBNG                |          1.19x |          1.19x |          1.01x |          1.23x |          1.21x
+  E mixed                |          0.90x |          0.96x |          1.05x |          0.91x |          0.97x
+
+Every form gave exactly the walkers of the kernel as it is on the same arrangement of walkers.
+Wrote results_refill2.txt

@@ -1,0 +1,319 @@
+{
+ "rbe": "0.6.0.dev1",
+ "models": {
+  "Steric_v1_c14b1496": {
+   "walkers": "60d1d8fa09a2a88e",
+   "tables": "d7ce024afc1d9e00",
+   "events": 10841803,
+   "reactions": 10,
+   "entries": 10,
+   "rules": 10,
+   "s": 6.3
+  },
+  "combo_localfcn_multisite_784d2082": {
+   "walkers": "66bf86227cc87780",
+   "tables": "7888756ebce9ffec",
+   "events": 11297,
+   "reactions": 22,
+   "entries": 22,
+   "rules": 5,
+   "s": 4.8
+  },
+  "en_bng3_bound_mixed_reverse_d7f8a422": {
+   "walkers": "00f142e7a2b81a90",
+   "tables": "7a432d66d2fdb357",
+   "events": 3992,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "en_bng3_constant_binding_3c59a137": {
+   "walkers": "72db3016ad72ca52",
+   "tables": "575a5a15609d301d",
+   "events": 6012,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "en_bng3_correlated_two_hop_fallback_e350d2c8": {
+   "walkers": "6d9d3962eb78b774",
+   "tables": "a6177c5e216883fc",
+   "events": 1543,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "en_bng3_mixed_reactant_state_context_373a691d": {
+   "walkers": "fd29353e8235b043",
+   "tables": "9dfeff078f0e1730",
+   "events": 3784,
+   "reactions": 8,
+   "entries": 8,
+   "rules": 6,
+   "s": 0.0
+  },
+  "en_bng3_no_relevant_factor_ed18b0d1": {
+   "walkers": "5bff7ccdc454d924",
+   "tables": "a6fe304b9d682286",
+   "events": 4673,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "en_bng3_reactant0_state_context_a19e3f17": {
+   "walkers": "3d420fdc6e302c7b",
+   "tables": "28416653063a4ae4",
+   "events": 5163,
+   "reactions": 4,
+   "entries": 4,
+   "rules": 4,
+   "s": 0.0
+  },
+  "en_bng3_reactant1_state_context_0dc37d41": {
+   "walkers": "5a51a2a487f1a17c",
+   "tables": "4bf2b3b9a6e607a4",
+   "events": 5163,
+   "reactions": 4,
+   "entries": 4,
+   "rules": 4,
+   "s": 0.0
+  },
+  "en_bng3_same_type_binding_33ff35e0": {
+   "walkers": "a6184b62275172e6",
+   "tables": "511c97f631d38832",
+   "events": 2695,
+   "reactions": 6,
+   "entries": 7,
+   "rules": 7,
+   "s": 0.0
+  },
+  "en_bng3_shared_predicate_factors_dcf51cfc": {
+   "walkers": "736d70ca93129fbf",
+   "tables": "732784d075945cf6",
+   "events": 6599,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "en_bng3_state_change_local_context_d54497af": {
+   "walkers": "baec85a2e5b7b340",
+   "tables": "50d6b9758c751fd7",
+   "events": 846,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "en_bng3_symmetric_sites_9514232d": {
+   "walkers": "805bc170119853be",
+   "tables": "ff757fb7823cca6f",
+   "events": 2011,
+   "reactions": 4,
+   "entries": 5,
+   "rules": 5,
+   "s": 0.0
+  },
+  "en_chain_twohop_12a5483f": {
+   "walkers": "2aae19a022cee9f4",
+   "tables": "af9fb56c1becc5fb",
+   "events": 926,
+   "reactions": 72,
+   "entries": 83,
+   "rules": 28,
+   "s": 0.0
+  },
+  "en_context_both_7d948bb2": {
+   "walkers": "62cc3eb4454945f6",
+   "tables": "ad89af645fae2242",
+   "events": 4768,
+   "reactions": 20,
+   "entries": 20,
+   "rules": 20,
+   "s": 0.0
+  },
+  "en_delete_energy_db446329": {
+   "walkers": "6cde3a7d77dca218",
+   "tables": "8759344a4c25797d",
+   "events": 2348,
+   "reactions": 6,
+   "entries": 6,
+   "rules": 6,
+   "s": 0.0
+  },
+  "en_ring_closure_61fefc3c": {
+   "walkers": "3a1037a271076858",
+   "tables": "14be51a98ad38da9",
+   "events": 717,
+   "reactions": 44,
+   "entries": 46,
+   "rules": 23,
+   "s": 0.0
+  },
+  "energy_allostery_mwc_d53c7ea7": {
+   "walkers": "e1ddeb513b2d0203",
+   "tables": "589ddd562db6d324",
+   "events": 9446,
+   "reactions": 11,
+   "entries": 12,
+   "rules": 14,
+   "s": 0.0
+  },
+  "energy_catalysis_mm_d2fa62c6": {
+   "walkers": "8a16ffc3436c7d02",
+   "tables": "e62feea9a1db9546",
+   "events": 2839,
+   "reactions": 3,
+   "entries": 3,
+   "rules": 4,
+   "s": 0.0
+  },
+  "energy_cooperativity_adh_ddad7d5e": {
+   "walkers": "5c68f51154716437",
+   "tables": "782c93def6f8c54e",
+   "events": 6428,
+   "reactions": 3,
+   "entries": 4,
+   "rules": 5,
+   "s": 0.0
+  },
+  "energy_example1_55498952": {
+   "error": "ValueError: model uses features the engine does not support yet: ['compartments']",
+   "s": 0.0
+  },
+  "energy_linear_chain_03fa8287": {
+   "walkers": "a3273d1f6c82f282",
+   "tables": "ba2d0569f1a20704",
+   "events": 125,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 4,
+   "s": 0.0
+  },
+  "energy_transport_pump_019ab95f": {
+   "error": "ValueError: model uses features the engine does not support yet: ['rule _R1 has 3 reactant patterns', 'rule _reverse__R1",
+   "s": 0.0
+  },
+  "ft_energy_patterns_d2f6f06a": {
+   "walkers": "48d3d329218e8457",
+   "tables": "5423f38548d44a88",
+   "events": 3126,
+   "reactions": 64,
+   "entries": 30,
+   "rules": 2,
+   "s": 0.0
+  },
+  "ft_local_functions_362f0c68": {
+   "walkers": "51cfdbc69a59d734",
+   "tables": "74acc50d40350c6d",
+   "events": 967,
+   "reactions": 4,
+   "entries": 4,
+   "rules": 4,
+   "s": 0.0
+  },
+  "genetic_bistability_energy_d093caca": {
+   "walkers": "0d27e9c78f61dc77",
+   "tables": "86563cffbbd3a4a7",
+   "events": 919,
+   "reactions": 24,
+   "entries": 26,
+   "rules": 22,
+   "s": 0.0
+  },
+  "isingspin_localfcn_a6f40785": {
+   "walkers": "68303b7e23cf1577",
+   "tables": "ee47e21c3e61fc68",
+   "events": 82,
+   "reactions": 14,
+   "entries": 9,
+   "rules": 6,
+   "s": 0.0
+  },
+  "length_63db676a": {
+   "walkers": "181c349cbdeedf66",
+   "tables": "e932fffe354ff825",
+   "events": 76,
+   "reactions": 4,
+   "entries": 4,
+   "rules": 4,
+   "s": 0.0
+  },
+  "localfunc_2_bfd8faa5": {
+   "walkers": "e5c43e4047835f92",
+   "tables": "a9c15ce9ef4ffa92",
+   "events": 7680,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 2,
+   "s": 0.0
+  },
+  "localfunc_3_922036fb": {
+   "walkers": "7f3e29bcfd5cb666",
+   "tables": "df7a53beb50a3c96",
+   "events": 222,
+   "reactions": 9,
+   "entries": 9,
+   "rules": 7,
+   "s": 0.0
+  },
+  "localfunc_4daee215": {
+   "walkers": "649a67794a85aceb",
+   "tables": "a8a9535f12baa886",
+   "events": 222,
+   "reactions": 9,
+   "entries": 9,
+   "rules": 7,
+   "s": 0.0
+  },
+  "v17_97d11794": {
+   "walkers": "693c7e0a1f66883c",
+   "tables": "90a92f3dc4a556b9",
+   "events": 86,
+   "reactions": 2,
+   "entries": 2,
+   "rules": 1,
+   "s": 0.0
+  },
+  "xml_speed/ctx_x10/ctx_x10.xml": {
+   "walkers": "295ce3c3d4fb6632",
+   "tables": "eb32e6e89e9df7db",
+   "events": 88280,
+   "reactions": 20,
+   "entries": 20,
+   "rules": 20,
+   "s": 0.0
+  },
+  "xml_speed/chain_30/chain_30.xml": {
+   "walkers": "30eb6c7036f4fe30",
+   "tables": "02dad0ac5de3538d",
+   "events": 2555,
+   "reactions": 408,
+   "entries": 297,
+   "rules": 28,
+   "s": 0.0
+  },
+  "xml_eprof/chain300.xml": {
+   "walkers": "aa31a40032cc5063",
+   "tables": "627fa0f608a07493",
+   "events": 38252,
+   "reactions": 25974,
+   "entries": 5900,
+   "rules": 28,
+   "s": 7.7
+  },
+  "xml_eprof/chain300_g0.xml": {
+   "walkers": "651effb3a8a66ecd",
+   "tables": "0dae7c5cef2a90f7",
+   "events": 106548,
+   "reactions": 8763,
+   "entries": 3166,
+   "rules": 26,
+   "s": 1.3
+  }
+ }
+}

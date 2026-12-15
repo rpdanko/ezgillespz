@@ -1,0 +1,14 @@
+3-Way Bit-Exact SHA-256 Parity Extract — Metal port step 7 (WeightedEnsemble Rect + AdaptiveVoronoi)
+Case                                                 Events     Status
+------------------------------------------------------------------------
+we/rect/compact                                       12491      EXACT
+we/rect/generated                                     12399      EXACT
+we/rect/reaction-centred                              15347      EXACT
+we/rect/rule+incr                                      6242      EXACT
+we/rect/species-centred                               13964      EXACT
+we/voronoi/compact                                     8849      EXACT
+we/voronoi/generated                                   7900      EXACT
+we/voronoi/rule+incr                                   3560      EXACT
+we/voronoi/species-centred                             7981      EXACT
+------------------------------------------------------------------------
+TOTAL: 9/9 3-way CPU == Metal == CUDA SHA-256 bit-exact

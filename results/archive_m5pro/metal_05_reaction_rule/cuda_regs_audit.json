@@ -1,0 +1,122 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "cc": [
+    7,
+    5
+  ],
+  "sms": 68,
+  "kernels": [
+    {
+      "case": "rc/exmisa",
+      "kernel": "k_init",
+      "regs": 54,
+      "lmem": 0,
+      "smem": 0,
+      "s": 2.62
+    },
+    {
+      "case": "rc/exmisa",
+      "kernel": "k_walk",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 2.62
+    },
+    {
+      "case": "rc/egfr_net",
+      "kernel": "k_init",
+      "regs": 54,
+      "lmem": 0,
+      "smem": 0,
+      "s": 2.43
+    },
+    {
+      "case": "rc/egfr_net",
+      "kernel": "k_walk",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 2.43
+    },
+    {
+      "case": "rc/fceri_gamma",
+      "kernel": "k_init",
+      "regs": 54,
+      "lmem": 0,
+      "smem": 0,
+      "s": 19.05
+    },
+    {
+      "case": "rc/fceri_gamma",
+      "kernel": "k_walk",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 19.05
+    },
+    {
+      "case": "rule/fceri(generated+scan)",
+      "kernel": "k_init",
+      "regs": 32,
+      "lmem": 0,
+      "smem": 0,
+      "s": 25.72
+    },
+    {
+      "case": "rule/fceri(generated+scan)",
+      "kernel": "k_walk",
+      "regs": 160,
+      "lmem": 0,
+      "smem": 0,
+      "s": 25.72
+    },
+    {
+      "case": "rule/fceri(incr+bitmap)",
+      "kernel": "k_init",
+      "regs": 32,
+      "lmem": 0,
+      "smem": 0,
+      "s": 18.24
+    },
+    {
+      "case": "rule/fceri(incr+bitmap)",
+      "kernel": "k_walk",
+      "regs": 62,
+      "lmem": 0,
+      "smem": 0,
+      "s": 18.24
+    },
+    {
+      "case": "rule/egfr(generated+scan)",
+      "kernel": "k_init",
+      "regs": 33,
+      "lmem": 0,
+      "smem": 0,
+      "s": 18.15
+    },
+    {
+      "case": "rule/egfr(generated+scan)",
+      "kernel": "k_walk",
+      "regs": 254,
+      "lmem": 0,
+      "smem": 0,
+      "s": 18.15
+    },
+    {
+      "case": "rule/egfr(incr+bitmap)",
+      "kernel": "k_walk",
+      "regs": 62,
+      "lmem": 0,
+      "smem": 0,
+      "s": 7.69
+    },
+    {
+      "case": "rule/egfr(incr+bitmap)",
+      "kernel": "k_init",
+      "regs": 33,
+      "lmem": 0,
+      "smem": 0,
+      "s": 7.69
+    }
+  ]
+}

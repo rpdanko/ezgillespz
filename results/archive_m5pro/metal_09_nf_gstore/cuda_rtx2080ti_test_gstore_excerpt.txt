@@ -1,0 +1,29 @@
+=== JOB 3: HOST & GPU INFO ===
+HOST=g003 DATE=2026-11-28T12:45:57Z JOB=58112989
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+tests/test_gstore.py::test_corpus_gel_models_compile[ft_tlbr] PASSED     [  2%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_tlbr_rings] PASSED [  4%]
+tests/test_gstore.py::test_corpus_gel_models_compile[combo_symmetric_rings] PASSED [  6%]
+tests/test_gstore.py::test_corpus_gel_models_compile[edg_branched_polymer] PASSED [  8%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_symmetric_homopoly] PASSED [ 10%]
+tests/test_gstore.py::test_corpus_gel_models_compile[nf_linear_polymer] PASSED [ 12%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_long_polymer] PASSED [ 14%]
+tests/test_gstore.py::test_outside_the_class_is_refused_by_name PASSED   [ 17%]
+tests/test_gstore.py::test_same_seed_same_walkers_other_seed_not PASSED  [ 19%]
+tests/test_gstore.py::test_pair_counts_are_record_26[ft_tlbr] PASSED     [ 21%]
+tests/test_gstore.py::test_pair_counts_are_record_26[ss_symmetric_homopoly] PASSED [ 23%]
+tests/test_gstore.py::test_coop_is_base_walker_for_walker PASSED         [ 25%]
+tests/test_gstore.py::test_exact_fallback_past_the_cap PASSED            [ 27%]
+tests/test_gstore.py::test_default_variant_by_device PASSED              [ 29%]
+tests/test_gstore.py::test_gpu_equals_cpu[base] PASSED                   [ 31%]
+tests/test_gstore.py::test_gpu_equals_cpu[base+coop] PASSED              [ 34%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base] PASSED               [ 36%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base+coop] PASSED          [ 38%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base+uf+coop] PASSED       [ 40%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[edg_branched_polymer] PASSED [ 42%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[ss_tlbr_rings] PASSED [ 44%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[nf_linear_polymer] PASSED [ 46%]
+tests/test_gstore.py::test_gpu_exact_fallback_past_the_cap PASSED        [ 48%]
+================== 46 passed, 1 skipped in 376.31s (0:06:16) ===================
+================== 6 passed, 1 skipped, 1 deselected in 9.80s ==================
+=== JOB 3 DONE RC=0 ===

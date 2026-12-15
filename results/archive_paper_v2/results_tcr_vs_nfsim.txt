@@ -1,0 +1,82 @@
+T-cell receptor model, 67042 molecules: our network-free engine against NFsim (<project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe, -cb -bscb), plain trajectories from t = 0 to 100, observables every 5
+NFsim, one process alone: window [50, 100]: 1116935 events in 4.84 s, 4.33 us per event (the first half: 831459 events in 3.32 s)
+NFsim, 16 processes at once: window [50, 100]: 1.32 million events/s (sum of the processes' rates; mean of 3 batches); 64 trajectories in 144 s
+ours: 512 walkers on the CPU, incremental rates, bitmap species search; fixed-point scale 2^30; 20 observables
+  t =   5.0:   0.42 s,  70.9 M events/s, 8986 species known, up to 160 per walker, 23194 dictionary entries, 28100 walker stops
+  t =  10.0:   0.47 s,  66.7 M events/s, 29458 species known, up to 193 per walker, 74325 dictionary entries, 51361 walker stops
+  t =  15.0:   0.64 s,  55.1 M events/s, 59460 species known, up to 223 per walker, 146540 dictionary entries, 72329 walker stops
+  t =  20.0:   0.79 s,  49.3 M events/s, 96283 species known, up to 240 per walker, 232312 dictionary entries, 85837 walker stops
+  t =  25.0:   0.60 s,  69.0 M events/s, 139670 species known, up to 265 per walker, 330728 dictionary entries, 33969 walker stops
+  t =  30.0:   1.00 s,  44.3 M events/s, 186206 species known, up to 268 per walker, 435118 dictionary entries, 104430 walker stops
+  t =  35.0:   1.06 s,  43.5 M events/s, 235097 species known, up to 268 per walker, 543830 dictionary entries, 108747 walker stops
+  t =  40.0:   1.11 s,  43.5 M events/s, 285691 species known, up to 279 per walker, 655577 dictionary entries, 111772 walker stops
+  t =  45.0:   1.12 s,  44.4 M events/s, 338458 species known, up to 278 per walker, 770254 dictionary entries, 114694 walker stops
+  t =  50.0:   1.14 s,  44.9 M events/s, 391061 species known, up to 274 per walker, 884490 dictionary entries, 114252 walker stops
+  t =  55.0:   1.16 s,  45.2 M events/s, 443239 species known, up to 279 per walker, 997910 dictionary entries, 113438 walker stops
+  t =  60.0:   1.26 s,  42.3 M events/s, 496329 species known, up to 283 per walker, 1112656 dictionary entries, 114757 walker stops
+  t =  65.0:   1.28 s,  42.7 M events/s, 547697 species known, up to 288 per walker, 1223942 dictionary entries, 111297 walker stops
+  t =  70.0:   1.21 s,  45.7 M events/s, 599960 species known, up to 292 per walker, 1335127 dictionary entries, 111193 walker stops
+  t =  75.0:   1.31 s,  42.9 M events/s, 651311 species known, up to 291 per walker, 1445332 dictionary entries, 110213 walker stops
+  t =  80.0:   1.27 s,  44.9 M events/s, 702927 species known, up to 289 per walker, 1554867 dictionary entries, 109543 walker stops
+  t =  85.0:   1.21 s,  47.6 M events/s, 751447 species known, up to 291 per walker, 1659810 dictionary entries, 104946 walker stops
+  t =  90.0:   1.26 s,  46.1 M events/s, 800127 species known, up to 292 per walker, 1764253 dictionary entries, 104448 walker stops
+  t =  95.0:   1.28 s,  45.7 M events/s, 848710 species known, up to 303 per walker, 1869148 dictionary entries, 104901 walker stops
+  t = 100.0:   1.28 s,  46.3 M events/s, 897627 species known, up to 290 per walker, 1973556 dictionary entries, 104413 walker stops
+  segments repeated: {'capacity': 1, 'overflow': 0}
+
+Same model? Means over trajectories, ours (512) against NFsim (64); z = difference / combined standard error
+  400 comparisons (20 observables x 20 times): rms z 0.97, beyond 3: 1, largest |z| 3.7
+  t = 50:
+    observable             ours        NFsim       z
+    TCR_pY149_D            57.0         57.1   -0.09
+    TCR_pY171_G            57.1         56.4    0.68
+    TCR_pY111             201.8        203.2   -0.74
+    TCR_pY123             204.1        202.5    0.89
+    TCR_pY188_E             6.3          6.1    0.60
+    TCR_pY199_E             6.2          6.1    0.04
+    ZAP70_pY493            19.6         20.2   -1.08
+    LCK_pY424              38.4         40.0   -1.92
+    LCK_pY192            1265.2       1263.8    0.35
+    ITK_pY512              39.4         40.5   -1.26
+    PTPN6_pY566            92.4         93.9   -1.07
+    WAS_pY291              39.6         39.3    0.32
+    PAG1_pY163            288.4        288.2    0.14
+    DOK2_pY299            296.2        301.7   -2.10
+    DOK1_pY449            296.9        295.2    0.85
+    PLCG1_pY783             9.6          9.7   -0.20
+    LAT_pY191             152.7        153.0   -0.12
+    LCK_pY505            2951.1       2953.2   -0.36
+    NCK_TCR               878.2        874.9    1.31
+    NCK_LCP2               16.2         15.7    0.86
+  t = 100:
+    observable             ours        NFsim       z
+    TCR_pY149_D            57.2         57.2    0.04
+    TCR_pY171_G            57.2         57.6   -0.37
+    TCR_pY111             232.1        234.2   -1.06
+    TCR_pY123             232.9        232.8    0.08
+    TCR_pY188_E             6.1          6.2   -0.35
+    TCR_pY199_E             6.2          6.5   -0.76
+    ZAP70_pY493            20.1         20.0    0.08
+    LCK_pY424              39.1         38.7    0.47
+    LCK_pY192            1730.7       1730.4    0.07
+    ITK_pY512              39.3         39.4   -0.08
+    PTPN6_pY566           120.0        120.6   -0.41
+    WAS_pY291              39.4         39.8   -0.48
+    PAG1_pY163            415.9        414.3    0.61
+    DOK2_pY299            451.9        456.1   -1.56
+    DOK1_pY449            449.5        447.9    0.57
+    PLCG1_pY783             9.9          9.6    0.98
+    LAT_pY191             160.7        160.9   -0.08
+    LCK_pY505            3251.8       3255.2   -0.67
+    NCK_TCR               879.1        881.0   -0.63
+    NCK_LCP2               16.2         16.1    0.11
+  largest |z|: TCR_pY199_E at t = 35: 3.70; LAT_pY191 at t = 25: 2.68; LAT_pY191 at t = 5: -2.57; DOK2_pY299 at t = 25: -2.48; DOK2_pY299 at t = 90: -2.46
+  events per trajectory in [0, 50]: ours 813611 (sd 10779), NFsim 814779 (sd 8606): -0.14%, z -0.99
+  events per trajectory in [50, 100]: ours 1097527 (sd 15767), NFsim 1098915 (sd 15031): -0.13%, z -0.69
+
+How fast? The window [50, 100], everything included:
+  NFsim, one process:                4.33 us per event
+  NFsim, 16 processes at once:       1.32 million events/s
+  ours, CPU, 16 threads, 512 walkers:    44.92 million events/s (561933733 events in 12.51 s): 34 times NFsim's 16 processes
+
+Wrote <project>\gpu\results_tcr_vs_nfsim.txt

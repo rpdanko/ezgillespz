@@ -1,0 +1,30 @@
+# Two-gene toggle whose degradation rates are functions of both protein counts (rate expressions of two observables).
+# Created by BioNetGen 2.9.3
+begin parameters
+    1 a     60  # Constant
+    2 K     40  # Constant
+    3 n     2  # Constant
+    4 d     0.5  # Constant
+    5 c     0.004  # Constant
+    6 Kc    80  # Constant
+end parameters
+begin functions
+    1 synA() a/(1+((NB/K)^n))
+    2 synB() a/(1+((NA/K)^n))
+    3 degA() d*(1+(NB/((Kc+NA)+NB)))
+    4 degB() (d*(1+(c*NA)))+if((NB>NA),0.1,0)
+end functions
+begin species
+    1 A() 60
+    2 B() 20
+end species
+begin reactions
+    1 0 1 synA #_R1
+    2 0 2 synB #_R2
+    3 1 0 degA #_R3
+    4 2 0 degB #_R4
+end reactions
+begin groups
+    1 NA                   1
+    2 NB                   2
+end groups

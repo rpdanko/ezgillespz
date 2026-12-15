@@ -1,0 +1,57 @@
+check_fallback.py (30 Oct 2026): gstore's exact fallback at the rejection cap (O11.2 (b2))
+desktop; Windows-11-10.0.26200-SP0 python 3.13.16, numpy 2.4.6, numba 0.68.0
+kernel copy: gstore 6 ; gstore.py md5 9c20121990a1, KSRC md5 908336b1364e, JMAX 16777216
+pre-registration: this file's docstring (F1 direct, F2 engine, F3 = check_item3; VERDICT)
+
+F1 pair_exact (gstore's KSRC, numba CPU) against the uniform law on the valid pairs, N = 400000 draws per rule-state
+  9 rule-states; Bonferroni bar p >= 1.11e-04
+  ft_tlbr                S    1 kfx    1 _R1                          valid     682 (M1 M2 - D     682)  invalid draws 0  pairs: chi2 629 on 681 df, p 0.925
+  ss_tlbr_rings          S    1 kfx    1 _R1                          valid     764 (M1 M2 - D     764)  invalid draws 0  pairs: chi2 751 on 763 df, p 0.615
+  combo_symmetric_rings  S    1 kfx    1 _R1                          valid     734 (M1 M2 - D     734)  invalid draws 0  pairs: chi2 688 on 733 df, p 0.882
+  edg_branched_polymer   S    1 kfx    1 _R1                          no valid pair at this state (M1 M2 - D = 0): the rule cannot fire, nothing to test
+  ss_symmetric_homopoly  S    1 kfx    1 _R1                          valid   11448 (M1 M2 - D   11448)  invalid draws 0  pairs: chi2 11629 on 11447 df, p 0.114
+  nf_linear_polymer      S    1 kfx    1 _R1                          valid     272 (M1 M2 - D     272)  invalid draws 0  pairs: chi2 242 on 271 df, p 0.896
+  ss_long_polymer        S    1 kfx    1 _R1                          valid    4160 (M1 M2 - D    4160)  invalid draws 0  pairs: chi2 4171 on 4159 df, p 0.445
+  ft_tlbr                S   10 kfx   10 _R1                          valid   10577 (M1 M2 - D   10577)  invalid draws 0  pairs: chi2 10537 on 10576 df, p 0.604
+  edg_branched_polymer   S   10 kfx    1 _R1                          valid    2376 (M1 M2 - D    2376)  invalid draws 0  pairs: chi2 2418 on 2375 df, p 0.262
+
+F2 the whole engine with GSTORE_JMAX=0 (pair_exact on every pair choice): check_gstore G4a/G4b --quick, subprocess
+  |   hypothesis: gstore v1a samples record 26 exactly on the corpus gel models - integer rates (G1), the
+  |               centre-image and valid-pair sets (G2), the bookkeeping (G2b), the stationary law against
+  |               pass R in the sol (G3) and against theory exact reference (G4), GPU = CPU (G5).
+  |   threshold:  G0-G2b and G5 exact equality; G3, G4a |z| <= 4 over 40 checks (budget 0.0025); G4b theory
+  |               own C4 bars (bond fraction 1.5 %, largest share 0.03, D/(M1 M2) 0.03).
+  |   decides:    PASS -> the law is CLOSED and the speed run is quotable; FAIL -> the law is OPEN and the
+  |               failing section names the step; JUDGE -> only G3 at a point where pass R itself is not
+  |               stationary within its wall cap.
+  | G4 theory exact reference (O11 Theorem O11.3 / Proposition O11.5)
+  |   G4a corpus size (S = 1), gstore vs o11_gelation.exact_laws, |z| <= 4
+  |     ft_tlbr                kfx 1     E[bonds]      sampler   59.17708 +- 0.34952   exact   59.42368   z  -0.71 
+  |     ft_tlbr                kfx 1     E[largest]    sampler   21.89583 +- 1.01159   exact   20.96557   z   0.92 
+  |     ft_tlbr                kfx 1     P(max>=12)    sampler    0.95833 +- 0.02457   exact    0.92192   z   1.48 
+  |     ft_tlbr                kfx 1     P(max>=20)    sampler    0.52083 +- 0.04972   exact    0.47966   z   0.83 
+  |     ft_tlbr                kfx 1     P(max>=33)    sampler    0.12500 +- 0.03365   exact    0.10191   z   0.69 
+  |     ft_tlbr                kfx 10    E[bonds]      sampler   76.08333 +- 0.20779   exact   75.91774   z   0.80 
+  |     ft_tlbr                kfx 10    E[largest]    sampler   66.27083 +- 1.26476   exact   65.27654   z   0.79 
+  |     ft_tlbr                kfx 10    P(max>=45)    sampler    0.91667 +- 0.02457   exact    0.89559   z   0.86 
+  |     ft_tlbr                kfx 10    P(max>=70)    sampler    0.50000 +- 0.05213   exact    0.50406   z  -0.08 
+  |     ft_tlbr                kfx 10    P(max>=79)    sampler    0.12500 +- 0.03686   exact    0.10556   z   0.53 
+  |     edg_branched_polymer   kfx 1     E[bonds]      sampler    8.54167 +- 0.07005   exact    8.56214   z  -0.29 
+  |     edg_branched_polymer   kfx 1     E[largest]    sampler    9.19792 +- 0.12855   exact    9.19246   z   0.04 
+  |     edg_branched_polymer   kfx 1     P(max>=7)     sampler    0.92708 +- 0.02369   exact    0.92437   z   0.11 
+  |     edg_branched_polymer   kfx 1     P(max>=10)    sampler    0.64583 +- 0.03958   exact    0.64196   z   0.10 
+  |     ss_symmetric_homopoly  kfx 1     E[bonds]      sampler  145.47917 +- 0.47370   exact  145.72336   z  -0.52 
+  |     ss_symmetric_homopoly  kfx 1     E[largest]    sampler   14.61458 +- 0.39442   exact   15.06080   z  -1.13 
+  |     ss_symmetric_homopoly  kfx 1     P(max>=11)    sampler    0.90625 +- 0.03301   exact    0.93755   z  -0.95 
+  |     ss_symmetric_homopoly  kfx 1     P(max>=15)    sampler    0.53125 +- 0.05693   exact    0.48771   z   0.76 
+  |     ss_symmetric_homopoly  kfx 1     P(max>=20)    sampler    0.05208 +- 0.02597   exact    0.11544   z  -2.44 
+  |   G4b S = 10, gstore vs Proposition O11.5 (heuristic), theory C4 bars: bond fraction 1.5 % relative, largest share 0.03, D/(M1 M2) 0.03
+  |     ft_tlbr                kfx 1     S 10   bond fraction   0.6711 vs   0.6667 (Flory   0.6667) | largest share  0.0772 vs  0.0000 | D/(M1 M2)  0.0069 vs  0.0000 | halves  1.1e-16   quick: S 10 and short runs, not scored
+  |     ft_tlbr                kfx 3     S 10   bond fraction   0.7933 vs   0.7973 (Flory   0.8051) | largest share  0.3579 vs  0.3845 | D/(M1 M2)  0.0868 vs  0.0714 | halves  2.5e-03   quick: S 10 and short runs, not scored
+  |     ft_tlbr                kfx 10    S 10   bond fraction   0.8574 vs   0.8563 (Flory   0.9034) | largest share  0.8223 vs  0.7953 | D/(M1 M2)  0.5505 vs  0.4802 | halves  4.3e-03   quick: S 10 and short runs, not scored
+  |     edg_branched_polymer   kfx 1     S 10   bond fraction   0.4771 vs   0.4844 (Flory   0.7035) | largest share  0.9025 vs  0.9062 | D/(M1 M2)  0.8008 vs  0.7723 | halves  1.2e-02   quick: S 10 and short runs, not scored
+  | VERDICT: PASS (quick smoke - the pre-registered run is the full one)
+  exit 0, 22 s -> PASS
+
+wall 58 s
+VERDICT: PASS

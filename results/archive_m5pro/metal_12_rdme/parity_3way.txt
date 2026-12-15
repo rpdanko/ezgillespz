@@ -1,0 +1,10 @@
+Metal port step 12 3-Way Parity — RDME LatticeEngine & WarpLatticeEngine
+Devices: Apple M5 Pro CPU (macOS arm64) == Apple M5 Pro Metal == NVIDIA GeForce RTX 2080 Ti CUDA (Linux x86_64)
+Case                         CPU==Metal  CPU==CUDA      3-Way  SHA-256
+----------------------------------------------------------------------------------------------------
+rdme/2d_16x16_lat                 EXACT      EXACT      EXACT  6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f
+rdme/2d_16x16_warp_G4             EXACT      EXACT      EXACT  6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f
+rdme/2d_16x16_warp_G8             EXACT      EXACT      EXACT  6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f
+rdme/1d_schlogl_shift             EXACT      EXACT      EXACT  40a090fd2ee30f60796f9d7e2f707ca6a8b1195df624ff45bea61070a248f5ea
+
+Result: 4/4 (100%) 3-way bit-for-bit EXACT

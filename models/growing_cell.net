@@ -1,0 +1,24 @@
+# A birth-death cell that grows and divides (ezgillespz.growth, examples/07_growing_cell.py).
+# A protein P is made at kb x V (synthesis that grows with the cell), degraded at kd per molecule, and pairs into a dimer
+# D at ka / V per pair (a two-molecule reaction: its rate falls as the cell grows); D falls apart at ku. The cell's mass is
+# its protein, M = P + 2 D, and its volume V = M / 40: the rate constants below are those of a cell of mass 40. With
+# divide_at=80 the cell divides at the event that brings M to 80, P and D split binomially between the daughters.
+begin parameters
+    1 kb 10.0
+    2 kd 0.05
+    3 ka 0.02
+    4 ku 0.5
+end parameters
+begin species
+    1 P() 30
+    2 D() 5
+end species
+begin reactions
+    1 0 1 kb
+    2 1 0 kd
+    3 1,1 2 ka
+    4 2 1,1 ku
+end reactions
+begin groups
+    1 Mass 1,2*2
+end groups

@@ -1,0 +1,32 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. Million events per second, best of 3; ensembles evolved for 200 segments of about 5000 events per walker.
+
+=== FceRI: 3744 species, 58276 reactions in the network; as rules: 22 rules, 27 reactant patterns, 39780 dictionary entries (read in 5 s)
+  FceRI x 1: 6828 molecules; up to 34 species present per walker; largest rounding of a rate constant 1.6e-08 (rules), 5.0e-09 (reactions)
+    CPU  16000 walkers: rule-level    114.3 | compact    113.6 | rule-level / compact 1.01 | events per walker 6496 against 6492 (z +0.9)
+    GPU  64000 walkers: rule-level    133.0 | compact    223.8 | rule-level / compact 0.59 | events per walker 6494 against 6496 (z -0.7); GPU = CPU: True
+  FceRI x 10: 68280 molecules; up to 111 species present per walker; largest rounding of a rate constant 1.1e-07 (rules), 1.1e-07 (reactions)
+    CPU  16000 walkers: rule-level     93.0 | compact    127.7 | rule-level / compact 0.73 | events per walker 6591 against 6590 (z +0.2)
+    GPU  64000 walkers: rule-level    103.7 | compact    164.9 | rule-level / compact 0.63 | events per walker 6591 against 6591 (z +0.4); GPU = CPU: True
+  FceRI x 100: 682800 molecules; up to 201 species present per walker; largest rounding of a rate constant 5.7e-07 (rules), 5.7e-07 (reactions)
+    CPU  16000 walkers: rule-level     69.8 | compact    137.0 | rule-level / compact 0.51 | events per walker 6107 against 6107 (z -0.1)
+    GPU  64000 walkers: rule-level     69.6 | compact    193.3 | rule-level / compact 0.36 | events per walker 6107 against 6108 (z -1.3); GPU = CPU: True
+
+=== EGFR: 356 species, 3749 reactions in the network; as rules: 39 rules, 55 reactant patterns, 3521 dictionary entries (read in 0 s)
+  EGFR x 0.01: 18120 molecules; up to 15 species present per walker; largest rounding of a rate constant 1.3e-08 (rules), 1.3e-08 (reactions)
+    CPU  16000 walkers: rule-level    133.5 | compact    156.7 | rule-level / compact 0.85 | events per walker 5340 against 5344 (z -1.0)
+    GPU  64000 walkers: rule-level    106.8 | compact    511.0 | rule-level / compact 0.21 | events per walker 5341 against 5343 (z -0.9); GPU = CPU: True
+  EGFR x 1: 1812000 molecules; up to 285 species present per walker; largest rounding of a rate constant 1.4e-05 (rules), 1.4e-05 (reactions)
+    CPU  16000 walkers: rule-level     83.9 | compact     99.7 | rule-level / compact 0.84 | events per walker 5558 against 5557 (z +0.8)
+    GPU  64000 walkers: rule-level     77.1 | compact    108.4 | rule-level / compact 0.71 | events per walker 5557 against 5557 (z -0.2); GPU = CPU: True
+
+=== BCR: 1122 species, 24388 reactions in the network; as rules: 59 rules, 79 reactant patterns, 7942 dictionary entries (read in 1 s)
+  BCR x 0.01: 18000 molecules; up to 10 species present per walker; largest rounding of a rate constant 1.8e-05 (rules), 1.8e-05 (reactions)
+    CPU  16000 walkers: rule-level     88.5 | compact    122.8 | rule-level / compact 0.72 | events per walker 4984 against 4985 (z -0.6)
+    GPU  64000 walkers: rule-level     60.2 | compact    421.1 | rule-level / compact 0.14 | events per walker 4985 against 4986 (z -0.2); GPU = CPU: True
+  BCR x 0.1: 180000 molecules; up to 17 species present per walker; largest rounding of a rate constant 4.4e-04 (rules), 4.4e-04 (reactions)
+    CPU  16000 walkers: rule-level     90.2 | compact    114.5 | rule-level / compact 0.79 | events per walker 5326 against 5326 (z -0.5)
+    GPU  64000 walkers: rule-level     59.0 | compact    385.6 | rule-level / compact 0.15 | events per walker 5326 against 5326 (z -0.1); GPU = CPU: True
+
+All comparisons agreed.
+Wrote results_rule.txt

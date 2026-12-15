@@ -1,0 +1,62 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "cases": [
+    {
+      "model": "ft_tlbr",
+      "scale": 1,
+      "tau": 100.0,
+      "walkers": 4096,
+      "variant": "base+uf+coop",
+      "events_sum": 5027817,
+      "cpu_median_s": 0.326809541991679,
+      "metal_median_s": 0.11753687501186505,
+      "cpu_mevs": 15.384547737985004,
+      "metal_mevs": 42.77650736836805,
+      "speedup": 2.780485204823494,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "edg_branched_polymer",
+      "scale": 10,
+      "tau": 10.0,
+      "walkers": 2048,
+      "variant": "base+uf+coop",
+      "events_sum": 957015,
+      "cpu_median_s": 0.11415633300202899,
+      "metal_median_s": 0.057652416988275945,
+      "cpu_mevs": 8.383371949964355,
+      "metal_mevs": 16.599737703878333,
+      "speedup": 1.9800788755351495,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "ft_tlbr",
+      "scale": 10,
+      "tau": 10.0,
+      "walkers": 4096,
+      "variant": "base+uf+coop",
+      "events_sum": 6521549,
+      "cpu_median_s": 0.3859026249847375,
+      "metal_median_s": 0.200910291983746,
+      "cpu_mevs": 16.899467839219618,
+      "metal_mevs": 32.460004590146156,
+      "speedup": 1.9207708135527355,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "edg_branched_polymer",
+      "scale": 100,
+      "tau": 2.0,
+      "walkers": 512,
+      "variant": "base+uf+coop",
+      "events_sum": 837654,
+      "cpu_median_s": 0.09469041699776426,
+      "metal_median_s": 0.09618995801429264,
+      "cpu_mevs": 8.846238368765215,
+      "metal_mevs": 8.708331070022245,
+      "speedup": 0.9844106282247717,
+      "bit_exact_parity": true
+    }
+  ]
+}

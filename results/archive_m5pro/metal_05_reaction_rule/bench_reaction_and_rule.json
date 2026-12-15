@@ -1,0 +1,110 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "reaction_centred": [
+    {
+      "model": "exmisa",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 24336087,
+      "main_mevs": 801.5167967073904,
+      "branch_mevs": 1088.6620005838413,
+      "speedup": 1.3582522600350182,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "erk_activation",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 22141742,
+      "main_mevs": 1096.1235903778775,
+      "branch_mevs": 1888.820841229305,
+      "speedup": 1.723182365391984,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "egfr_net",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 17355313,
+      "main_mevs": 310.88724891174803,
+      "branch_mevs": 1155.0492751425984,
+      "speedup": 3.715331777632616,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "fceri_ji",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 24321144,
+      "main_mevs": 88.18001182546453,
+      "branch_mevs": 952.9723044897553,
+      "speedup": 10.807123800073668,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "fceri_gamma",
+      "walkers": 4096,
+      "target_events": 500,
+      "events_sum": 2064585,
+      "main_mevs": 4.594898361840815,
+      "branch_mevs": 94.34670365813662,
+      "speedup": 20.532925046102502,
+      "bit_exact_parity": true
+    }
+  ],
+  "rule_level": [
+    {
+      "model": "fceri",
+      "rules": "incr",
+      "species": "bitmap",
+      "C": 128,
+      "tau": 1.0,
+      "walkers": 4096,
+      "events_sum": 2344246,
+      "main_mevs": 52.27127931318233,
+      "branch_mevs": 264.5925569977303,
+      "speedup": 5.061910871024014,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "egfr",
+      "rules": "incr",
+      "species": "bitmap",
+      "C": 128,
+      "tau": 0.04,
+      "walkers": 4096,
+      "events_sum": 56502075,
+      "main_mevs": 566.2882900653148,
+      "branch_mevs": 1182.019321914155,
+      "speedup": 2.0873101963274268,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "bcr",
+      "rules": "incr",
+      "species": "bitmap",
+      "C": 128,
+      "tau": 0.3,
+      "walkers": 4096,
+      "events_sum": 3678179503,
+      "main_mevs": 233.47450718511348,
+      "branch_mevs": 392.0080848281118,
+      "speedup": 1.6790187911920627,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "fceri",
+      "rules": "generated",
+      "species": "scan",
+      "C": 128,
+      "tau": 1.0,
+      "walkers": 4096,
+      "events_sum": 2344246,
+      "main_mevs": 50.941497933180024,
+      "branch_mevs": 273.277214215853,
+      "speedup": 5.364530398660652,
+      "bit_exact_parity": true
+    }
+  ]
+}

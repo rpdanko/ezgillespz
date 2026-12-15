@@ -1,0 +1,109 @@
+Companion Apple Metal identity verification — Apple M5 Pro
+Date: 2026-12-05 15:04:00 | commit: 0a0c8293b2e7 | Python 3.14.6 | NumPy 2.4.6
+
+=== A. Rule-level on the fly: energy / Arrhenius models (lanes=8, tail=0, 2,000 walkers x 2 segments) ===
+  en_context_both                        core= 0 split  IDENTICAL  sha=51f40bafaa416da8  species=  8  events= 1210681
+  en_context_both                        core=16 split  IDENTICAL  sha=982c5d2899e4fbe3  species=  8  events= 1210681
+  en_context_both                        core= 0 lane0  IDENTICAL  sha=51f40bafaa416da8  species=  8  events= 1210681
+  en_chain_twohop                        core= 0 split  IDENTICAL  sha=ad4fcc6f2e39eb69  species= 12  events=  147007
+  en_chain_twohop                        core=16 split  IDENTICAL  sha=cc3e787abbb6a417  species= 12  events=  146985
+  en_chain_twohop                        core= 0 lane0  IDENTICAL  sha=ad4fcc6f2e39eb69  species= 12  events=  147007
+  en_ring_closure                        core= 0 split  IDENTICAL  sha=922712f61f2eb2fd  species= 15  events=  157904
+  en_ring_closure                        core=16 split  IDENTICAL  sha=119368c81f7ede86  species= 15  events=  158457
+  en_ring_closure                        core= 0 lane0  IDENTICAL  sha=922712f61f2eb2fd  species= 15  events=  157904
+  en_delete_energy                       core= 0 split  IDENTICAL  sha=0fdf2b157e550ccc  species=  5  events=  585814
+  en_delete_energy                       core=16 split  IDENTICAL  sha=3a951afbe0395318  species=  5  events=  585814
+  en_delete_energy                       core= 0 lane0  IDENTICAL  sha=0fdf2b157e550ccc  species=  5  events=  585814
+  en_bng3_correlated_two_hop_fallback    core= 0 split  IDENTICAL  sha=e99bcf71e83e8627  species=  3  events=  726038
+  en_bng3_correlated_two_hop_fallback    core=16 split  IDENTICAL  sha=609957f199e0f0ed  species=  3  events=  726038
+  en_bng3_correlated_two_hop_fallback    core= 0 lane0  IDENTICAL  sha=e99bcf71e83e8627  species=  3  events=  726038
+  en_bng3_symmetric_sites                core= 0 split  IDENTICAL  sha=b906376720a7503f  species=  4  events=  419735
+  en_bng3_symmetric_sites                core=16 split  IDENTICAL  sha=f948c912f190e929  species=  4  events=  419735
+  en_bng3_symmetric_sites                core= 0 lane0  IDENTICAL  sha=b906376720a7503f  species=  4  events=  419735
+  en_bng3_same_type_binding              core= 0 split  IDENTICAL  sha=24a32f296eb96606  species=  5  events=  904951
+  en_bng3_same_type_binding              core=16 split  IDENTICAL  sha=acbd53c0a872b430  species=  5  events=  904951
+  en_bng3_same_type_binding              core= 0 lane0  IDENTICAL  sha=24a32f296eb96606  species=  5  events=  904951
+  energy_allostery_mwc                   core= 0 split  IDENTICAL  sha=161fff5153490902  species=  7  events=  319691
+  energy_allostery_mwc                   core=16 split  IDENTICAL  sha=0a5bc98c7994ce1c  species=  7  events=  319700
+  energy_allostery_mwc                   core= 0 lane0  IDENTICAL  sha=161fff5153490902  species=  7  events=  319691
+  genetic_bistability_energy             core= 0 split  IDENTICAL  sha=1d34673b7eda4f4a  species= 10  events=   79256
+  genetic_bistability_energy             core=16 split  IDENTICAL  sha=1c0a504bd3ef5ec1  species= 10  events=   79690
+  genetic_bistability_energy             core= 0 lane0  IDENTICAL  sha=1d34673b7eda4f4a  species= 10  events=   79256
+  Summary A: 27/27 identical
+
+=== B1. Rule-level on the fly: 1-lane kernels (lanes=1, tail=0, 2,000 walkers x 2 compacted segments) ===
+  fceri_x1   generated scan   lanes=1 tail=0  IDENTICAL  sha=1440f4afc9a683fb  dict=2021  events= 11287109
+  fceri_x1   incr      scan   lanes=1 tail=0  IDENTICAL  sha=1440f4afc9a683fb  dict=2021  events= 11287109
+  fceri_x1   incr      bitmap lanes=1 tail=0  IDENTICAL  sha=1440f4afc9a683fb  dict=2021  events= 11287109
+  egfr_x1    generated scan   lanes=1 tail=0  IDENTICAL  sha=c99bd7fd6a634a67  dict=  10  events=  7898556
+  egfr_x1    incr      scan   lanes=1 tail=0  IDENTICAL  sha=c99bd7fd6a634a67  dict=  10  events=  7898556
+  egfr_x1    incr      bitmap lanes=1 tail=0  IDENTICAL  sha=c99bd7fd6a634a67  dict=  10  events=  7898556
+  bcr_x0.1   generated scan   lanes=1 tail=0  IDENTICAL  sha=2e9fc4ef83513360  dict=  17  events= 14518094
+  bcr_x0.1   incr      scan   lanes=1 tail=0  IDENTICAL  sha=2e9fc4ef83513360  dict=  17  events= 14518094
+  bcr_x0.1   incr      bitmap lanes=1 tail=0  IDENTICAL  sha=2e9fc4ef83513360  dict=  17  events= 14518094
+  tcr        generated scan   lanes=1 tail=0  IDENTICAL  sha=2109e17f564da08e  dict= 115  events=  4711349
+  tcr        incr      scan   lanes=1 tail=0  IDENTICAL  sha=2109e17f564da08e  dict= 115  events=  4711349
+  tcr        incr      bitmap lanes=1 tail=0  IDENTICAL  sha=2109e17f564da08e  dict= 115  events=  4711349
+  Summary B1 (1-lane, tail=0): 12/12 identical
+
+=== B2. Rule-level on the fly: cooperative G-lane kernels (icore_check 11 cases, tail=0 forced, linear + indexed) ===
+  fceri_x1   lanes= 4 core=  64 budget=  0 tail=0  lin=OK idx=OK  sha=d4e1d283634a221a  dict=2661  events= 36472509
+  fceri_x1   lanes= 8 core= 256 budget=300 tail=0  lin=OK idx=OK  sha=5d1fa8eb3e9329a7  dict=2614  events= 36628185
+  egfr_x1    lanes= 8 core=   8 budget=  0 tail=0  lin=OK idx=OK  sha=ac633eb2b56169c6  dict=  11  events= 15612790
+  egfr_x1    lanes= 4 core=   4 budget=250 tail=0  lin=OK idx=OK  sha=e3b3541b54eb02c8  dict=  11  events= 15612790
+  bcr_x0.1   lanes= 8 core=  16 budget=300 tail=0  lin=OK idx=OK  sha=ae0914a1232d2833  dict=  24  events= 30203790
+  tcr        lanes= 8 core=  64 budget=  0 tail=0  lin=OK idx=OK  sha=35b4cc9cee4da735  dict= 140  events=  7005518
+  tcr        lanes= 8 core= 256 budget=300 tail=0  lin=OK idx=OK  sha=73bb09f4e91e8d43  dict= 140  events=  7005518
+  tcr        lanes=16 core=1024 budget=  0 tail=0  lin=OK idx=OK  sha=58ea61d7bcd77c8d  dict= 140  events=  7005518
+  tcr        lanes= 4 core=  32 budget=500 tail=0  lin=OK idx=OK  sha=c263012e0b8ad84e  dict= 142  events=  7005548
+  tcr        lanes= 8 core=4096 budget=  0 tail=0  lin=OK idx=OK  sha=58ea61d7bcd77c8d  dict= 140  events=  7005518
+  tcr        lanes= 2 core= 100 budget=  0 tail=0  lin=OK idx=OK  sha=abcdc9a944f091fa  dict= 140  events=  7005518
+  Summary B2 (cooperative G-lane, tail=0): 11/11 identical (22/22 Metal runs)
+
+=== C. Graph store (gstore): gel regime (complexes > 64 molecules, cooperative warp BFS) & all 5 Metal variants ===
+  ft_tlbr_gel_x1             NM=  80 base                n=1024  IDENTICAL  sha=11c207ba64cb949b  max_cx=  80 (mean  64.5)  coop=     0  events=  385500
+  ft_tlbr_gel_x1             NM=  80 base+uf             n=1024  IDENTICAL  sha=1598adebdff8d99b  max_cx=  80 (mean  64.5)  coop=     0  events=  385500
+  ft_tlbr_gel_x1             NM=  80 base+delta+coop     n=1024  IDENTICAL  sha=b003e10347f8f24b  max_cx=  80 (mean  65.1)  coop=  3747  events=  385081
+  ft_tlbr_gel_x1             NM=  80 base+uf+coop        n=1024  IDENTICAL  sha=1598adebdff8d99b  max_cx=  80 (mean  64.5)  coop=  3663  events=  385500
+  ft_tlbr_gel_x1             NM=  80 leaf+delta+uf+coop  n=1024  IDENTICAL  sha=1caa2cbb27880a2a  max_cx=  80 (mean  65.1)  coop=  3747  events=  385081
+  ft_tlbr_gel_x10            NM= 800 base                n= 256  IDENTICAL  sha=dee168b1f7f49603  max_cx= 769 (mean 636.8)  coop=     0  events=  344528
+  ft_tlbr_gel_x10            NM= 800 base+uf             n= 256  IDENTICAL  sha=22a0fe2608a85bdb  max_cx= 769 (mean 636.8)  coop=     0  events=  344528
+  ft_tlbr_gel_x10            NM= 800 base+delta+coop     n= 256  IDENTICAL  sha=7a38c3a85e341ae2  max_cx= 762 (mean 614.1)  coop= 19896  events=  344630
+  ft_tlbr_gel_x10            NM= 800 base+uf+coop        n= 256  IDENTICAL  sha=22a0fe2608a85bdb  max_cx= 769 (mean 636.8)  coop= 11922  events=  344528
+  ft_tlbr_gel_x10            NM= 800 leaf+delta+uf+coop  n= 256  IDENTICAL  sha=a82ec9de31f4fa52  max_cx= 762 (mean 614.1)  coop= 12036  events=  344630
+  edg_branched_polymer_x10   NM= 100 base                n=1024  IDENTICAL  sha=139dacf5f313c8e6  max_cx= 100 (mean  89.1)  coop=     0  events=  872227
+  edg_branched_polymer_x10   NM= 100 base+uf             n=1024  IDENTICAL  sha=94a8b5ac6666ceda  max_cx= 100 (mean  89.1)  coop=     0  events=  872227
+  edg_branched_polymer_x10   NM= 100 base+delta+coop     n=1024  IDENTICAL  sha=f6af6f477c4972b5  max_cx= 100 (mean  89.6)  coop= 22003  events=  872641
+  edg_branched_polymer_x10   NM= 100 base+uf+coop        n=1024  IDENTICAL  sha=94a8b5ac6666ceda  max_cx= 100 (mean  89.1)  coop= 21718  events=  872227
+  edg_branched_polymer_x10   NM= 100 leaf+delta+uf+coop  n=1024  IDENTICAL  sha=05c2ffd08c746469  max_cx= 100 (mean  89.6)  coop= 22003  events=  872641
+  edg_branched_polymer_x100  NM=1000 base                n= 256  IDENTICAL  sha=8f2e4f8a3a03abda  max_cx= 970 (mean 901.3)  coop=     0  events=  616874
+  edg_branched_polymer_x100  NM=1000 base+uf             n= 256  IDENTICAL  sha=3689a53160ad5b3e  max_cx= 970 (mean 901.3)  coop=     0  events=  616874
+  edg_branched_polymer_x100  NM=1000 base+delta+coop     n= 256  IDENTICAL  sha=bffa15f678eb70bb  max_cx= 974 (mean 900.4)  coop= 42913  events=  618016
+  edg_branched_polymer_x100  NM=1000 base+uf+coop        n= 256  IDENTICAL  sha=3689a53160ad5b3e  max_cx= 970 (mean 901.3)  coop= 25491  events=  616874
+  edg_branched_polymer_x100  NM=1000 leaf+delta+uf+coop  n= 256  IDENTICAL  sha=d4c60e8dd9a35ee2  max_cx= 974 (mean 900.4)  coop= 25642  events=  618016
+  Summary C (gstore gel + all 5 variants): 20/20 identical
+
+=== D. Thinning and exact_choice on Metal (4,096 walkers, all 4 network kernels) ===
+  b1_scale_2^3     generated        thin=True  exact=False (n_thin= 1)  IDENTICAL                             sha=8294c7cee0e586f7  events=   238997
+  b1_scale_2^3     compact          thin=True  exact=False (n_thin= 1)  IDENTICAL                             sha=d0afe53fd5567d3a  events=   238699
+  b1_scale_2^3     species-centred  thin=True  exact=False (n_thin= 1)  IDENTICAL                             sha=33136ce4ee6272ed  events=   238549
+  b1_scale_2^3     reaction-centred thin=True  exact=False (n_thin= 1)  IDENTICAL                             sha=8294c7cee0e586f7  events=   238997
+  b1_scale_2^3     generated        thin=True  exact=True  (n_thin= 1)  IDENTICAL                             sha=8294c7cee0e586f7  events=   238997
+  b1_scale_2^3     compact          thin=True  exact=True  (n_thin= 1)  IDENTICAL                             sha=24406123392922ef  events=   239752
+  b1_scale_2^3     species-centred  thin=True  exact=True  (n_thin= 1)  IDENTICAL                             sha=33136ce4ee6272ed  events=   238549
+  b1_scale_2^3     reaction-centred thin=True  exact=True  (n_thin= 1)  IDENTICAL                             sha=8294c7cee0e586f7  events=   238997
+  erk_scale_2^40   generated        thin=True  exact=False (n_thin=18)  IDENTICAL                             sha=14e1c41519aca071  events=  1882858
+  erk_scale_2^40   compact          thin=True  exact=False (n_thin=18)  IDENTICAL                             sha=89dc1eca7f89658a  events=  1883780
+  erk_scale_2^40   species-centred  thin=True  exact=False (n_thin=18)  IDENTICAL                             sha=e4fcff16900e4528  events=  1883783
+  erk_scale_2^40   reaction-centred thin=True  exact=False (n_thin=18)  IDENTICAL                             sha=14e1c41519aca071  events=  1882858
+  erk_scale_2^46   generated        thin=True  exact=False (n_thin= 9)  IDENTICAL                             sha=7a97034a8bd35094  events=  1882393
+  erk_scale_2^46   compact          thin=True  exact=False (n_thin= 9)  IDENTICAL                             sha=eced35776457a000  events=  1883748
+  erk_scale_2^46   species-centred  thin=True  exact=False (n_thin= 9)  IDENTICAL                             sha=4560a6aa62168eb1  events=  1883750
+  erk_scale_2^46   reaction-centred thin=True  exact=False (n_thin= 9)  IDENTICAL                             sha=7a97034a8bd35094  events=  1882393
+  erk_scale_2^46   generated        thin=True  exact=True  (n_thin= 9)  IDENTICAL                             sha=f632fc688c97fc2d  events=  1881720
+  erk_scale_2^46   compact          thin=True  exact=True  (n_thin= 9)  IDENTICAL                             sha=8094aff5428bb631  events=  1884402
+  erk_scale_2^46   species-centred  thin=True  exact=True  (n_thin= 9)  IDENTICAL                             sha=444140ed2877ec73  events=  1884412
+  erk_scale_2^46   reaction-centred thin=True  exact=True  (n_thin= 9)  IDENTICAL                             sha=f632fc688c97fc2d  events=  1881720
+  Summary D (thinning + exact_choice): 20/20 unflagged identical
+
+OVERALL COMPANION IDENTITY SUMMARY: 90/90 cases identical (0 differ)

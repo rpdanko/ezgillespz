@@ -1,0 +1,45 @@
+Weighted-ensemble loop timing: up to 300 bins x 100 walkers, 30 iterations, about 5000 events per walker per segment
+
+=== exmisa
+    8 species, 16 reactions; 300 artificial bins; device gpu
+    engine probe (million events/s): generated 14421.3, compact 1572.4, species-centred 1485.8
+    engine generated; 30000 walkers in 300 occupied bins (100 per bin); 3.63e+08 events per iteration
+    per iteration: 38.5 ms = kernel 23.9 + hand-over to and from the kernel 1.4 + progress coordinate and bins 0.4 + resampling 12.5 + gathering 0.4 + other 0.0
+    million events per second: kernel alone 15234.0, whole loop 9442.7 (62% of the kernel's rate)
+
+=== erk_activation
+    34 species, 65 reactions; 300 artificial bins; device gpu
+    engine probe (million events/s): generated 4939.0, compact 764.6, species-centred 955.4
+    engine generated; 30000 walkers in 300 occupied bins (100 per bin); 2.19e+10 events per iteration
+    per iteration: 4209.2 ms = kernel 4147.0 + hand-over to and from the kernel 2.8 + progress coordinate and bins 1.4 + resampling 5.3 + gathering 1.1 + other 51.8
+    million events per second: kernel alone 5288.8, whole loop 5210.6 (99% of the kernel's rate)
+
+=== Motivating_example
+    78 species, 354 reactions; 300 artificial bins; device gpu
+    engine probe (million events/s): generated 1122.7, compact 399.4, species-centred 357.5
+    engine generated; 30000 walkers in 300 occupied bins (100 per bin); 1.35e+08 events per iteration
+    per iteration: 130.4 ms = kernel 116.3 + hand-over to and from the kernel 3.6 + progress coordinate and bins 2.8 + resampling 5.0 + gathering 2.4 + other 0.3
+    million events per second: kernel alone 1158.7, whole loop 1033.0 (89% of the kernel's rate)
+
+=== fceri_ji
+    354 species, 3680 reactions; 300 artificial bins; device gpu
+    engine probe (million events/s): compact 503.4, species-centred 343.7
+    engine compact; 30000 walkers in 300 occupied bins (100 per bin); 4.95e+08 events per iteration
+    per iteration: 1073.3 ms = kernel 1026.8 + hand-over to and from the kernel 22.0 + progress coordinate and bins 13.7 + resampling 5.2 + gathering 5.0 + other 0.6
+    million events per second: kernel alone 481.6, whole loop 460.8 (96% of the kernel's rate)
+
+=== egfr_net
+    356 species, 3749 reactions; 300 artificial bins; device gpu
+    engine probe (million events/s): compact 15.0, species-centred 121.5
+    engine species-centred; 30000 walkers in 300 occupied bins (100 per bin); 2.11e+08 events per iteration
+    per iteration: 909.3 ms = kernel 862.4 + hand-over to and from the kernel 20.1 + progress coordinate and bins 13.5 + resampling 5.1 + gathering 6.8 + other 1.4
+    million events per second: kernel alone 244.5, whole loop 231.9 (95% of the kernel's rate)
+
+=== fceri_gamma
+    3744 species, 58276 reactions; 300 artificial bins; device gpu
+    engine probe (million events/s): compact 285.6, species-centred 120.8
+    engine compact; 30000 walkers in 300 occupied bins (100 per bin); 6.45e+08 events per iteration
+    per iteration: 2639.3 ms = kernel 2577.0 + hand-over to and from the kernel 34.3 + progress coordinate and bins 16.2 + resampling 5.3 + gathering 5.7 + other 0.8
+    million events per second: kernel alone 250.2, whole loop 244.3 (98% of the kernel's rate)
+
+Wrote results_we_bench_gpu.json

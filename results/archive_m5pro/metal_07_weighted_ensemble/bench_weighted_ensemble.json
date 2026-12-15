@@ -1,0 +1,90 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "cases": [
+    {
+      "case": "schlogl/generated/rect",
+      "model": "schlogl",
+      "engine": "generated",
+      "bins": "rect",
+      "n_per_bin": 64,
+      "iters": 15,
+      "main_events": 1718873,
+      "branch_events": 1749782,
+      "main_median_ms": 15.626562482793815,
+      "branch_median_ms": 13.77820799825713,
+      "speedup": 1.134150572031609,
+      "zc_equals_nonzc": true
+    },
+    {
+      "case": "erk_activation/compact/rect",
+      "model": "erk_activation",
+      "engine": "compact",
+      "bins": "rect",
+      "n_per_bin": 32,
+      "iters": 12,
+      "main_events": 982419,
+      "branch_events": 942654,
+      "main_median_ms": 57.41068698989693,
+      "branch_median_ms": 45.22187499969732,
+      "speedup": 1.2695335385868276,
+      "zc_equals_nonzc": true
+    },
+    {
+      "case": "erk_activation/generated/voronoi",
+      "model": "erk_activation",
+      "engine": "generated",
+      "bins": "voronoi",
+      "n_per_bin": 32,
+      "iters": 12,
+      "main_events": 154308,
+      "branch_events": 154197,
+      "main_median_ms": 37.57587449217681,
+      "branch_median_ms": 16.833354005939327,
+      "speedup": 2.2322274265080435,
+      "zc_equals_nonzc": true
+    },
+    {
+      "case": "fceri_ji/species-centred/rect",
+      "model": "fceri_ji",
+      "engine": "species-centred",
+      "bins": "rect",
+      "n_per_bin": 32,
+      "iters": 10,
+      "main_events": 163965,
+      "branch_events": 164033,
+      "main_median_ms": 28.595916504855268,
+      "branch_median_ms": 23.7052915035747,
+      "speedup": 1.206309422541506,
+      "zc_equals_nonzc": true
+    },
+    {
+      "case": "fceri_ji/species-centred/voronoi",
+      "model": "fceri_ji",
+      "engine": "species-centred",
+      "bins": "voronoi",
+      "n_per_bin": 32,
+      "iters": 10,
+      "main_events": 247846,
+      "branch_events": 248173,
+      "main_median_ms": 32.27718698326498,
+      "branch_median_ms": 23.80572899710387,
+      "speedup": 1.3558579528142878,
+      "zc_equals_nonzc": true
+    },
+    {
+      "case": "fceri_ji/compact/voronoi",
+      "model": "fceri_ji",
+      "engine": "compact",
+      "bins": "voronoi",
+      "n_per_bin": 32,
+      "iters": 10,
+      "main_events": 233831,
+      "branch_events": 246701,
+      "main_median_ms": 40.84947949741036,
+      "branch_median_ms": 33.055625011911616,
+      "speedup": 1.2357799764091655,
+      "zc_equals_nonzc": true
+    }
+  ]
+}

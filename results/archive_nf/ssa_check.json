@@ -1,0 +1,48 @@
+{
+ "Steric_v1_c14b1496": {
+  "ok": true,
+  "rms": 1.0379930496389416,
+  "zmax": 2.944450308582581,
+  "n": 40
+ },
+ "gpcr-desensitization-arrestin_075458a6": {
+  "ok": true,
+  "rms": 1.0833411805371678,
+  "zmax": 3.1922650118967644,
+  "n": 30
+ },
+ "length_63db676a": {
+  "ok": true,
+  "rms": 1.1758929202279989,
+  "zmax": 2.536967522158219,
+  "n": 25
+ },
+ "localfunc_2_bfd8faa5": {
+  "ok": true,
+  "rms": 0.9697558274404418,
+  "zmax": 1.7896267857019434,
+  "n": 20
+ },
+ "localfunc_3_922036fb": {
+  "ok": true,
+  "rms": 1.3591730049354294,
+  "zmax": 2.239414879512757,
+  "n": 40
+ },
+ "person_v1_877ac374": {
+  "ok": null,
+  "why": "ValueError: model uses features the engine does not support yet: ['local rate law: rule _R5: local function reads observable t globally (mixed scope)', 'local rate law: rule _R6: local function reads "
+ },
+ "process_autophagy_flux_b2b64793": {
+  "ok": true,
+  "rms": 0.9962436950536352,
+  "zmax": 2.7811310905738273,
+  "n": 25
+ },
+ "v17_97d11794": {
+  "ok": true,
+  "rms": 1.3709961453271773,
+  "zmax": 2.2635926855853414,
+  "n": 20
+ }
+}

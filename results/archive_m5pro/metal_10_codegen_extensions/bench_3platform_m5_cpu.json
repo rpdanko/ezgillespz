@@ -1,0 +1,63 @@
+{
+  "pr": "pr100",
+  "device": "cpu",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "tv/exmisa",
+      "main_mevs": 262.86,
+      "pr_mevs": 388.72,
+      "main_med_s": 0.00759,
+      "pr_med_s": 0.00514,
+      "speedup": 1.479,
+      "parity": true,
+      "main_sha": "ccd4b6a22e13f869",
+      "pr_sha": "ccd4b6a22e13f869",
+      "main_times": [
+        0.006892,
+        0.00772,
+        0.007742,
+        0.007599,
+        0.00757,
+        0.00759
+      ],
+      "pr_times": [
+        0.004901,
+        0.004011,
+        0.005414,
+        0.00591,
+        0.00537,
+        0.004475
+      ]
+    },
+    {
+      "case": "tv/erk_activation",
+      "main_mevs": 154.53,
+      "pr_mevs": 216.61,
+      "main_med_s": 0.00905,
+      "pr_med_s": 0.00646,
+      "speedup": 1.402,
+      "parity": true,
+      "main_sha": "ab8cd63998f181bd",
+      "pr_sha": "ab8cd63998f181bd",
+      "main_times": [
+        0.008837,
+        0.007472,
+        0.009268,
+        0.008746,
+        0.009315,
+        0.009482
+      ],
+      "pr_times": [
+        0.006713,
+        0.005749,
+        0.005689,
+        0.006703,
+        0.006597,
+        0.006319
+      ]
+    }
+  ]
+}

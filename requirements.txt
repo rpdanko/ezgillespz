@@ -1,0 +1,8 @@
+# The environment every recorded result was produced with (Windows 11, Python 3.13, RTX 5060).
+# Python 3.13: bngsim has no 3.14 build. numpy 2.4: numba-cuda 0.30 breaks on numpy 2.5 (np.row_stack removed).
+numpy==2.4.*
+numba==0.68.*
+numba-cuda[cu12]==0.30.*
+# optional
+bngsim==0.16.*        # CPU reference simulator (benchmarks, validation)
+pytest

@@ -1,0 +1,137 @@
+Python 3.13.16, numba 0.68.0, numpy 2.4.6, CPU threads 16, Windows-11-10.0.26200-SP0
+bngsim: 0.16.0
+GPU 0: NVIDIA GeForce RTX 5060, 6.9 GB free
+
+=== exmisa
+    8 species, 16 reactions; a firing touches 5.0 reactions on average (max 7)
+    segment length 280.9 -> about 5018 events per walker; fixed point 2^50, rate constants rounded by at most 3.8e-11
+    CPU, 16 threads: original kernel 279.72 M events/s, optimised 258.87 M (0.9x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 167.70 M events/s on 16 processes, 11.80 M on one; its fixed cost per call (0.02 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 5093.3 vs 5110.6 (z -0.3); species counts: 8 compared, max |z| 1.9, 0.00% beyond 3; firing counts: 14 reactions, max |z| 0.8, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:    135.40 M events/s (  0.5x best CPU), 1 launches, 0.04 s
+    GPU optimised, 64 children,   4000 walkers:    490.60 M events/s (  1.8x best CPU), 1 launches, 0.04 s
+    GPU optimised, 64 children,  16000 walkers:   1283.97 M events/s (  4.6x best CPU), 1 launches, 0.06 s
+    GPU optimised, 64 children,  64000 walkers:   1805.56 M events/s (  6.5x best CPU), 1 launches, 0.18 s
+    GPU optimised, 64 children, 256000 walkers:   2175.90 M events/s (  7.8x best CPU), 1 launches, 0.60 s
+    GPU optimised, 16 children,  16000 walkers:   1333.68 M events/s (  4.8x best CPU), 1 launches, 0.06 s
+    GPU original , 64 children,  16000 walkers:   1263.95 M events/s (  4.5x best CPU), 1 launches, 0.06 s
+
+=== erk_activation
+    34 species, 65 reactions; a firing touches 6.8 reactions on average (max 15)
+    segment length 7.247 -> about 4304 events per walker; fixed point 2^46, rate constants rounded by at most 5.8e-06
+    CPU, 16 threads: original kernel 203.16 M events/s, optimised 195.82 M (1.0x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 150.27 M events/s on 16 processes, 13.59 M on one; its fixed cost per call (0.02 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 4326.0 vs 4320.7 (z +0.7); species counts: 17 compared, max |z| 1.9, 0.00% beyond 3; firing counts: 23 reactions, max |z| 2.6, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:    167.09 M events/s (  0.8x best CPU), 1 launches, 0.03 s
+    GPU optimised, 64 children,   4000 walkers:    494.45 M events/s (  2.4x best CPU), 1 launches, 0.04 s
+    GPU optimised, 64 children,  16000 walkers:   1339.40 M events/s (  6.6x best CPU), 1 launches, 0.05 s
+    GPU optimised, 64 children,  64000 walkers:   1171.47 M events/s (  5.8x best CPU), 1 launches, 0.24 s
+    GPU optimised, 64 children, 256000 walkers:   1306.84 M events/s (  6.4x best CPU), 2 launches, 0.85 s
+    GPU optimised, 16 children,  16000 walkers:   1345.13 M events/s (  6.6x best CPU), 1 launches, 0.05 s
+    GPU original , 64 children,  16000 walkers:    704.56 M events/s (  3.5x best CPU), 1 launches, 0.10 s
+
+=== Motivating_example
+    78 species, 354 reactions; a firing touches 18.6 reactions on average (max 34)
+    segment length 3.39 -> about 4637 events per walker; fixed point 2^45, rate constants rounded by at most 9.1e-13
+    CPU, 16 threads: original kernel 71.85 M events/s, optimised 77.72 M (1.1x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 49.19 M events/s on 16 processes, 4.51 M on one; its fixed cost per call (0.04 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 4646.8 vs 4652.4 (z -1.0); species counts: 62 compared, max |z| 2.1, 0.00% beyond 3; firing counts: 310 reactions, max |z| 3.5, 0.32% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:     32.02 M events/s (  0.4x best CPU), 1 launches, 0.15 s
+    GPU optimised, 64 children,   4000 walkers:    115.53 M events/s (  1.5x best CPU), 1 launches, 0.16 s
+    GPU optimised, 64 children,  16000 walkers:    216.97 M events/s (  2.8x best CPU), 1 launches, 0.34 s
+    GPU optimised, 64 children,  64000 walkers:    125.23 M events/s (  1.6x best CPU), 2 launches, 2.38 s
+    GPU optimised, 64 children, 256000 walkers:    133.03 M events/s (  1.7x best CPU), 8 launches, 8.96 s
+    GPU optimised, 16 children,  16000 walkers:    179.47 M events/s (  2.3x best CPU), 1 launches, 0.41 s
+    GPU original , 64 children,  16000 walkers:    172.07 M events/s (  2.2x best CPU), 1 launches, 0.43 s
+
+=== metapop_sir_100
+    300 species, 600 reactions; a firing touches 6.3 reactions on average (max 8)
+    segment length 0.2643 -> about 5496 events per walker; fixed point 2^39, rate constants rounded by at most 2.2e-11
+    CPU, 16 threads: original kernel 169.68 M events/s, optimised 151.29 M (0.9x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 116.48 M events/s on 16 processes, 11.52 M on one; its fixed cost per call (0.06 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 5182.2 vs 5135.8 (z +0.4); species counts: 124 compared, max |z| 3.7, 0.81% beyond 3; firing counts: 246 reactions, max |z| 3.3, 0.81% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:     70.52 M events/s (  0.4x best CPU), 1 launches, 0.07 s
+    GPU optimised, 64 children,   4000 walkers:    270.33 M events/s (  1.6x best CPU), 1 launches, 0.08 s
+    GPU optimised, 64 children,  16000 walkers:    688.43 M events/s (  4.1x best CPU), 1 launches, 0.12 s
+    GPU optimised, 64 children,  64000 walkers:    435.17 M events/s (  2.6x best CPU), 1 launches, 0.76 s
+    GPU optimised, 64 children, 256000 walkers:    622.05 M events/s (  3.7x best CPU), 3 launches, 2.12 s
+    GPU optimised, 16 children,  16000 walkers:    589.32 M events/s (  3.5x best CPU), 1 launches, 0.14 s
+    GPU original , 64 children,  16000 walkers:    459.60 M events/s (  2.7x best CPU), 1 launches, 0.18 s
+
+=== fceri_ji
+    354 species, 3680 reactions; a firing touches 113.2 reactions on average (max 374)
+    segment length 8.918 -> about 5113 events per walker; fixed point 2^46, rate constants rounded by at most 7.3e-09
+    CPU, 16 threads: original kernel 6.11 M events/s, optimised 22.05 M (3.6x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 2.08 M events/s on 16 processes, 0.26 M on one; its fixed cost per call (0.13 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 5129.0 vs 5098.1 (z +1.8); species counts: 73 compared, max |z| 2.2, 0.00% beyond 3; firing counts: 782 reactions, max |z| 3.2, 0.13% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:     13.79 M events/s (  0.6x best CPU), 1 launches, 0.37 s
+    GPU optimised, 64 children,   4000 walkers:     53.36 M events/s (  2.4x best CPU), 2 launches, 0.38 s
+    GPU optimised, 64 children,  16000 walkers:    167.96 M events/s (  7.6x best CPU), 2 launches, 0.49 s
+    GPU optimised, 64 children,  64000 walkers:    214.27 M events/s (  9.7x best CPU), 3 launches, 1.53 s
+    GPU optimised, 64 children, 256000 walkers: skipped, needs 7.6 GB
+    GPU optimised, 16 children,  16000 walkers:    171.53 M events/s (  7.8x best CPU), 1 launches, 0.48 s
+    GPU original , 64 children,  16000 walkers:     23.02 M events/s (  1.0x best CPU), 3 launches, 3.55 s
+
+=== egfr_net
+    356 species, 3749 reactions; a firing touches 163.1 reactions on average (max 785)
+    segment length 2.513 -> about 5182 events per walker; fixed point 2^45, rate constants rounded by at most 1.7e-09
+    CPU, 16 threads: original kernel 43.03 M events/s, optimised 72.08 M (1.7x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 19.62 M events/s on 16 processes, 2.09 M on one; its fixed cost per call (0.14 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 5199.4 vs 5194.8 (z +0.6); species counts: 282 compared, max |z| 2.6, 0.00% beyond 3; firing counts: 1621 reactions, max |z| 4.0, 0.37% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:     17.07 M events/s (  0.2x best CPU), 1 launches, 0.30 s
+    GPU optimised, 64 children,   4000 walkers:     58.85 M events/s (  0.8x best CPU), 2 launches, 0.35 s
+    GPU optimised, 64 children,  16000 walkers:    155.25 M events/s (  2.2x best CPU), 2 launches, 0.54 s
+    GPU optimised, 64 children,  64000 walkers:    125.14 M events/s (  1.7x best CPU), 3 launches, 2.66 s
+    GPU optimised, 64 children, 256000 walkers: skipped, needs 7.7 GB
+    GPU optimised, 16 children,  16000 walkers:    131.84 M events/s (  1.8x best CPU), 1 launches, 0.63 s
+    GPU original , 64 children,  16000 walkers:     71.52 M events/s (  1.0x best CPU), 1 launches, 1.16 s
+
+=== multisite_phos
+    1026 species, 7680 reactions; a firing touches 1292.3 reactions on average (max 1299)
+    segment length 0.58 -> about 5051 events per walker; fixed point 2^35, rate constants rounded by at most 1.7e-11
+    CPU, 16 threads: original kernel 1.50 M events/s, optimised 5.08 M (3.4x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 0.48 M events/s on 16 processes, 0.07 M on one; its fixed cost per call (0.29 ms) is excluded
+    optimised kernel vs bngsim, 400 replicates each: events per replicate 5057.8 vs 5064.2 (z -0.7); species counts: 382 compared, max |z| 3.2, 0.26% beyond 3; firing counts: 2485 reactions, max |z| 3.8, 0.16% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:      2.88 M events/s (  0.6x best CPU), 2 launches, 1.76 s
+    GPU optimised, 64 children,   4000 walkers:      8.65 M events/s (  1.7x best CPU), 10 launches, 2.34 s
+    GPU optimised, 64 children,  16000 walkers:     21.67 M events/s (  4.3x best CPU), 13 launches, 3.74 s
+    GPU optimised, 64 children,  64000 walkers:     20.47 M events/s (  4.0x best CPU), 20 launches, 15.83 s
+    GPU optimised, 64 children, 256000 walkers: skipped, needs 16.0 GB
+    GPU optimised, 16 children,  16000 walkers:     20.08 M events/s (  4.0x best CPU), 2 launches, 4.03 s
+    GPU original , 64 children,  16000 walkers:      5.22 M events/s (  1.0x best CPU), 8 launches, 15.52 s
+
+=== fceri_gamma
+    3744 species, 58276 reactions; a firing touches 1104.5 reactions on average (max 4131)
+    segment length 5.394 -> about 3858 events per walker; fixed point 2^45, rate constants rounded by at most 5.0e-09
+    CPU, 16 threads: original kernel 0.77 M events/s, optimised 2.92 M (3.8x); optimised reproduces original for 100.0% of 256 walkers; trees consistent: True
+    CPU, bngsim 0.16.0 (interpreted propensities): 0.19 M events/s on 16 processes, 0.03 M on one; its fixed cost per call (1.80 ms) is excluded
+    optimised kernel vs bngsim, 32 replicates each: events per replicate 3831.4 vs 3766.5 (z +0.6); species counts: 87 compared, max |z| 2.1, 0.00% beyond 3; firing counts: 2161 reactions, max |z| 2.9, 0.00% beyond 3
+    GPU vs the same kernel on CPU, same seeds: 100.00% of 256 walkers end in the identical state
+    GPU optimised, 64 children,   1000 walkers:      1.42 M events/s (  0.5x best CPU), 4 launches, 2.68 s
+    GPU optimised, 64 children,   4000 walkers:      5.22 M events/s (  1.8x best CPU), 15 launches, 2.92 s
+    GPU optimised, 64 children,  16000 walkers: skipped, needs 7.3 GB
+    GPU optimised, 64 children,  64000 walkers: skipped, needs 29.2 GB
+    GPU optimised, 64 children, 256000 walkers: skipped, needs 116.9 GB
+    GPU optimised, 16 children,  16000 walkers: skipped, needs 7.6 GB
+    GPU original , 64 children,  16000 walkers: skipped, needs 7.3 GB
+
+Summary (million events per second; CPU columns use all 16 threads)
+    model              reactions |   bngsim  CPU orig   CPU opt |  GPU orig   GPU opt |  GPU/bngsim GPU/best CPU
+    exmisa                    16 |   167.70    279.72    258.87 |   1263.95   2175.90 |       13.0x        7.8x
+    erk_activation            65 |   150.27    203.16    195.82 |    704.56   1345.13 |        9.0x        6.6x
+    Motivating_example       354 |    49.19     71.85     77.72 |    172.07    216.97 |        4.4x        2.8x
+    metapop_sir_100          600 |   116.48    169.68    151.29 |    459.60    688.43 |        5.9x        4.1x
+    fceri_ji                3680 |     2.08      6.11     22.05 |     23.02    214.27 |      103.3x        9.7x
+    egfr_net                3749 |    19.62     43.03     72.08 |     71.52    155.25 |        7.9x        2.2x
+    multisite_phos          7680 |     0.48      1.50      5.08 |      5.22     21.67 |       45.6x        4.3x
+    fceri_gamma            58276 |     0.19      0.77      2.92 |         -      5.22 |       27.3x        1.8x
+    GPU orig is one measurement (64 children, one ensemble size); GPU opt is the best over sizes and tree shapes.
+
+Wrote <project>\gpu\results_net2.json

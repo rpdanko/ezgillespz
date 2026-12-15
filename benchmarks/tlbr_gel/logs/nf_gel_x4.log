@@ -1,0 +1,46 @@
+starting NFsim v1.14.3...
+
+Seeding random number generator with: 7
+reading xml file (tlbr_gel_x4.xml)  
+	[----
+Warning!! Creating a Species Observable!  NFsim does not keep track of Species
+by default, so this type of observable requires complex bookkeeping to be turned on
+which makes NFsim run slower.  Be sure that you need this observable!
+
+---]
+preparing simulation...
+
+
+
+Equilibrating for :0s.  Please wait.
+
+simulating system for: 2.000000e+01 second(s).
+
+Sim time: 0.000000e+00	CPU time (total): 7.000000e-06s	 events (step): 0
+Sim time: 1.000000e+00	CPU time (total): 3.220420e-01s	 events (step): 10476
+Sim time: 2.000000e+00	CPU time (total): 6.839750e-01s	 events (step): 8371
+Sim time: 3.000000e+00	CPU time (total): 1.081997e+00s	 events (step): 8180
+Sim time: 4.000000e+00	CPU time (total): 1.439270e+00s	 events (step): 8215
+Sim time: 5.000000e+00	CPU time (total): 1.806937e+00s	 events (step): 8009
+Sim time: 6.000000e+00	CPU time (total): 2.145398e+00s	 events (step): 8144
+Sim time: 7.000000e+00	CPU time (total): 2.498066e+00s	 events (step): 8239
+Sim time: 8.000000e+00	CPU time (total): 2.854809e+00s	 events (step): 8161
+Sim time: 9.000000e+00	CPU time (total): 3.213811e+00s	 events (step): 8196
+Sim time: 1.000000e+01	CPU time (total): 3.564493e+00s	 events (step): 8048
+Sim time: 1.100000e+01	CPU time (total): 3.950041e+00s	 events (step): 8116
+Sim time: 1.200000e+01	CPU time (total): 4.356760e+00s	 events (step): 8211
+Sim time: 1.300000e+01	CPU time (total): 4.748474e+00s	 events (step): 8379
+Sim time: 1.400000e+01	CPU time (total): 5.113976e+00s	 events (step): 8211
+Sim time: 1.500000e+01	CPU time (total): 5.483803e+00s	 events (step): 8100
+Sim time: 1.600000e+01	CPU time (total): 5.857370e+00s	 events (step): 8240
+Sim time: 1.700000e+01	CPU time (total): 6.231888e+00s	 events (step): 8315
+Sim time: 1.800000e+01	CPU time (total): 6.588391e+00s	 events (step): 8110
+Sim time: 1.900000e+01	CPU time (total): 6.935694e+00s	 events (step): 7902
+Sim time: 2.000000e+01	CPU time (total): 7.295427e+00s	 events (step): 8046
+
+   You just simulated 165670 reactions in 7.295445e+00s
+   ( 2.270869e+04 reactions/sec, 4.403601e-05 CPU seconds/event )
+   Null events: 47077   (6.151666e-05 CPU seconds/non-null event )
+
+done.  Total CPU time: 7.30753s
+

@@ -1,0 +1,36 @@
+{
+  "pr": "pr94",
+  "device": "cpu",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "growth/growing_cell",
+      "main_mevs": 17.39,
+      "pr_mevs": 24.46,
+      "main_med_s": 0.00345,
+      "pr_med_s": 0.00245,
+      "speedup": 1.407,
+      "parity": true,
+      "main_sha": "2c270e5d8dc57ffc",
+      "pr_sha": "2c270e5d8dc57ffc",
+      "main_times": [
+        0.004553,
+        0.003446,
+        0.003219,
+        0.00452,
+        0.00346,
+        0.003208
+      ],
+      "pr_times": [
+        0.003858,
+        0.002385,
+        0.002523,
+        0.003937,
+        0.002337,
+        0.002383
+      ]
+    }
+  ]
+}

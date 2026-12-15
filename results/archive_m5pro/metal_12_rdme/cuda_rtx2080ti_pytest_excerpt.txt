@@ -1,0 +1,38 @@
+=== Metal port steps 10-12 CUDA VERIFICATION: HOST & GPU INFO ===
+HOST=g006 DATE=2026-11-29T16:00:16Z JOB=58178167
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+=== 1. PYTEST (Metal port steps 10-12 SUITES + PTX) ===
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
+tests/test_rdme.py::test_diffusion_is_multinomial[shape0-50-1.0] PASSED  [ 42%]
+tests/test_rdme.py::test_diffusion_is_multinomial[shape1-40-0.5] PASSED  [ 42%]
+tests/test_rdme.py::test_linear_reaction_diffusion_is_product_poisson PASSED [ 43%]
+tests/test_rdme.py::test_bimolecular_against_exact_cme PASSED            [ 44%]
+tests/test_rdme.py::test_hop_masks_against_masked_generator PASSED       [ 45%]
+tests/test_rdme.py::test_voxel_network_route_agrees PASSED               [ 45%]
+tests/test_rdme.py::test_same_walkers_any_leaf_size_and_count_width PASSED [ 46%]
+tests/test_rdme.py::test_16bit_overflow_reruns_at_32_bits PASSED         [ 47%]
+tests/test_rdme.py::test_rounded_rate_constant_is_flagged PASSED         [ 48%]
+tests/test_rdme.py::test_schlogl_omega_800_rounding_flagged_omega_1024_exact PASSED [ 48%]
+tests/test_rdme.py::test_krate_is_the_exactly_rounded_shifted_product PASSED [ 49%]
+tests/test_rdme.py::test_flagged_constant_is_shifted_by_default PASSED   [ 50%]
+tests/test_rdme.py::test_unflagged_models_are_unchanged_by_the_shift PASSED [ 51%]
+tests/test_rdme.py::test_shifted_constant_simulates_the_true_model PASSED [ 51%]
+tests/test_rdme.py::test_shifted_hop_constant_simulates_the_true_model PASSED [ 52%]
+tests/test_rdme.py::test_gpu_lattice_engine_equals_cpu[u16-rows] PASSED  [ 53%]
+tests/test_rdme.py::test_gpu_lattice_engine_equals_cpu[u16-cols] PASSED  [ 54%]
+tests/test_rdme.py::test_gpu_lattice_engine_equals_cpu[i32-rows] PASSED  [ 54%]
+tests/test_rdme.py::test_gpu_lattice_engine_equals_cpu[i32-cols] PASSED  [ 55%]
+tests/test_rdme.py::test_warp_engine_equals_cpu_every_group_size[shape0-True-1024] PASSED [ 56%]
+tests/test_rdme.py::test_warp_engine_equals_cpu_every_group_size[shape1-True-1024] PASSED [ 57%]
+tests/test_rdme.py::test_warp_engine_equals_cpu_every_group_size[shape2-False-256] PASSED [ 57%]
+tests/test_rdme.py::test_warp_engine_overflow_rerun PASSED               [ 58%]
+tests/test_rdme.py::test_gpu_engines_with_shifted_constants_equal_cpu PASSED [ 59%]
+SKIPPED [1] tests/test_sbml.py:12: could not import 'libsbml': No module named 'libsbml'
+SKIPPED [12] tests/test_ptx.py:195: the rule engine rbe is not installed
+================= 121 passed, 13 skipped in 806.94s (0:13:26) ==================
+PYTEST RC=0
+=== 2. 3-WAY PARITY FINGERPRINT (CUDA) ===
+=== 3. PTX AUDIT (CUDA) ===
+PTX_AUDIT RC=0
+=== SUMMARY RCS: PYT=0 FP=0 PTX=0 ===

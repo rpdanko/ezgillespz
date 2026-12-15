@@ -1,0 +1,2 @@
+=== pr94 | device=cuda | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  growth/growing_cell              main=    8.06 M/s  pr=   15.79 M/s  speedup=1.961x  parity=EXACT

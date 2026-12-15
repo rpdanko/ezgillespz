@@ -1,0 +1,12 @@
+Metal port step 7 Zero-Copy WeightedEnsemble Paired AB/BA Benchmark (Apple M5 Pro)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | main (d4dc306) vs Metal step 7 (2a73a19)
+Note: Parity column checks Metal step 7 zero_copy=True == Metal step 7 zero_copy=False (bit-exact).
+      (main uses unstable np.argsort on equal bin weights/indices while Metal step 7 uses stable merge/radix sort.)
+Model/Engine/Bins                        main ms    m07 ms   Speedup  ZC==NonZC
+--------------------------------------------------------------------------------
+schlogl/generated/rect                      15.6      13.8     1.13x      EXACT
+erk_activation/compact/rect                 57.4      45.2     1.27x      EXACT
+erk_activation/generated/voronoi            37.6      16.8     2.23x      EXACT
+fceri_ji/species-centred/rect               28.6      23.7     1.21x      EXACT
+fceri_ji/species-centred/voronoi            32.3      23.8     1.36x      EXACT
+fceri_ji/compact/voronoi                    40.8      33.1     1.24x      EXACT

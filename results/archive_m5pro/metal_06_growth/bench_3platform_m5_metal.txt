@@ -1,0 +1,12 @@
+=== pr94 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  growth/growing_cell              main=N/A           pr=   53.59 M/s  (new port)
+  ERROR (main): Traceback (most recent call last):
+  File "~/scratch/paired_bench.py", line 589, in <module>
+    main()
+    ~~~~^^
+  File "~/scratch/paired_bench.py
+  ERROR (main): Traceback (most recent call last):
+  File "~/scratch/paired_bench.py", line 589, in <module>
+    main()
+    ~~~~^^
+  File "~/scratch/paired_bench.py

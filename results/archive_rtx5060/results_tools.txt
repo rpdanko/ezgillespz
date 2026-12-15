@@ -1,0 +1,90 @@
+GPU 0: NVIDIA GeForce RTX 5060
+bngsim 0.16.0. NFsim's own program: <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe. CPU threads: 16. Free memory: 40 GB.
+
+=== FceRI x 1: 6828 molecules, 3744 species and 58276 reactions in the network, 22 rules; up to 32 species present per walker
+    window: simulated time 337.9 to 663.3 for bngsim and NFsim; one segment of 1.627 from the evolved ensemble for our kernels
+    ours, CPU   one thread: compact 0.077 us per event, rule-level (scan) 0.071 | 16 threads, 16000 walkers: compact 103.8 million events/s, rule-level 139.0 (compact at the end of the window: 113.6)
+    ours, GPU   64000 walkers: compact 218.5 million events/s, rule-level (scan, layout soa) 764.2
+    bngsim      one process:    2.50 us per event (1345170 events; reaching t_pre took 4 s) | 16 processes at once: 1.57 million events/s
+    NFsim       one process (its own program):    4.19 us per event (1320574 events; reaching t_pre took 5 s) | 16 processes at once: 1.76 million events/s
+                bngsim's built-in copy, one process:    9.01 us per event (2.15 times its own program; building its 6828 molecules took 0.0 s)
+    events in the window: ours 1307743 (spread between walkers 1.4%), bngsim 1301036 (-0.5%, 16 trajectories), NFsim 1302865 (-0.4%, 16 trajectories)
+    NFsim from the initial state, 80190 events: 3.82 us per event by default; with binding inside one complex blocked: 3.65 us per event (80190 events)
+
+=== FceRI x 10: 68280 molecules, 3744 species and 58276 reactions in the network, 22 rules; up to 116 species present per walker
+    window: simulated time 23.64 to 42.03 for bngsim and NFsim; one segment of 0.09196 from the evolved ensemble for our kernels
+    ours, CPU   one thread: compact 0.066 us per event, rule-level (bitmap) 0.067 | 16 threads, 16000 walkers: compact 125.5 million events/s, rule-level 137.8 (compact at the end of the window: 124.9)
+    ours, GPU   64000 walkers: compact 165.7 million events/s, rule-level (scan, layout sums) 384.8
+    bngsim      one process:    1.98 us per event (1498840 events; reaching t_pre took 4 s) | 16 processes at once: 1.83 million events/s
+    NFsim       one process (its own program):    4.93 us per event (1449448 events; reaching t_pre took 6 s) | 16 processes at once: 1.21 million events/s
+                bngsim's built-in copy, one process:   11.53 us per event (2.34 times its own program; building its 68280 molecules took 0.1 s)
+    events in the window: ours 1466513 (spread between walkers 1.8%), bngsim 1470242 (+0.3%, 16 trajectories), NFsim 1457061 (-0.6%, 16 trajectories)
+    NFsim from the initial state, 4548 events: 1.98 us per event by default; with binding inside one complex blocked: 1.98 us per event (4548 events)
+
+=== FceRI x 100: 682800 molecules, 3744 species and 58276 reactions in the network, 22 rules; up to 204 species present per walker
+    window: simulated time 3.511 to 6.494 for bngsim and NFsim; one segment of 0.01491 from the evolved ensemble for our kernels
+    ours, CPU   one thread: compact 0.062 us per event, rule-level (bitmap) 0.067 | 16 threads, 16000 walkers: compact 134.3 million events/s, rule-level 138.8 (compact at the end of the window: 134.3)
+    ours, GPU   64000 walkers: compact 195.8 million events/s, rule-level (bitmap, layout sums) 229.4
+    bngsim      one process:    2.76 us per event (1362639 events; reaching t_pre took 9 s) | 16 processes at once: 1.39 million events/s
+    NFsim       one process (its own program):    7.28 us per event (1358647 events; reaching t_pre took 6 s) | 16 processes at once: 0.83 million events/s
+                bngsim's built-in copy, one process:   15.62 us per event (2.15 times its own program; building its 682800 molecules took 0.7 s)
+    events in the window: ours 1352858 (spread between walkers 0.6%), bngsim 1351462 (-0.1%, 16 trajectories), NFsim 1353275 (+0.0%, 16 trajectories)
+    NFsim from the initial state, 3544 events: 5.08 us per event by default; with binding inside one complex blocked: 4.51 us per event (3544 events)
+
+=== EGFR x 0.01: 18120 molecules, 356 species and 3749 reactions in the network, 39 rules; up to 15 species present per walker
+    window: simulated time 1.476e+04 to 2.952e+04 for bngsim and NFsim; one segment of 73.8 from the evolved ensemble for our kernels
+    ours, CPU   one thread: compact 0.054 us per event, rule-level (bitmap) 0.054 | 16 threads, 16000 walkers: compact 141.7 million events/s, rule-level 158.2 (compact at the end of the window: 147.5)
+    ours, GPU   64000 walkers: compact 498.8 million events/s, rule-level (scan, layout soa) 776.8
+    bngsim      one process:    0.43 us per event (1074153 events; reaching t_pre took 0 s) | 16 processes at once: 15.40 million events/s
+    NFsim       one process (its own program):    1.25 us per event (1071056 events; reaching t_pre took 1 s) | 16 processes at once: 4.99 million events/s
+                bngsim's built-in copy, one process:    3.30 us per event (2.65 times its own program; building its 18120 molecules took 0.0 s)
+    events in the window: ours 1069969 (spread between walkers 0.5%), bngsim 1069573 (-0.0%, 16 trajectories), NFsim 1068672 (-0.1%, 16 trajectories)
+    NFsim from the initial state, 39384 events: 1.45 us per event by default; with binding inside one complex blocked: 1.50 us per event (39384 events)
+
+=== EGFR x 1: 1812000 molecules, 356 species and 3749 reactions in the network, 39 rules; up to 290 species present per walker
+    window: simulated time 4.589 to 8.658 for bngsim and NFsim; one segment of 0.02034 from the evolved ensemble for our kernels
+    ours, CPU   one thread: compact 0.083 us per event, rule-level (bitmap) 0.068 | 16 threads, 16000 walkers: compact 96.9 million events/s, rule-level 133.8 (compact at the end of the window: 90.4)
+    ours, GPU   64000 walkers: compact 105.5 million events/s, rule-level (bitmap, layout sums) 275.1
+    bngsim      one process:    0.77 us per event (1132209 events; reaching t_pre took 1 s) | 16 processes at once: 8.65 million events/s
+    NFsim       one process (its own program):    9.67 us per event (1131154 events; reaching t_pre took 8 s) | 8 processes at once (memory: about 2.2 GB each): 0.58 million events/s
+                bngsim's built-in copy, one process:   16.92 us per event (1.75 times its own program; building its 1812000 molecules took 1.9 s)
+    events in the window: ours 1131266 (spread between walkers 0.2%), bngsim 1131110 (-0.0%, 16 trajectories), NFsim 1131776 (+0.0%, 8 trajectories)
+    NFsim from the initial state, 18757 events: 2.88 us per event by default; with binding inside one complex blocked: 3.25 us per event (18757 events)
+
+=== BCR x 0.1: 180000 molecules, 1122 species and 24388 reactions in the network, 59 rules; up to 17 species present per walker
+    window: simulated time 29.3 to 58.61 for bngsim and NFsim; one segment of 0.1465 from the evolved ensemble for our kernels
+    ours, CPU   one thread: compact 0.067 us per event, rule-level (bitmap) 0.061 | 16 threads, 16000 walkers: compact 111.0 million events/s, rule-level 137.5 (compact at the end of the window: 119.1)
+    ours, GPU   64000 walkers: compact 385.2 million events/s, rule-level (bitmap, layout soa) 860.8
+    bngsim      one process:    2.58 us per event (1067921 events; reaching t_pre took 3 s) | 16 processes at once: 2.80 million events/s
+    NFsim       one process (its own program):    5.59 us per event (1067648 events; reaching t_pre took 6 s) | 16 processes at once: 1.49 million events/s
+                bngsim's built-in copy, one process:   13.20 us per event (2.36 times its own program; building its 180000 molecules took 0.7 s)
+    events in the window: ours 1065416 (spread between walkers 0.1%), bngsim 1064843 (-0.1%, 16 trajectories), NFsim 1064816 (-0.1%, 16 trajectories)
+    NFsim from the initial state, 39201 events: 6.02 us per event by default; with binding inside one complex blocked: 5.74 us per event (39201 events)
+
+=== T-cell receptor (Chylek et al. 2014): 67,042 molecules; its network cannot be generated, so bngsim and our kernels cannot run it
+    window: simulated time 50 to 100
+    NFsim       one process (its own program):    4.25 us per event (1111666 events; reaching t_pre took 3 s) | 16 processes at once: 1.36 million events/s
+                bngsim's built-in copy, one process:   10.42 us per event (2.45 times its own program; building its 67042 molecules took 0.1 s)
+
+One core, microseconds per event (smaller is faster):
+  model                  |    NFsim |   bngsim | ours compact |    ours rule | NFsim / ours best, bngsim / ours best
+  FceRI x1               |     4.19 |     2.50 |        0.077 |        0.071 | 59x, 35x
+  FceRI x10              |     4.93 |     1.98 |        0.066 |        0.067 | 74x, 30x
+  FceRI x100             |     7.28 |     2.76 |        0.062 |        0.067 | 118x, 45x
+  EGFR x0.01             |     1.25 |     0.43 |        0.054 |        0.054 | 23x, 8x
+  EGFR x1                |     9.67 |     0.77 |        0.083 |        0.068 | 142x, 11x
+  BCR x0.1               |     5.59 |     2.58 |        0.067 |        0.061 | 92x, 42x
+  T-cell receptor        |     4.25 |        - |            - |            - | -
+
+Whole machine, million events per second (larger is faster; NFsim with as many processes as memory allowed):
+  model                  |          NFsim |   bngsim |  compact CPU |   rule CPU |  compact GPU |   rule GPU
+  FceRI x1               | 1.76 (16 proc.) |     1.57 |        103.8 |      139.0 |        218.5 |      764.2
+  FceRI x10              | 1.21 (16 proc.) |     1.83 |        125.5 |      137.8 |        165.7 |      384.8
+  FceRI x100             | 0.83 (16 proc.) |     1.39 |        134.3 |      138.8 |        195.8 |      229.4
+  EGFR x0.01             | 4.99 (16 proc.) |    15.40 |        141.7 |      158.2 |        498.8 |      776.8
+  EGFR x1                | 0.58 (8 proc.) |     8.65 |         96.9 |      133.8 |        105.5 |      275.1
+  BCR x0.1               | 1.49 (16 proc.) |     2.80 |        111.0 |      137.5 |        385.2 |      860.8
+  T-cell receptor        | 1.36 (16 proc.) |        - |            - |          - |            - |          -
+
+Done; event rates agree between the tools in every case.
+Wrote results_tools.txt

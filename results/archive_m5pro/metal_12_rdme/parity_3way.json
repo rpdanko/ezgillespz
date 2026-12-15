@@ -1,0 +1,38 @@
+{
+  "title": "Metal port step 12 3-Way Parity \u2014 RDME LatticeEngine & WarpLatticeEngine",
+  "cpu_env": "Apple M5 Pro (macOS-27.0.1-arm64, Python 3.14.6, NumPy 2.4.6, Numba 0.68.0)",
+  "metal_env": "Apple M5 Pro (16 GPU cores, Metal 4)",
+  "cuda_env": "NVIDIA GeForce RTX 2080 Ti (CC 7.5, Linux x86_64, Python 3.11.10, NumPy 2.4.6, Numba 0.68.1, numba-cuda 0.30.4, jobs 58178167/58179065)",
+  "exact_count": 4,
+  "total_count": 4,
+  "cases": [
+    {
+      "case": "rdme/2d_16x16_lat",
+      "cpu_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "metal_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "cuda_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "exact_3way": true
+    },
+    {
+      "case": "rdme/2d_16x16_warp_G4",
+      "cpu_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "metal_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "cuda_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "exact_3way": true
+    },
+    {
+      "case": "rdme/2d_16x16_warp_G8",
+      "cpu_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "metal_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "cuda_sha256": "6ac6c7c51b911bc9abeb2a2c7a503d9997b9eff0f1d3f447ab83649bf2f6075f",
+      "exact_3way": true
+    },
+    {
+      "case": "rdme/1d_schlogl_shift",
+      "cpu_sha256": "40a090fd2ee30f60796f9d7e2f707ca6a8b1195df624ff45bea61070a248f5ea",
+      "metal_sha256": "40a090fd2ee30f60796f9d7e2f707ca6a8b1195df624ff45bea61070a248f5ea",
+      "cuda_sha256": "40a090fd2ee30f60796f9d7e2f707ca6a8b1195df624ff45bea61070a248f5ea",
+      "exact_3way": true
+    }
+  ]
+}

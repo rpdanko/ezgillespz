@@ -1,0 +1,94 @@
+=== JOB 3: HOST & GPU INFO ===
+HOST=g003 DATE=2026-11-28T12:45:57Z JOB=58112989
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+=== PART 3A: gstore + cache_key + clock + backend + pick_device ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /scr/58112989/src
+configfile: pyproject.toml
+collecting ... collected 47 items
+
+tests/test_gstore.py::test_corpus_gel_models_compile[ft_tlbr] PASSED     [  2%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_tlbr_rings] PASSED [  4%]
+tests/test_gstore.py::test_corpus_gel_models_compile[combo_symmetric_rings] PASSED [  6%]
+tests/test_gstore.py::test_corpus_gel_models_compile[edg_branched_polymer] PASSED [  8%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_symmetric_homopoly] PASSED [ 10%]
+tests/test_gstore.py::test_corpus_gel_models_compile[nf_linear_polymer] PASSED [ 12%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_long_polymer] PASSED [ 14%]
+tests/test_gstore.py::test_outside_the_class_is_refused_by_name PASSED   [ 17%]
+tests/test_gstore.py::test_same_seed_same_walkers_other_seed_not PASSED  [ 19%]
+tests/test_gstore.py::test_pair_counts_are_record_26[ft_tlbr] PASSED     [ 21%]
+tests/test_gstore.py::test_pair_counts_are_record_26[ss_symmetric_homopoly] PASSED [ 23%]
+tests/test_gstore.py::test_coop_is_base_walker_for_walker PASSED         [ 25%]
+tests/test_gstore.py::test_exact_fallback_past_the_cap PASSED            [ 27%]
+tests/test_gstore.py::test_default_variant_by_device PASSED              [ 29%]
+tests/test_gstore.py::test_gpu_equals_cpu[base] PASSED                   [ 31%]
+tests/test_gstore.py::test_gpu_equals_cpu[base+coop] PASSED              [ 34%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base] PASSED               [ 36%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base+coop] PASSED          [ 38%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base+uf+coop] PASSED       [ 40%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[edg_branched_polymer] PASSED [ 42%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[ss_tlbr_rings] PASSED [ 44%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[nf_linear_polymer] PASSED [ 46%]
+tests/test_gstore.py::test_gpu_exact_fallback_past_the_cap PASSED        [ 48%]
+tests/test_cache_key.py::test_second_model_gets_its_own_kernels[generated] PASSED [ 51%]
+tests/test_cache_key.py::test_second_model_gets_its_own_kernels[compact] PASSED [ 53%]
+tests/test_cache_key.py::test_second_model_gets_its_own_kernels[species-centred] PASSED [ 55%]
+tests/test_cache_key.py::test_second_model_gets_its_own_kernels[reaction-centred] PASSED [ 57%]
+tests/test_cache_key.py::test_same_model_twice PASSED                    [ 59%]
+tests/test_clock.py::test_integer_clock_is_the_default_and_accurate PASSED [ 61%]
+tests/test_clock.py::test_libm_clock_can_be_restored PASSED              [ 63%]
+tests/test_clock.py::test_metal_translation_of_the_clock_is_bit_identical SKIPPED [ 65%]
+tests/test_backend.py::test_tau_is_float64_in_every_walk_spec PASSED     [ 68%]
+tests/test_backend.py::test_tau_reaches_the_launch_unrounded PASSED      [ 70%]
+tests/test_backend.py::test_cuda_init_entry PASSED                       [ 72%]
+tests/test_backend.py::test_cuda_walk_entry PASSED                       [ 74%]
+tests/test_backend.py::test_cuda_entry_is_executable PASSED              [ 76%]
+tests/test_backend.py::test_compact_gpu_reuses_exact_shape_workspace PASSED [ 78%]
+tests/test_backend.py::test_compact_gpu_does_not_retain_a_workspace_by_default PASSED [ 80%]
+tests/test_backend.py::test_compact_gpu_counting_segment_is_never_reused PASSED [ 82%]
+tests/test_pick_device.py::test_pick_device[5070-names0-0] PASSED        [ 85%]
+tests/test_pick_device.py::test_pick_device[5060-names1-1] PASSED        [ 87%]
+tests/test_pick_device.py::test_pick_device[0-names2-0] PASSED           [ 89%]
+tests/test_pick_device.py::test_pick_device[1-names3-1] PASSED           [ 91%]
+tests/test_pick_device.py::test_pick_device[1-names4-1] PASSED           [ 93%]
+tests/test_pick_device.py::test_pick_device[rtx 5070-names5-1] PASSED    [ 95%]
+tests/test_pick_device.py::test_pick_device[None-names6-1] PASSED        [ 97%]
+tests/test_pick_device.py::test_pick_device[None-names7-0] PASSED        [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_clock.py:41: needs clang++ on an LP64 platform (MSL's long is 64 bits; Windows' is 32)
+================== 46 passed, 1 skipped in 376.31s (0:06:16) ===================
+=== PART 3B: test_weighted_ensemble.py (-k not max_launch_events) ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /scr/58112989/src
+configfile: pyproject.toml
+collecting ... collected 8 items / 1 deselected / 7 selected
+
+tests/test_weighted_ensemble.py::test_resample_conserves_weight_per_bin PASSED [ 14%]
+tests/test_weighted_ensemble.py::test_sort_orders PASSED                 [ 28%]
+tests/test_weighted_ensemble.py::test_run_keeps_total_weight_and_recycles PASSED [ 42%]
+tests/test_weighted_ensemble.py::test_adaptive_voronoi_rules PASSED      [ 57%]
+tests/test_weighted_ensemble.py::test_adaptive_voronoi_matches_westpa SKIPPED [ 71%]
+tests/test_weighted_ensemble.py::test_adaptive_voronoi_in_the_loop PASSED [ 85%]
+tests/test_weighted_ensemble.py::test_chunks_from_expected_events_only PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_weighted_ensemble.py:75: could not import 'westpa': No module named 'westpa'
+================== 6 passed, 1 skipped, 1 deselected in 9.80s ==================
+=== PART 3C: test_gpu.py::test_gpu_we_max_launch_events[compact] ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /scr/58112989/src
+configfile: pyproject.toml
+collecting ... collected 30 items / 29 deselected / 1 selected
+
+tests/test_gpu.py::test_gpu_we_max_launch_events[compact] PASSED         [100%]
+
+================= 1 passed, 29 deselected in 689.50s (0:11:29) =================
+=== JOB 3 DONE RC=0 ===

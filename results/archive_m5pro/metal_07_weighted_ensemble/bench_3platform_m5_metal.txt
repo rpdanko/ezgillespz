@@ -1,0 +1,2 @@
+=== pr95 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  we/exmisa_rect                   main=   8.79 ms   pr=   9.72 ms   speedup=0.904x  parity=MISMATCH!

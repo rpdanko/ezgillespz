@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: ~/Documents/ezgillespz
+configfile: pyproject.toml
+collecting ... collected 32 items
+
+tests/test_metal_codegen_extensions.py::test_metal_timevar_chunks_t0_and_poisoned_pool PASSED [  3%]
+tests/test_metal_codegen_extensions.py::test_metal_timevar_edge_tau_and_empty PASSED [  6%]
+tests/test_metal_codegen_extensions.py::test_metal_sbml_multi_event_and_functional_state_event PASSED [ 15%]
+tests/test_codegen_features.py::test_parameter_table_equals_literal_kernel_cpu PASSED [ 18%]
+tests/test_codegen_features.py::test_parameter_table_rejects_bad_index_and_shape PASSED [ 21%]
+tests/test_codegen_features.py::test_parameter_table_gpu_equals_cpu SKIPPED [ 25%]
+tests/test_codegen_features.py::test_time_varying_rates_match_exact_means_cpu PASSED [ 28%]
+tests/test_codegen_features.py::test_schedule_validation PASSED          [ 31%]
+tests/test_codegen_features.py::test_time_varying_rates_gpu_equals_cpu PASSED [ 34%]
+tests/test_sbml.py::test_reads_the_models PASSED                         [ 71%]
+tests/test_sbml.py::test_state_and_time_events_match_the_exact_cme PASSED [ 75%]
+tests/test_sbml.py::test_rule_concentrations_and_functional_law_match_the_exact_cme PASSED [ 78%]
+tests/test_sbml.py::test_event_walker_is_the_generated_walker_plus_inserted_lines PASSED [ 81%]
+tests/test_sbml.py::test_triggers_become_integer_comparisons PASSED      [ 84%]
+tests/test_sbml.py::test_unsupported_constructs_are_refused_by_name PASSED [ 87%]
+tests/test_sbml.py::test_law_that_fires_without_its_reactants_is_refused_by_name PASSED [ 90%]
+tests/test_sbml.py::test_gpu_equals_cpu[reset] PASSED                    [ 93%]
+tests/test_sbml.py::test_gpu_equals_cpu[mm] PASSED                       [ 96%]
+tests/test_sbml.py::test_sbml_test_suite_stochastic_cases SKIPPED (S...) [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_codegen_features.py:75: no CUDA GPU (or simulator)
+SKIPPED [1] tests/test_sbml.py:289: SBML Test Suite not given (EZGILLESPZ_SBML_SUITE)
+======================== 30 passed, 2 skipped in 21.84s ========================

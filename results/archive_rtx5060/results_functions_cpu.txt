@@ -1,0 +1,14 @@
+Functional rate laws: checks on the CPU
+bngsim 0.16.0
+
+=== 7. Speed (million events per second; evolved ensembles, about 2,000 events per walker)
+    CPU, 64000 walkers, best of 3
+    schlogl               4 reactions,   0 functional: generated 1167.3 | compact 293.8
+    schlogl_fn            2 reactions,   2 functional: generated 1250.2 | compact 221.4
+    repressilator_fn     12 reactions,   3 functional: generated 557.1 | compact 275.7
+    fn_test               9 reactions,   6 functional: generated 600.9 | compact 131.2
+    fceri_ji           3680 reactions,   0 functional: compact 161.3
+    fceri_ji_fn        3680 reactions, 128 functional: compact 113.9
+
+All checks passed.
+Wrote results_functions_cpu.txt

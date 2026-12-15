@@ -1,0 +1,10 @@
+Metal Codegen Extensions Benchmark — Apple M5 Pro Metal vs 15-Core CPU (Metal step 10)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | NumPy 2.4.6 | Numba 0.68.0
+Model                       Wlk    CPU ms  Metal ms  Speedup   CPU M/s   Met M/s   Parity
+----------------------------------------------------------------------------------------
+tv/chain_tv               16384     17.17      4.53    3.79x     522.6    1982.8   EXACT
+tv/exmisa                 16384     54.17     14.12    3.84x     444.4    1705.2   EXACT
+tv/erk_activation          8192     23.29      7.98    2.92x     240.3     701.6   EXACT
+sbml/reset_model_16k      16384      2.38      2.05    1.16x    1158.0    1344.2   EXACT
+sbml/reset_model_64k      65536      7.49      4.96    1.51x    1474.4    2227.7   EXACT
+sbml/fn_multi_event       16384      4.79      6.97    0.69x     586.6     403.1   EXACT

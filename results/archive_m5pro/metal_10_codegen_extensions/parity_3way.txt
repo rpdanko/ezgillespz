@@ -1,0 +1,9 @@
+Metal port step 10 3-Way Parity — codegen_timevar & sbml.EventEngine
+Devices: Apple M5 Pro CPU (macOS arm64) == Apple M5 Pro Metal == NVIDIA GeForce RTX 2080 Ti CUDA (Linux x86_64)
+Case                         CPU==Metal  CPU==CUDA      3-Way  SHA-256
+----------------------------------------------------------------------------------------------------
+tv/chain_tv                       EXACT      EXACT      EXACT  99f089e343ca2cae14200b4325bbfede349aa815a23f41f06530fb9b6f4b8ae3
+sbml/reset_model                  EXACT      EXACT      EXACT  3049bd6be04a216fa9e33c5dd5300a4bc0010129529656fdd1840b6eaacf7ff8
+sbml/fn_multi_event               EXACT      EXACT      EXACT  1d499a2c82319fe03736d8a1a02b06e7038ef2cbaa3d6b5ba0481283be385f45
+
+Result: 5/5 (100%) 3-way bit-for-bit EXACT

@@ -1,0 +1,36 @@
+{
+  "pr": "pr94",
+  "device": "cuda",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "growth/growing_cell",
+      "main_mevs": 8.06,
+      "pr_mevs": 15.79,
+      "main_med_s": 0.0591,
+      "pr_med_s": 0.03014,
+      "speedup": 1.961,
+      "parity": true,
+      "main_sha": "2c270e5d8dc57ffc",
+      "pr_sha": "2c270e5d8dc57ffc",
+      "main_times": [
+        0.120891,
+        0.059447,
+        0.058753,
+        0.112816,
+        0.058521,
+        0.05817
+      ],
+      "pr_times": [
+        0.087626,
+        0.029828,
+        0.029764,
+        0.089099,
+        0.029814,
+        0.030459
+      ]
+    }
+  ]
+}

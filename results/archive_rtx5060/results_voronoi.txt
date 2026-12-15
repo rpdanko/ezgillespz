@@ -1,0 +1,173 @@
+Adaptive Voronoi binning on the gene switch (ExMISA), WEBNG's settings: progress coordinate Atot, Btot; 100 walkers per bin; up to 300 centres; tau 100. 
+exmisa x 1: 8 species, 16 reactions; 4 species present at the start, 24 molecules; segment of about 5,000 events: tau 100; wrote westpa_compare\cases\exmisa_x1.npz (0 s)
+ 
+--- Part 1: 96 runs on the GPU against plain simulation 
+exmisa: adaptive Voronoi on Atot,Btot, start [4.0, 18.0], tau 100, 100 walkers per bin, up to 300 centres; device gpu, CPU threads 16
+  8 runs done (6 s)
+  16 runs done (8 s)
+  24 runs done (9 s)
+  32 runs done (10 s)
+  40 runs done (11 s)
+  48 runs done (12 s)
+  56 runs done (13 s)
+  64 runs done (15 s)
+  72 runs done (16 s)
+  80 runs done (17 s)
+  88 runs done (18 s)
+  96 runs done (19 s)
+wrote westpa_compare\ours_vor_gpu.npz (19 s)
+runs: ours 96, plain simulation 240000 trajectories; 30 iterations compared
+
+iteration 5 (time 500):
+  mean A: plain 4.301 +- 0.006 | ours 4.299 +- 0.025 (z -0.1)
+  P(A >= 10): plain 0.0296 (7111 of 240000) | ours 0.0289 +- 0.0015 (z -0.5)
+  P(A >= 15): plain 0.017 (4089 of 240000) | ours 0.0171 +- 0.0012 (z +0.1)
+  P(A >= 20): plain 0.00747 (1794 of 240000) | ours 0.0078 +- 0.00069 (z +0.4)
+  P(A >= 25): plain 0.0015 (359 of 240000) | ours 0.00137 +- 0.0002 (z -0.6)
+  P(A >= 30): plain 9.17e-05 (22 of 240000) | ours 7.21e-05 +- 2.1e-05
+  P(A >= 35): plain 4.17e-06 (1 of 240000) | ours 0 +- 0
+  P(A >= 40): plain 0 (0 of 240000) | ours 0 +- 0
+  mean B: plain 4.317 +- 0.006 | ours 4.391 +- 0.027 (z +2.7)
+  P(B >= 10): plain 0.0306 (7347 of 240000) | ours 0.0345 +- 0.0015 (z +2.5)
+  P(B >= 15): plain 0.0181 (4344 of 240000) | ours 0.0205 +- 0.0012 (z +2.0)
+  P(B >= 20): plain 0.00806 (1935 of 240000) | ours 0.0088 +- 0.00056 (z +1.3)
+  P(B >= 25): plain 0.00152 (364 of 240000) | ours 0.00147 +- 0.00013 (z -0.3)
+  P(B >= 30): plain 0.0001 (24 of 240000) | ours 0.000102 +- 1.6e-05
+  P(B >= 35): plain 4.17e-06 (1 of 240000) | ours 6.26e-06 +- 3.3e-06
+  P(B >= 40): plain 0 (0 of 240000) | ours 0 +- 0
+
+iteration 10 (time 1000):
+  mean A: plain 4.580 +- 0.007 | ours 4.608 +- 0.030 (z +0.9)
+  P(A >= 10): plain 0.0492 (11802 of 240000) | ours 0.0517 +- 0.0018 (z +1.4)
+  P(A >= 15): plain 0.033 (7918 of 240000) | ours 0.0353 +- 0.0015 (z +1.5)
+  P(A >= 20): plain 0.0147 (3523 of 240000) | ours 0.0156 +- 0.0007 (z +1.3)
+  P(A >= 25): plain 0.00273 (656 of 240000) | ours 0.00331 +- 0.00024 (z +2.2)
+  P(A >= 30): plain 0.000237 (57 of 240000) | ours 0.00038 +- 0.00012 (z +1.2)
+  P(A >= 35): plain 4.17e-06 (1 of 240000) | ours 2.94e-06 +- 1.6e-06
+  P(A >= 40): plain 0 (0 of 240000) | ours 0 +- 0
+  mean B: plain 4.614 +- 0.007 | ours 4.667 +- 0.031 (z +1.7)
+  P(B >= 10): plain 0.0504 (12103 of 240000) | ours 0.0531 +- 0.0021 (z +1.3)
+  P(B >= 15): plain 0.0345 (8285 of 240000) | ours 0.0361 +- 0.0016 (z +1.0)
+  P(B >= 20): plain 0.0152 (3637 of 240000) | ours 0.0165 +- 0.00078 (z +1.7)
+  P(B >= 25): plain 0.00279 (670 of 240000) | ours 0.00328 +- 0.00027 (z +1.7)
+  P(B >= 30): plain 0.000242 (58 of 240000) | ours 0.000279 +- 4.6e-05 (z +0.7)
+  P(B >= 35): plain 2.08e-05 (5 of 240000) | ours 2.11e-05 +- 1.4e-05
+  P(B >= 40): plain 0 (0 of 240000) | ours 1.06e-08 +- 1.1e-08
+
+iteration 20 (time 2000):
+  mean A: plain 5.130 +- 0.009 | ours 5.168 +- 0.036 (z +1.0)
+  P(A >= 10): plain 0.0866 (20793 of 240000) | ours 0.0895 +- 0.0023 (z +1.2)
+  P(A >= 15): plain 0.0637 (15297 of 240000) | ours 0.066 +- 0.0019 (z +1.1)
+  P(A >= 20): plain 0.0282 (6757 of 240000) | ours 0.0292 +- 0.00089 (z +1.1)
+  P(A >= 25): plain 0.00569 (1365 of 240000) | ours 0.00553 +- 0.00025 (z -0.5)
+  P(A >= 30): plain 0.000513 (123 of 240000) | ours 0.000434 +- 3.8e-05 (z -1.3)
+  P(A >= 35): plain 2.92e-05 (7 of 240000) | ours 2.81e-05 +- 1.1e-05
+  P(A >= 40): plain 0 (0 of 240000) | ours 2.64e-10 +- 2.6e-10
+  mean B: plain 5.157 +- 0.009 | ours 5.163 +- 0.035 (z +0.2)
+  P(B >= 10): plain 0.089 (21361 of 240000) | ours 0.0899 +- 0.0022 (z +0.4)
+  P(B >= 15): plain 0.0653 (15679 of 240000) | ours 0.0656 +- 0.0018 (z +0.2)
+  P(B >= 20): plain 0.0289 (6934 of 240000) | ours 0.0295 +- 0.00091 (z +0.7)
+  P(B >= 25): plain 0.00567 (1361 of 240000) | ours 0.00586 +- 0.00026 (z +0.6)
+  P(B >= 30): plain 0.000496 (119 of 240000) | ours 0.000438 +- 6e-05 (z -0.8)
+  P(B >= 35): plain 2.08e-05 (5 of 240000) | ours 2.24e-05 +- 9.1e-06
+  P(B >= 40): plain 4.17e-06 (1 of 240000) | ours 0 +- 0
+
+iteration 30 (time 3000):
+  mean A: plain 5.619 +- 0.010 | ours 5.675 +- 0.037 (z +1.4)
+  P(A >= 10): plain 0.122 (29206 of 240000) | ours 0.125 +- 0.0026 (z +1.3)
+  P(A >= 15): plain 0.0924 (22170 of 240000) | ours 0.0943 +- 0.0022 (z +0.9)
+  P(A >= 20): plain 0.0406 (9747 of 240000) | ours 0.0416 +- 0.00091 (z +1.0)
+  P(A >= 25): plain 0.00805 (1932 of 240000) | ours 0.0081 +- 0.00024 (z +0.2)
+  P(A >= 30): plain 0.000758 (182 of 240000) | ours 0.000669 +- 5.3e-05 (z -1.2)
+  P(A >= 35): plain 4.58e-05 (11 of 240000) | ours 4.47e-05 +- 1.2e-05
+  P(A >= 40): plain 0 (0 of 240000) | ours 0 +- 0
+  mean B: plain 5.634 +- 0.010 | ours 5.649 +- 0.035 (z +0.4)
+  P(B >= 10): plain 0.122 (29398 of 240000) | ours 0.123 +- 0.0024 (z +0.3)
+  P(B >= 15): plain 0.093 (22330 of 240000) | ours 0.0929 +- 0.002 (z -0.1)
+  P(B >= 20): plain 0.0407 (9761 of 240000) | ours 0.041 +- 0.00099 (z +0.3)
+  P(B >= 25): plain 0.0077 (1848 of 240000) | ours 0.00782 +- 0.00029 (z +0.4)
+  P(B >= 30): plain 0.000704 (169 of 240000) | ours 0.000749 +- 7.4e-05 (z +0.5)
+  P(B >= 35): plain 1.67e-05 (4 of 240000) | ours 1.4e-05 +- 7.7e-06
+  P(B >= 40): plain 0 (0 of 240000) | ours 0 +- 0
+
+Comparisons with plain simulation (where it saw at least 30 trajectories): 46, root mean square z 1.14, largest |z| 2.7, beyond 3: 0
+ 
+--- Part 2: one run to 300 centres, GPU 
+exmisa: adaptive Voronoi on Atot,Btot, start [4.0, 18.0], tau 100, 100 walkers per bin, up to 300 centres; device gpu, CPU threads 16
+  iteration   1:    100 walkers, 2 centres, 1.82e+05 events:   4500.5 ms (kernel 2.2, bins 344.5, resampling 4152.9 of which new centre 0.12, gathering 0.0); 0.0 million events/s
+  iteration   2:    100 walkers, 3 centres, 1.82e+05 events:      3.3 ms (kernel 2.1, bins 0.0, resampling 0.1 of which new centre 0.05, gathering 0.0); 54.6 million events/s
+  iteration   3:    200 walkers, 4 centres, 4.50e+05 events:      3.4 ms (kernel 2.3, bins 0.1, resampling 0.2 of which new centre 0.05, gathering 0.0); 131.9 million events/s
+  iteration  10:    900 walkers, 11 centres, 3.33e+06 events:      4.0 ms (kernel 2.4, bins 0.0, resampling 0.6 of which new centre 0.03, gathering 0.0); 833.5 million events/s
+  iteration  20:   1800 walkers, 21 centres, 7.79e+06 events:      6.2 ms (kernel 3.5, bins 0.2, resampling 1.4 of which new centre 0.08, gathering 0.0); 1265.5 million events/s
+  iteration  30:   2700 walkers, 31 centres, 1.35e+07 events:      6.1 ms (kernel 3.5, bins 0.1, resampling 1.7 of which new centre 0.06, gathering 0.0); 2210.9 million events/s
+  iteration  40:   3700 walkers, 41 centres, 1.90e+07 events:      6.6 ms (kernel 3.6, bins 0.1, resampling 2.0 of which new centre 0.08, gathering 0.0); 2886.9 million events/s
+  iteration  50:   4200 walkers, 51 centres, 2.19e+07 events:      7.5 ms (kernel 4.0, bins 0.1, resampling 2.5 of which new centre 0.11, gathering 0.1); 2919.0 million events/s
+  iteration  60:   5100 walkers, 61 centres, 2.64e+07 events:      8.5 ms (kernel 3.9, bins 0.2, resampling 3.1 of which new centre 0.14, gathering 0.1); 3120.4 million events/s
+  iteration  70:   5900 walkers, 71 centres, 2.99e+07 events:      9.1 ms (kernel 4.2, bins 0.2, resampling 3.7 of which new centre 0.17, gathering 0.1); 3287.3 million events/s
+  iteration  80:   6400 walkers, 81 centres, 3.32e+07 events:     10.0 ms (kernel 4.1, bins 0.8, resampling 4.0 of which new centre 0.23, gathering 0.1); 3302.5 million events/s
+  iteration  90:   7800 walkers, 91 centres, 4.17e+07 events:     10.4 ms (kernel 4.3, bins 0.4, resampling 4.7 of which new centre 0.31, gathering 0.2); 3996.0 million events/s
+  iteration 100:   8600 walkers, 101 centres, 4.68e+07 events:     13.1 ms (kernel 6.4, bins 0.4, resampling 4.9 of which new centre 0.42, gathering 0.2); 3562.5 million events/s
+  iteration 110:   9100 walkers, 111 centres, 4.92e+07 events:     12.2 ms (kernel 4.6, bins 0.5, resampling 6.0 of which new centre 0.38, gathering 0.1); 4046.5 million events/s
+  iteration 120:   9800 walkers, 121 centres, 5.28e+07 events:     12.8 ms (kernel 4.6, bins 0.7, resampling 6.5 of which new centre 0.45, gathering 0.1); 4116.0 million events/s
+  iteration 130:  10700 walkers, 131 centres, 5.77e+07 events:     12.9 ms (kernel 4.7, bins 0.6, resampling 6.5 of which new centre 0.53, gathering 0.1); 4487.8 million events/s
+  iteration 140:  11300 walkers, 141 centres, 5.97e+07 events:     15.0 ms (kernel 4.8, bins 0.7, resampling 7.7 of which new centre 0.62, gathering 0.2); 3989.9 million events/s
+  iteration 150:  12200 walkers, 151 centres, 6.45e+07 events:     15.3 ms (kernel 5.5, bins 0.8, resampling 7.8 of which new centre 0.68, gathering 0.2); 4205.1 million events/s
+  iteration 160:  13200 walkers, 161 centres, 6.98e+07 events:     16.2 ms (kernel 5.4, bins 0.9, resampling 8.4 of which new centre 0.79, gathering 0.2); 4317.4 million events/s
+  iteration 170:  13800 walkers, 171 centres, 7.31e+07 events:     17.2 ms (kernel 5.5, bins 1.0, resampling 9.0 of which new centre 1.08, gathering 0.3); 4247.4 million events/s
+  iteration 180:  14600 walkers, 181 centres, 7.90e+07 events:     17.2 ms (kernel 5.6, bins 0.8, resampling 9.2 of which new centre 0.99, gathering 0.3); 4593.6 million events/s
+  iteration 190:  15700 walkers, 191 centres, 8.56e+07 events:     19.4 ms (kernel 6.4, bins 1.2, resampling 10.1 of which new centre 1.43, gathering 0.3); 4417.1 million events/s
+  iteration 200:  15600 walkers, 201 centres, 8.52e+07 events:     18.8 ms (kernel 6.0, bins 1.2, resampling 9.8 of which new centre 1.14, gathering 0.3); 4540.4 million events/s
+  iteration 210:  16600 walkers, 211 centres, 8.94e+07 events:     22.1 ms (kernel 6.7, bins 1.7, resampling 10.8 of which new centre 1.31, gathering 0.5); 4053.1 million events/s
+  iteration 220:  17900 walkers, 221 centres, 9.72e+07 events:     21.8 ms (kernel 6.6, bins 1.8, resampling 11.6 of which new centre 1.46, gathering 0.4); 4468.4 million events/s
+  iteration 230:  18300 walkers, 231 centres, 9.73e+07 events:     22.1 ms (kernel 6.4, bins 1.9, resampling 11.9 of which new centre 1.76, gathering 0.4); 4398.1 million events/s
+  iteration 240:  19500 walkers, 241 centres, 1.07e+08 events:     23.0 ms (kernel 7.0, bins 2.1, resampling 12.3 of which new centre 1.60, gathering 0.4); 4652.6 million events/s
+  iteration 250:  19800 walkers, 251 centres, 1.08e+08 events:     23.6 ms (kernel 6.8, bins 2.2, resampling 12.9 of which new centre 1.81, gathering 0.4); 4581.0 million events/s
+  iteration 260:  19600 walkers, 261 centres, 1.08e+08 events:     24.7 ms (kernel 6.9, bins 1.8, resampling 13.7 of which new centre 1.72, gathering 0.4); 4390.6 million events/s
+  iteration 270:  20500 walkers, 271 centres, 1.12e+08 events:     26.5 ms (kernel 7.7, bins 2.4, resampling 14.5 of which new centre 1.81, gathering 0.5); 4222.7 million events/s
+  iteration 280:  21600 walkers, 281 centres, 1.17e+08 events:     27.1 ms (kernel 7.8, bins 2.7, resampling 14.5 of which new centre 2.04, gathering 0.4); 4308.7 million events/s
+  iteration 290:  22300 walkers, 291 centres, 1.20e+08 events:     28.4 ms (kernel 7.9, bins 2.8, resampling 15.8 of which new centre 2.17, gathering 0.5); 4221.5 million events/s
+  iteration 300:  23100 walkers, 300 centres, 1.22e+08 events:     27.9 ms (kernel 9.3, bins 2.9, resampling 13.5 of which new centre 0.00, gathering 0.6); 4387.0 million events/s
+  iteration 310:  23200 walkers, 300 centres, 1.22e+08 events:     27.2 ms (kernel 8.4, bins 2.8, resampling 13.4 of which new centre 0.00, gathering 0.5); 4490.5 million events/s
+  iteration 320:  23500 walkers, 300 centres, 1.25e+08 events:     29.6 ms (kernel 10.2, bins 3.0, resampling 13.9 of which new centre 0.00, gathering 0.5); 4221.7 million events/s
+  iteration 330:  23100 walkers, 300 centres, 1.23e+08 events:     26.5 ms (kernel 8.5, bins 2.7, resampling 13.4 of which new centre 0.00, gathering 0.5); 4647.5 million events/s
+wrote westpa_compare\ours_vor_timing_gpu.npz (11 s)
+ 
+--- Part 3: one run to 300 centres, CPU 
+exmisa: adaptive Voronoi on Atot,Btot, start [4.0, 18.0], tau 100, 100 walkers per bin, up to 300 centres; device cpu, CPU threads 16
+  iteration   1:    100 walkers, 2 centres, 1.82e+05 events:   4465.0 ms (kernel 0.6, bins 357.4, resampling 4106.7 of which new centre 0.11, gathering 0.0); 0.0 million events/s
+  iteration   2:    100 walkers, 3 centres, 1.82e+05 events:      1.0 ms (kernel 0.7, bins 0.0, resampling 0.1 of which new centre 0.06, gathering 0.0); 180.1 million events/s
+  iteration   3:    200 walkers, 4 centres, 5.00e+05 events:      1.6 ms (kernel 1.3, bins 0.0, resampling 0.2 of which new centre 0.02, gathering 0.0); 308.8 million events/s
+  iteration  10:    900 walkers, 11 centres, 3.58e+06 events:      9.1 ms (kernel 8.4, bins 0.1, resampling 0.4 of which new centre 0.04, gathering 0.0); 394.6 million events/s
+  iteration  20:   1900 walkers, 21 centres, 8.88e+06 events:     21.3 ms (kernel 19.8, bins 0.1, resampling 1.2 of which new centre 0.06, gathering 0.0); 415.7 million events/s
+  iteration  30:   2600 walkers, 31 centres, 1.32e+07 events:     29.9 ms (kernel 27.5, bins 0.1, resampling 1.9 of which new centre 0.07, gathering 0.1); 440.6 million events/s
+  iteration  40:   3700 walkers, 41 centres, 1.98e+07 events:     38.1 ms (kernel 35.6, bins 0.1, resampling 2.0 of which new centre 0.08, gathering 0.1); 519.4 million events/s
+  iteration  50:   4500 walkers, 51 centres, 2.42e+07 events:     45.4 ms (kernel 42.0, bins 0.2, resampling 2.7 of which new centre 0.15, gathering 0.1); 532.5 million events/s
+  iteration  60:   5100 walkers, 61 centres, 2.62e+07 events:     53.4 ms (kernel 49.3, bins 0.2, resampling 3.5 of which new centre 0.42, gathering 0.1); 491.1 million events/s
+  iteration  70:   6000 walkers, 71 centres, 3.19e+07 events:     68.7 ms (kernel 64.1, bins 0.3, resampling 3.8 of which new centre 0.28, gathering 0.1); 463.9 million events/s
+  iteration  80:   6500 walkers, 81 centres, 3.38e+07 events:     72.3 ms (kernel 67.4, bins 0.3, resampling 4.1 of which new centre 0.26, gathering 0.1); 466.9 million events/s
+  iteration  90:   7300 walkers, 91 centres, 3.84e+07 events:     78.4 ms (kernel 72.5, bins 0.4, resampling 5.0 of which new centre 0.54, gathering 0.2); 490.2 million events/s
+  iteration 100:   8200 walkers, 101 centres, 4.48e+07 events:     94.3 ms (kernel 87.4, bins 0.5, resampling 5.7 of which new centre 0.37, gathering 0.2); 475.2 million events/s
+  iteration 110:   8900 walkers, 111 centres, 4.77e+07 events:    102.3 ms (kernel 95.5, bins 0.5, resampling 5.7 of which new centre 0.37, gathering 0.2); 466.5 million events/s
+  iteration 120:   9900 walkers, 121 centres, 5.35e+07 events:    114.3 ms (kernel 106.5, bins 0.7, resampling 6.5 of which new centre 0.55, gathering 0.2); 467.7 million events/s
+  iteration 130:  10700 walkers, 131 centres, 5.59e+07 events:    121.0 ms (kernel 112.7, bins 0.8, resampling 7.0 of which new centre 0.55, gathering 0.2); 462.4 million events/s
+  iteration 140:  11900 walkers, 141 centres, 6.19e+07 events:    132.3 ms (kernel 123.0, bins 0.8, resampling 7.8 of which new centre 0.61, gathering 0.3); 468.0 million events/s
+  iteration 150:  12500 walkers, 151 centres, 6.55e+07 events:    138.7 ms (kernel 129.1, bins 0.9, resampling 8.1 of which new centre 0.69, gathering 0.2); 472.2 million events/s
+  iteration 160:  14000 walkers, 161 centres, 7.48e+07 events:    156.5 ms (kernel 145.3, bins 1.0, resampling 9.4 of which new centre 0.89, gathering 0.3); 477.9 million events/s
+  iteration 170:  14600 walkers, 171 centres, 7.95e+07 events:    155.2 ms (kernel 143.9, bins 1.3, resampling 9.4 of which new centre 1.13, gathering 0.2); 512.2 million events/s
+  iteration 180:  15200 walkers, 181 centres, 8.48e+07 events:    174.2 ms (kernel 163.2, bins 1.0, resampling 9.3 of which new centre 1.02, gathering 0.3); 486.7 million events/s
+  iteration 190:  15600 walkers, 191 centres, 8.61e+07 events:    169.0 ms (kernel 156.6, bins 1.1, resampling 10.5 of which new centre 1.41, gathering 0.3); 509.6 million events/s
+  iteration 200:  16500 walkers, 201 centres, 9.01e+07 events:    189.8 ms (kernel 176.9, bins 1.5, resampling 10.6 of which new centre 1.16, gathering 0.2); 474.7 million events/s
+  iteration 210:  17500 walkers, 211 centres, 9.49e+07 events:    194.6 ms (kernel 180.3, bins 1.8, resampling 11.6 of which new centre 1.36, gathering 0.4); 487.8 million events/s
+  iteration 220:  17500 walkers, 221 centres, 9.37e+07 events:    196.2 ms (kernel 182.4, bins 1.4, resampling 11.6 of which new centre 1.41, gathering 0.3); 477.8 million events/s
+  iteration 230:  18900 walkers, 231 centres, 1.02e+08 events:    205.3 ms (kernel 189.7, bins 2.0, resampling 12.6 of which new centre 1.57, gathering 0.5); 496.1 million events/s
+  iteration 240:  19900 walkers, 241 centres, 1.08e+08 events:    226.0 ms (kernel 209.3, bins 2.4, resampling 13.2 of which new centre 1.67, gathering 0.5); 477.3 million events/s
+  iteration 250:  20300 walkers, 251 centres, 1.11e+08 events:    221.8 ms (kernel 205.2, bins 2.3, resampling 13.2 of which new centre 1.70, gathering 0.4); 499.9 million events/s
+  iteration 260:  21100 walkers, 261 centres, 1.15e+08 events:    231.8 ms (kernel 213.8, bins 2.5, resampling 14.5 of which new centre 1.98, gathering 0.4); 494.8 million events/s
+  iteration 270:  21500 walkers, 271 centres, 1.17e+08 events:    242.9 ms (kernel 225.4, bins 2.6, resampling 13.9 of which new centre 1.85, gathering 0.4); 481.0 million events/s
+  iteration 280:  22100 walkers, 281 centres, 1.18e+08 events:    244.9 ms (kernel 225.9, bins 2.7, resampling 15.1 of which new centre 2.13, gathering 0.6); 483.7 million events/s
+  iteration 290:  23100 walkers, 291 centres, 1.24e+08 events:    257.9 ms (kernel 236.5, bins 3.3, resampling 16.9 of which new centre 2.48, gathering 0.6); 479.9 million events/s
+  iteration 300:  23600 walkers, 300 centres, 1.24e+08 events:    262.4 ms (kernel 243.2, bins 3.0, resampling 15.0 of which new centre 0.00, gathering 0.6); 472.5 million events/s
+  iteration 310:  24400 walkers, 300 centres, 1.30e+08 events:    270.4 ms (kernel 251.4, bins 2.5, resampling 15.1 of which new centre 0.00, gathering 0.7); 481.3 million events/s
+  iteration 320:  24100 walkers, 300 centres, 1.28e+08 events:    272.4 ms (kernel 253.9, bins 2.9, resampling 14.4 of which new centre 0.00, gathering 0.6); 469.2 million events/s
+  iteration 330:  23700 walkers, 300 centres, 1.26e+08 events:    250.7 ms (kernel 231.7, bins 3.0, resampling 14.7 of which new centre 0.00, gathering 0.7); 501.4 million events/s
+wrote westpa_compare\ours_vor_timing_cpu.npz (55 s)

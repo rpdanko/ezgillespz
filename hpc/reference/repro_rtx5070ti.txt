@@ -1,0 +1,103 @@
+repro_hash: 4096 walkers, ~2000 events per segment, 3 segments; devices cpu,gpu; commit ?
+
+=== birth_death (1 species, 2 reactions): tau 50.379, scale 2^50; prepare() agrees with the reference
+  generated         cpu  30e701cbc6b2467b      24682428 events     0.03 s  = reference
+  generated         gpu  30e701cbc6b2467b      24682428 events     0.40 s  = cpu  = reference
+  compact           cpu  8fb82e62d0d53ef3      24679357 events     8.86 s  = reference
+  compact           gpu  8fb82e62d0d53ef3      24679357 events     5.44 s  = cpu  = reference
+  species-centred   cpu  810b81d31fba4619      24685712 events     9.39 s  = reference
+  species-centred   gpu  810b81d31fba4619      24685712 events     4.47 s  = cpu  = reference
+  reaction-centred  cpu  30e701cbc6b2467b      24682428 events     4.60 s  = reference
+  reaction-centred  gpu  30e701cbc6b2467b      24682428 events     1.40 s  = cpu  = reference
+
+=== exmisa (8 species, 16 reactions): tau 110.447, scale 2^50; prepare() agrees with the reference
+  generated         cpu  5cec6e48b493d9de      24700143 events     0.11 s  = reference
+  generated         gpu  5cec6e48b493d9de      24700143 events     1.26 s  = cpu  = reference
+  compact           cpu  4af3921173b66433      24680576 events     0.20 s  = reference
+  compact           gpu  4af3921173b66433      24680576 events     6.40 s  = cpu  = reference
+  species-centred   cpu  5509a05ad3ee2f23      24786693 events     0.48 s  = reference
+  species-centred   gpu  5509a05ad3ee2f23      24786693 events     3.62 s  = cpu  = reference
+  reaction-centred  cpu  5cec6e48b493d9de      24700143 events     0.20 s  = reference
+  reaction-centred  gpu  5cec6e48b493d9de      24700143 events     1.48 s  = cpu  = reference
+
+=== erk_activation (34 species, 65 reactions): tau 3.4116, scale 2^46; prepare() agrees with the reference
+  generated         cpu  d1a2085b21293fe7      26464043 events     0.20 s  = reference
+  generated         gpu  d1a2085b21293fe7      26464043 events     3.22 s  = cpu  = reference
+  compact           cpu  6e83a5460c2be5f3      26465565 events     0.28 s  = reference
+  compact           gpu  6e83a5460c2be5f3      26465565 events     5.92 s  = cpu  = reference
+  species-centred   cpu  536bf32baa3ff1ca      26463995 events     0.54 s  = reference
+  species-centred   gpu  536bf32baa3ff1ca      26463995 events     4.99 s  = cpu  = reference
+  reaction-centred  cpu  d1a2085b21293fe7      26464043 events     0.29 s  = reference
+  reaction-centred  gpu  d1a2085b21293fe7      26464043 events     1.40 s  = cpu  = reference
+
+=== Motivating_example (78 species, 354 reactions): tau 1.11228, scale 2^44; prepare() agrees with the reference
+  generated         cpu  0cd6b278b4865cbf      18784258 events     0.61 s  = reference
+  generated         gpu  0cd6b278b4865cbf      18784258 events    28.12 s  = cpu  = reference
+  compact           cpu  8bf3996a260ff44a      18777965 events     0.30 s  = reference
+  compact           gpu  8bf3996a260ff44a      18777965 events     6.39 s  = cpu  = reference
+  species-centred   cpu  13801bbd1617a8d4      18779553 events     0.56 s  = reference
+  species-centred   gpu  13801bbd1617a8d4      18779553 events     5.97 s  = cpu  = reference
+  reaction-centred  cpu  0cd6b278b4865cbf      18784258 events     0.51 s  = reference
+  reaction-centred  gpu  0cd6b278b4865cbf      18784258 events     1.91 s  = cpu  = reference
+
+=== metapop_sir_100 (300 species, 600 reactions): tau 0.10321, scale 2^38; prepare() agrees with the reference
+  compact           cpu  3eb5564f1771b324      24366930 events     0.19 s  = reference
+  compact           gpu  3eb5564f1771b324      24366930 events     6.93 s  = cpu  = reference
+  species-centred   cpu  87a48e524cf093f3      24390568 events     0.41 s  = reference
+  species-centred   gpu  87a48e524cf093f3      24390568 events     3.60 s  = cpu  = reference
+  reaction-centred  cpu  9d4e5f6a69c14465      24440050 events     0.27 s  = reference
+  reaction-centred  gpu  9d4e5f6a69c14465      24440050 events     1.49 s  = cpu  = reference
+
+=== toggle2_fn (2 species, 4 reactions): tau 17.7602, scale 2^48; prepare() agrees with the reference
+  generated         cpu  56c4d3e701a901ff      27005061 events     0.07 s  = reference
+  generated         gpu  56c4d3e701a901ff      27005061 events     0.50 s  = cpu  = reference
+  compact           cpu  5eb9e940d6fd1806      27008823 events    11.19 s  = reference
+  compact           gpu  5eb9e940d6fd1806      27008823 events     5.55 s  = cpu  = reference
+
+=== fceri_ji_fn (354 species, 3680 reactions): tau 3.56737, scale 2^46; prepare() agrees with the reference
+  compact           cpu  165b13e4eb47b902      25505639 events     0.22 s  = reference
+  compact           gpu  165b13e4eb47b902      25505639 events     6.91 s  = cpu  = reference
+
+=== fceri_ji (354 species, 3680 reactions): tau 3.56737, scale 2^46; prepare() agrees with the reference
+  compact           cpu  e1bcec31c24c50c4      25541628 events     0.21 s  = reference
+  compact           gpu  e1bcec31c24c50c4      25541628 events     5.86 s  = cpu  = reference
+  species-centred   cpu  3523af2175a3eb8c      25546702 events     0.43 s  = reference
+  species-centred   gpu  3523af2175a3eb8c      25546702 events     3.58 s  = cpu  = reference
+  reaction-centred  cpu  583fb4f09948ce21      25533675 events     1.89 s  = reference
+  reaction-centred  gpu  583fb4f09948ce21      25533675 events     1.99 s  = cpu  = reference
+
+=== egfr_net (356 species, 3749 reactions): tau 0.846503, scale 2^44; prepare() agrees with the reference
+  compact           cpu  330dbf6c31c3825d      21548279 events     0.21 s  = reference
+  compact           gpu  330dbf6c31c3825d      21548279 events     6.26 s  = cpu  = reference
+  species-centred   cpu  3744fa74aceaa8ad      21548398 events     0.65 s  = reference
+  species-centred   gpu  3744fa74aceaa8ad      21548398 events     4.25 s  = cpu  = reference
+  reaction-centred  cpu  a464855927f5d91e      21544361 events     0.64 s  = reference
+  reaction-centred  gpu  a464855927f5d91e      21544361 events     2.53 s  = cpu  = reference
+
+=== multisite_phos (1026 species, 7680 reactions): tau 0.210088, scale 2^34; prepare() agrees with the reference
+  compact           cpu  64572d5afe9525d0      22601642 events     0.44 s  = reference
+  compact           gpu  64572d5afe9525d0      22601642 events     7.08 s  = cpu  = reference
+  species-centred   cpu  83cf693e9c726d33      22596820 events     0.61 s  = reference
+  species-centred   gpu  83cf693e9c726d33      22596820 events     4.84 s  = cpu  = reference
+
+=== fceri_gamma (3744 species, 58276 reactions): tau 3.53122, scale 2^45; prepare() agrees with the reference
+  compact           cpu  c4271f20fe1c9746      45046521 events     0.74 s  = reference
+  compact           gpu  c4271f20fe1c9746      45046521 events     8.86 s  = cpu  = reference
+  species-centred   cpu  b4f466c3b1985257      44974684 events     1.12 s  = reference
+  species-centred   gpu  b4f466c3b1985257      44974684 events     4.80 s  = cpu  = reference
+
+Summary: 32 cases on more than one device here, 0 differ
+         64 comparisons with the reference, 0 differ
+Wrote hpc\reference\repro_rtx5070ti.json
+
+# gstore cases (31 Oct 2026, gate_gstore.py, branch gstore ffe1d9651994; CPU = GPU, coop = base)
+=== gstore:ft_tlbr (80 molecules, 2 rules): tau 20, scale 2^26
+  gstore            cpu  5e7bc4c0347631cb       3081999 events     9.77 s  
+  gstore            gpu  5e7bc4c0347631cb       3081999 events     6.57 s  = cpu
+  gstore+coop       cpu  5e7bc4c0347631cb       3081999 events    13.86 s  = gstore
+  gstore+coop       gpu  5e7bc4c0347631cb       3081999 events    10.89 s  = cpu  = gstore
+=== gstore:edg_branched_polymer (10 molecules, 2 rules): tau 10, scale 2^26
+  gstore            cpu  1e269a7610904a40        452628 events     0.10 s  
+  gstore            gpu  1e269a7610904a40        452628 events     0.09 s  = cpu
+  gstore+coop       cpu  1e269a7610904a40        452628 events     0.07 s  = gstore
+  gstore+coop       gpu  1e269a7610904a40        452628 events     0.05 s  = cpu  = gstore

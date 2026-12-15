@@ -1,0 +1,9 @@
+=== pr90 | device=cpu | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  gen/schlogl                      main=  143.41 M/s  pr=  142.84 M/s  speedup=0.996x  parity=EXACT
+  gen/toggle2_fn                   main=  134.64 M/s  pr=  134.68 M/s  speedup=1.000x  parity=EXACT
+  gen/exmisa                       main=   99.14 M/s  pr=   99.12 M/s  speedup=1.000x  parity=EXACT
+  gen/erk_activation               main=   54.13 M/s  pr=   54.14 M/s  speedup=1.000x  parity=EXACT
+  gen/Motivating_example           main=   18.95 M/s  pr=   18.95 M/s  speedup=1.000x  parity=EXACT
+  gp/exmisa                        main=   0.06 ms   pr=   0.07 ms   speedup=0.954x  parity=EXACT
+  gp/erk_activation                main=   0.18 ms   pr=   0.20 ms   speedup=0.929x  parity=EXACT
+  gp/toggle2_fn                    main=   61.85 M/s  pr=   61.31 M/s  speedup=0.991x  parity=EXACT

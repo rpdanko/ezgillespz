@@ -1,0 +1,56 @@
+# Kinetic proofreading of T-cell receptor signaling (McKeithan 1995), as rules, at whole-cell receptor numbers.
+# A ligand (pMHC) binds a receptor; while bound, the receptor goes through 6 phosphorylation steps (rate kp each);
+# unbinding (koff) sends the ligand away and the free receptor loses its phosphorylation (kdp, fast). The receptor that
+# completes the last step gets a permanent flag (done~1): "some receptor completed proofreading".
+# The rare event studied: Done >= 1 by time T, for weak ligands (large koff).
+begin model
+begin parameters
+Rtot   30000      # receptors per cell
+Ltot   10         # ligands (pMHC of one kind) presented
+konR   1.0        # binding rate of one free ligand, per second (kon * Rtot)
+kon    konR/Rtot
+koff   1.0        # swept
+kp     1.0        # proofreading step rate, per second
+kdp    100.0      # dephosphorylation of a free receptor, per second
+end parameters
+begin molecule types
+L(r)
+R(l,s~0~1~2~3~4~5~6,done~0~1)
+end molecule types
+begin seed species
+L(r) Ltot
+R(l,s~0,done~0) Rtot
+end seed species
+begin observables
+Molecules Done R(done~1)
+Molecules Bound L(r!+)
+Molecules B0 L(r!1).R(l!1,s~0)
+Molecules B1 L(r!1).R(l!1,s~1)
+Molecules B2 L(r!1).R(l!1,s~2)
+Molecules B3 L(r!1).R(l!1,s~3)
+Molecules B4 L(r!1).R(l!1,s~4)
+Molecules B5 L(r!1).R(l!1,s~5)
+end observables
+begin reaction rules
+# binding: a free ligand finds a free receptor (kon per receptor; kon*Rtot = konR per second)
+L(r) + R(l) -> L(r!1).R(l!1) kon
+# unbinding, from any proofreading state
+L(r!1).R(l!1) -> L(r) + R(l) koff
+# proofreading steps while bound; the last one also sets the permanent flag 'done'
+L(r!1).R(l!1,s~0) -> L(r!1).R(l!1,s~1) kp
+L(r!1).R(l!1,s~1) -> L(r!1).R(l!1,s~2) kp
+L(r!1).R(l!1,s~2) -> L(r!1).R(l!1,s~3) kp
+L(r!1).R(l!1,s~3) -> L(r!1).R(l!1,s~4) kp
+L(r!1).R(l!1,s~4) -> L(r!1).R(l!1,s~5) kp
+L(r!1).R(l!1,s~5,done~0) -> L(r!1).R(l!1,s~6,done~1) kp
+L(r!1).R(l!1,s~5,done~1) -> L(r!1).R(l!1,s~6,done~1) kp
+# a free receptor loses its phosphorylation quickly
+R(l,s~1) -> R(l,s~0) kdp
+R(l,s~2) -> R(l,s~0) kdp
+R(l,s~3) -> R(l,s~0) kdp
+R(l,s~4) -> R(l,s~0) kdp
+R(l,s~5) -> R(l,s~0) kdp
+R(l,s~6) -> R(l,s~0) kdp
+end reaction rules
+end model
+writeXML({})

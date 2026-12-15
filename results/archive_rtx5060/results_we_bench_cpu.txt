@@ -1,0 +1,45 @@
+Weighted-ensemble loop timing: up to 300 bins x 100 walkers, 10 iterations, about 5000 events per walker per segment
+
+=== exmisa
+    8 species, 16 reactions; 300 artificial bins; device cpu
+    engine probe (million events/s): generated 404.8, compact 182.1, reaction-centred 199.4
+    engine generated; 30000 walkers in 300 occupied bins (100 per bin); 3.60e+08 events per iteration
+    per iteration: 891.8 ms = kernel 873.3 + hand-over to and from the kernel 0.5 + progress coordinate and bins 0.6 + resampling 16.9 + gathering 0.5 + other 0.0
+    million events per second: kernel alone 412.7, whole loop 404.1 (98% of the kernel's rate)
+
+=== erk_activation
+    34 species, 65 reactions; 300 artificial bins; device cpu
+    engine probe (million events/s): generated 297.3, compact 159.9, reaction-centred 189.3
+    engine generated; 30000 walkers in 300 occupied bins (100 per bin); 1.46e+09 events per iteration
+    per iteration: 5985.8 ms = kernel 5666.7 + hand-over to and from the kernel 0.9 + progress coordinate and bins 1.5 + resampling 6.4 + gathering 1.8 + other 308.4
+    million events per second: kernel alone 257.6, whole loop 243.9 (95% of the kernel's rate)
+
+=== Motivating_example
+    78 species, 354 reactions; 300 artificial bins; device cpu
+    engine probe (million events/s): compact 120.7, reaction-centred 73.3
+    engine compact; 30000 walkers in 300 occupied bins (100 per bin); 1.35e+08 events per iteration
+    per iteration: 1194.3 ms = kernel 1150.1 + hand-over to and from the kernel 13.5 + progress coordinate and bins 17.6 + resampling 6.5 + gathering 6.0 + other 0.6
+    million events per second: kernel alone 117.0, whole loop 112.6 (96% of the kernel's rate)
+
+=== fceri_ji
+    354 species, 3680 reactions; 300 artificial bins; device cpu
+    engine probe (million events/s): compact 123.1
+    engine compact; 30000 walkers in 300 occupied bins (100 per bin); 4.40e+08 events per iteration
+    per iteration: 3233.3 ms = kernel 3187.2 + hand-over to and from the kernel 15.4 + progress coordinate and bins 17.5 + resampling 6.7 + gathering 5.9 + other 0.6
+    million events per second: kernel alone 138.0, whole loop 136.0 (99% of the kernel's rate)
+
+=== egfr_net
+    356 species, 3749 reactions; 300 artificial bins; device cpu
+    engine probe (million events/s): compact 98.5
+    engine compact; 30000 walkers in 300 occupied bins (100 per bin); 2.10e+08 events per iteration
+    per iteration: 1870.4 ms = kernel 1730.9 + hand-over to and from the kernel 43.1 + progress coordinate and bins 70.3 + resampling 6.6 + gathering 16.9 + other 2.5
+    million events per second: kernel alone 121.4, whole loop 112.3 (93% of the kernel's rate)
+
+=== fceri_gamma
+    3744 species, 58276 reactions; 300 artificial bins; device cpu
+    engine probe (million events/s): compact 113.9
+    engine compact; 30000 walkers in 300 occupied bins (100 per bin); 6.31e+08 events per iteration
+    per iteration: 5534.0 ms = kernel 5475.3 + hand-over to and from the kernel 23.3 + progress coordinate and bins 21.2 + resampling 6.8 + gathering 6.6 + other 0.7
+    million events per second: kernel alone 115.2, whole loop 114.0 (99% of the kernel's rate)
+
+Wrote results_we_bench_cpu.json

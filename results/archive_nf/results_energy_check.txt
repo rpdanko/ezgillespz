@@ -1,0 +1,105 @@
+Feature checks. 2026-10-06 19:04. rbe 0.6.0.dev1 (features 5)
+4. energy patterns (Arrhenius rate laws)
+   a. reactions and rates against BioNetGen's network (every rule on every species and pair; rates by value)
+      en_bng3_bound_mixed_reverse_d7f8a422           ok
+      en_bng3_constant_binding_3c59a137              ok
+      en_bng3_correlated_two_hop_fallback_e350d2c8   ok
+      en_bng3_mixed_reactant_state_context_373a691d  ok
+      en_bng3_no_relevant_factor_ed18b0d1            ok
+      en_bng3_reactant0_state_context_a19e3f17       ok
+      en_bng3_reactant1_state_context_0dc37d41       ok
+      en_bng3_same_type_binding_33ff35e0             ok
+      en_bng3_shared_predicate_factors_dcf51cfc      ok
+      en_bng3_state_change_local_context_d54497af    ok
+      en_bng3_symmetric_sites_9514232d               ok
+      en_chain_twohop_12a5483f                       ok
+      en_context_both_7d948bb2                       ok
+      en_delete_energy_db446329                      ok
+      en_ring_closure_61fefc3c                       ok
+      energy_allostery_mwc_d53c7ea7                  ok
+      energy_catalysis_mm_d2fa62c6                   ok
+      energy_cooperativity_adh_ddad7d5e              ok
+      energy_linear_chain_03fa8287                   ok
+      ft_energy_patterns_d2f6f06a                    ok
+      genetic_bistability_energy_d093caca            ok
+      isingspin_localfcn_a6f40785                    ok
+      22 of 22 exact
+   b. identity
+1. identity, feature models: CPU against GPU (lanes 8), 2000 walkers, 2 segments
+   en_context_both                  core  0 split  identical   (species 8, events 1210681, functional rules 0)
+   en_context_both                  core 16 split  identical   (species 8, events 1210681, functional rules 0)
+   en_context_both                  core  0 lane0  identical   (species 8, events 1210681, functional rules 0)
+   en_chain_twohop                  core  0 split  identical   (species 12, events 147007, functional rules 0)
+   en_chain_twohop                  core 16 split  identical   (species 12, events 146985, functional rules 0)
+   en_chain_twohop                  core  0 lane0  identical   (species 12, events 147007, functional rules 0)
+   en_ring_closure                  core  0 split  identical   (species 15, events 157904, functional rules 0)
+   en_ring_closure                  core 16 split  identical   (species 15, events 158457, functional rules 0)
+   en_ring_closure                  core  0 lane0  identical   (species 15, events 157904, functional rules 0)
+   en_delete_energy                 core  0 split  identical   (species 5, events 585814, functional rules 0)
+   en_delete_energy                 core 16 split  identical   (species 5, events 585814, functional rules 0)
+   en_delete_energy                 core  0 lane0  identical   (species 5, events 585814, functional rules 0)
+   en_bng3_correlated_two_hop_fallback core  0 split  identical   (species 3, events 726038, functional rules 0)
+   en_bng3_correlated_two_hop_fallback core 16 split  identical   (species 3, events 726038, functional rules 0)
+   en_bng3_correlated_two_hop_fallback core  0 lane0  identical   (species 3, events 726038, functional rules 0)
+   en_bng3_symmetric_sites          core  0 split  identical   (species 4, events 419735, functional rules 0)
+   en_bng3_symmetric_sites          core 16 split  identical   (species 4, events 419735, functional rules 0)
+   en_bng3_symmetric_sites          core  0 lane0  identical   (species 4, events 419735, functional rules 0)
+   en_bng3_same_type_binding        core  0 split  identical   (species 5, events 904951, functional rules 0)
+   en_bng3_same_type_binding        core 16 split  identical   (species 5, events 904951, functional rules 0)
+   en_bng3_same_type_binding        core  0 lane0  identical   (species 5, events 904951, functional rules 0)
+   energy_allostery_mwc             core  0 split  identical   (species 7, events 319691, functional rules 0)
+   energy_allostery_mwc             core 16 split  identical   (species 7, events 319700, functional rules 0)
+   energy_allostery_mwc             core  0 lane0  identical   (species 7, events 319691, functional rules 0)
+   genetic_bistability_energy       core  0 split  identical   (species 10, events 79256, functional rules 0)
+   genetic_bistability_energy       core 16 split  identical   (species 10, events 79690, functional rules 0)
+   genetic_bistability_energy       core  0 lane0  identical   (species 10, events 79256, functional rules 0)
+   ALL IDENTICAL
+   c. the GPU against bngsim
+   SSA check 2026-10-06 19:04: 16000 walkers (GPU) against 4000 bngsim runs
+     en_bng3_bound_mixed_reverse_d7f8a422         pass    5 means, rms z 1.00, max |z| 1.84 (AB at t4: 20.07 vs 20.16) | species 3, events/walker 261 | ours 0.9 s, bngsim 0.2 s
+     en_bng3_constant_binding_3c59a137            pass    5 means, rms z 1.11, max |z| 1.49 (AB at t4: 34.25 vs 34.32) | species 3, events/walker 299 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_correlated_two_hop_fallback_e350d2c8 pass    5 means, rms z 1.38, max |z| 2.06 (AB at t3: 4.474 vs 4.536) | species 3, events/walker 96 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_mixed_reactant_state_context_373a691d pass    5 means, rms z 0.88, max |z| 1.61 (AB at t3: 32.09 vs 32.14) | species 8, events/walker 144 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_no_relevant_factor_ed18b0d1          pass    5 means, rms z 0.75, max |z| 0.94 (AB at t2: 43.64 vs 43.67) | species 3, events/walker 169 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_reactant0_state_context_a19e3f17     pass    5 means, rms z 0.74, max |z| 1.43 (AB at t3: 38.49 vs 38.55) | species 5, events/walker 224 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_reactant1_state_context_0dc37d41     pass    5 means, rms z 0.74, max |z| 1.43 (AB at t3: 38.49 vs 38.55) | species 5, events/walker 224 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_same_type_binding_33ff35e0           pass    5 means, rms z 1.28, max |z| 1.62 (Dimer at t2: 32.11 vs 32.02) | species 5, events/walker 130 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_shared_predicate_factors_dcf51cfc    pass    5 means, rms z 0.89, max |z| 1.35 (AB at t4: 26.91 vs 26.98) | species 3, events/walker 369 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_state_change_local_context_d54497af  pass    5 means, rms z 1.14, max |z| 1.74 (AP at t1: 7.578 vs 7.501) | species 2, events/walker 60 | ours 0.3 s, bngsim 0.2 s
+     en_bng3_symmetric_sites_9514232d             pass    5 means, rms z 0.63, max |z| 0.92 (Bound at t4: 19.09 vs 19.1) | species 4, events/walker 69 | ours 0.3 s, bngsim 0.2 s
+     en_chain_twohop_12a5483f                     pass   15 means, rms z 0.98, max |z| 1.89 (Long at t3: 1.272 vs 1.257) | species 12, events/walker 23 | ours 0.4 s, bngsim 0.2 s
+     en_context_both_7d948bb2                     pass   20 means, rms z 0.79, max |z| 1.95 (ABPP at t4: 12.14 vs 12.23) | species 8, events/walker 195 | ours 0.4 s, bngsim 0.2 s
+     en_delete_energy_db446329                    pass   15 means, rms z 0.37, max |z| 0.88 (AB at t3: 15.85 vs 15.81) | species 5, events/walker 90 | ours 0.3 s, bngsim 0.2 s
+     en_ring_closure_61fefc3c                     pass   15 means, rms z 1.30, max |z| 2.19 (Dimer2ring at t0: 0.4754 vs 0.4505) | species 15, events/walker 22 | ours 0.4 s, bngsim 0.2 s
+     energy_allostery_mwc_d53c7ea7                pass   25 means, rms z 0.71, max |z| 1.96 (P_T at t4: 0.006938 vs 0.0045) | species 7, events/walker 157 | ours 0.4 s, bngsim 0.2 s
+     energy_catalysis_mm_d2fa62c6                 pass   20 means, rms z 0.88, max |z| 1.82 (Product at t0: 24.19 vs 24.35) | species 4, events/walker 266 | ours 0.4 s, bngsim 0.2 s
+     energy_cooperativity_adh_ddad7d5e            pass   20 means, rms z 0.99, max |z| 2.00 (Bound_2 at t0: 100 vs 100) | species 4, events/walker 105 | ours 0.4 s, bngsim 0.2 s
+     energy_linear_chain_03fa8287                 pass   15 means, rms z 0.99, max |z| 1.72 (B at t3: 9.878 vs 9.789) | species 3, events/walker 22 | ours 0.4 s, bngsim 0.2 s
+     ft_energy_patterns_d2f6f06a                  pass   20 means, rms z 0.95, max |z| 1.84 (M_on at t0: 1.505 vs 1.536) | species 16, events/walker 478 | ours 0.4 s, bngsim 0.2 s
+     genetic_bistability_energy_d093caca          pass   20 means, rms z 1.01, max |z| 2.49 (A at t1: 6.884 vs 6.976) | species 10, events/walker 34 | ours 0.4 s, bngsim 0.2 s
+     isingspin_localfcn_a6f40785                  pass   45 means, rms z 1.27, max |z| 1.71 (M_spDown at t0: 8.149 vs 8.111) | species 64, events/walker 19 | ours 0.5 s, bngsim 0.3 s
+     22 pass, 0 fail, 0 skipped
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   SSA propensity codegen compile failed (No C compiler found. Install Visual Studio Build Tools (cl.exe) or MinGW (gcc).); using interpreted propensities
+   (part 4: 20 s)
+Finished 2026-10-06 19:04.

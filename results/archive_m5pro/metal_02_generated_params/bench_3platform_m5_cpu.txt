@@ -1,0 +1,9 @@
+=== pr90 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  gen/schlogl                      main= 1263.92 M/s  pr= 1129.99 M/s  speedup=0.894x  parity=EXACT
+  gen/toggle2_fn                   main=  993.69 M/s  pr= 1055.70 M/s  speedup=1.062x  parity=EXACT
+  gen/exmisa                       main=  580.24 M/s  pr=  631.81 M/s  speedup=1.089x  parity=EXACT
+  gen/erk_activation               main=  324.89 M/s  pr=  358.31 M/s  speedup=1.103x  parity=EXACT
+  gen/Motivating_example           main=   75.47 M/s  pr=   76.84 M/s  speedup=1.018x  parity=EXACT
+  gp/exmisa                        main=   0.12 ms   pr=   0.11 ms   speedup=1.079x  parity=EXACT
+  gp/erk_activation                main=   0.11 ms   pr=   0.11 ms   speedup=0.960x  parity=EXACT
+  gp/toggle2_fn                    main=  774.38 M/s  pr=  827.40 M/s  speedup=1.068x  parity=EXACT

@@ -1,0 +1,7 @@
+=== pr95_full | device=cuda | Linux-5.15.0-202-generic-x86_64-with-glibc2.35 ===
+  schlogl/generated/rect               main=  28.50 ms  pr=  21.71 ms  speedup=1.313x
+  erk_activation/compact/rect          main= 181.59 ms  pr= 162.87 ms  speedup=1.115x
+  erk_activation/generated/voronoi     main=  53.86 ms  pr=  51.57 ms  speedup=1.044x
+  fceri_ji/species-centred/rect        main=  79.38 ms  pr=  75.67 ms  speedup=1.049x
+  fceri_ji/species-centred/voronoi     main=  84.07 ms  pr=  84.25 ms  speedup=0.998x
+  fceri_ji/compact/voronoi             main= 114.66 ms  pr=  90.99 ms  speedup=1.260x

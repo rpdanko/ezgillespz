@@ -1,0 +1,98 @@
+{
+  "pr": "pr90",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 589, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 582, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 143, in _run_case_worker\n    eng = cgp.CpuEngineGP(m, rates) if device == \"cpu\" else cgp.GpuEngineGP(m, rates, backend=be)\n                                                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/codegen_params.py\", line 177, in __init__\n    raise RuntimeError(\"per-walker parameter tables are CUDA-only (the table is a launch argument)\")\nRuntimeError: per-walker parameter tables are CUDA-only (the table is a launch argument)\n"
+    },
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 589, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 582, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 143, in _run_case_worker\n    eng = cgp.CpuEngineGP(m, rates) if device == \"cpu\" else cgp.GpuEngineGP(m, rates, backend=be)\n                                                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/codegen_params.py\", line 177, in __init__\n    raise RuntimeError(\"per-walker parameter tables are CUDA-only (the table is a launch argument)\")\nRuntimeError: per-walker parameter tables are CUDA-only (the table is a launch argument)\n"
+    }
+  ],
+  "cases": [
+    {
+      "case": "gen/schlogl",
+      "main_mevs": null,
+      "pr_mevs": 4318.24,
+      "pr_med_s": 0.00592,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "ca49af0f0c6c2822",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gen/toggle2_fn",
+      "main_mevs": null,
+      "pr_mevs": 4445.14,
+      "pr_med_s": 0.00586,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "1ac20dfb7764bdfc",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gen/exmisa",
+      "main_mevs": null,
+      "pr_mevs": 5109.04,
+      "pr_med_s": 0.0047,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "03bcebfb5c426414",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gen/erk_activation",
+      "main_mevs": null,
+      "pr_mevs": 3788.96,
+      "pr_med_s": 0.00582,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "e476aec14a4493d5",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gen/Motivating_example",
+      "main_mevs": null,
+      "pr_mevs": 737.46,
+      "pr_med_s": 0.00715,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "ed922837d60c7465",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gp/exmisa",
+      "main_mevs": null,
+      "pr_mevs": 0.0,
+      "pr_med_s": 0.00058,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "68731d9cee771edf",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gp/erk_activation",
+      "main_mevs": null,
+      "pr_mevs": 0.0,
+      "pr_med_s": 0.00051,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "98f676b42a46d4b4",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "gp/toggle2_fn",
+      "main_mevs": null,
+      "pr_mevs": 2829.21,
+      "pr_med_s": 0.00303,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "af5a558a7ac0f8b0",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

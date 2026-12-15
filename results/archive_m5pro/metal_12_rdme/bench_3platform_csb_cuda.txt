@@ -1,0 +1,2 @@
+=== pr102 | device=cuda | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  rdme/lat_16x16                   main=   7.03 ms   pr=   7.27 ms   speedup=0.967x  parity=EXACT

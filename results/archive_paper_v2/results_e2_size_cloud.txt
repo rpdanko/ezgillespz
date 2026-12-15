@@ -1,0 +1,25 @@
+e2_size.py -- PLAN E2: rate rounding on the package's models: relative roundings, path KL per event, events to TV 1e-3
+date 2026-10-14 09:08; machine vm (Linux-6.18.44-fc-v114-x86_64-with-glibc2.39); python 3.13.16; numba 0.68.0; numpy 2.5.3
+kernel copy: the package at ~/pkg (b444aeb); compact kernel on the CPU; scale from gg.prepare(target_events=2000)
+question: how many events can one trajectory take before rate rounding could be seen in any observable (TV), and
+          how large is the rounding that biases rare-event probabilities (max|eta|)?
+states: 512 walkers x 10 segments of ~2,000 events from x0; firing shares from the per-reaction counts
+
+model                 bits  max|eta|   rms eta      Kmin   kappa/ev  n(TV 1e-3)  n(TV 1e-6)  zeroed  worst channel
+birth_death             50   0.0e+00   0.0e+00 1125899906842624   0.00e+00         inf         inf       -  r1 const k=20 K=22517998136852480 eta +0.0e+00 share 5.0e-01   (35 s)
+schlogl                 45   8.2e-10   1.1e-10 586406201   6.25e-21     3.2e+14     3.2e+08       -  r2 const k=1.67e-05 K=586406201 eta -8.2e-10 share 1.9e-02   (3 s)
+exmisa                  50   3.8e-11   8.5e-14 5629499534   3.58e-27     5.6e+20     5.6e+14       -  r1 const k=5e-06 K=5629499534 eta -3.8e-11 share 2.0e-06   (4 s)
+Motivating_example      44   9.1e-13   4.9e-13 43980465111   1.22e-25     1.6e+19     1.6e+13       -  r1 const k=0.0025 K=43980465111 eta -9.1e-13 share 1.9e-01   (1 s)
+erk_activation          46   5.8e-06   1.1e-08     42221   6.54e-17     3.1e+10     3.1e+04       -  r38 const k=6e-10 K=42221 eta -5.8e-06 share 0.0e+00   (16 s)
+multisite_phos          34   1.7e-11   1.2e-11 12025908429   7.27e-23     2.8e+16     2.8e+10       -  r1 const k=0.7 K=12025908429 eta +1.7e-11 share 4.7e-02   (40 s)
+metapop_sir_100         38   1.6e-10   5.2e-11 2748779069   1.35e-21     1.5e+15     1.5e+09       -  r3 const k=0.01 K=2748779069 eta -1.6e-10 share 8.8e-06   (1 s)
+egfr_net                44   3.5e-09   7.1e-11  97742186   2.52e-21     7.9e+14     7.9e+08       -  r2 const k=5.56e-06 K=97742186 eta +3.5e-09 share 2.3e-04   (2 s)
+fceri_gamma             45   5.0e-09   2.0e-10  93481526   2.01e-20     1.0e+14     1.0e+08       -  r1 const k=2.66e-06 K=93481526 eta +5.0e-09 share 1.6e-03   (21 s)
+fceri_ji                46   7.3e-09   2.0e-10  18696305   2.06e-20     9.7e+13     9.7e+07       -  r1 const k=2.66e-07 K=18696305 eta -7.3e-09 share 7.5e-04   (2 s)
+fceri_ji_fn             46   7.3e-09   2.1e-10  18696305   2.12e-20     9.4e+13     9.4e+07 0/655360  r1 const k=2.66e-07 K=18696305 eta -7.3e-09 share 7.7e-04   (40 s)
+repressilator_fn        46   1.3e-14   4.1e-15 17592186044416   8.24e-30     2.4e+23     2.4e+17 0/15360  r1 functional eta +1.3e-14 share 2.5e-02   (42 s)
+toggle2_fn              48   3.6e-15   2.4e-15         0   2.99e-30     6.7e+23     6.7e+17 0/20480  r3 functional eta +3.6e-15 share 4.2e-01   (42 s)
+
+reading: n(TV x) = 2 x^2 / kappa is the trajectory length (events) at which the Pinsker bound on the total-variation
+         distance between the engine's path law and the intended one reaches x; any observable of one trajectory
+         shorter than that is within x. max|eta| times the score sum |S_q(A)| bounds the relative bias of P(A).

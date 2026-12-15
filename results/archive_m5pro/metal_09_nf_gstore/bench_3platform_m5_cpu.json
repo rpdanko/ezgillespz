@@ -1,0 +1,36 @@
+{
+  "pr": "pr97",
+  "device": "cpu",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "nf_gstore/tlbr_sol_L20",
+      "main_mevs": 9.29,
+      "pr_mevs": 9.35,
+      "main_med_s": 0.00056,
+      "pr_med_s": 0.00055,
+      "speedup": 1.006,
+      "parity": true,
+      "main_sha": "944f397185025fd7",
+      "pr_sha": "944f397185025fd7",
+      "main_times": [
+        0.000562,
+        0.000566,
+        0.000538,
+        0.000568,
+        0.000552,
+        0.000475
+      ],
+      "pr_times": [
+        0.000723,
+        0.00055,
+        0.000514,
+        0.000569,
+        0.000557,
+        0.000546
+      ]
+    }
+  ]
+}

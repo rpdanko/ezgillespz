@@ -1,0 +1,5 @@
+=== pr91 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  species/erk_activation           main= 1227.86 M/s  pr= 2291.68 M/s  speedup=1.866x  parity=EXACT
+  species/fceri_ji                 main=  390.42 M/s  pr=  751.80 M/s  speedup=1.926x  parity=EXACT
+  species/egfr_net                 main=  170.55 M/s  pr=  341.62 M/s  speedup=2.003x  parity=EXACT
+  species/multisite_phos           main=  175.57 M/s  pr=  489.62 M/s  speedup=2.789x  parity=EXACT

@@ -1,0 +1,19 @@
+3-Way Bit-Exact SHA-256 Parity Extract — Metal port step 3 (GpuEngine3 species-centred)
+Case                                                 Events     Status
+------------------------------------------------------------------------
+species/birth_death                                    8670      EXACT
+species/egfr_net                                       6112      EXACT
+species/erk_activation                                11792      EXACT
+species/exmisa                                        11523      EXACT
+species/fceri_gamma                                    2526      EXACT
+species/fceri_ji                                       6289      EXACT
+species/guard(counts=False)/erk_activation            11794      EXACT
+species/guard(counts=False)/exmisa                     8613      EXACT
+species/guard(counts=False)/fceri_gamma                2531      EXACT
+species/guard(counts=True)/erk_activation             11810      EXACT
+species/guard(counts=True)/exmisa                      8821      EXACT
+species/guard(counts=True)/fceri_gamma                 2599      EXACT
+species/multisite_phos                                 5405      EXACT
+species/schlogl                                        9713      EXACT
+------------------------------------------------------------------------
+TOTAL: 14/14 3-way CPU == Metal == CUDA SHA-256 bit-exact

@@ -1,0 +1,95 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. Million events per second, best of 3; nanoseconds of wall time per walker-event in brackets.
+
+=== FceRI x 1: 22 rules, 27 patterns, 3744 species in the network; up to 34 species present per walker
+  GPU, 64000 walkers, 12 launch(es) per segment
+    F  + slots sorted by copy number    410.6  (  2.44 ns)   1.00x     1604 bytes per walker
+    G  + bitmap                         212.6  (  4.70 ns)   0.52x     2036 bytes per walker
+    H  F transposed                     760.5  (  1.31 ns)   1.85x     1604 bytes per walker
+    I  G transposed                     422.2  (  2.37 ns)   1.03x     2036 bytes per walker
+    J  F, only the sums transposed      563.5  (  1.77 ns)   1.37x     1604 bytes per walker
+    K  G, only the sums transposed      258.0  (  3.88 ns)   0.63x     2036 bytes per walker
+    L  F, sums and slots transposed     755.8  (  1.32 ns)   1.84x     1604 bytes per walker
+    M  G, sums and slots transposed     343.7  (  2.91 ns)   0.84x     2036 bytes per walker
+    compact kernel, same ensemble    230.8  (  4.33 ns)
+    checks: FGHIJKLM identical: True; events per walker against the compact kernel: z +1.0; GPU (M) = CPU: True
+    step H at other ensemble sizes: 16000 walkers 737.3 (1.36 ns) | 128000 walkers 821.6 (1.22 ns)
+    step H with 8 live walkers per lockstep group (the other 24 idle): 305.3 million events/s; wall time per group and event: 26 ns with 8 live, 42 ns with 32
+
+=== FceRI x 10: 22 rules, 27 patterns, 3744 species in the network; up to 111 species present per walker
+  GPU, 64000 walkers, 4 launch(es) per segment
+    F  + slots sorted by copy number    325.6  (  3.07 ns)   1.00x     3348 bytes per walker
+    G  + bitmap                         232.7  (  4.30 ns)   0.71x     4212 bytes per walker
+    H  F transposed                     350.7  (  2.85 ns)   1.08x     3348 bytes per walker
+    I  G transposed                     257.8  (  3.88 ns)   0.79x     4212 bytes per walker
+    J  F, only the sums transposed      363.9  (  2.75 ns)   1.12x     3348 bytes per walker
+    K  G, only the sums transposed      257.2  (  3.89 ns)   0.79x     4212 bytes per walker
+    L  F, sums and slots transposed     328.9  (  3.04 ns)   1.01x     3348 bytes per walker
+    M  G, sums and slots transposed     221.8  (  4.51 ns)   0.68x     4212 bytes per walker
+    compact kernel, same ensemble    169.5  (  5.90 ns)
+    checks: FGHIJKLM identical: True; events per walker against the compact kernel: z -0.6; GPU (M) = CPU: True
+    step J at other ensemble sizes: 16000 walkers 262.5 (3.81 ns) | 128000 walkers 385.8 (2.59 ns)
+    step J with 8 live walkers per lockstep group (the other 24 idle): 204.2 million events/s; wall time per group and event: 39 ns with 8 live, 88 ns with 32
+
+=== FceRI x 100: 22 rules, 27 patterns, 3744 species in the network; up to 201 species present per walker
+  GPU, 64000 walkers, 5 launch(es) per segment
+    F  + slots sorted by copy number    234.1  (  4.27 ns)   1.00x     5812 bytes per walker
+    G  + bitmap                         220.4  (  4.54 ns)   0.94x     7324 bytes per walker
+    H  F transposed                     165.9  (  6.03 ns)   0.71x     5812 bytes per walker
+    I  G transposed                     181.7  (  5.50 ns)   0.78x     7324 bytes per walker
+    J  F, only the sums transposed      241.7  (  4.14 ns)   1.03x     5812 bytes per walker
+    K  G, only the sums transposed      236.8  (  4.22 ns)   1.01x     7324 bytes per walker
+    L  F, sums and slots transposed     158.3  (  6.32 ns)   0.68x     5812 bytes per walker
+    M  G, sums and slots transposed     170.5  (  5.86 ns)   0.73x     7324 bytes per walker
+    compact kernel, same ensemble    193.5  (  5.17 ns)
+    checks: FGHIJKLM identical: True; events per walker against the compact kernel: z +0.5; GPU (M) = CPU: True
+    step J at other ensemble sizes: 16000 walkers 171.3 (5.84 ns) | 128000 walkers 257.1 (3.89 ns)
+    step J with 8 live walkers per lockstep group (the other 24 idle): 155.2 million events/s; wall time per group and event: 52 ns with 8 live, 132 ns with 32
+
+=== EGFR x 0.01: 39 rules, 55 patterns, 356 species in the network; up to 15 species present per walker
+  GPU, 64000 walkers, 3 launch(es) per segment
+    F  + slots sorted by copy number    473.0  (  2.11 ns)   1.00x     1404 bytes per walker
+    G  + bitmap                         505.3  (  1.98 ns)   1.07x     1844 bytes per walker
+    H  F transposed                     778.4  (  1.28 ns)   1.65x     1404 bytes per walker
+    I  G transposed                     512.6  (  1.95 ns)   1.08x     1844 bytes per walker
+    J  F, only the sums transposed      675.9  (  1.48 ns)   1.43x     1404 bytes per walker
+    K  G, only the sums transposed      504.7  (  1.98 ns)   1.07x     1844 bytes per walker
+    L  F, sums and slots transposed     726.6  (  1.38 ns)   1.54x     1404 bytes per walker
+    M  G, sums and slots transposed     527.3  (  1.90 ns)   1.11x     1844 bytes per walker
+    compact kernel, same ensemble    504.1  (  1.98 ns)
+    checks: FGHIJKLM identical: True; events per walker against the compact kernel: z -0.6; GPU (M) = CPU: True
+    step H at other ensemble sizes: 16000 walkers 630.3 (1.59 ns) | 128000 walkers 783.0 (1.28 ns)
+    step H with 8 live walkers per lockstep group (the other 24 idle): 312.3 million events/s; wall time per group and event: 26 ns with 8 live, 41 ns with 32
+
+=== EGFR x 1: 39 rules, 55 patterns, 356 species in the network; up to 285 species present per walker
+  GPU, 64000 walkers, 4 launch(es) per segment
+    F  + slots sorted by copy number    281.8  (  3.55 ns)   1.00x     5676 bytes per walker
+    G  + bitmap                         290.8  (  3.44 ns)   1.03x     8316 bytes per walker
+    H  F transposed                     179.1  (  5.58 ns)   0.64x     5676 bytes per walker
+    I  G transposed                     267.2  (  3.74 ns)   0.95x     8316 bytes per walker
+    J  F, only the sums transposed      236.8  (  4.22 ns)   0.84x     5676 bytes per walker
+    K  G, only the sums transposed      283.2  (  3.53 ns)   1.01x     8316 bytes per walker
+    L  F, sums and slots transposed     168.7  (  5.93 ns)   0.60x     5676 bytes per walker
+    M  G, sums and slots transposed     233.5  (  4.28 ns)   0.83x     8316 bytes per walker
+    compact kernel, same ensemble    109.1  (  9.16 ns)
+    checks: FGHIJKLM identical: True; events per walker against the compact kernel: z -0.6; GPU (M) = CPU: True
+    step G at other ensemble sizes: 16000 walkers 232.5 (4.30 ns) | 128000 walkers 309.3 (3.23 ns)
+    step G with 8 live walkers per lockstep group (the other 24 idle): 257.7 million events/s; wall time per group and event: 31 ns with 8 live, 110 ns with 32
+
+=== BCR x 0.1: 59 rules, 79 patterns, 1122 species in the network; up to 17 species present per walker
+  GPU, 64000 walkers, 4 launch(es) per segment
+    F  + slots sorted by copy number    363.5  (  2.75 ns)   1.00x     1788 bytes per walker
+    G  + bitmap                         382.3  (  2.62 ns)   1.05x     2420 bytes per walker
+    H  F transposed                     755.1  (  1.32 ns)   2.08x     1788 bytes per walker
+    I  G transposed                     854.0  (  1.17 ns)   2.35x     2420 bytes per walker
+    J  F, only the sums transposed      553.1  (  1.81 ns)   1.52x     1788 bytes per walker
+    K  G, only the sums transposed      583.3  (  1.71 ns)   1.60x     2420 bytes per walker
+    L  F, sums and slots transposed     680.6  (  1.47 ns)   1.87x     1788 bytes per walker
+    M  G, sums and slots transposed     676.3  (  1.48 ns)   1.86x     2420 bytes per walker
+    compact kernel, same ensemble    382.8  (  2.61 ns)
+    checks: FGHIJKLM identical: True; events per walker against the compact kernel: z +0.1; GPU (M) = CPU: True
+    step I at other ensemble sizes: 16000 walkers 679.8 (1.47 ns) | 128000 walkers 867.4 (1.15 ns)
+    step I with 8 live walkers per lockstep group (the other 24 idle): 321.7 million events/s; wall time per group and event: 25 ns with 8 live, 37 ns with 32
+
+All checks passed.
+Wrote results_rule_gpu2.txt

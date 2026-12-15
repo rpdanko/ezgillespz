@@ -1,0 +1,146 @@
+# suite: paper  | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 + PATCHED fn-auto-layout.patch:cc8f550cec72 | run rtx5070ti_c5719a99a88c+fnlayout | step nf_speed | ci_overlap 1 (21 Oct 2026): report (timeline from measured phases vs the CI jobs' window) + rerun (guarded by Runner.Worker)
+CI overlap of the nf_speed step: run rtx5070ti_c5719a99a88c+fnlayout (started 2026-10-21 00:01:23 UTC, step 18110 s), reference rtx5070ti_c5719a99a88c (same package hash, no patch).
+Self-hosted CI jobs on the same GPU (UTC): 00:40:01 to 04:35:27, back to back:
+  00:40:01 - 01:03:27  rule-gpu-slots
+  01:03:28 - 01:29:08  generated-wrap-guard
+  01:29:09 - 01:55:56  fn-auto-layout
+  01:55:57 - 02:27:23  netmodel-front-end
+  02:27:24 - 02:48:58  fn-validate-s8
+  02:48:59 - 03:18:56  cloning-ep
+  03:18:57 - 03:45:33  we-tail-settled
+  03:45:34 - 04:07:17  species-wrap-guard
+  04:07:18 - 04:35:27  thinning-option
+Timeline rebuilt from measured phases + 32.3 s unmeasured overhead per model (+-2 min); 'edge' = straddles a window edge.
+ratio = this run / reference, ev/s (GPU, CPU engine, NFsim per core); NEW = no reference number (failed there: the patch's models).
+
+  # when      model                                    start UTC   end UTC     GPU     CPU      NF
+  0 pre   NEW Hat_2016_d9b3989a                         00:01:42  00:03:50       -       -       -
+  1 pre   NEW egfr_net_red_1_f2b29bf5                   00:04:23  00:06:30       -       -       -
+  2 pre   NEW atg_model_v2_be236665                     00:07:03  00:09:12       -       -       -
+  3 pre   NEW Model_V600E_BRAF_v4_fe020cd5              00:11:45  00:13:53       -       -       -
+  4 pre   NEW V600E_BRAF_v1_ab62e8f8                    00:15:00  00:17:09       -       -       -
+  5 pre   NEW Model_V600E_BRAF_v5_326ab954              00:18:00  00:20:07       -       -       -
+  6 pre       degradation_test_2_873a2fc1               00:21:15  00:23:25   0.956   0.987       -
+  7 pre       RasSosGDP_v3_copy_fit11_3a0d0f51          00:23:57  00:26:04   0.959   0.956       -
+  8 pre   NEW rab_rab7_ox_6643e7bc                      00:26:37  00:28:44       -       -       -
+  9 pre   NEW Rab_v5_4_18416e24                         00:30:56  00:33:04       -       -       -
+ 10 pre   NEW Rab_endosome_dynamics_3a451d82            00:34:18  00:36:32       -       -       -
+ 11 edge  NEW MS2007_tryptophan_operon_cf18bf0b         00:38:00  00:40:16       -       -       -
+ 12 edge      junk_babef7f3                             00:40:48  00:42:55   0.947   0.951       -
+ 13 CI    NEW ml_q_learning_9fb2c5dd                    00:43:28  00:45:35       -       -       -
+ 14 CI        RAS_effectors_v2_90e14515                 00:46:08  00:48:17   0.960   0.910       -
+ 15 CI        scaling_example_535c1170                  00:48:49  00:50:57   0.848   0.932       -
+ 16 CI        model_phase1_SVD_v1_fc0eb959              00:51:29  00:53:36   0.961   0.956       -
+ 17 CI        model_step1_v1_e49b1272                   00:54:09  00:56:17   0.945   0.938       -
+ 18 CI    NEW model_NAC_phase1_v6_fe015ca6              00:56:49  00:58:58       -       -       -
+ 19 CI        model_tofit_gen212ind104_a6c4c15c         00:59:30  01:01:39   0.983   0.956       -
+ 20 CI    NEW vaccine_v01_0dbcdc51                      01:02:11  01:04:20       -       -       -
+ 21 CI        Rag_Ragulator_assembly_v4_2c172470        01:05:38  01:07:45   0.945   0.876   0.959
+ 22 CI        simple_Syk_tuning_phos_70f61c98           01:08:40  01:10:47   1.020   1.016   1.067
+ 23 CI    NEW nfkb_8f271f4a                             01:11:44  01:13:53       -       -       -
+ 24 CI        detailed_balance_2009b0d4                 01:14:25  01:16:32   0.981   0.917   0.922
+ 25 CI        MTORC1_assembly_v3_08f7823e               01:18:53  01:21:02   0.994   1.018   1.034
+ 26 CI        MAPK_v1_b08228e3                          01:22:00  01:24:10   1.042   0.961   1.042
+ 27 CI    NEW Pekalski_2013_004b1f8d                    01:25:05  01:27:13       -       -       -
+ 28 CI        ErrNoFrees_46583be5                       01:27:45  01:29:52   1.007   0.944   0.869
+ 29 CI        test_933b1a88                             01:30:39  01:32:46   0.979   0.882   0.899
+ 30 CI        Kocieniewski_2012_348bc8a2                01:34:12  01:36:21   0.973   0.874   0.989
+ 31 CI    NEW RAS_module_5724dd9d                       01:37:16  01:39:24       -       -       -
+ 32 CI        190127_CHO_EGFR_best-fit_467d4272         01:40:18  01:42:25   0.978   0.879       -
+ 33 CI        egfr_simple_4b7eb1d1                      01:42:57  01:44:36   0.994   0.906   0.975
+ 34 CI        fixedabundance_a2a478e0                   01:45:16  01:47:23   0.990   0.888   0.943
+ 35 CI        population_scaling_1dddade1               01:48:41  01:50:14   0.979   0.874   0.987
+ 36 CI        model2_1_b7252b38                         01:51:05  01:53:13   0.972   0.821       -
+ 37 CI    NEW IgE_v3_it_works_fbe6a2e0                  01:53:45  01:55:55       -       -       -
+ 38 CI    NEW calcium2_10051214                         01:57:20  01:59:27       -       -       -
+ 39 CI        Blinov_2006_80d5ca99                      02:00:00  02:02:07   0.979   0.907   0.939
+ 40 CI        THEM_6c1aae3d                             02:03:24  02:05:32   0.950   0.918   0.596
+ 41 CI        ATG_update_mTORC1_assembly_v1_6d4b5e89    02:08:00  02:08:14   0.679   0.854   0.991
+ 42 CI    NEW eff_val_v4_55a43cb8                       02:08:49  02:10:55       -       -       -
+ 43 CI        ExampleModel3_9de7d627                    02:12:12  02:13:05   0.903   0.896       -
+ 44 CI        synaptic-plasticity-ltp_68a31b8a          02:13:38  02:15:40   0.948   0.875   0.924
+ 45 CI    NEW BP_theory_DCT_ae8eb7df                    02:16:33  02:18:40       -       -       -
+ 46 CI        trafficking_v2_72db02d8                   02:20:48  02:22:55   0.976   0.898   0.986
+ 47 CI        NsrR_NO_60437e6b                          02:24:38  02:26:05   0.985   0.969   0.987
+ 48 CI        basal_receptor_signaling_e41ba248         02:26:59  02:29:08   0.990   0.926       -
+ 49 CI    NEW IgE_v3_restructOnly_f70bf101              02:29:40  02:31:51       -       -       -
+ 50 CI        egfr_path_1_252d73cf                      02:32:48  02:34:56   0.988   0.946   0.990
+ 51 CI        IgE_v3_naturalOnly_72b91e1f               02:37:29  02:39:38   0.990   0.941   0.986
+ 52 CI        MTORC1_assembly_v2_00c442a9               02:40:37  02:41:59   0.983   0.923   0.966
+ 53 CI        Ras_WT_in_vitro_3718f96f                  02:42:43  02:44:51   0.996   0.925       -
+ 54 CI        CaM_KRas4B_PI3K_v1_25a1c8ce               02:45:24  02:47:32   0.988   0.886   0.983
+ 55 CI        Ras_bistability_v2_ea9bd011               02:49:05  02:51:14   0.980   0.896       -
+ 56 CI    NEW t3_6bdae4a2                               02:51:46  02:53:53       -       -       -
+ 57 CI        AMPK_assembly_v1_ce5c581e                 02:54:51  02:55:47   0.978   0.926   0.966
+ 58 CI    NEW mCaMKII_Ca_Spike_2b9434cc                 02:56:30  02:58:37       -       -       -
+ 59 CI    NEW test2_5cd7e6a9                            02:59:10  03:01:17       -       -       -
+ 60 CI        IgE_5f9bd70f                              03:02:06  03:04:14   0.983   0.903   0.986
+ 61 CI        sensitivity_1_9074c5f3                    03:05:40  03:07:48   0.978   0.910   0.973
+ 62 CI    NEW simple1_4ac7bc8c                          03:08:44  03:10:52       -       -       -
+ 63 CI        file_16ea21b3                             03:12:52  03:14:02   0.982   0.904   0.964
+ 64 CI    NEW voodoo_8f936052                           03:14:43  03:15:24       -       -       -
+ 65 CI        MWC_v1_ca75c1d3                           03:16:07  03:18:10   0.983   0.893   0.992
+ 66 CI    NEW SOS_with_4_PRS_sites_eff09ac7             03:20:34  03:22:19       -       -       -
+ 67 CI        sensitivity_23ef3293                      03:22:51  03:24:58   0.988   0.926   0.979
+ 68 CI        compression_v1_eecf2e6f                   03:26:43  03:27:37   0.970   1.047   0.989
+ 69 CI        MI_demo_v2_569320ee                       03:28:21  03:28:56   0.973   0.908       -
+ 70 CI    NEW oscSystem_f765aef6                        03:29:28  03:30:00       -       -       -
+ 71 CI    NEW compartments_ad1c0ec0                     03:30:33  03:32:41       -       -       -
+ 72 CI        ERK_model_f5d13158                        03:33:13  03:35:21   0.978   0.925   0.969
+ 73 CI        PushPull_5bb11cc1                         03:36:09  03:37:37   0.984   0.930   0.971
+ 74 CI    NEW ATG_model_v12_ae913750                    03:38:13  03:38:50       -       -       -
+ 75 CI    NEW after_scaling_4f84c182                    03:39:23  03:41:30       -       -       -
+ 76 CI        stiff_76e2c69c                            03:42:02  03:42:09   0.938   0.943   0.991
+ 77 CI    NEW CaM_Ca_interaction_v1_1_9fa31684          03:42:42  03:44:51       -       -       -
+ 78 CI        MI_2nd_demo_v1_75fef66a                   03:46:30  03:47:59   0.990   1.015       -
+ 79 CI        MI_2nd_demo_v2b_b9675186                  03:48:32  03:49:26   0.984   0.908       -
+ 80 CI        debug_708f44b2                            03:49:58  03:50:34   0.986   1.033   0.990
+ 81 CI        e4_5fd24ab8                               03:51:07  03:53:13   0.983   0.932   0.942
+ 82 CI        e3_a0f2c79f                               03:53:53  03:56:01   0.986   0.898   0.979
+ 83 CI        e2_8c9e4266                               03:56:39  03:58:18   0.987   0.880   0.986
+ 84 CI        e5_c7aad551                               03:58:54  04:01:02   0.969   0.931   0.972
+ 85 CI        agentCellSystem_9458cd08                  04:01:43  04:03:26   0.987   0.963   0.990
+ 86 CI        kp_407f301e                               04:04:04  04:05:28   0.932   0.840   0.990
+ 87 CI    NEW before_scaling_f0a0d12d                   04:06:26  04:08:34       -       -       -
+ 88 CI        Compressed_model_Hela_659fbeee            04:09:06  04:11:14   0.989   0.944       -
+ 89 CI        check_scaling_a8831455                    04:11:46  04:13:53   0.960   0.910   0.986
+ 90 CI    NEW Rab_v15.mlrules_1c34724a                  04:16:02  04:16:48       -       -       -
+ 91 CI        vilar_2002c_c7cec272                      04:17:21  04:18:38   0.975   0.922   0.988
+ 92 CI        meta_formal_molecular_clock_d3a86c3b      04:19:12  04:19:49   0.971   0.916   1.007
+ 93 CI    NEW TRIAD_with_drugs_c63e8d28                 04:20:22  04:21:03       -       -       -
+ 94 CI    NEW McMillen_2002_5892007c                    04:21:37  04:22:05       -       -       -
+ 95 CI        before_bunching_0d95470a                  04:22:37  04:24:45   0.994   0.941   0.785
+ 96 CI        after_bunching_7e4a9b2c                   04:26:21  04:28:28   0.998   0.985   0.985
+ 97 CI        vilar_2002b_f2357821                      04:29:51  04:30:54   0.996   0.983   0.943
+ 98 CI        v02_a63c2651                              04:31:27  04:31:58   1.012   0.980   0.987
+ 99 CI        CircadianOscillator_50d21094              04:32:31  04:33:10   0.984   0.981       -
+100 edge  NEW IGF1R_model_v1_7acba73c                   04:33:43  04:38:43       -       -       -  error: time (child over 300 s)
+101 post      Models_c_45411bba                         04:39:15  04:41:22   0.993   0.974   0.971
+102 post      fceri_ji_0a89f087                         04:42:19  04:43:49   0.999   0.984   1.001
+103 post      fcr_9545f089                              04:44:31  04:46:12   1.000   0.986   0.971
+104 post      Susan_55fdaf0f                            04:46:54  04:47:23   0.988   0.995   0.951
+105 post      fceri_ji_red_3_34b6ff7a                   04:48:01  04:48:22   0.987   0.984   0.997
+106 post  NEW Hawse_full_03aae680                       04:48:56  04:49:08       -       -       -
+107 post      L_plus_R_v3b_1af5284a                     04:49:40  04:51:48   1.000   0.984   0.973
+108 post      fgf-signaling-pathway_27d2d903            04:52:36  04:52:38   0.977   0.958   1.010
+109 post      v07_0046be3c                              04:53:10  04:53:17   1.005   0.899   0.985
+110 post  NEW JNKmodel_180724_bnf_gen43ind6_de21d360    04:53:51  04:54:02       -       -       -
+111 post      egfr-signaling-pathway_07f35a28           04:54:35  04:54:37   1.058   0.741   0.916
+112 post  NEW gas6-axl-signaling_8cbdf6ba               04:55:09  04:55:16       -       -       -
+113 post      study_849fbac1                            04:55:49  04:56:04   1.009   1.013   1.030
+114 post      stat3-mediated-transcription_1391b516     04:56:37  04:56:40   0.946   0.836   0.957
+115 post      Lin_TCR_2019_5b3012f5                     04:57:13  05:00:03   1.000   0.976   0.991
+116 post  NEW sp_image_convolution_c8ee5ead             05:01:07  05:01:10       -       -       -
+117 post      wnt-beta-catenin-signaling_6b09f44f       05:01:43  05:01:48   0.962   1.001   1.022
+118 post  NEW il6-jak-stat-pathway_d179f813             05:02:20  05:02:24       -       -       -
+119 post      IGF1R_fit_all_gen20ind12_01454b9c         05:02:57  05:02:59   0.963   1.005   0.983
+
+Geometric mean ratio (min, max, n) of models with a reference number:
+  pre   GPU 0.958 (0.96-0.96, n 2)   CPU 0.972 (0.96-0.99, n 2)   NFsim -
+  edge  GPU 0.947 (0.95-0.95, n 1)   CPU 0.951 (0.95-0.95, n 1)   NFsim -
+  CI    GPU 0.971 (0.68-1.04, n 61)   CPU 0.925 (0.82-1.05, n 61)   NFsim 0.960 (0.60-1.07, n 45)
+  post  GPU 0.992 (0.95-1.06, n 14)   CPU 0.949 (0.74-1.01, n 14)   NFsim 0.982 (0.92-1.03, n 14)
+
+Timed in or at the edge of the CI window: 90 models (62 with a reference number, 28 NEW).
+NEW models to re-time on a quiet runner (27): ml_q_learning_9fb2c5dd, model_NAC_phase1_v6_fe015ca6, vaccine_v01_0dbcdc51, nfkb_8f271f4a, Pekalski_2013_004b1f8d, RAS_module_5724dd9d, IgE_v3_it_works_fbe6a2e0, calcium2_10051214, eff_val_v4_55a43cb8, BP_theory_DCT_ae8eb7df, IgE_v3_restructOnly_f70bf101, t3_6bdae4a2, mCaMKII_Ca_Spike_2b9434cc, test2_5cd7e6a9, simple1_4ac7bc8c, voodoo_8f936052, SOS_with_4_PRS_sites_eff09ac7, oscSystem_f765aef6, compartments_ad1c0ec0, ATG_model_v12_ae913750, after_scaling_4f84c182, CaM_Ca_interaction_v1_1_9fa31684, before_scaling_f0a0d12d, Rab_v15.mlrules_1c34724a, TRIAD_with_drugs_c63e8d28, McMillen_2002_5892007c, MS2007_tryptophan_operon_cf18bf0b
+Controls for the re-run (unchanged, timed after CI): Models_c_45411bba, fceri_ji_0a89f087, L_plus_R_v3b_1af5284a

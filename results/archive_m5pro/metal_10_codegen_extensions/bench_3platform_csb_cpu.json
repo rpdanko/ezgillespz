@@ -1,0 +1,63 @@
+{
+  "pr": "pr100",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "tv/exmisa",
+      "main_mevs": 49.52,
+      "pr_mevs": 52.34,
+      "main_med_s": 0.04032,
+      "pr_med_s": 0.03814,
+      "speedup": 1.057,
+      "parity": true,
+      "main_sha": "ccd4b6a22e13f869",
+      "pr_sha": "ccd4b6a22e13f869",
+      "main_times": [
+        0.052468,
+        0.040598,
+        0.031742,
+        0.053528,
+        0.040034,
+        0.031474
+      ],
+      "pr_times": [
+        0.049241,
+        0.039878,
+        0.030262,
+        0.039348,
+        0.036938,
+        0.028497
+      ]
+    },
+    {
+      "case": "tv/erk_activation",
+      "main_mevs": 30.11,
+      "pr_mevs": 30.09,
+      "main_med_s": 0.04645,
+      "pr_med_s": 0.04648,
+      "speedup": 0.999,
+      "parity": true,
+      "main_sha": "ab8cd63998f181bd",
+      "pr_sha": "ab8cd63998f181bd",
+      "main_times": [
+        0.082238,
+        0.046414,
+        0.044695,
+        0.081545,
+        0.046493,
+        0.044682
+      ],
+      "pr_times": [
+        0.080261,
+        0.046557,
+        0.044751,
+        0.082477,
+        0.04641,
+        0.044686
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+# tlbr_gstore.py (4 Dec 2026; Jim Q16 / p. 15: graph store vs NFsim, J. R. Faeder's protocol)   2026-12-04 08:47
+# kernel copy: package afb31c4a89f3 (ezgillespz.nf.gstore: gstore 6 (30 Oct 2026): BioNetGen XML in); numba threads 16; NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe, 16 processes; machine desktop
+
+=== sol_x1: 750 molecules; gstore CPU, 512 trajectories, dt 1, t_end 30, awake cap 400 s
+  cpu t=1.00 events=555699 wall=10.15s ev/s=5.476e+04 bound_frac=0.4815+-0.0006 largest_mean=18.2
+  cpu t=2.00 events=462269 wall=0.08s ev/s=5.582e+06 bound_frac=0.4987+-0.0006 largest_mean=20.5
+  cpu t=3.00 events=461410 wall=0.08s ev/s=5.839e+06 bound_frac=0.4993+-0.0006 largest_mean=20.6
+  cpu t=4.00 events=460748 wall=0.08s ev/s=5.848e+06 bound_frac=0.4991+-0.0006 largest_mean=20.9
+  cpu t=5.00 events=460418 wall=0.09s ev/s=5.197e+06 bound_frac=0.4996+-0.0006 largest_mean=21.2
+  cpu t=6.00 events=461050 wall=0.08s ev/s=5.697e+06 bound_frac=0.4990+-0.0006 largest_mean=20.5
+  cpu t=7.00 events=461631 wall=0.08s ev/s=5.658e+06 bound_frac=0.5003+-0.0006 largest_mean=20.7
+  cpu t=8.00 events=460163 wall=0.10s ev/s=4.483e+06 bound_frac=0.4999+-0.0006 largest_mean=20.7
+  cpu t=9.00 events=460781 wall=0.09s ev/s=5.124e+06 bound_frac=0.4993+-0.0006 largest_mean=21.0
+  cpu t=10.00 events=461676 wall=0.11s ev/s=4.264e+06 bound_frac=0.4993+-0.0006 largest_mean=20.7
+  cpu t=11.00 events=460695 wall=0.12s ev/s=3.842e+06 bound_frac=0.4997+-0.0006 largest_mean=20.7
+  cpu t=12.00 events=463223 wall=0.08s ev/s=5.779e+06 bound_frac=0.5003+-0.0006 largest_mean=20.9
+  cpu t=13.00 events=460312 wall=0.08s ev/s=5.653e+06 bound_frac=0.5000+-0.0006 largest_mean=20.4
+  cpu t=14.00 events=460268 wall=0.08s ev/s=5.619e+06 bound_frac=0.4990+-0.0006 largest_mean=20.5
+  cpu t=15.00 events=459839 wall=0.08s ev/s=5.733e+06 bound_frac=0.5005+-0.0006 largest_mean=21.3
+  cpu t=16.00 events=460704 wall=0.08s ev/s=5.739e+06 bound_frac=0.5001+-0.0006 largest_mean=21.2
+  cpu t=17.00 events=460465 wall=0.08s ev/s=5.671e+06 bound_frac=0.4995+-0.0006 largest_mean=20.7
+  cpu t=18.00 events=460288 wall=0.07s ev/s=6.377e+06 bound_frac=0.5004+-0.0006 largest_mean=20.2
+  cpu t=19.00 events=459974 wall=0.07s ev/s=6.998e+06 bound_frac=0.5000+-0.0006 largest_mean=20.9
+  cpu t=20.00 events=459354 wall=0.08s ev/s=5.841e+06 bound_frac=0.4995+-0.0006 largest_mean=20.6
+  cpu t=21.00 events=460078 wall=0.08s ev/s=5.749e+06 bound_frac=0.5005+-0.0006 largest_mean=20.0
+  cpu t=22.00 events=461227 wall=0.08s ev/s=5.633e+06 bound_frac=0.4988+-0.0006 largest_mean=20.5
+  cpu t=23.00 events=460603 wall=0.11s ev/s=4.347e+06 bound_frac=0.4975+-0.0006 largest_mean=20.5
+  cpu t=24.00 events=461310 wall=0.11s ev/s=4.134e+06 bound_frac=0.4996+-0.0006 largest_mean=20.3
+  cpu t=25.00 events=460182 wall=0.09s ev/s=5.354e+06 bound_frac=0.4996+-0.0006 largest_mean=20.7
+  cpu t=26.00 events=460522 wall=0.08s ev/s=5.814e+06 bound_frac=0.4989+-0.0006 largest_mean=20.8
+  cpu t=27.00 events=459983 wall=0.08s ev/s=6.005e+06 bound_frac=0.5000+-0.0006 largest_mean=20.6
+  cpu t=28.00 events=461198 wall=0.08s ev/s=5.701e+06 bound_frac=0.4984+-0.0006 largest_mean=20.5
+  cpu t=29.00 events=459782 wall=0.11s ev/s=4.027e+06 bound_frac=0.4997+-0.0006 largest_mean=20.4
+  cpu t=30.00 events=460111 wall=0.09s ev/s=5.345e+06 bound_frac=0.5001+-0.0006 largest_mean=20.9
+=== sol_x1: gstore GPU (default variant), 16384 walkers
+  gpu t=1.00 events=17777773 wall=15.65s ev/s=1.136e+06 bound_frac=0.4809+-0.0001 largest_mean=18.8
+  gpu t=2.00 events=14826117 wall=0.44s ev/s=3.388e+07 bound_frac=0.4989+-0.0001 largest_mean=20.7
+  gpu t=3.00 events=14742659 wall=0.44s ev/s=3.335e+07 bound_frac=0.4997+-0.0001 largest_mean=20.8
+  gpu t=4.00 events=14747445 wall=0.43s ev/s=3.401e+07 bound_frac=0.4997+-0.0001 largest_mean=20.8
+  gpu t=5.00 events=14731752 wall=0.45s ev/s=3.279e+07 bound_frac=0.4998+-0.0001 largest_mean=20.7
+  gpu t=6.00 events=14744720 wall=0.44s ev/s=3.334e+07 bound_frac=0.4995+-0.0001 largest_mean=20.7
+  gpu t=7.00 events=14743550 wall=0.45s ev/s=3.3e+07 bound_frac=0.4996+-0.0001 largest_mean=20.8
+  gpu t=8.00 events=14734569 wall=0.44s ev/s=3.348e+07 bound_frac=0.4997+-0.0001 largest_mean=20.7
+  gpu t=9.00 events=14741721 wall=0.44s ev/s=3.348e+07 bound_frac=0.4998+-0.0001 largest_mean=20.8
+  gpu t=10.00 events=14744887 wall=0.44s ev/s=3.315e+07 bound_frac=0.4998+-0.0001 largest_mean=20.8
+  gpu t=11.00 events=14733317 wall=0.44s ev/s=3.382e+07 bound_frac=0.4999+-0.0001 largest_mean=20.7
+  gpu t=12.00 events=14743577 wall=0.44s ev/s=3.352e+07 bound_frac=0.4997+-0.0001 largest_mean=20.7
+  gpu t=13.00 events=14743153 wall=0.43s ev/s=3.425e+07 bound_frac=0.4999+-0.0001 largest_mean=20.7
+  gpu t=14.00 events=14739206 wall=0.45s ev/s=3.281e+07 bound_frac=0.4996+-0.0001 largest_mean=20.7
+  gpu t=15.00 events=14742334 wall=0.44s ev/s=3.38e+07 bound_frac=0.4998+-0.0001 largest_mean=20.7
+  gpu t=16.00 events=14743173 wall=0.44s ev/s=3.345e+07 bound_frac=0.4999+-0.0001 largest_mean=20.8
+  gpu t=17.00 events=14732908 wall=0.44s ev/s=3.323e+07 bound_frac=0.4997+-0.0001 largest_mean=20.7
+  gpu t=18.00 events=14740680 wall=0.44s ev/s=3.313e+07 bound_frac=0.4998+-0.0001 largest_mean=20.7
+  gpu t=19.00 events=14733551 wall=0.43s ev/s=3.404e+07 bound_frac=0.4998+-0.0001 largest_mean=20.6
+  gpu t=20.00 events=14742661 wall=0.45s ev/s=3.307e+07 bound_frac=0.4997+-0.0001 largest_mean=20.7
+  gpu t=21.00 events=14736211 wall=0.45s ev/s=3.255e+07 bound_frac=0.4998+-0.0001 largest_mean=20.7
+  gpu t=22.00 events=14741175 wall=0.45s ev/s=3.299e+07 bound_frac=0.4998+-0.0001 largest_mean=20.8
+  gpu t=23.00 events=14738142 wall=0.46s ev/s=3.228e+07 bound_frac=0.4996+-0.0001 largest_mean=20.8
+  gpu t=24.00 events=14741454 wall=0.45s ev/s=3.284e+07 bound_frac=0.4997+-0.0001 largest_mean=20.8
+  gpu t=25.00 events=14743484 wall=0.45s ev/s=3.299e+07 bound_frac=0.4998+-0.0001 largest_mean=20.8
+  gpu t=26.00 events=14733249 wall=0.44s ev/s=3.335e+07 bound_frac=0.4997+-0.0001 largest_mean=20.7
+  gpu t=27.00 events=14741882 wall=0.46s ev/s=3.235e+07 bound_frac=0.4997+-0.0001 largest_mean=20.8
+  gpu t=28.00 events=14740576 wall=0.46s ev/s=3.21e+07 bound_frac=0.4996+-0.0001 largest_mean=20.7
+  gpu t=29.00 events=14733096 wall=0.46s ev/s=3.189e+07 bound_frac=0.4999+-0.0001 largest_mean=20.8
+  gpu t=30.00 events=14741223 wall=0.45s ev/s=3.302e+07 bound_frac=0.4999+-0.0001 largest_mean=20.8
+=== sol_x1: NFsim, 16 processes at once
+  gstore CPU 16 threads (second half of segments, 512 walkers): 4.03e+06 - 7e+06 ev/s, median 5.7e+06 (reached t 30.00 of 30)
+    gstore CPU 16 threads / NFsim 16: 1.4 - 2.5 (median 2.0)
+  gstore GPU (second half of segments, 16384 walkers): 3.19e+07 - 3.4e+07 ev/s, median 3.3e+07 (reached t 30.00 of 30)
+    gstore GPU / NFsim 16: 11.2 - 11.9 (median 11.6)
+  NFsim whole machine: 2.85e+06 ev/s (578552 events, slowest process 0.2 s CPU)
+  bound fraction (gstore CPU) 0.5001 +- 0.0006 against the M1 Pro's 0.4998 +- 0.0006: z +0.30
+
+=== sol_x4: 3000 molecules; gstore CPU, 128 trajectories, dt 0.5, t_end 20, awake cap 600 s
+  cpu t=0.50 events=314295 wall=0.06s ev/s=5.285e+06 bound_frac=0.4112+-0.0006 largest_mean=17.2
+  cpu t=1.00 events=241710 wall=0.08s ev/s=3.203e+06 bound_frac=0.4811+-0.0006 largest_mean=24.6
+  cpu t=1.50 events=233217 wall=0.06s ev/s=4.168e+06 bound_frac=0.4962+-0.0006 largest_mean=26.4
+  cpu t=2.00 events=230772 wall=0.06s ev/s=4.008e+06 bound_frac=0.4988+-0.0006 largest_mean=27.4
+  cpu t=2.50 events=230918 wall=0.05s ev/s=4.447e+06 bound_frac=0.4991+-0.0006 largest_mean=27.5
+  cpu t=3.00 events=231006 wall=0.05s ev/s=4.376e+06 bound_frac=0.4993+-0.0006 largest_mean=28.9
+  cpu t=3.50 events=230189 wall=0.05s ev/s=4.528e+06 bound_frac=0.4998+-0.0006 largest_mean=26.5
+  cpu t=4.00 events=230139 wall=0.05s ev/s=4.354e+06 bound_frac=0.4993+-0.0006 largest_mean=27.6
+  cpu t=4.50 events=231126 wall=0.05s ev/s=4.491e+06 bound_frac=0.4994+-0.0006 largest_mean=26.9
+  cpu t=5.00 events=230336 wall=0.05s ev/s=4.41e+06 bound_frac=0.5004+-0.0006 largest_mean=28.7
+  cpu t=5.50 events=230037 wall=0.05s ev/s=4.451e+06 bound_frac=0.4995+-0.0006 largest_mean=27.2
+  cpu t=6.00 events=229639 wall=0.05s ev/s=4.406e+06 bound_frac=0.5002+-0.0006 largest_mean=27.2
+  cpu t=6.50 events=230317 wall=0.06s ev/s=4.065e+06 bound_frac=0.5004+-0.0005 largest_mean=27.4
+  cpu t=7.00 events=230136 wall=0.05s ev/s=4.38e+06 bound_frac=0.4994+-0.0006 largest_mean=27.7
+  cpu t=7.50 events=229972 wall=0.05s ev/s=4.497e+06 bound_frac=0.5002+-0.0006 largest_mean=27.1
+  cpu t=8.00 events=229950 wall=0.06s ev/s=3.997e+06 bound_frac=0.4998+-0.0007 largest_mean=27.0
+  cpu t=8.50 events=229179 wall=0.06s ev/s=4.094e+06 bound_frac=0.5006+-0.0006 largest_mean=27.8
+  cpu t=9.00 events=230277 wall=0.06s ev/s=3.982e+06 bound_frac=0.4999+-0.0005 largest_mean=27.8
+  cpu t=9.50 events=230838 wall=0.05s ev/s=4.27e+06 bound_frac=0.4997+-0.0007 largest_mean=27.2
+  cpu t=10.00 events=231025 wall=0.07s ev/s=3.269e+06 bound_frac=0.4994+-0.0005 largest_mean=27.7
+  cpu t=10.50 events=229380 wall=0.05s ev/s=4.323e+06 bound_frac=0.4997+-0.0006 largest_mean=27.7
+  cpu t=11.00 events=230665 wall=0.05s ev/s=4.353e+06 bound_frac=0.4996+-0.0006 largest_mean=26.9
+  cpu t=11.50 events=230559 wall=0.05s ev/s=4.508e+06 bound_frac=0.4997+-0.0006 largest_mean=27.9
+  cpu t=12.00 events=230740 wall=0.05s ev/s=4.347e+06 bound_frac=0.4991+-0.0006 largest_mean=27.5
+  cpu t=12.50 events=230353 wall=0.06s ev/s=3.858e+06 bound_frac=0.5000+-0.0006 largest_mean=27.0
+  cpu t=13.00 events=229222 wall=0.05s ev/s=4.509e+06 bound_frac=0.5005+-0.0006 largest_mean=27.7
+  cpu t=13.50 events=229322 wall=0.04s ev/s=5.965e+06 bound_frac=0.5000+-0.0005 largest_mean=27.2
+  cpu t=14.00 events=230351 wall=0.05s ev/s=4.271e+06 bound_frac=0.5006+-0.0005 largest_mean=27.8
+  cpu t=14.50 events=230845 wall=0.06s ev/s=3.756e+06 bound_frac=0.4996+-0.0006 largest_mean=26.9
+  cpu t=15.00 events=230192 wall=0.06s ev/s=4.145e+06 bound_frac=0.5002+-0.0006 largest_mean=26.8
+  cpu t=15.50 events=229894 wall=0.06s ev/s=3.542e+06 bound_frac=0.5011+-0.0006 largest_mean=28.4
+  cpu t=16.00 events=229954 wall=0.05s ev/s=4.324e+06 bound_frac=0.4999+-0.0006 largest_mean=27.3
+  cpu t=16.50 events=229895 wall=0.05s ev/s=4.269e+06 bound_frac=0.5001+-0.0005 largest_mean=27.7
+  cpu t=17.00 events=229727 wall=0.06s ev/s=3.865e+06 bound_frac=0.5000+-0.0006 largest_mean=27.2
+  cpu t=17.50 events=229704 wall=0.06s ev/s=3.723e+06 bound_frac=0.4995+-0.0007 largest_mean=27.6
+  cpu t=18.00 events=230379 wall=0.06s ev/s=4.077e+06 bound_frac=0.4987+-0.0005 largest_mean=26.6
+  cpu t=18.50 events=230399 wall=0.06s ev/s=3.988e+06 bound_frac=0.4996+-0.0006 largest_mean=27.9
+  cpu t=19.00 events=230668 wall=0.05s ev/s=4.222e+06 bound_frac=0.5004+-0.0006 largest_mean=28.0
+  cpu t=19.50 events=230600 wall=0.06s ev/s=4.023e+06 bound_frac=0.4991+-0.0006 largest_mean=27.0
+  cpu t=20.00 events=230247 wall=0.06s ev/s=3.731e+06 bound_frac=0.4994+-0.0006 largest_mean=28.2
+=== sol_x4: gstore GPU (default variant), 4096 walkers
+  gpu t=0.50 events=10046458 wall=0.61s ev/s=1.659e+07 bound_frac=0.4114+-0.0001 largest_mean=17.3
+  gpu t=1.00 events=7738030 wall=0.69s ev/s=1.115e+07 bound_frac=0.4810+-0.0001 largest_mean=24.7
+  gpu t=1.50 events=7445783 wall=0.70s ev/s=1.061e+07 bound_frac=0.4956+-0.0001 largest_mean=27.1
+  gpu t=2.00 events=7389638 wall=0.72s ev/s=1.027e+07 bound_frac=0.4989+-0.0001 largest_mean=27.5
+  gpu t=2.50 events=7376006 wall=0.71s ev/s=1.041e+07 bound_frac=0.4995+-0.0001 largest_mean=27.6
+  gpu t=3.00 events=7374709 wall=0.72s ev/s=1.018e+07 bound_frac=0.4998+-0.0001 largest_mean=27.5
+  gpu t=3.50 events=7374033 wall=0.70s ev/s=1.051e+07 bound_frac=0.4998+-0.0001 largest_mean=27.7
+  gpu t=4.00 events=7369763 wall=0.71s ev/s=1.037e+07 bound_frac=0.5000+-0.0001 largest_mean=27.6
+  gpu t=4.50 events=7369015 wall=0.70s ev/s=1.051e+07 bound_frac=0.5000+-0.0001 largest_mean=27.5
+  gpu t=5.00 events=7369074 wall=0.72s ev/s=1.03e+07 bound_frac=0.5000+-0.0001 largest_mean=27.6
+  gpu t=5.50 events=7374747 wall=0.70s ev/s=1.05e+07 bound_frac=0.4999+-0.0001 largest_mean=27.5
+  gpu t=6.00 events=7375626 wall=0.71s ev/s=1.045e+07 bound_frac=0.4999+-0.0001 largest_mean=27.6
+  gpu t=6.50 events=7368439 wall=0.71s ev/s=1.041e+07 bound_frac=0.5001+-0.0001 largest_mean=27.7
+  gpu t=7.00 events=7372432 wall=0.71s ev/s=1.034e+07 bound_frac=0.4999+-0.0001 largest_mean=27.6
+  gpu t=7.50 events=7367993 wall=0.71s ev/s=1.038e+07 bound_frac=0.4999+-0.0001 largest_mean=27.5
+  gpu t=8.00 events=7375170 wall=0.71s ev/s=1.046e+07 bound_frac=0.5000+-0.0001 largest_mean=27.6
+  gpu t=8.50 events=7372587 wall=0.71s ev/s=1.043e+07 bound_frac=0.5000+-0.0001 largest_mean=27.6
+  gpu t=9.00 events=7372358 wall=0.71s ev/s=1.039e+07 bound_frac=0.5001+-0.0001 largest_mean=27.8
+  gpu t=9.50 events=7370418 wall=0.71s ev/s=1.031e+07 bound_frac=0.5001+-0.0001 largest_mean=27.5
+  gpu t=10.00 events=7371547 wall=0.74s ev/s=9.946e+06 bound_frac=0.5000+-0.0001 largest_mean=27.7
+  gpu t=10.50 events=7372819 wall=0.73s ev/s=1.01e+07 bound_frac=0.4999+-0.0001 largest_mean=27.5
+  gpu t=11.00 events=7373006 wall=0.73s ev/s=1.012e+07 bound_frac=0.5001+-0.0001 largest_mean=27.6
+  gpu t=11.50 events=7370512 wall=0.74s ev/s=1.002e+07 bound_frac=0.5000+-0.0001 largest_mean=27.5
+  gpu t=12.00 events=7369758 wall=0.72s ev/s=1.018e+07 bound_frac=0.5001+-0.0001 largest_mean=27.4
+  gpu t=12.50 events=7370988 wall=0.75s ev/s=9.786e+06 bound_frac=0.5001+-0.0001 largest_mean=27.6
+  gpu t=13.00 events=7369428 wall=0.73s ev/s=1.009e+07 bound_frac=0.5000+-0.0001 largest_mean=27.5
+  gpu t=13.50 events=7369634 wall=0.74s ev/s=1e+07 bound_frac=0.4999+-0.0001 largest_mean=27.5
+  gpu t=14.00 events=7374054 wall=0.74s ev/s=9.967e+06 bound_frac=0.5000+-0.0001 largest_mean=27.8
+  gpu t=14.50 events=7369991 wall=0.73s ev/s=1.008e+07 bound_frac=0.5000+-0.0001 largest_mean=27.5
+  gpu t=15.00 events=7365108 wall=0.72s ev/s=1.017e+07 bound_frac=0.5000+-0.0001 largest_mean=27.6
+  gpu t=15.50 events=7369104 wall=0.70s ev/s=1.046e+07 bound_frac=0.4999+-0.0001 largest_mean=27.5
+  gpu t=16.00 events=7372241 wall=0.72s ev/s=1.03e+07 bound_frac=0.4999+-0.0001 largest_mean=27.7
+  gpu t=16.50 events=7370459 wall=0.71s ev/s=1.033e+07 bound_frac=0.5000+-0.0001 largest_mean=27.5
+  gpu t=17.00 events=7373405 wall=0.73s ev/s=1.015e+07 bound_frac=0.4998+-0.0001 largest_mean=27.5
+  gpu t=17.50 events=7371636 wall=0.71s ev/s=1.036e+07 bound_frac=0.4998+-0.0001 largest_mean=27.3
+  gpu t=18.00 events=7371829 wall=0.71s ev/s=1.032e+07 bound_frac=0.4999+-0.0001 largest_mean=27.6
+  gpu t=18.50 events=7369043 wall=0.72s ev/s=1.025e+07 bound_frac=0.5000+-0.0001 largest_mean=27.5
+  gpu t=19.00 events=7371346 wall=0.71s ev/s=1.034e+07 bound_frac=0.5001+-0.0001 largest_mean=27.6
+  gpu t=19.50 events=7372925 wall=0.72s ev/s=1.031e+07 bound_frac=0.4998+-0.0001 largest_mean=27.5
+  gpu t=20.00 events=7373222 wall=0.74s ev/s=9.965e+06 bound_frac=0.4998+-0.0001 largest_mean=27.6
+=== sol_x4: NFsim, 16 processes at once
+  gstore CPU 16 threads (second half of segments, 128 walkers): 3.54e+06 - 5.96e+06 ev/s, median 4.18e+06 (reached t 20.00 of 20)
+    gstore CPU 16 threads / NFsim 16: 3.1 - 5.2 (median 3.7)
+  gstore GPU (second half of segments, 4096 walkers): 9.79e+06 - 1.05e+07 ev/s, median 1.02e+07 (reached t 20.00 of 20)
+    gstore GPU / NFsim 16: 8.6 - 9.2 (median 8.9)
+  NFsim whole machine: 1.14e+06 ev/s (2316232 events, slowest process 2.0 s CPU)
+
+VERDICT: PASS

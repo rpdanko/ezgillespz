@@ -1,0 +1,962 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[showseconds=false]{datetime2}
+\usepackage{xurl}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\externaldocument[M-]{ezgillespz_v2}
+
+\setstretch{1.15}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Supplementary Information}
+\fancyhead[R]{\small\itshape Danko, Kutuva \& Faeder}
+\fancyfoot[C]{\small S\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\DTMsavenow{ezgnow}
+\newcommand{\ezgdate}{\number\day\ \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \number\year}
+\newcommand{\ezgzone}{\ifnum\DTMfetchTZhour{ezgnow}=-5 EST\else\ifnum\DTMfetchTZhour{ezgnow}=-4 EDT\else UTC\DTMfetchTZhour{ezgnow}\fi\fi}
+\newcommand{\ezgstamp}{\ezgdate, \DTMtwodigits{\DTMfetchhour{ezgnow}}:\DTMtwodigits{\DTMfetchminute{ezgnow}}~\ezgzone}
+
+\newcommand{\fceri}{Fc$\varepsilon$RI\xspace}
+\newcommand{\fcerig}{Fc$\varepsilon$RI-$\gamma$\xspace}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\rint}{\mathrm{rint}}
+\newcommand{\e}[1]{\ensuremath{\times 10^{#1}}}
+\DeclareUrlCommand\file{\urlstyle{tt}}
+\newcommand{\main}[1]{Section~\ref{M-#1} of the main text}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Supplementary Information}\\[6pt]
+{\large Efficient exact stochastic simulation of large biochemical networks and rule-based models on CPUs and GPUs}\\[6pt]
+Robin P. Danko, Achyudhan R. Kutuva and James R. Faeder\\[6pt]
+Preprint, \ezgdate
+\end{center}
+
+\thispagestyle{fancy}
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+
+\section{The compact state}
+\label{si:compact}
+
+\subsection{Assigning reactant pairs to species}
+\label{si:owner}
+
+Each bimolecular reactant pair is assigned to one of its two species so that its propensity is counted once (\main{sec:compact}). Following \citet[\S 3.3.1]{ramaswamy2011}, the pair is assigned to whichever of the two species participates as a reactant in more reactions.
+
+\subsection{Slots, blocks and capacity}
+\label{si:slots}
+
+Each trajectory of the compact kernel keeps a presence bitmap, with one bit per species that is set when its count is above zero, and a dense table of slots, one per present species. A slot holds the group rate, the partner sum $B_s$, the count and the species' identifier in 28 bytes. When a species runs out, the last slot moves into its place and the table stays dense. Group rates are summed over blocks of 16 slots, and a reaction is drawn by choosing a block, then a slot within it, then a reaction within that species' group. The number of slots is set from a pilot run, with a margin, and a trajectory that would need more is flagged and its segment repeated with a larger table.
+
+\citet{bortz1975} used compact lists with swap-with-last removal in their n-fold way, the event-list algorithm of kinetic Monte Carlo, over events rather than species.
+
+\section{Fixed-point arithmetic}
+\label{si:fixed}
+
+\subsection{Choosing the scale}
+\label{si:scale}
+
+A rate constant $k_j$ is stored as $K_j = \rint(k_j 2^{b})$, where $\rint$ denotes rounding to the nearest integer, and the propensity of reaction $j$ in state $x$ is $w_j = K_j h_j(x)$, with $h_j(x)$ the number of ordered combinations of its reactant molecules. The integer $b$ is chosen per model so that the total propensity stays below $2^{62}$. Before the run proper, 64 trajectories are simulated for one segment on the CPU and the largest total propensity $\Lambda$ that any of them reaches is recorded. With a margin of $d = 5$ or $6$ binary digits, $b = 62 - d - \lceil \log_2 \Lambda \rceil$, so that the total can grow 32 to 64 times above $\Lambda$ before it leaves the range. A trajectory whose total leaves the range is flagged, unless a single propensity passes $2^{64}$ within one event and wraps around. An optional guard in two of the kernels flags that case as well, for models in which no reaction has two reactant species each taken three or more times.
+
+\subsection{The multiply-shift draw and its bound}
+\label{si:choice}
+
+The reaction is chosen with a multiply-shift draw \citep{overton2011,lemire2019}.
+Let $\tot = \sum_j w_j$ be the total propensity in fixed-point units and $u$ a uniform random 64-bit integer. Then $r = \lfloor u \cdot \tot / 2^{64} \rfloor$ is an integer in $[0, \tot)$, and the reaction chosen is the one whose running sum of propensities is the smallest above $r$. Kernels that choose in stages, such as the compact kernel's block and then slot and reaction, make one such draw per stage.
+
+\begin{theorem}
+\label{si:thm:e1}
+A choice made with $c$ multiply-shift draws ($c = 1$ or $2$, by kernel) picks reaction $j$ with probability $\tilde w_j / \tot$, where the effective weights $\tilde w_j$ sum to $\tot$ and satisfy $|\tilde w_j - w_j| < c \, \tot / 2^{64}$.
+\end{theorem}
+
+\begin{proof}
+The argument follows the counting argument of \citet{lemire2019}. Consider first one draw over integer weights $w_j$ with total $T$. The value $r$ is below an integer $R \le T$ exactly when $u < R\,2^{64}/T$, so the number of values of $u$ with $r < R$ is $N(R) = \lceil R\,2^{64}/T \rceil$, and $0 \le N(R) - R\,2^{64}/T < 1$. Reaction $j$ is chosen when $r$ falls in an interval $[S_j, S_j + w_j)$ of the running sums, which happens for $N(S_j + w_j) - N(S_j)$ values of $u$. This number differs from $w_j\,2^{64}/T$ by less than 1, so the probability of choosing $j$ differs from $w_j/T$ by less than $2^{-64}$. A reaction with $w_j = 0$ has an empty interval and is never chosen. The probabilities sum to 1, so the effective weights $\tilde w_j = T \Pr(j)$ sum to $T$.
+
+With two stages, a group $g$ with weight $W_g$ is chosen first, with an error below $2^{-64}$, and then reaction $j$ within it, with an error below $2^{-64}$ relative to the group. The probability of $j$ is the product of the two, and its distance from $(W_g/T)(w_j/W_g) = w_j/T$ is below $2^{-64} + (W_g/T)\,2^{-64} \le 2 \cdot 2^{-64}$. Multiplying by $T = \tot$ yields the bound for $c = 2$.
+\end{proof}
+
+The waiting time is drawn from its own random number (Section~\ref{si:clock}), so it does not depend on which reaction fires. The engine's sequence of states is therefore that of a continuous-time Markov chain with rates $\tilde w_j(x)\,2^{-b}$, which lie within $c\,\tot\,2^{-64}$ fixed-point units of the rounded rates. The probability with which each reaction is chosen differs from its intended share $w_j/\tot$ by less than $2^{-63}$ in every state.
+
+\subsection{Rounding of rate constants against the error of the choice}
+\label{si:tv}
+
+Two differences enter the choice of reactions. The first is the rounding of rate constants to the fixed-point scale, which on 13 models at the scales the engine chose for them is at most $5.8\e{-6}$ of a constant's value. Since the scale follows the ensemble's largest total propensity, a larger total forces a coarser rounding. For example, an evolved ensemble of erk\_activation at scale $2^{40}$ had its constants rounded by up to $4.4\e{-4}$ of their values. The second is that of the choice itself. Its bound $c\,2^{-64}/p$, evaluated at states sampled along the runs for the rarest reaction that can fire, is at most $8.7\e{-10}$ on the same 13 models. On every model whose constants are rounded at all it is the smaller of the two, about 3\% of the rounding on ExMISA and about 1\% on the others.
+
+The differences in rates also bound the law of a whole sequence of reactions. Because they add up over events, the bound depends on the length of a trajectory. Evaluated with the frequencies at which reactions fired in a pilot run, it puts the law of the sequence of reactions within $10^{-6}$ of the intended law in total-variation distance for trajectories of up to $3\e{4}$ events on every model, and of $9\e{7}$ events or more on all models but erk\_activation. It grows as the square root of the number of events, and a rare reaction that fires more often than it did in the pilot shortens these lengths. The clock adds a third difference, in the times of events (Section~\ref{si:clock}).
+
+\subsection{Exact rate constants by thinning}
+\label{si:thinning}
+
+The \texttt{thin} option (\texttt{make\_engine(\ldots, thin=True)}) reduces the rounding of rate constants in the reaction-level kernels: the full PDM, compact, reaction-centered and per-model kernels. The rule-level kernel has its own remedy, a per-rule scale (Section~\ref{si:perrule}). That remedy does not fit the full PDM and compact kernels, which add many constants into one group constant before any count is multiplied.
+
+Let the tolerance be $10^{-6}$. For every reaction $j$ whose constant the scale rounds by more than the tolerance, the constant is rounded up, $K^{\mathrm{up}}_j = \lceil k_j 2^b \rceil \ge 1$, in every table the kernel builds. When the choice selects $j$, one more 64-bit random integer $u$ is drawn from the trajectory's stream, and the firing is kept if $u < P_j$, with $P_j = \lfloor 2^{64} k_j 2^b / K^{\mathrm{up}}_j \rfloor$. A rejected firing is a null event. The clock has advanced and no count changes.
+
+A chain run with rates $A_j(x) \ge a_j(x)$, whose firings of $j$ are kept with probability $a_j/A_j$, is the chain with rates $a_j$, by the thinning theorem for Poisson processes \citep{lewis1979}. The acceptance does not depend on the state, so the propensity $h_j(x)$ cancels. The rate kept is
+\begin{equation}
+K^{\mathrm{up}}_j h_j(x) \, \frac{P_j}{2^{64}} \, 2^{-b} = k_j h_j(x) (1 - \epsilon_j), \qquad 0 \le \epsilon_j < \frac{K^{\mathrm{up}}_j}{2^{64} k_j 2^b},
+\end{equation}
+about $10^{-19}$ of $k_j$. The error no longer depends on the scale. A constant below one unit of the scale, $k_j 2^b < 1$, which plain rounding sends to zero or refuses, is simulated correctly. Only integers are involved, so the GPU reproduces the CPU trajectory for trajectory.
+
+Which reactions are thinned is fixed when the kernel is compiled. The option makes a patched copy of the kernel source with the acceptance inserted after the choice and nothing else changed. A model with nothing to thin gets the unchanged kernel. On the GPU a rejection clears a flag and the rest of the iteration runs under it, rather than leaving the loop, so the threads of a warp stay together. Exiting the loop slowed erk\_activation by up to 25-fold.
+
+Table~\ref{si:tab:thin} lists the checks and the cost. The compact kernel thins functional rate laws as well. The value of a functional rate law, $v$ in units of the scale, is rounded up to $\lceil v \rceil$ in each state, and a firing through it is kept with probability $\lfloor 2^{64} v / \lceil v \rceil \rfloor \, 2^{-64}$. Here the acceptance depends on the state, as the thinning theorem allows. The other reaction-level kernels thin constants only, and thinning does not yet cover several specialized kernels: the exact-growth, split-division and SBML-event kernels.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Thinning accuracy and speed overhead on erk\_activation.} Validation checks and throughput relative to unthinned kernels on the sole reference network requiring thinning (best of 3 evolved segments; AMD Ryzen 7 9700X 16 threads and NVIDIA RTX 5070 Ti).}
+\label{si:tab:thin}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.6cm}}
+\toprule
+Check & Result \\
+\midrule
+Rounding on erk\_activation & 9 constants rounded by more than $10^{-6}$ at scale $2^{46}$, largest $5.84\e{-6}$, thinned to $5.2\e{-20}$. 18 at $2^{40}$, largest $4.44\e{-4}$, thinned to $5.3\e{-20}$. \\
+Nothing to thin & On 17 models and 3 kernels, the option runs the package's unchanged kernel and produces the same trajectories (256 per case). \\
+Law at a forced coarse scale & 4 models, 20,000 trajectories, against the exact distribution. Plain rounding put the mean of a species 75 to 199 standard errors from the exact value in every kernel. Thinning put it within 1.6. \\
+GPU against CPU & Every thinned case, 3 kernels and the per-model kernel, 4,096 trajectories: counts, events and peak totals identical, on the RTX 5060 and the RTX 5070 Ti. \\
+\midrule
+Speed, GPU & full PDM 0.98, compact 0.90, reaction-centered 0.88, per-model 0.93--0.95 \\
+Speed, CPU & full PDM 0.97, compact 0.99, reaction-centered 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An exactly uniform choice}
+\label{si:exactchoice}
+
+The option \texttt{exact\_choice=True} makes $r$ exactly uniform on $[0, \tot)$, which removes the error of Theorem~\ref{si:thm:e1} as well. It is Algorithm 5 of \citet{lemire2019} with $s = \tot$. The multiply-shift draw is repeated while the low word of the product $u \cdot \tot$ falls in the band that would bias $r$. The option changes the trajectories that meet a repeated draw, though not their law. It ran at 0.68 to 1.00 times the speed of the full PDM GPU kernel, 0.68 on Motivating\_example and 0.77 on egfr\_net, and at 0.95 to 1.07 times elsewhere.
+
+\subsection{A repaired single-precision kernel}
+\label{si:float32}
+
+The single-precision kernel of \main{sec:integer} misweights reactions below about $2^{-24}$ of the total propensity. A single-precision kernel that draws a full-precision random number and adds the small rates before the large ones matched double precision on the ExMISA gene switch, at 33.73 billion events per second on the RTX 5070 Ti. Single precision can thus be repaired, but at no gain over fixed point, which ran 47.53 billion.
+
+Single precision also changes how often the switch changes state. In a separate run of 1,000,000 trajectories and $1.04\e{12}$ events, a change of state was counted each time the switch reached the opposite state, gene A on and gene B off or the reverse, from the last one it had held. Against double precision, the single-precision kernel of the main text changed state 1.121 times as often (95\% confidence interval 1.107--1.136). Fixed point changed state 0.9999 times as often, and a single-precision kernel with a full-precision random number 1.0005 times. Paired on the same random numbers, single precision differed from double precision by 52.6 standard errors and fixed point by 0.54. Two double-precision runs with different seeds differed by 0.45 standard errors.
+
+Figure~\ref{M-fig:float32} of the main text compares the firings in the three kinds of arithmetic. Over 5.2 billion events of all reactions, the mean species counts and the probability that one gene product outnumbers the other agreed with double precision within 2 standard errors. On the 12 faster reactions, single precision differed from double precision by $1.1\e{-5}$ to $2.1\e{-4}$. The error of a floating-point reaction choice on a CPU was bounded by \citet{mauch2011}.
+
+\subsection{The integer clock}
+\label{si:clock}
+
+The waiting time to the next event is drawn with integer operations as well. Let $m$ be the top 24 bits of a random 64-bit integer and $E = -\ln((2m + 1)/2^{25})$, an exponential variate that takes $2^{24}$ equally likely values and has mean $1 - 2.1\e{-8}$. The engine computes $E$ from a 64-entry table and a polynomial of degree 4 in 64-bit integers only, so it is bit-identical on every device, and divides it by $\tot$ in single precision to obtain the waiting time. Integer logarithms from a table and a polynomial have been used in a hardware random-number generator \citep{lee2006} and in the SpiNNaker neural simulator \citep{spinncommon,spynnaker}.
+
+$E$ never exceeds $25 \ln 2 \approx 17.3$ mean waiting times, a value an exponential variate exceeds with probability $2^{-25} \approx 3.0\e{-8}$. Over all its values, the law of $E$ is within $2.9\e{-7}$ mean waiting times of the exponential law in Wasserstein-1 distance, of which $4.1\e{-8}$ comes from the capped tail. The conversion of $\tot$ to single precision and the division each add a relative rounding of at most $2^{-24} \approx 6\e{-8}$ to a waiting time. The clock draws its own random number, so it never affects which reaction fires.
+
+At a segment or launch boundary the partial waiting time is discarded and drawn afresh, which leaves an exponential waiting time unchanged. A waiting time that spans a boundary is thus made of two or more draws and is not capped at 17.3 mean waiting times. Its law is within $3.4\e{-7}$ mean waiting times of the exponential law in Wasserstein-1 distance for each boundary it can reach (Methods of the main text).
+
+\subsection{Random numbers}
+\label{si:rng}
+
+Random integers come from splitmix64 \citep{steele2014}, with the mixing constants of Vigna's \file{splitmix64.c} \citep{vigna_splitmix64}, a generator whose $n$-th number depends only on the seed and $n$. Each trajectory has its own counter, so its course depends only on its seed and its starting state. The seeds are random 63-bit integers, and splitmix64 advances every counter by the same odd constant, so the streams of the trajectories are windows, at random offsets, of one sequence of period $2^{64}$. Among $N$ streams of $L$ numbers each, two overlap with probability of about $N^2 L / 2^{63}$. An event uses at most three numbers, or four with thinning, so for 256,000 trajectories of $10^5$ events this probability is about $2\e{-3}$. An overlap would make two trajectories share random numbers but would not change the law of either.
+
+\section{Checks of correctness}
+\label{si:checks}
+
+\subsection{Identical trajectories across CPUs and GPUs}
+\label{si:identity}
+
+A fingerprint is a hash of every trajectory's final counts and number of events. On 4,096 trajectories run for 3 segments of about 2,000 events, the CPU and the GPU produced the same fingerprint in all 32 cases tested: the compact kernel on 11 networks up to \fcerig, the full PDM kernel on 9, the reaction-centered kernel on 7 and the per-model kernel on 5. All 64 fingerprints also equalled those recorded on a second GPU, an RTX 5060. Models with functional rate laws, whose rates depend on the model's observables, were identical in all 11 cases checked.
+
+Apple's GPUs have no double-precision arithmetic, and their Metal Shading Language has no type for it. On them the time within a segment, the one double-precision quantity in the CPU and CUDA kernels, is kept as a 64-bit fixed-point integer whose unit is about $10^{-16}$ of the segment's length, and the end of the segment is computed on the host in double precision. Since the two clocks round differently, an event that falls within about $10^{-16}$ of the end of a segment could in principle land on different sides of it. On an Apple M5 Pro none did. The four reaction-level kernels on eight networks, from a birth--death process to \fcerig, ended identical to the CPU in counts and in number of events on all 888,278 trajectories, over five repeats of up to 32,768 trajectories each. The rule-level kernel was identical to the CPU as well on the BCR and EGFR models over chained segments. In a second set of runs on the same chip, the 32 fingerprints of the reaction-level kernels above matched the CPU's. The rule-level kernel on the fly was identical to the CPU in all 71 cases of its checks, and the graph store in all 14 cases on seven aggregating models of the collection, with and without a whole warp finishing long connectivity searches (Section~\ref{si:gstore}), and in 20 further cases above the gel point, on two of those models, with complexes of up to 974 molecules. Thinned runs of the four reaction-level kernels (Section~\ref{si:thinning}), with and without the exact choice, were identical in all 20 cases.
+
+To verify cross-vendor identity directly, an 85-case three-way harness compared SHA-256 digests of final states, event totals, peak total propensities and flags simultaneously across CPU, NVIDIA RTX 2080 Ti CUDA and Apple M5 Pro Metal (Table~\ref{si:tab:parity3way}). Every case matched identically across all three platforms (85 of 85 exact, 0 mismatches), covering reaction-level, rule-level, parameter-sweep, growth and weighted-ensemble kernels.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Three-way bit-exact SHA-256 parity across CPU, NVIDIA CUDA and Apple Metal.} Summary of the 85-case three-way parity suite comparing CPU, NVIDIA RTX 2080 Ti (CUDA) and Apple M5 Pro (Metal) on identical seeds (64 trajectories per case; 0 mismatches across all 85 cases), including specialized package kernels (parameter sweeps, cell growth and weighted ensemble) beyond the six core kernels benchmarked in the main text.}
+\label{si:tab:parity3way}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Engine family & Cases & Mismatches & Notes \\
+\midrule
+Compact (present-species PDM) & 15 & 0 & layouts, observables, functional rates up to \fcerig \\
+Per-model (generated) & 13 & 0 & chained reuse, overflow guard, functional rates \\
+Parameter-sweep (per-model) & 8 & 0 & multi-parameter ensembles \\
+Full PDM (species-centered) & 14 & 0 & layouts, overflow guard, functional rates \\
+Reaction-centered & 8 & 0 & sum-tree networks up to \fcerig \\
+Rule-level & 9 & 0 & pre-filled and incremental/bitmap modes \\
+Growth and split-growth & 7 & 0 & exact cell-growth and division kernels \\
+Weighted ensemble (incl.\ lineage) & 11 & 0 & rectangular and Voronoi resampling \\
+\midrule
+Total (three-way CPU = CUDA = Metal) & 85 & 0 & 100\% SHA-256 identical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Agreement with exact simulation}
+\label{si:stats}
+
+Against bngsim, from the start and from evolved states, the compact kernel's number of events per trajectory agreed within 1.3 standard errors on every network. Of up to 4,333 quantities compared per network, species counts and firing counts of individual reactions, the largest difference was 3.8 standard errors, and at most 2.6\% of the quantities on any network lay beyond 3. On two one-species chains with functional rate laws and known exact distributions, 1,000,000 trajectories differed from the exact values by at most 3.6 standard errors over 16 tests of the mean and of the whole distribution, against a failure threshold of 4. On \fceri with one $\gamma$ chain, 3,680 reactions of which 128 have functional rates, 96,000 compact trajectories agreed with 24,000 bngsim runs within 1.24 standard errors.
+
+\subsection{Equivalence with pSSAlib}
+\label{si:pssalib}
+
+Before the pSSAlib timings, 400 pSSAlib runs and 20,000 of ours were compared species by species at the end of a segment (Methods of the main text). No network failed a Bonferroni-corrected test at the 0.01 level, and the molecule totals that each closed network conserves never changed in either tool.
+
+\subsection{Discrete stochastic models test suite}
+\label{si:dsmts}
+
+The engine was tested on the 39 stochastic test cases (\texttt{00001}--\texttt{00039}) of the SBML Test Suite. These cases come from the discrete stochastic models test suite of \citet{evans2008} and provide exact analytical means and variances at each output time. The suite's remaining 61 stochastic cases test the SBML \texttt{distrib} package and are refused by name at load time. At $n = 10^6$ trajectories per case ($1.987\e{11}$ reaction events in total), 3 of 2,652 tests of means lay outside $(-3, 3)$ (0.11\%, compared with about 0.27\% expected by chance), with a largest $|Z|$ of 3.57. All 10 variance failures occurred in case \texttt{00003}, a subcritical birth--death process whose late-time count distribution is too heavy-tailed for the suite's normal-theory variance interval. Rescored using the exact fourth cumulant, case \texttt{00003} passed at every time point at $n = 10^4$, $10^5$ and $10^6$ (largest $|z| = 2.14$). Run from the same seed on an NVIDIA RTX 5070 Ti (110.7\,s of wall time) and an Apple M1 Pro CPU (277.6\,s), the GPU and CPU produced identical event counts, test counts, failure counts, mean $Z$, largest $|Z|$ and largest $|Y|$ across all 39 cases.
+
+\section{Speed}
+\label{si:speed}
+
+\subsection{CPU throughput across kernels and against pSSAlib's SPDM}
+\label{si:cpu}
+
+Table~\ref{si:tab:cpukernels} compares our three general reaction-level kernels on 16 CPU threads across all eight reference networks (evolved ensembles), documenting the kernel breakdown in \main{sec:cpuspeed}. Table~\ref{si:tab:pssalib} gives the throughputs behind the comparison with pSSAlib's SPDM in \main{sec:cpuspeed}, on one thread or process and on all 16 hardware threads. The exmisa network is missing because pSSAlib cannot take a reaction with three reactant molecules. On fceri\_gamma, events took only 15\% of each 16-process SPDM run, against 62\% of a one-process run, so SPDM's 16-process throughput there is the least certain value of the table. With the set-up of each realization included, SPDM ran 3.66 million events per second on 16 processes, 7.6 times its one-process throughput, as on the other networks, where the factor was between 7 and 9. Including that set-up, which a user of the program pays and which the ratios of the table exclude, raises the 16-thread compact-to-SPDM ratio on fceri\_gamma from 11.7 to 32.1 and the ratio of the GPU's throughput, 671.22 million events per second (Table~\ref{si:tab:start}), to SPDM's on 16 processes from 66.7 to 183.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{CPU throughput of ezgillespz's three general reaction-level kernels across the eight reference networks.} Million events per second on 16 hardware threads (AMD Ryzen 7 9700X, 256 evolved trajectories, best of three segments, package commit \texttt{c5719a9}), with the fastest kernel in bold.}
+\label{si:tab:cpukernels}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Network & reactions & \makecell[r]{reaction-centered\\(16 threads)} & \makecell[r]{full PDM\\(16 threads)} & \makecell[r]{compact\\(16 threads)} & \makecell[r]{compact /\\reaction-centered} \\
+\midrule
+exmisa & 16 & 228.10 & 124.29 & \textbf{292.29} & 1.28 \\
+erk\_activation & 65 & \textbf{188.93} & 97.94 & 179.61 & 0.95 \\
+Motivating\_example & 354 & 63.62 & 60.81 & \textbf{140.41} & 2.21 \\
+metapop\_sir\_100 & 600 & 136.78 & 86.05 & \textbf{244.48} & 1.79 \\
+fceri\_ji & 3,680 & 43.99 & 60.76 & \textbf{119.49} & 2.72 \\
+egfr\_net & 3,749 & 48.83 & 49.29 & \textbf{147.21} & 3.01 \\
+multisite\_phos & 7,680 & 4.38 & 64.55 & \textbf{116.52} & 26.6 \\
+fceri\_gamma & 58,276 & 15.75 & 59.46 & \textbf{125.54} & 7.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{CPU throughput of the compact kernel versus pSSAlib's SPDM.} Million events per second on evolved ensembles (1 and 16 hardware threads, AMD Ryzen 7 9700X), with compact-to-SPDM ratios and SPDM's per-run set-up cancelled via two run lengths (Methods of the main text).}
+\label{si:tab:pssalib}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Network & reactions & \makecell[r]{species present\\per trajectory} & \makecell[r]{compact,\\1 thread} & \makecell[r]{SPDM,\\1 process} & ratio & \makecell[r]{compact,\\16 threads} & \makecell[r]{SPDM,\\16 processes} & ratio \\
+\midrule
+erk\_activation & 65 & 28 & 18.99 & 14.33 & 1.3 & 168.3 & 110.41 & 1.5 \\
+Motivating\_example & 354 & 45 & 13.21 & 11.62 & 1.1 & 115.1 & 96.06 & 1.2 \\
+metapop\_sir\_100 & 600 & 182 & 20.62 & 10.96 & 1.9 & 187.1 & 98.11 & 1.9 \\
+fceri\_ji & 3,680 & 18 & 15.65 & 4.97 & 3.1 & 142.5 & 37.15 & 3.8 \\
+egfr\_net & 3,749 & 50 & 15.10 & 5.52 & 2.7 & 124.7 & 41.93 & 3.0 \\
+multisite\_phos & 7,680 & 87 & 9.26 & 0.33 & 28.3 & 87.6 & 2.37 & 36.9 \\
+fceri\_gamma & 58,276 & 27 & 12.87 & 0.57 & 22.5 & 117.5 & 10.07 & 11.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Speed from the initial state}
+\label{si:start}
+
+Table~\ref{si:tab:start} gives the throughput of bngsim on 16 processes and of the engine's GPU kernels from the initial state and from evolved ensembles, for the comparisons of \main{sec:cpuspeed} and \main{sec:gpuspeed}. On \fcerig, bngsim ran 0.17 million events per second from the start and 1.80 million from evolved states.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Initial-state and evolved throughput of GPU kernels versus bngsim and best CPU.} Million events per second (16-process bngsim, faster of full PDM and compact GPU kernels, and best CPU simulator); GPU runs used a later package commit than CPU runs (\main{sec:methods}).}
+\label{si:tab:start}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Network & reactions & \makecell[r]{bngsim,\\start} & \makecell[r]{GPU,\\start} & \makecell[r]{GPU / bngsim,\\start} & \makecell[r]{bngsim,\\evolved} & \makecell[r]{GPU,\\evolved} & \makecell[r]{GPU / bngsim,\\evolved} & \makecell[r]{GPU / best CPU,\\evolved} \\
+\midrule
+exmisa & 16 & 179.50 & 4277.99 & 24 & 144.79 & 4301.07 & 30 & 14.7 \\
+erk\_activation & 65 & 143.63 & 5828.67 & 41 & 76.78 & 4117.65 & 54 & 21.8 \\
+Motivating\_example & 354 & 51.94 & 1106.25 & 21 & 33.19 & 870.09 & 26 & 6.2 \\
+metapop\_sir\_100 & 600 & 138.07 & 1639.95 & 12 & 105.51 & 1038.15 & 10 & 4.2 \\
+fceri\_ji & 3,680 & 2.12 & 3984.72 & 1,882 & 10.72 & 1484.69 & 139 & 12.4 \\
+egfr\_net & 3,749 & 17.04 & 813.85 & 48 & 9.76 & 595.95 & 61 & 4.0 \\
+multisite\_phos & 7,680 & 0.46 & 680.64 & 1,481 & 0.45 & 399.56 & 895 & 3.4 \\
+fceri\_gamma & 58,276 & 0.17 & 1634.29 & 9,441 & 1.80 & 671.22 & 372 & 5.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{How long a launch takes}
+\label{si:launch}
+
+A launch of a GPU kernel lasts as long as its busiest trajectory. Let $n_i$ be the number of events of trajectory $i$ in a launch, $\tau_1$ the time per event of one trajectory running alone and $\tau_\infty$ the time per event on a fully loaded GPU. A launch then takes about $\tau_1 \max_i n_i + \tau_\infty \sum_i n_i$, and measured launch times on ensembles of equal trajectories were 0.81--1.21 times this estimate. For example, one trajectory of the Schl\"ogl model \citep{schlogl1972} runs at $\tau_1 = 0.43\,\mu$s per event in the per-model kernel however idle the GPU is.
+
+\subsection{Breakdown of GPU event time}
+\label{si:warp}
+
+In the compact kernel on \fcerig, a warp took 27.73\,$\mu$s per step, one event of each of its trajectories. Of this time, drawing the waiting time took 0.75\,$\mu$s, choosing the slot 1.80\,$\mu$s and choosing the reaction 5.19\,$\mu$s, which left 19.99\,$\mu$s for the firing. The same step took 4.68 times as long with all 32 trajectories of a warp active as with one. Profiling with Nsight Compute \citep{nvidia2026} attributes the difference to two costs. The first is divergence, the serial execution of threads of a warp that take different branches. A warp executed 2.62 times as many instructions per step with 32 active trajectories as with one, with 12.2 of its 32 threads active per instruction. The second is scattered memory access, since the slots of each trajectory lie in a different place in memory. A step with 32 active trajectories moved 73.9 times as many bytes through the level-2 cache as a step with one. Since memory throughput stayed at 7.8\% of the GPU's peak, bandwidth does not limit the step, which appears instead to wait on its scattered accesses.
+
+We also tested a version of the compact kernel in which a group of 1, 2, 4, 8, 16 or 32 threads works on one trajectory. The group shares the parts of an event that grow with the number of species present, which are the choice of block, slot and partner, the update of partners after an event and the sum over a new species' partners. One thread does the short fixed parts and passes its results to the others through shared memory. Every group size gave the same trajectories as the compact kernel on all seven networks (Table~\ref{si:tab:coop}). The restructuring alone, with one thread per group, cost 21--52\% of the throughput, through barriers, exchanges through shared memory and atomic updates of the block sums. Sharing the work recovered at most a factor of about 1.4 of this, on multisite\_phos, and larger groups lost more, since fewer trajectories were then in flight to hide the latency of memory. An event is a chain of dependent reads from memory, and dividing the scans among threads shortens the work but not the chain.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Cooperative thread groups per trajectory in the compact GPU kernel.} Throughput relative to one thread per trajectory for 1--32 lanes (64,000 evolved trajectories, NVIDIA RTX 5060, October 2026; \fceri~$\times$100 and EGFR~$\times$1 evolved 200 segments, others 20). ``Species present'' is the maximum per trajectory; all lane counts reproduced one-lane trajectories identically.}
+\label{si:tab:coop}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Network & species present & \multicolumn{6}{c}{threads per trajectory} \\
+\cmidrule(l){3-8}
+ & & 1 & 2 & 4 & 8 & 16 & 32 \\
+\midrule
+fceri\_ji & 25 & 0.65 & 0.36 & 0.53 & 0.35 & 0.26 & 0.12 \\
+fceri\_gamma & 34 & 0.75 & 0.42 & 0.85 & 0.51 & 0.41 & 0.21 \\
+egfr\_net & 61 & 0.48 & 0.24 & 0.25 & 0.18 & 0.20 & 0.18 \\
+multisite\_phos & 110 & 0.78 & 1.07 & 0.92 & 0.58 & 0.51 & 0.31 \\
+metapop\_sir\_100 & 200 & 0.76 & 0.64 & 0.47 & 0.25 & 0.20 & 0.10 \\
+\fceri~$\times$100 & 205 & 0.79 & 0.49 & 0.59 & 0.66 & 0.53 & 0.26 \\
+EGFR~$\times$1 & 286 & 0.60 & 0.40 & 0.42 & 0.31 & 0.34 & 0.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Apple GPUs and cross-platform performance}
+\label{si:apple}
+
+Table~\ref{si:tab:apple} reports initial-state reaction-level throughput on an Apple M5 Pro (16 GPU cores, 15 CPU cores) at commit \texttt{2a302f3}. This build includes the bounded buffer pool and direct Metal Shading Language emitters. Across all eight networks, the fastest GPU kernel ran 2.3--6.9 times faster than the same kernel on the chip's 15 CPU threads and 2.3--5.0 times faster than the best CPU kernel. Throughput reached 10.40 billion events per second on birth--death, 4.46 billion on ExMISA, 1.67 billion on \texttt{fceri\_ji} and 532 million on \fcerig. On \fcerig, the compact kernel is now the fastest GPU kernel, outpacing full PDM at 501.5 million events per second. All 888,278 trajectories matched the CPU identically.
+
+In the Objective-C runtime, a bounded buffer pool with least-recently-used eviction avoids per-launch allocation overhead on unified memory. Across five networks at 4,096 trajectories, the pool sped up end-to-end wall time by 1.25--1.69 times, with 7,500 hits and 0 misses over 500 segments. Compared with the earlier translated baseline (\texttt{d4dc306}), direct Metal emitters sped up the per-model kernel by 1.02--24.09 times, reaching 6.68 billion events per second on Schl\"ogl and 4.88 billion on ExMISA. They also sped up reaction-centered by 1.36--20.53 times (953 million on \texttt{fceri\_ji} and 1.16 billion on \texttt{egfr\_net}) and pre-filled rule-level by 1.68--5.36 times (1.18 billion on EGFR and 392 million on BCR).
+
+Rebuilding the compact kernel behind the shared backend contract improved throughput across every backend (Table~\ref{si:tab:spillover}). The redesign specializes each kernel to the model's structure at compile time, uses hardware bit-count and 64-bit multiply-high intrinsics, stages small tables in shared memory without bank conflicts, and pairs them with a direct Metal emitter. Across 23 variants of nine evolved networks (3,000 events per trajectory), Apple M5 Pro Metal gained a geometric mean of 1.727 times (1.244--2.965 times, 23 of 23 wins), reaching 408 million events per second on \fcerig and 341 million on \texttt{multisite\_phos} (1.84 and 2.03 times the chip's 15 CPU threads for the matched variant). NVIDIA CUDA gained 1.226 times on an RTX 2080 Ti (0.980--2.416 times, with 0 bytes of local-memory spill) and 1.157 times on an RTX A4500 (0.996--1.503 times). CPUs gained 1.174 times on an Intel Xeon Gold 5218 (1.014--1.318 times, 9 of 9 wins) and 1.134 times on the Apple M5 Pro (1.082--1.184 times, 9 of 9 wins). All platforms matched 100\% by SHA-256 digest.
+
+Both network-free kernels also run natively on Apple Metal GPUs with bit-exact parity. Under full Metal execution with no CPU tail handoff on the Apple M5 Pro, the rule-level kernel on the fly ran up to 2.82 times faster than 15 CPU threads across seven benchmarks. Throughput reached 1.46 billion events per second on ft\_local\_functions (2.82 times CPU), 591.7 million on energy\_allostery\_mwc (2.06 times), 395.4 million on EGFR~$\times$1 (1.44 times) and 316.3 million on BCR~$\times$0.1 (1.59 times). On aggregating systems, the Metal graph store (default cooperative union-find mode) ran up to 2.78 times faster than 15 CPU threads. It reached 42.78 versus 15.38 million events per second on ft\_tlbr~$\times$1 (2.78 times), 16.60 versus 8.38 on edg\_branched\_polymer~$\times$10 (1.98 times) and 32.46 versus 16.90 on ft\_tlbr~$\times$10 (1.92 times). At 512 trajectories on edg\_branched\_polymer~$\times$100, below GPU saturation, Metal ran 8.71 versus 8.85 million events per second (0.98 times).
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Cross-platform spillover from the compact-kernel redesign.} Interleaved paired throughput ratios (rebuilt kernel over prior baseline) across evolved networks (3,000 events per trajectory; 64,000 trajectories on CUDA, 16,384 on Metal, 16,000 on Xeon CPU and 8,000 on M5 Pro CPU). Representative default-layout rows are shown alongside the geometric mean over all 23 kernel variants (9 models for CPU). Every run matched identically by SHA-256 digest.}
+\label{si:tab:spillover}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Network (default layout) & \makecell[r]{RTX 2080 Ti\\CUDA (64k)} & \makecell[r]{RTX A4500\\CUDA (64k)} & \makecell[r]{M5 Pro\\Metal (16k)} & \makecell[r]{Xeon 5218\\CPU (16k)} & \makecell[r]{M5 Pro\\CPU (8k)} \\
+\midrule
+exmisa & 2.416$\times$ & 1.503$\times$ & 1.336$\times$ & 1.220$\times$ & 1.184$\times$ \\
+Motivating\_example & 1.318$\times$ & 1.091$\times$ & 1.580$\times$ & 1.259$\times$ & 1.135$\times$ \\
+metapop\_sir\_100 & 1.116$\times$ & 1.064$\times$ & 1.415$\times$ & 1.014$\times$ & 1.158$\times$ \\
+fceri\_ji & 1.469$\times$ & 1.330$\times$ & 1.437$\times$ & 1.211$\times$ & 1.131$\times$ \\
+fceri\_ji\_fn & 1.323$\times$ & 1.312$\times$ & 1.259$\times$ & 1.084$\times$ & 1.082$\times$ \\
+egfr\_net & 1.011$\times$ & 1.011$\times$ & 2.020$\times$ & 1.318$\times$ & 1.150$\times$ \\
+multisite\_phos & 1.011$\times$ & 1.022$\times$ & 2.965$\times$ & 1.045$\times$ & 1.144$\times$ \\
+fceri\_gamma & 1.167$\times$ & 1.136$\times$ & 1.674$\times$ & 1.230$\times$ & 1.100$\times$ \\
+\midrule
+Geometric mean (all 23 variants) & \textbf{1.226$\times$} & \textbf{1.157$\times$} & \textbf{1.727$\times$} & \textbf{1.174$\times$} & \textbf{1.134$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Apple M5 Pro Metal GPU versus 15 CPU threads.} Initial-state million events per second at commit \texttt{2a302f3} (median of five warmed paired repeats, up to 32,768 trajectories within a 2\,GB workspace, 100\% identical across all 888,278 trajectories).}
+\label{si:tab:apple}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrlrrrr}
+\toprule
+Network & reactions & fastest GPU kernel & GPU & \makecell[r]{same kernel,\\15 CPU threads} & \makecell[r]{GPU /\\same kernel} & \makecell[r]{GPU /\\best CPU kernel} \\
+\midrule
+birth--death & 2 & per-model & 10,400.6 & 2,088.1 & 4.9 & 5.0 \\
+exmisa & 16 & per-model & 4,460.9 & 982.6 & 4.9 & 4.5 \\
+erk\_activation & 65 & per-model & 2,058.1 & 547.9 & 3.7 & 3.8 \\
+Motivating\_example & 354 & per-model & 880.9 & 144.0 & 6.1 & 2.6 \\
+fceri\_ji & 3,680 & full PDM & 1,670.2 & 240.4 & 6.9 & 4.2 \\
+egfr\_net & 3,749 & full PDM & 1,380.6 & 241.2 & 5.7 & 4.0 \\
+multisite\_phos & 7,680 & full PDM & 728.0 & 150.5 & 4.9 & 3.7 \\
+fceri\_gamma & 58,276 & compact & 532.0 & 236.4 & 2.3 & 2.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{JumpProcesses and pSSAlib's PSSA-CR}
+\label{si:jump}
+
+We also timed JumpProcesses 9.31.0 \citep{jumpprocesses2026} and the PSSA-CR method of pSSAlib, against the compact kernel on 16 CPU threads and on the GPU (Table~\ref{si:tab:jump}). JumpProcesses ran its three CPU methods for large networks, DirectCR, RSSACR and SortingDirect, on 16 Julia threads, and its GPU kernel on the RTX 5070 Ti. PSSA-CR ran as 16 processes. Before timing, each method's trajectories were compared with ours species by species, as for SPDM. Every JumpProcesses method passed. PSSA-CR failed on fceri\_ji and fceri\_gamma, where its distributions differed from ours far beyond chance, so the table reports no speed there. JumpProcesses could not import Motivating\_example, whose species it ordered differently from the network file.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Compact kernel versus JumpProcesses and pSSAlib PSSA-CR.} Million events per second on 16 CPU threads and RTX 5070 Ti (JumpProcesses: 16,000 CPU and 64,000 GPU trajectories; compact GPU: 64,000 trajectories, not the best-ensemble faster kernel of Table~\ref{si:tab:start}, with exmisa taken from Table~\ref{si:tab:start}'s 64,000-trajectory compact run). Dashes mark omitted, timed-out ($>3,600$\,s), unresolvably short, unimported or failed-check runs (see text). PSSA-CR ran in a separate session where our CPU threads reached 0.71--1.00 times the speeds shown.}
+\label{si:tab:jump}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Ours} & \multicolumn{4}{c}{JumpProcesses} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Network & CPU & GPU & DirectCR & RSSACR & SortingDirect & GPU & PSSA-CR \\
+\midrule
+exmisa & 207.8 & 2,823 & 106.8 & 71.1 & 189.8 & 814.2 & -- \\
+erk\_activation & 147.5 & 1,595 & 100.7 & 129.4 & 165.5 & 369.7 & 20.0 \\
+Motivating\_example & 101.3 & 660 & -- & -- & -- & -- & 21.2 \\
+metapop\_sir\_100 & 151.7 & 1,151 & 73.9 & 153.8 & 55.2 & 22.5 & 35.6 \\
+fceri\_ji & 119.8 & 878 & 11.7 & 24.9 & 8.2 & 5.6 & -- \\
+egfr\_net & 106.6 & 527 & -- & 75.0 & -- & 7.9 & 5.5 \\
+multisite\_phos & 76.0 & 214 & -- & 1.05 & -- & 3.9 & 0.28 \\
+fceri\_gamma & 98.3 & 410 & -- & 1.13 & -- & 0.32 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Curated SBML models}
+\label{si:sbml}
+
+Table~\ref{M-tab:sbmlmodels} of the main text lists the seven models from BioModels of \main{sec:sbml} and the amounts at which they were run, and Table~\ref{si:tab:sbml} gives their simulation end times, mean events per trajectory and whole-machine throughputs (plotted in Figure~\ref{M-fig:sbmlspeed} of the main text). Four models were run with fewer molecules than written, to keep the comparators' trajectories affordable. The models of \citet{kholodenko2000} and \citet{markevich2004} give concentrations in nM in a compartment of 1 liter, and we placed them in 0.1 and 0.01\,pL; at 0.1\,pL a trajectory of Markevich's model would fire about $2.6\e{7}$ events. The models of \citet{schoeberl2002} and \citet{chen2009} give molecules per cell, and we divided every amount by 1,000; with the amounts divided by 100 instead, the activated cascade of Schoeberl's model fires about $1.2\e{7}$ events per simulated minute. The toggle switch of \citet{gardner2000} is dimensionless, and its amounts were read as molecule counts. The repressilator \citep{elowitz2000} and the circadian oscillator of \citet{vilar2002} are written in molecule counts and were run as written.
+
+Chen's model turns on its stimulus with epidermal growth factor at 1,800\,s by changing ten rate constants through step functions of time, and it changes an eleventh at 2,660\,s. Since neither our engine nor SBMLImporter.jl accepts a propensity that depends on time, we fixed those constants at their values at 1,800.5\,s, with the stimulus on and the eleventh constant at its earlier value, and ran the model from its initial state at time 0. This comparison therefore does not follow the published protocol. The model of \citet{huang1996} was left out. At its own volume of 4\,pL it holds 72 molecules of the input enzyme E1 against 2.9 million of the kinase K and fires about $10^9$ events per simulated second, and at any volume small enough for K, E1 rounds to no molecules.
+
+Every comparator passed the comparison of means on every model, as did each of our kernels other than the one that gave the reference. The largest $|z|$ was 3.31, for JumpProcesses with mass-action jumps on Chen's model, and 3.20 among our own kernels, for the compact kernel on Markevich's model. The GPU had 4.0 to 71 times the throughput of the CPU, and less than 5 times only on Kholodenko's model and Chen's. COPASI's fixed cost per trajectory was 0.8 to 4.9\,ms on the five smallest models, 0.10\,s on Schoeberl's and 6.8\,s on Chen's, where it took 69\% of COPASI's time per trajectory; the ratios of the main text leave it out.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Whole-machine throughput and simulation parameters on the seven SBML models.} End time uses each model's native unit (dimensionless for the toggle switch); events per trajectory are engine means from $t=0$ to end time. Throughput columns give million events per second (plotted in Figure~\ref{M-fig:sbmlspeed} of the main text) for ezgillespz (faster of per-model and compact [c] on 16 CPU threads and RTX 5070 Ti; 65,536 GPU trajectories, except 32,768 on Kholodenko and Chen and 16,384 on Schoeberl), 16-process COPASI and libRoadRunner, and 16-thread CPU JumpProcesses (faster of general and mass-action jumps). Comparator rates multiply fixed-cost-removed trajectories per hour by our mean events per trajectory, agreeing within $\sim 1\%$ with main-text trajectory ratios; brackets show unadjusted COPASI rates where differing by $>5\%$. *65,536 trajectories finished in 0.02\,s, too fast for reliable timing.}
+\label{si:tab:sbml}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{Ours} & & & \\
+\cmidrule(lr){4-5}
+Model & End time & \makecell[r]{Events per\\trajectory} & CPU & GPU & COPASI & libRoadRunner & JumpProcesses \\
+\midrule
+\citet{gardner2000} & 50 & $1.453\e{4}$ & 604.5 & 39,830* & 222.6 [125.4] & 12.63 & 80.88 \\
+\citet{kholodenko2000} & 3,000\,s & $6.345\e{5}$ & 242.5 & 966.9 & 95.69 & 11.57 & 84.12 \\
+\citet{elowitz2000} & 1,000\,min & $3.908\e{5}$ & 461.5 & 22,390 & 84.80 & 9.177 & 118.8 \\
+\citet{vilar2002} & 200\,h & $5.564\e{5}$ & 414.8 & 29,510 & 93.57 & 11.43 & 156.1 \\
+\citet{markevich2004} & 1,000\,s & $2.618\e{6}$ & 312.4 & 20,770 & 63.11 & 10.03 & 121.0 \\
+\citet{schoeberl2002} & 10\,min & $1.165\e{7}$ & 134.0\textsuperscript{c} & 3,495 & 48.19 & 3.689 & 132.8 \\
+\citet{chen2009} & 600\,s & $5.708\e{5}$ & 131.3\textsuperscript{c} & 626.6\textsuperscript{c} & 2.929 [0.9162] & 0.7395 & 32.04 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{The network-free kernels}
+\label{si:nf}
+
+\subsection{Formal semantics of the rule-level kernel}
+\label{si:rulesemantics}
+
+We give here the continuous-time Markov chain that the rule-level kernel samples, show why its two-stage selection of species and products reproduces BioNetGen's exact reaction rates, and show why filling and compacting the dictionaries on the fly leave the process unchanged.
+
+\paragraph{State and rule propensities.}
+Let $x = (x_s)_{s \in \mathcal{S}}$ be the vector of integer species copy numbers in a trajectory, stored densely in a table of slots for the present species ($x_s > 0$) with swap-with-last removal when a count reaches zero. For each species $s$ and each reactant pattern $p$, let $m_{s,p}$ be the number of embeddings of pattern $p$ in the graph of species $s$, counted as maps on the rule's reaction center and computed once when $s$ enters the species dictionary. Each trajectory maintains the total match count of every reactant pattern,
+\begin{equation}
+M_p(x) = \sum_{s} x_s m_{s,p},
+\label{si:eq:Mp}
+\end{equation}
+and, for every rule $r$ with two reactant patterns $(p_1, p_2)$, the number of intra-complex match pairs,
+\begin{equation}
+D_r(x) = \sum_{s} x_s m_{s,p_1} m_{s,p_2}.
+\label{si:eq:Dr}
+\end{equation}
+Both sums depend linearly on the species counts and are updated incrementally whenever a firing changes the counts of its reactant and product species.
+
+Under BioNetGen's mass-action semantics, a rule $r$ with rate constant $k_r$ and reaction-center symmetry factor $g_r$ (the number of rule automorphisms that permute the reaction center) has total propensity
+\begin{equation}
+a_r(x) =
+\begin{cases}
+\dfrac{k_r}{g_r}\, M_{p_1}(x), & \text{if } r \text{ has one reactant pattern } p_1, \\[10pt]
+\dfrac{k_r}{g_r \sigma_r}\bigl(M_{p_1}(x) M_{p_2}(x) - D_r(x)\bigr), & \text{if } r \text{ has two reactant patterns } (p_1, p_2),
+\end{cases}
+\label{si:eq:rulerate}
+\end{equation}
+where $\sigma_r = 2$ if the two reactant patterns of $r$ are identical (unordered pairs of complexes) and $\sigma_r = 1$ otherwise. Subtracting $D_r(x)$ removes pairs of matches that lie within the same complex, which a bimolecular rule does not act upon. Rules with local functions or Arrhenius energy patterns are split into kernel rules, one per equivalence class of matches that shares the same local value or energy-pattern change $\Delta G$, so that each kernel rule has a constant rate on its class and follows Equation~\eqref{si:eq:rulerate}; global functional rate laws multiply the same combinatorial factor by the function evaluated at the trajectory's current observables. Each rule's propensity is represented in 64-bit fixed point (Section~\ref{si:perrule}) and summed in blocks of 16 rules so that only rules whose match totals, pair counts or observables changed are recomputed after an event.
+
+\paragraph{Exactness of reactant selection and product lookup.}
+At each event, the kernel draws a waiting time from the total propensity $a_0(x) = \sum_r a_r(x)$ and chooses a rule $r$ with probability $a_r(x)/a_0(x)$ (to within the multiply-shift bound of Theorem~\ref{si:thm:e1}). It then draws the reacting species and reaction outcome as follows.
+
+\begin{itemize}
+\item \emph{One-pattern rule.} A present species $a$ is drawn with probability $x_a m_{a,p_1} / M_{p_1}(x)$, and the reaction dictionary is queried at key $(r, a)$.
+\item \emph{Two-pattern rule.} Present species $s_1$ and $s_2$ are drawn independently with probabilities $x_{s_1} m_{s_1,p_1} / M_{p_1}(x)$ and $x_{s_2} m_{s_2,p_2} / M_{p_2}(x)$. If $s_1 \neq s_2$, the pair lies in distinct complexes and is accepted. If $s_1 = s_2$, the two draws picked the same molecule complex with probability $1/x_{s_1}$; the kernel therefore draws a uniform integer in $[0, x_{s_1})$ and accepts the pair if and only if that integer is nonzero (probability $(x_{s_1} - 1)/x_{s_1}$), otherwise repeating the pair draw. Once accepted, the species identifiers are ordered as $(a, b) = (\min(s_1, s_2), \max(s_1, s_2))$, and the reaction dictionary is queried at key $(r, a, b)$.
+\end{itemize}
+
+For a two-pattern rule with $a_r(x) > 0$, we have $M_{p_1}(x) M_{p_2}(x) - D_r(x) > 0$. In one trial of the rejection loop, the probability of accepting an ordered pair $(s_1, s_2)$ is
+\begin{equation}
+q(s_1, s_2) =
+\begin{cases}
+\dfrac{x_{s_1} x_{s_2}\, m_{s_1,p_1} m_{s_2,p_2}}{M_{p_1}(x) M_{p_2}(x)}, & s_1 \neq s_2, \\[10pt]
+\dfrac{x_{s_1}(x_{s_1} - 1)\, m_{s_1,p_1} m_{s_1,p_2}}{M_{p_1}(x) M_{p_2}(x)}, & s_1 = s_2.
+\end{cases}
+\end{equation}
+Summing over all ordered pairs yields the per-trial acceptance probability
+\begin{equation}
+P_{\mathrm{acc}} = \sum_{s_1, s_2} q(s_1, s_2) = \frac{M_{p_1}(x) M_{p_2}(x) - \sum_s x_s m_{s,p_1} m_{s,p_2}}{M_{p_1}(x) M_{p_2}(x)} = \frac{M_{p_1}(x) M_{p_2}(x) - D_r(x)}{M_{p_1}(x) M_{p_2}(x)} > 0.
+\end{equation}
+The rejection loop therefore terminates almost surely, and the accepted unordered key $(r, a, b)$ ($a \le b$) is drawn with exact conditional probability
+\begin{equation}
+\Pr\bigl((r, a, b) \mid r\bigr) =
+\begin{cases}
+\dfrac{x_a x_b\, N_{r,a,b}}{M_{p_1}(x) M_{p_2}(x) - D_r(x)}, & a < b, \\[10pt]
+\dfrac{x_a(x_a - 1)\, N_{r,a,a}}{M_{p_1}(x) M_{p_2}(x) - D_r(x)}, & a = b,
+\end{cases}
+\end{equation}
+where $N_{r,a,b} = m_{a,p_1} m_{b,p_2} + m_{b,p_1} m_{a,p_2}$ for $a < b$ (combining both orientations $(a, b)$ and $(b, a)$) and $N_{r,a,a} = m_{a,p_1} m_{a,p_2}$ for $a = b$.
+
+When the rule engine fills the reaction-dictionary entry for $(r, a, b)$, it enumerates all valid reaction-center applications of rule $r$ to the reactant species (over both orientations when $a < b$) and groups them by canonical product multiset $\rho$, recording integer weights $w_\rho = g_r \mu_\rho$, where $\mu_\rho$ is the BioNetGen multiplicity of product multiset $\rho$. Some applications may be rejected by BioNetGen's semantics, such as breaking a bond inside a ring or violating \texttt{include\_products} or \texttt{exclude\_products}. Those applications remain in $N_{r,a,b}$ and are assigned to a null reaction (reactants unchanged) of weight $w_{\mathrm{null}} = N_{r,a,b} - \sum_\rho w_\rho$, so the invariant $\sum_\rho w_\rho + w_{\mathrm{null}} = N_{r,a,b}$ is checked at every fill. The kernel selects an outcome $\rho$ from the entry with probability $w_\rho / N_{r,a,b}$. Multiplying the rule propensity~\eqref{si:eq:rulerate} by the species-selection probability and the outcome probability cancels both $M_{p_1} M_{p_2} - D_r$ and $N_{r,a,b}$ identically, yielding the exact transition rate for every product multiset $\rho$:
+\begin{equation}
+\lambda_{r,a \to \rho}(x) = \frac{k_r w_\rho}{g_r} x_a, \qquad
+\lambda_{r,a+b \to \rho}(x) =
+\begin{cases}
+\dfrac{k_r w_\rho}{g_r \sigma_r} x_a x_b, & a < b, \\[10pt]
+\dfrac{k_r w_\rho}{g_r \sigma_r} x_a(x_a - 1), & a = b.
+\end{cases}
+\end{equation}
+Null reactions occur as self-transitions that advance the clock without changing $x$, which leaves the continuous-time Markov chain on species counts unchanged (thinning of a Poisson process).
+
+\paragraph{On-the-fly filling, GPU synchronization and compaction.}
+Both dictionaries are deterministic caches of the model's rules: the species dictionary maps each canonical graph label to an integer species identifier and its match counts $m_{s,\cdot}$, and the reaction dictionary maps each packed key $(r, a, b)$ to its cumulative outcome weights and product stoichiometry. Because neither dictionary alters any transition rate, filling entries lazily changes no probability provided a missing entry does not bias the draw that triggered it.
+
+On a GPU, the dictionaries reside on the host and are copied to device memory between launches. When a trajectory draws a key $(r, a, b)$ absent from the hash table, the kernel halts that trajectory before the event, restoring its species counts, clock and random-number counter to their values at the start of the event, and records the missing key. If the trajectory instead kept advancing or drew again, trajectories that encountered unseen reactions would be suppressed or biased toward cached outcomes. The host collects the missing keys, fills them in deterministic order with \texttt{rbe}, and relaunches the kernel; upon resuming, the halted trajectory draws the exact same waiting time, rule and reactant species from its restored random-number state, finds the newly filled entry and completes the event. With deferred filling enabled, misses requested during one launch are filled during the next on the same schedule on the CPU and the GPU, so both devices assign identical species identifiers and produce identical trajectories. Between segments, optional dictionary compaction retains only species currently populated in at least one trajectory, re-inserting them in order of their existing identifiers and renumbering the slot tables accordingly; because the underlying species multisets and match counts are preserved, compaction leaves the Markov process unchanged.
+
+\subsection{The per-rule scale}
+\label{si:perrule}
+
+Rule rate constants that the common scale would round by more than $10^{-6}$ of their values get a per-rule scale with 40 significant binary digits, which keeps them within about $10^{-12}$ of their values. The product of match total and constant is formed exactly in 128-bit arithmetic and shifted once to the common scale, so what is rounded is the rule's rate, once, by at most half a unit of that scale. The other constants are rounded by less than $10^{-6}$ by construction. On the B-cell receptor model, at two numbers of molecules and two scales, the largest rounding of a constant was $3.4\e{-7}$, where one common scale rounded a constant by up to 16\% or could not hold the smallest constant at all. On the T-cell receptor model, from 2\% to 100\% of the molecules of a cell, it was at most $7.7\e{-7}$, against up to $1.5\e{-3}$ with one common scale.
+
+\subsection{The T-cell receptor dictionary}
+\label{si:tcrdict}
+
+In separate runs on an RTX 5060, the fraction of events that needed a new dictionary entry on the T-cell receptor model was $2.0\e{-3}$ with 512 trajectories, $1.0\e{-3}$ with 4,096 and $6.4\e{-4}$ with 16,384, which share one dictionary, and it did not fall over the course of a run. The share of the run time spent filling the dictionary rose with the size of the ensemble, from 7.8\% to 14.6\%.
+
+Longer runs on the RTX 5070 Ti, with 64\,GB of host memory, show what limits the dictionary. Without compaction it did not level off. Over the second half of each run, the number of species grew as the number of events to the power 0.84 with 4,096 trajectories and 1.15 with 16,384, at about 5.5\,KB of process memory per species. The host's guard, which stops a run at half the host memory, stopped the runs at 6.1 and 5.9 million species, at times 174 and 72\,s. An 8\,GB GPU would have filled only at 8.6 and 7.6 million. At the guard the engine stops with an error that names the remedy, and it neither crashes nor drops entries. With the default compaction, which drops entries that no trajectory holds, the dictionary levelled off from about 120\,s at 0.25 and 0.62 million species, through 2.6 and 2 times the end time. The cost was a larger share of the time spent filling the dictionary, 9\% and 21\% against 2\% and 10\%, because entries are filled again after each compaction (Table~\ref{si:tab:tcr}).
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{T-cell receptor model \citep{chylek2014}: throughput and dictionary growth.} (a)~Uncompacted throughput over 50--100\,s on AMD Ryzen 7 9700X (16 threads) and RTX 5070 Ti, each GPU lane setting paired with its own NFsim 1.14.3 run. (b)~Long RTX 5070 Ti runs (64\,GB host, 1\,s segments, 1 GPU lane) with and without \texttt{gc='auto'}; uncompacted runs hit the 31.8\,GB host guard (\texttt{DictionaryMemoryError}).}
+\label{si:tab:tcr}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{(a) Throughput over 50--100\,s (67,042 molecules, without compaction)}} \\
+\midrule
+Simulator / kernel & Configuration & Trajectories & \makecell[r]{Whole machine\\(M events/s)} & \makecell[r]{One core\\($\mu$s/event)} & \makecell[r]{Ratio to\\NFsim (default)} \\
+\midrule
+NFsim 1.14.3 (default) & 16 processes (run 1 / run 2) & 16 & 1.26 / 1.38 & 4.33 / 4.27 & 1.0 \\
+NFsim 1.14.3 (\texttt{-cb -bscb}) & 16 processes (run 1 / run 2) & 16 & 1.20 / 1.29 & 5.02 / 4.50 & 0.95 / 0.93 \\
+Rule-level kernel, CPU & 16 threads & 4,096 & 54.8 & 0.129 / 0.124 & 43 / 40 \\
+Rule-level kernel, GPU (1 lane) & 1 thread/trajectory (run 1) & 16,384 & 40.3 & --- & 32 \\
+Rule-level kernel, GPU (8 lanes) & 8 threads/trajectory (run 2) & 16,384 & 92.4 & --- & 67 \\
+\bottomrule
+\end{tabular}}
+\vspace{6pt}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrlrrrrr}
+\toprule
+\multicolumn{8}{l}{\textbf{(b) Dictionary growth and compaction ($t_{\mathrm{end}} = 100$\,s, host guard 31.8\,GB)}} \\
+\midrule
+Mode & Trajectories & End state & \makecell[r]{Species\\at end} & \makecell[r]{Process\\(GB)} & \makecell[r]{GPU tables\\(GB)} & \makecell[r]{Fill\\share} & \makecell[r]{Misses /\\event} \\
+\midrule
+Plain (no compaction) & 4,096 & $t = 174$\,s (host guard) & 6.07\,M & 31.3 & 5.7 & 1.9\% & $6.7\e{-4}$ \\
+Compacted (\texttt{gc='auto'}) & 4,096 & $t = 262$\,s (3,600\,s cap) & 0.25\,M & 3.55 & 0.20 & 8.8\% & $5.2\e{-3}$ \\
+Plain (no compaction) & 16,384 & $t = 72$\,s (host guard) & 5.91\,M & 31.6 & 6.2 & 9.7\% & $6.2\e{-4}$ \\
+Compacted (\texttt{gc='auto'}) & 16,384 & $t = 200$\,s (target) & 0.62\,M & 5.35 & 0.52 & 21.1\% & $3.4\e{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Models refused at load}
+\label{si:refused}
+
+Of the 803 models of the collection with a network, the engine refused 45 when they were loaded: 32 models with compartments, 7 with a component that carries more than one bond, 5 with rules of three or more reactant patterns and 1 with a local function that reads an observable both globally and locally.
+
+\subsection{Where the engine and NFsim differed}
+\label{si:referee}
+
+On 8 of the 84 models that NFsim ran, the means of the observables from our engine and from NFsim differed by more than 4 standard errors. On these 8 we used BioNetGen's own SSA on the generated network as a referee. It agreed with our engine on all 8, with a largest difference of 2.93 standard errors, and differed from NFsim on 7. On the eighth, a Michaelis--Menten model on which we differed from NFsim by 4.70 standard errors, the referee agreed with both.
+
+\subsection{KaSim}
+\label{si:kasim}
+
+KaSim 4.1.3.1 ran the example models distributed with it, translated from Kappa into BioNetGen's language. Before timing, our engine and KaSim were compared on the distribution of every observable, and all 47 groups of models passed. On the 39 that were timed, the GPU ran 1.5 to 3,110 times as many events per second as KaSim on 16 processes, and the 16 CPU threads 0.42 to 317 times. The one model on which KaSim outran our CPU was kin\_phos\_equal\_rate\_10. On the T-cell receptor model and on BRAF V600E, our engine and KaSim differed in their means by at most 1.87 standard errors, and each agreed with NFsim within 2.02. On the FceRI and EGFR models of Figure~\ref{M-fig:nfsim} and on the T-cell receptor model, KaSim took 11 to 38\,$\mu$s per event, against NFsim's 1.3 to 9.7. On the FceRI and EGFR models, the rule-level GPU kernel ran 790 to 2,660 times as many events per second as KaSim on the whole machine. BCR could not be translated for KaSim, because its rules have reactant patterns of disconnected molecules.
+
+\subsection{Models not compared}
+\label{si:notrun}
+
+Of the 120 models selected from the collection for the speed comparison, 85 public models completed in both tools. NFsim could not run 33: in a separate check it refused 16 for rule semantics or functions it does not implement, needed more than half of the machine's free memory for 13, crashed on 3 and ran out of time on 1. Our engine did not finish 1 model within the 300\,s limit, and 1 unpublished model was excluded from the benchmark set.
+
+\subsection{Time per trajectory against the size of a model}
+\label{si:nftime}
+
+The ratio of the two tools' trajectories per hour grows with the number of molecules in a model (Figure~\ref{M-fig:nfspeed} of the main text). Over the 85 models, its Spearman rank correlation with the number of molecules was 0.75 for the GPU and 0.78 for the CPU engine. With the number of reactions in the generated network it was $-0.12$ and $0.15$, so the ratio shows no trend with the size of the network.
+
+NFsim's trajectories per hour in this comparison are computed from its CPU time per trajectory. Measured directly on 29 of the models, as completed runs on the whole machine, they were a geometric mean of 0.92 times the computed values, and 1.12 times on 26 models with NFsim's start-up left out. On those 29 models the GPU ran a geometric mean of 425 times as many trajectories per hour as NFsim on the computed basis and 464 times on the measured one. The direct measurement failed on ERK\_model and Rab\_v5\_4, and on three models, eff\_val\_v4, vaccine\_v01 and debug, it fell outside 0.5 to 2 times the computed value. Table~\ref{si:tab:nf85} lists the per-model throughput ratios and dictionary statistics for all 85 models included in \main{sec:nfspeed}.
+
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrr}
+\caption{\textbf{Per-model throughput ratios and dictionary statistics across 85 BioNetGen collection models.} Whole-machine trajectory-per-hour ratios versus 16-thread NFsim 1.14.3 (AMD Ryzen 7 9700X 16 threads and NVIDIA RTX 5070 Ti, sorted by GPU / NFsim), matching Figure~\ref{M-fig:nfspeed}a. Species reached, misses per event and fill share come from separate 16,384-trajectory GPU runs (RTX 5060, up to 90\,s).}
+\label{si:tab:nf85} \\
+\toprule
+Model & \makecell[r]{CPU /\\NFsim} & \makecell[r]{GPU /\\NFsim} & \makecell[r]{GPU /\\CPU} & \makecell[r]{Species\\reached} & \makecell[r]{Misses /\\event} & \makecell[r]{Fill\\share} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\small\itshape Table~\ref{si:tab:nf85} (continued)} \\
+\toprule
+Model & \makecell[r]{CPU /\\NFsim} & \makecell[r]{GPU /\\NFsim} & \makecell[r]{GPU /\\CPU} & \makecell[r]{Species\\reached} & \makecell[r]{Misses /\\event} & \makecell[r]{Fill\\share} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\small\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+THEM & 377 & 4,505 & 11.93 & 8 & $1.3\e{-6}$ & 0.0\% \\
+detailed\_balance & 340 & 3,864 & 11.38 & 5 & $1.3\e{-6}$ & 0.0\% \\
+after\_bunching & 1,217 & 3,422 & 2.81 & 97 & $1.4\e{-6}$ & 0.1\% \\
+trafficking\_v2 & 287 & 3,309 & 11.54 & 5 & $7.3\e{-7}$ & 0.0\% \\
+rab\_rab7\_ox & 542 & 3,291 & 6.07 & 29 & $1.8\e{-6}$ & 0.0\% \\
+before\_bunching & 1,386 & 3,151 & 2.27 & 593 & $3.6\e{-6}$ & 0.1\% \\
+ErrNoFrees & 229 & 2,763 & 12.05 & 7 & $1.7\e{-6}$ & 0.0\% \\
+CaM\_Ca\_interaction\_v1\_1 & 367 & 2,505 & 6.83 & 4 & $7.2\e{-7}$ & 0.0\% \\
+test & 305 & 2,478 & 8.14 & 42 & $2.3\e{-6}$ & 0.0\% \\
+MWC\_v1 & 218 & 1,821 & 8.34 & 11 & $1.7\e{-6}$ & 0.0\% \\
+kp & 103 & 1,162 & 11.24 & 29 & $1.4\e{-6}$ & 0.0\% \\
+compression\_v1 & 92.5 & 1,002 & 10.83 & 8 & $2.2\e{-6}$ & 0.0\% \\
+ATG\_update\_mTORC1\_assembly\_v1 & 112 & 974 & 8.66 & 14 & $2.8\e{-5}$ & 0.1\% \\
+BP\_theory\_DCT & 216 & 932 & 4.32 & 10 & $1.7\e{-6}$ & 0.0\% \\
+Rab\_endosome\_dynamics & 259 & 770 & 2.97 & 14 & $2.2\e{-6}$ & 0.0\% \\
+v07 & 96.4 & 743 & 7.71 & 79 & $8.1\e{-5}$ & 0.2\% \\
+IgE\_v3\_naturalOnly & 164 & 736 & 4.48 & 36 & $2.4\e{-6}$ & 0.0\% \\
+vaccine\_v01 & 166 & 724 & 4.36 & 24 & $1.3\e{-6}$ & 0.0\% \\
+IgE & 71.5 & 683 & 9.55 & 9 & $2.0\e{-6}$ & 0.0\% \\
+file & 55.8 & 677 & 12.13 & 8 & $1.4\e{-6}$ & 0.0\% \\
+MTORC1\_assembly\_v2 & 76.9 & 667 & 8.68 & 9 & $2.8\e{-6}$ & 0.0\% \\
+egfr\_path\_1 & 69.5 & 651 & 9.37 & 18 & $7.4\e{-7}$ & 0.0\% \\
+NsrR\_NO & 101 & 649 & 6.42 & 21 & $3.1\e{-6}$ & 0.0\% \\
+Blinov\_2006 & 173 & 632 & 3.67 & 356 & $2.8\e{-6}$ & 0.2\% \\
+IgE\_v3\_it\_works & 160 & 583 & 3.64 & 63 & $2.8\e{-6}$ & 0.0\% \\
+fixedabundance & 80.9 & 553 & 6.83 & 16 & $6.9\e{-7}$ & 0.0\% \\
+population\_scaling & 52.5 & 553 & 10.54 & 9 & $1.2\e{-6}$ & 0.0\% \\
+check\_scaling & 81.2 & 528 & 6.50 & 10 & $2.1\e{-6}$ & 0.0\% \\
+MTORC1\_assembly\_v3 & 122 & 525 & 4.29 & 330 & $3.1\e{-6}$ & 0.2\% \\
+voodoo & 89.6 & 519 & 5.79 & 7 & $1.5\e{-6}$ & 0.0\% \\
+Rag\_Ragulator\_assembly\_v4 & 89.7 & 515 & 5.74 & 15 & $1.5\e{-6}$ & 0.0\% \\
+AMPK\_assembly\_v1 & 89.4 & 500 & 5.59 & 37 & $4.1\e{-6}$ & 0.0\% \\
+Models\_c & 161 & 498 & 3.09 & 543 & $4.2\e{-6}$ & 0.1\% \\
+simple1 & 82.5 & 465 & 5.63 & 9 & $1.8\e{-6}$ & 0.0\% \\
+stiff & 36.2 & 431 & 11.91 & 4 & $5.0\e{-6}$ & 0.0\% \\
+simple\_Syk\_tuning\_phos & 118 & 382 & 3.24 & 118 & $2.0\e{-6}$ & 0.1\% \\
+eff\_val\_v4 & 122 & 363 & 2.98 & 15 & $2.8\e{-6}$ & 0.0\% \\
+synaptic-plasticity-ltp & 21.4 & 357 & 16.67 & 10 & $7.6\e{-7}$ & 0.0\% \\
+MAPK\_v1 & 90.6 & 349 & 3.86 & 268 & $2.1\e{-6}$ & 0.1\% \\
+Kocieniewski\_2012 & 106 & 349 & 3.30 & 84 & $2.0\e{-6}$ & 0.1\% \\
+CaM\_KRas4B\_PI3K\_v1 & 50.2 & 342 & 6.82 & 10 & $1.5\e{-6}$ & 0.0\% \\
+fceri\_ji & 86.0 & 334 & 3.88 & 310 & $3.1\e{-6}$ & 0.1\% \\
+L\_plus\_R\_v3b & 114 & 332 & 2.92 & 96 & $5.2\e{-6}$ & 0.0\% \\
+fcr & 83.5 & 305 & 3.65 & 257 & $3.1\e{-6}$ & 0.1\% \\
+Lin\_TCR\_2019 & 137 & 301 & 2.20 & 26 & $9.0\e{-7}$ & 0.0\% \\
+v02 & 27.1 & 297 & 10.97 & 6 & $6.1\e{-6}$ & 0.0\% \\
+sensitivity\_1 & 60.4 & 282 & 4.68 & 12 & $2.5\e{-6}$ & 0.0\% \\
+IgE\_v3\_restructOnly & 80.0 & 279 & 3.49 & 27 & $3.1\e{-6}$ & 0.0\% \\
+IGF1R\_fit\_all\_gen20ind12 & 47.5 & 267 & 5.63 & 11 & $7.2\e{-5}$ & 0.2\% \\
+Susan & 75.0 & 267 & 3.56 & 169 & $1.6\e{-5}$ & 0.3\% \\
+fceri\_ji\_red\_3 & 68.9 & 266 & 3.86 & 144 & $1.9\e{-5}$ & 0.2\% \\
+t3 & 47.8 & 263 & 5.50 & 10 & $3.7\e{-6}$ & 0.0\% \\
+atg\_model\_v2 & 56.4 & 252 & 4.47 & 133 & $4.8\e{-6}$ & 0.0\% \\
+egfr\_simple & 16.6 & 222 & 13.40 & 5 & $1.3\e{-6}$ & 0.0\% \\
+TRIAD\_with\_drugs & 32.2 & 220 & 6.84 & 13 & $3.7\e{-6}$ & 0.0\% \\
+V600E\_BRAF\_v1 & 52.9 & 215 & 4.06 & 11 & $2.5\e{-6}$ & 0.0\% \\
+Model\_V600E\_BRAF\_v5 & 62.0 & 189 & 3.05 & 54 & $3.9\e{-6}$ & 0.0\% \\
+Model\_V600E\_BRAF\_v4 & 61.5 & 185 & 3.01 & 29 & $3.7\e{-6}$ & 0.0\% \\
+PushPull & 15.9 & 171 & 10.75 & 6 & $2.6\e{-6}$ & 0.0\% \\
+RAS\_module & 35.0 & 169 & 4.82 & 12 & $2.8\e{-6}$ & 0.0\% \\
+sp\_image\_convolution & 82.2 & 167 & 2.03 & 36 & $1.3\e{-4}$ & 0.0\% \\
+agentCellSystem & 39.6 & 151 & 3.80 & 57 & $2.7\e{-6}$ & 0.0\% \\
+debug & 13.5 & 147 & 10.85 & 7 & $5.8\e{-6}$ & 0.0\% \\
+meta\_formal\_molecular\_clock & 8.87 & 134 & 15.14 & 4 & $2.0\e{-6}$ & 0.0\% \\
+e2 & 20.9 & 118 & 5.63 & 18 & $5.3\e{-6}$ & 0.0\% \\
+egfr-signaling-pathway & 32.2 & 117 & 3.64 & 66 & $3.9\e{-4}$ & 0.9\% \\
+sensitivity & 32.4 & 106 & 3.27 & 48 & $3.6\e{-6}$ & 0.0\% \\
+stat3-mediated-transcription & 19.7 & 100 & 5.07 & 43 & $5.4\e{-5}$ & 0.3\% \\
+Rab\_v5\_4 & 20.6 & 97.1 & 4.71 & 30 & $3.0\e{-6}$ & 0.0\% \\
+e5 & 27.2 & 94.0 & 3.46 & 1,026 & $1.3\e{-5}$ & 0.1\% \\
+study & 24.5 & 93.5 & 3.82 & 46 & $2.7\e{-5}$ & 0.1\% \\
+wnt-beta-catenin-signaling & 13.9 & 93.0 & 6.68 & 33 & $3.0\e{-5}$ & 0.1\% \\
+vilar\_2002c & 15.9 & 85.6 & 5.38 & 12 & $5.7\e{-6}$ & 0.0\% \\
+ERK\_model & 24.2 & 84.2 & 3.48 & 33 & $1.3\e{-6}$ & 0.0\% \\
+gas6-axl-signaling & 25.5 & 77.4 & 3.04 & 51 & $4.9\e{-5}$ & 0.3\% \\
+e3 & 23.2 & 76.6 & 3.30 & 66 & $7.7\e{-6}$ & 0.0\% \\
+vilar\_2002b & 13.3 & 75.7 & 5.71 & 10 & $4.9\e{-6}$ & 0.0\% \\
+JNKmodel\_180724\_bnf\_gen43ind6 & 26.8 & 74.4 & 2.78 & 60 & $3.5\e{-5}$ & 0.4\% \\
+oscSystem & 11.8 & 69.5 & 5.86 & 6 & $5.1\e{-6}$ & 0.0\% \\
+e4 & 25.3 & 67.1 & 2.65 & 258 & $1.1\e{-5}$ & 0.0\% \\
+Rab\_v15.mlrules & 18.9 & 52.3 & 2.77 & 12 & $2.2\e{-5}$ & 0.0\% \\
+fgf-signaling-pathway & 22.6 & 51.1 & 2.27 & 86 & $5.1\e{-4}$ & 1.0\% \\
+il6-jak-stat-pathway & 23.9 & 48.7 & 2.04 & 28 & $1.7\e{-4}$ & 0.1\% \\
+McMillen\_2002 & 7.10 & 32.0 & 4.52 & 5 & $8.0\e{-6}$ & 0.0\% \\
+test2 & 11.5 & 28.1 & 2.45 & 18 & $7.6\e{-6}$ & 0.0\% \\
+\midrule
+\textbf{Geometric mean} & \textbf{63.4} & \textbf{327} & \textbf{5.16} & --- & --- & --- \\
+\textbf{Median} & \textbf{69.5} & \textbf{332} & \textbf{4.71} & \textbf{21} & $\mathbf{3.0\e{-6}}$ & \textbf{0.0\%} \\
+\end{longtable}
+}
+
+\subsection{RuleMonkey}
+\label{si:rulemonkey}
+
+RuleMonkey 3.13.0 \citep{colvin2010}, accessed via bngsim 0.19.0 \citep{bngsim} with strict-BNGL same-complex-binding blocking enabled, was timed on the same desktop (AMD Ryzen 7 9700X) across the first 10 models of a planned 31-model subset of the BioNetGen collection using 16 parallel processes (14 on Rag\_Ragulator\_assembly\_v4) and a per-model wall-time cap of $\max(3{,}600\,\mathrm{s},\, 8 \times \text{NFsim wall} + 600\,\mathrm{s})$. Table~\ref{si:tab:rulemonkey} compares RuleMonkey's start-up-excluded whole-machine throughput against directly measured NFsim 1.14.3 throughputs (\texttt{-cb -bscb}) and the reference ezgillespz 16-thread CPU and RTX 5070 Ti GPU throughputs. Excluding RuleMonkey's one-time initialization changed per-model throughputs by at most 1.5\%; including initialization gives geometric means of 0.28 for RuleMonkey/NFsim, 225 for CPU/RuleMonkey and 1,019 for GPU/RuleMonkey. All 16 RuleMonkey runs on MTORC1\_assembly\_v3 hit the 10,742\,s wall-time limit. Across repeated runs of seven overlapping models between bngsim 0.16.0 and 0.19.0, per-model RuleMonkey speeds varied by up to roughly 30\%, well within the 58- to 3,148-fold ratios in Table~\ref{si:tab:rulemonkey}.
+
+Agreement with NFsim (rounding initial counts to match RuleMonkey) was verified on the two timed models inside the agreement arm (NFsim CPU time $\le 120\,\mathrm{s}$ per trajectory or ring-closure rules): sensitivity (20 ring-closure rules, 8 observables, largest $|z| = 1.7 < 3.2$) and synaptic-plasticity-ltp (4 observables, largest $|z| = 1.0 < 3.0$). As an additional check of the bngsim 0.19.0 wrapper, the same configuration was run on the 70 models of RuleMonkey's own NFsim reference test suite (10 replicates per model): 53 passed directly and 5 more passed when initial counts were truncated to match the reference files; 11 of the remaining 12 flags came from zero-variance reference observables where RuleMonkey recorded one or two rare events in 10 runs, leaving one undiagnosed discrepancy (gene\_expr\_func, $|z| = 8.1$).
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{RuleMonkey 3.13.0 throughput against NFsim and ezgillespz on 10 BioNetGen collection models.} Whole-machine trajectories per hour (tr/h) for RuleMonkey (start-up excluded, $P$ concurrent processes on AMD Ryzen 7 9700X), directly measured 16-process NFsim 1.14.3, and reference ezgillespz 16-thread CPU and NVIDIA RTX 5070 Ti GPU runs. Ratios divide by start-up-excluded RuleMonkey throughput.}
+\label{si:tab:rulemonkey}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & $P$ & \makecell[r]{RuleMonkey\\(tr/h)} & \makecell[r]{NFsim\\(tr/h)} & \makecell[r]{CPU\\(tr/h)} & \makecell[r]{GPU\\(tr/h)} & \makecell[r]{RM /\\NFsim} & \makecell[r]{CPU /\\RM} & \makecell[r]{GPU /\\RM} \\
+\midrule
+sensitivity & 16 & 132 & 598 & 20,361 & 70,975 & 0.22 & 154 & 537 \\
+Lin\_TCR\_2019 & 16 & 37.8 & 73.1 & 7,387 & 16,217 & 0.52 & 195 & 429 \\
+RAS\_module & 16 & 76.0 & 132 & 4,392 & 22,724 & 0.57 & 57.8 & 299 \\
+IgE\_v3\_restructOnly & 16 & 166 & 392 & 26,410 & 97,006 & 0.42 & 159 & 584 \\
+Kocieniewski\_2012 & 16 & 48.5 & 116 & 13,561 & 49,815 & 0.42 & 280 & 1,028 \\
+MAPK\_v1 & 16 & 10.1 & 62.9 & 6,535 & 27,329 & 0.16 & 647 & 2,704 \\
+simple\_Syk\_tuning\_phos & 16 & 6.89 & 31.6 & 4,623 & 15,043 & 0.22 & 671 & 2,182 \\
+synaptic-plasticity-ltp & 16 & 701 & 2,802 & 57,714 & 1,042,245 & 0.25 & 82.3 & 1,487 \\
+MTORC1\_assembly\_v3 & 16 & timeout & 45.4 & 9,488 & 39,762 & --- & --- & --- \\
+Rag\_Ragulator\_assembly\_v4 & 14 & 10.9 & 93.4 & 5,535 & 34,260 & 0.12 & 509 & 3,148 \\
+\midrule
+\textbf{Geometric mean (9 timed)} & & & & & & \textbf{0.28} & \textbf{224} & \textbf{1,015} \\
+\textbf{Median (9 timed)} & & & & & & \textbf{0.25} & \textbf{195} & \textbf{1,028} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{The graph store: semantics, tree algorithms and GPU cooperation}
+\label{si:gstore}
+
+\paragraph{Scope and forest invariant.}
+The graph store accepts rule-based models whose initial state is a fixed pool of $N_{\mathrm{mol}}$ free molecules and whose rules satisfy three restrictions. First, every reactant pattern must be either a single molecule (with optional internal-state and bond tests on its own components) or a single bond (two molecules joined by one bond, with tests at each end). Second, every rule may act only by forming a bond, breaking a bond or changing a component's internal state. Third, no rule may create or delete molecules, close a ring or use functional rate laws. Any model outside this class is refused at load time with the construct named. Because every molecule starts free and every two-pattern binding rule joins two distinct complexes (forbidding intramolecular ring closure), every reachable state is a forest of trees, and every unbinding event necessarily splits one complex into two disconnected trees.
+
+\paragraph{Per-trajectory state and rate law.}
+Each trajectory stores a labelled site graph over its fixed pool of $N_{\mathrm{mol}}$ molecules: the internal state and bond partner of every component site, each molecule's complex label $\mathrm{cx}(m)$, the number of molecules $\mathrm{cs}(c)$ in each complex $c$, the number of images $\mathrm{mk}(m, p)$ of each pattern $p$ anchored on molecule $m$, and the per-complex image counts $\mathrm{cm}(c, p) = \sum_{m \in c} \mathrm{mk}(m, p)$. For each reactant pattern $p$, the active images are stored in a dense list $\mathrm{IMG}_p$ of length $N_p$ paired with an inverse position map $\mathrm{IPOS}_p$ spanning only the sites of pattern $p$'s center class, so adding or removing an image takes $O(1)$ time via swap-with-last removal. For each two-pattern rule $r$ with patterns $(p_1, p_2)$, the kernel maintains the exact intra-complex pair count
+\begin{equation}
+D_r = \sum_{c} \mathrm{cm}(c, p_1)\, \mathrm{cm}(c, p_2),
+\end{equation}
+which updates in $O(1)$ whenever a single image count $\mathrm{cm}(c, p)$ changes. Each rule's propensity follows Equation~\eqref{si:eq:rulerate}, with $M_p = N_p$ and the symmetry factor absorbed into $k_r / g_r$, represented in 64-bit fixed point and summed in blocks of 16 rules as in the other kernels. The graph store therefore samples the same continuous-time Markov chain as the rule-level kernel.
+
+\paragraph{Reactant selection and exact fallback.}
+After drawing a waiting time and choosing rule $r$, the kernel selects its reactant image or images uniformly over all valid matches. For a one-pattern rule, one entry is drawn uniformly from $\mathrm{IMG}_{p_1}$ in $O(1)$ time. For a two-pattern rule, the kernel draws $a \in \mathrm{IMG}_{p_1}$ and $b \in \mathrm{IMG}_{p_2}$ independently and uniformly, and accepts the pair if and only if $\mathrm{cx}(a) \neq \mathrm{cx}(b)$. Whenever $W_r = N_{p_1} N_{p_2} - D_r > 0$, each trial succeeds with probability $W_r / (N_{p_1} N_{p_2}) > 0$; the number of trials is therefore a geometric stopping time (almost surely finite), and the accepted pair $(a, b)$ is uniform over all $W_r$ valid inter-complex pairs.
+
+Deep past the gel point, where nearly all matching sites lie in one giant complex, $W_r / (N_{p_1} N_{p_2})$ can become small. To bound worst-case work without altering the law, if $J_{\max} = 2^{24}$ rejection trials fail to accept, the kernel hands the draw to an exact two-pass direct sampler (\texttt{pair\_exact}). Each image $a \in \mathrm{IMG}_{p_1}$ participates in exactly $w(a) = N_{p_2} - \mathrm{cm}(\mathrm{cx}(a), p_2)$ valid inter-complex pairs, and $\sum_{a \in \mathrm{IMG}_{p_1}} w(a) = W_r$. The fallback draws one integer $u \in [0, W_r)$ by multiply-shift, scans $\mathrm{IMG}_{p_1}$ to find the image $a$ whose cumulative weight contains $u$, draws a second integer $v \in [0, w(a))$, and scans $\mathrm{IMG}_{p_2}$ to select the $v$-th image outside $\mathrm{cx}(a)$. Every valid pair $(a, b)$ is chosen with probability $(w(a)/W_r)(1/w(a)) = 1/W_r$ (to within the multiply-shift bound of Theorem~\ref{si:thm:e1}), using integer arithmetic only.
+
+\paragraph{Graph updates and bidirectional tree search.}
+Once a rule acts on the selected sites, only the modified molecules and their immediate bond neighbors can change their matches to one-molecule or one-bond patterns; their pattern images are removed and re-evaluated locally, updating $\mathrm{IMG}_p$, $\mathrm{IPOS}_p$, $N_p$, $\mathrm{cm}$ and $D_r$. Complex connectivity is maintained so that the cost of every structural update follows the size of the smaller complex rather than the giant gel:
+\begin{itemize}
+\item \emph{Binding (merge).} When a bond joins complexes $c_1$ and $c_2$, the kernel compares $\mathrm{cs}(c_1)$ and $\mathrm{cs}(c_2)$, traverses only the smaller complex, relabels its molecules to the larger complex's identifier and transfers their pattern counts $\mathrm{mk}(m, p)$ in $O(\min(\mathrm{cs}(c_1), \mathrm{cs}(c_2)))$ time.
+\item \emph{Unbinding (split).} When a bond between molecules $m_a$ and $m_b$ breaks, the forest invariant guarantees that the complex splits into two trees $A$ and $B$. If either endpoint has no remaining bonds (a leaf), that side is a single molecule and requires no search ($O(1)$). Otherwise, the kernel runs an interleaved breadth-first search from $m_a$ and $m_b$ simultaneously, growing two queues from opposite ends of a single scratch buffer and expanding one molecule on each side in turn until one queue empties. The side that finishes first is necessarily the smaller piece, so the search visits at most $2\min(|A|, |B|)$ molecules regardless of the size of the gel, and only that smaller piece is relabelled to a fresh complex identifier.
+\end{itemize}
+
+\paragraph{Warp-cooperative traversal on the GPU.}
+Although the interleaved search avoids traversing the giant component on typical unbinding events, cut sizes near and above the gel point have a heavy tail, so an occasional event in one trajectory can still scan hundreds or thousands of molecules. Because the 32 threads of a GPU warp execute in lockstep, one long search would stall the other 31 trajectories in its warp. In the GPU default (\texttt{coop}), any connectivity search that exceeds a budget of 64 molecules is parked; the remaining trajectories of the warp continue until they finish or park, and all 32 threads then complete each parked search cooperatively. Because every cooperative search visits the same complex and applies the same relabelling as the serial search, the resulting states and trajectories remain bit-identical to the single-thread CPU kernel.
+
+The comparison with NFsim in Figure~\ref{M-fig:gel} of the main text and Table~\ref{si:tab:gel} covered TLBR below and above the gel point at 50 to 3,000 molecules, a TLBR model of the collection at 80 to 8,000 molecules with its binding rate constant as written and ten times larger, and five other aggregating models of the collection. At the end of each timed window, the bound fraction, the size of the largest complex and the numbers of free molecules and of bonds from 19 NFsim trajectories and 256 of ours were compared. The largest difference was 2.12 standard errors over 108 comparisons, against a threshold of 3.91 that holds the chance of any false alarm to 1\%. No disagreement was thus detectable with 19 NFsim trajectories per point. The two largest gels held 2,284 and 6,350 molecules.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Graph store and NFsim throughput on aggregating models below and above the gel point.} Million events per second for one CPU thread or process and on the whole machine (16 NFsim processes, 16 graph-store CPU threads or the GPU ensemble, plotted in Figure~\ref{M-fig:gel} of the main text). ``Largest'' gives the maximum complex size (molecules) observed during timing; despite their names, ss\_tlbr\_rings and combo\_symmetric\_rings form only trees because their bimolecular rules forbid intra-complex binding. AMD Ryzen 7 9700X and NVIDIA RTX 5070 Ti.}
+\label{si:tab:gel}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Molecules & Largest & \makecell[r]{NFsim,\\1 process} & \makecell[r]{Graph store,\\1 thread} & \makecell[r]{Graph store\\/ NFsim} & \makecell[r]{NFsim,\\16 processes} & \makecell[r]{Graph store,\\16 threads} & \makecell[r]{Graph store,\\GPU} & \makecell[r]{GPU\\/ NFsim} \\
+\midrule
+TLBR, sol & 50 & 10 & 0.667 & 0.994 & 1.49 & 4.75 & 8.68 & 70.4 & 14.8 \\
+TLBR, sol & 100 & 12 & 0.660 & 0.995 & 1.51 & 4.92 & 9.55 & 60.1 & 12.2 \\
+TLBR, sol & 200 & 15 & 0.638 & 0.987 & 1.55 & 4.71 & 9.53 & 54.5 & 11.6 \\
+TLBR, sol & 400 & 18 & 0.628 & 0.987 & 1.57 & 4.66 & 9.03 & 51.2 & 11.0 \\
+TLBR, sol & 750 & 20 & 0.575 & 0.966 & 1.68 & 4.30 & 9.10 & 49.3 & 11.5 \\
+TLBR, sol & 3,000 & 28 & 0.518 & 0.979 & 1.89 & 2.46 & 8.59 & 42.3 & 17.2 \\
+TLBR, gel & 50 & 41 & 0.823 & 0.751 & 0.91 & 6.12 & 7.04 & 53.9 & 8.8 \\
+TLBR, gel & 100 & 81 & 0.627 & 0.696 & 1.11 & 4.73 & 6.61 & 40.7 & 8.6 \\
+TLBR, gel & 200 & 157 & 0.464 & 0.628 & 1.35 & 3.71 & 4.93 & 30.4 & 8.2 \\
+TLBR, gel & 400 & 308 & 0.313 & 0.544 & 1.74 & 2.48 & 5.22 & 24.5 & 9.9 \\
+TLBR, gel & 750 & 575 & 0.193 & 0.477 & 2.47 & 1.61 & 4.52 & 20.6 & 12.8 \\
+TLBR, gel & 3,000 & 2,284 & 0.057 & 0.313 & 5.49 & 0.400 & 2.89 & 13.1 & 32.6 \\
+\midrule
+ft\_tlbr, binding $\times$1 & 80 & 22 & 0.571 & 0.883 & 1.55 & 4.30 & 8.51 & 59.0 & 13.7 \\
+ft\_tlbr, binding $\times$10 & 80 & 65 & 0.665 & 0.714 & 1.07 & 5.16 & 6.80 & 45.2 & 8.8 \\
+ft\_tlbr, binding $\times$1 & 800 & 55 & 0.485 & 0.852 & 1.76 & 3.44 & 8.14 & 43.7 & 12.7 \\
+ft\_tlbr, binding $\times$10 & 800 & 623 & 0.183 & 0.457 & 2.50 & 1.47 & 4.41 & 20.6 & 14.0 \\
+ft\_tlbr, binding $\times$1 & 8,000 & 111 & 0.381 & 0.824 & 2.16 & 1.46 & 6.24 & 23.5 & 16.1 \\
+ft\_tlbr, binding $\times$10 & 8,000 & 6,350 & 0.017 & 0.230 & 13.5 & 0.130 & 2.08 & 6.24 & 48.0 \\
+ss\_tlbr\_rings & 200 & 165 & 0.477 & 0.651 & 1.36 & 3.80 & 5.91 & 29.4 & 7.7 \\
+combo\_symmetric\_rings & 70 & 10 & 0.902 & 1.28 & 1.42 & 6.55 & 12.0 & 81.5 & 12.4 \\
+ss\_symmetric\_homopoly & 200 & 15 & 0.549 & 1.17 & 2.13 & 3.94 & 10.6 & 58.0 & 14.7 \\
+nf\_linear\_polymer & 50 & 11 & 1.25 & 1.25 & 1.00 & 8.70 & 11.4 & 85.1 & 9.8 \\
+ss\_long\_polymer & 300 & 19 & 1.14 & 1.20 & 1.05 & 7.79 & 10.8 & 56.5 & 7.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On a branched polymer whose single gel holds about 90\% of the molecules, NFsim's time per event grew in proportion to the number of molecules (log-log slope 0.96), from 4.9\,$\mu$s at 10 molecules to 3.6\,ms at 10,000. One CPU thread of the graph store was 2.6, 14 and 93 times as fast as one NFsim process at 10, 100 and 1,000 molecules. Among the models we ran it is the one most favorable to the graph store.
+
+\subsection{Where NFsim's time goes}
+\label{si:profile}
+
+The profiler of NFsim's development version lengthened its runs 1.6--2.1-fold on the models of Figure~\ref{M-fig:nfsim} of the main text and on the T-cell receptor model. Even if all of the added time fell within the graph operations, they would still take 35--73\% of NFsim's time. On 70 models of the collection the share under the profiler was lower and more varied, with a median of 62\% (range 27--86\%). The profiler's own cost was larger there (median 2.0-fold), so these shares are less certain.
+
+\subsection{NFsim's time per event on the EGFR model}
+\label{si:nfegfr}
+
+Table~\ref{si:tab:nfsim} gives the exact single-thread and whole-machine throughputs plotted in Figure~\ref{M-fig:nfsim} of the main text. The scaled models of Figure~\ref{M-fig:nfsim} multiply the numbers of molecules and keep every rate constant. As molecules are added, binding thus becomes faster relative to the reactions of single molecules, and the larger system reaches a different state. To separate the effect of the number of molecules from that of the state, we ran NFsim 1.14.3 on the EGFR model with one process at a time and two seeds. At the factors 0.01, 0.03, 0.1, 0.3 and 1, its time per event was 1.40, 3.11, 5.43, 8.91 and 12.49\,$\mu$s, a rise of 8.9-fold. These times come from NFsim's own clock of CPU time, whereas the rates of Table~\ref{si:tab:nfsim} come from differences of wall-clock times, so the times of this test are compared here only with each other. A control had the numbers of molecules of factor 1 with every bimolecular rate constant divided by 100, which is the model at factor 0.01 in a volume 100 times as large. Its mean number of molecules per complex, 1.027, matched that at factor 0.01, and it took 3.66\,$\mu$s per event, 2.6 times as long as at factor 0.01, while factor 1 took a further 3.4 times as long. On a logarithmic scale, the number of molecules thus accounts for 44\% of the rise and the state reached at factor 1 for the other 56\%. With NFsim's options \texttt{-cb} and \texttt{-bscb}, the part due to the number of molecules was again 44\%, in a run with one seed.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Network-based and network-free throughput across scaled models.} Million events per second on evolved ensembles for three models of \citet{gupta2018} with molecule counts scaled at fixed rate constants (plotted in Figure~\ref{M-fig:nfsim} of the main text; AMD Ryzen 7 9700X and NVIDIA RTX 5070 Ti, package commit \texttt{c5719a9}). Single-thread engine throughput gives the faster of the compact and rule-level kernels; whole-machine columns compare 16-process NFsim (*9 processes on EGFR~$\times$1 due to memory) with 64,000 GPU rule-level trajectories.}
+\label{si:tab:nfsim}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& & & \multicolumn{4}{c}{One CPU thread / process} & \multicolumn{3}{c}{Whole machine} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}
+Model & Molecules & \makecell[r]{Species /\\reactions} & NFsim & bngsim & \makecell[r]{Ours\\(faster kernel)} & \makecell[r]{Ours /\\NFsim} & NFsim & \makecell[r]{Rule-level\\GPU} & \makecell[r]{GPU /\\NFsim} \\
+\midrule
+\fceri~$\times$1 & 6,828 & 3,744 / 58,276 & 0.173 & 0.376 & 13.9 & 81 & 1.72 & 1,298.2 & 755 \\
+\fceri~$\times$10 & 68,280 & 3,744 / 58,276 & 0.203 & 0.474 & 17.2 & 85 & 1.27 & 835.1 & 658 \\
+\fceri~$\times$100 & 682,800 & 3,744 / 58,276 & 0.118 & 0.340 & 18.9 & 162 & 0.95 & 417.6 & 440 \\
+EGFR~$\times$0.01 & 18,120 & 356 / 3,749 & 0.813 & 2.38 & 23.3 & 29 & 4.94 & 1,622.6 & 328 \\
+EGFR~$\times$1 & 1,812,000 & 356 / 3,749 & 0.102 & 1.32 & 15.2 & 148 & 0.62* & 468.6 & 756 \\
+BCR~$\times$0.1 & 180,000 & 1,122 / 24,388 & 0.177 & 0.394 & 20.0 & 113 & 1.51 & 1,799.2 & 1,192 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{GPU throughput of the rule-level versus compact kernel on scaled generated networks.} Million events per second on 64,000 evolved trajectories (NVIDIA RTX 5070 Ti, package commit \texttt{afb31c4}, best of three segments, matching launch counts across arms), backing \main{sec:rulebench}. Default columns use each kernel's automatic slot-count-selected GPU array layout; the final column compares each kernel's fastest tested layout (all layouts produced identical event counts from the same seed).}
+\label{si:tab:rulecompact}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & \makecell[r]{Max species\\present} & \makecell[r]{Compact GPU\\(default)} & \makecell[r]{Rule-level GPU\\(default)} & \makecell[r]{Rule-level / compact\\(default)} & \makecell[r]{Rule-level / compact\\(best layout)} \\
+\midrule
+\fceri~$\times$1 & 32 & 393.0 & 1,403.6 & 3.57 & 3.57 \\
+\fceri~$\times$10 & 116 & 354.9 & 712.7 & 2.01 & 2.06 \\
+\fceri~$\times$100 & 203 & 381.3 & 460.6 & 1.21 & 1.16 \\
+EGFR~$\times$0.01 & 15 & 1,850.2 & 1,620.3 & 0.88 & 0.88 \\
+EGFR~$\times$1 & 287 & 195.9 & 444.9 & 2.27 & 2.21 \\
+BCR~$\times$0.01 & 10 & 2,987.6 & 1,436.6 & 0.48 & 0.48 \\
+BCR~$\times$0.1 & 16 & 2,333.3 & 1,415.4 & 0.61 & 0.60 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Removing all 15 of the model's observables left a rise of 9.7-fold, so they are not its cause. Inert molecules, added until the system at factor 0.01 held as many molecules as at factor 1, raised its time per event only from 1.40 to 1.49\,$\mu$s. No event touches them, however, and they gave a smaller process than factor 1 (545\,MB against 1.8\,GB), so they rule out only a slowdown from the size of the process itself. The part due to the number of molecules is consistent with poorer locality of memory access, but no hardware counters were read to show it. At factor 1, the time per event rose 3.6-fold from the start of the run to the timed window, with the number of molecules fixed. Between factors 0.01 and 1, the number of species present rose from 13 to about 400, the mean number of molecules per complex rose from 1.03 to 1.31, and the mix of rules that fired changed, with \texttt{\_R1} and its reverse making up 72\% of the events at factor 0.01 and 2\% at factor 1. The test does not separate these changes in the state.
+
+\section{Minimal usage examples}
+\label{si:usage}
+
+The listings below show the four main entry points of \texttt{ezgillespz} (version 0.1.0). In every interface, switching between the CPU and a CUDA or Apple Metal GPU requires only changing the \texttt{device} argument (or swapping \texttt{LazyCpuEngine} for \texttt{LazyGpuEngine}), and identical seeds reproduce identical trajectories across devices.
+
+\paragraph{Generated reaction network (BioNetGen \texttt{.net}).}
+Calling \texttt{prepare} selects a segment length and fixed-point scale from a short CPU pilot. The factory \texttt{make\_engine} accepts \texttt{kind="compact"} (default), \texttt{"generated"}, \texttt{"species-centred"}, \texttt{"reaction-centred"} or \texttt{"auto"}, together with optional \texttt{thin=True} for thinning and \texttt{exact\_choice=True} for exact rejection sampling.
+\begin{small}
+\begin{verbatim}
+import ezgillespz as gg
+
+model = gg.load_net("models/fceri_gamma.net")   # path or built-in model name
+tau = gg.prepare(model, target_events=2000)     # segment length and scale
+eng = gg.make_engine(model, kind="compact", device="gpu")  # or device="cpu"
+out = eng.segment(gg.tile(model.x0, 65536), seed=1, tau=tau)
+X, events = out["X"], out["events"]             # final and event counts
+\end{verbatim}
+\end{small}
+
+\paragraph{Curated SBML model.}
+The module \texttt{ezgillespz.sbml} reads SBML through \texttt{libsbml} into the same network representation, supporting time-triggered and state-triggered events.
+\begin{small}
+\begin{verbatim}
+from ezgillespz import sbml
+
+sm = sbml.load_sbml("model.xml")
+sbml.prepare(sm, T=50.0)
+for t, X in sbml.simulate(sm, 100000, [0, 10, 20, 50], device="gpu", seed=1):
+    print(t, sm.values(X, "P").mean())
+\end{verbatim}
+\end{small}
+
+\paragraph{Rule-level kernel on the fly (BioNetGen XML).}
+For models whose reaction network is too large to generate, \texttt{ezgillespz.nf.lazy\_model} builds the species and reaction dictionaries lazily using the Rust rule engine \texttt{rbe}. Setting \texttt{lanes=8} assigns eight GPU threads per trajectory, and \texttt{defer=True} keeps dictionary growth deterministic across CPU and GPU.
+\begin{small}
+\begin{verbatim}
+from ezgillespz.nf import lazy_model as lz
+
+lm = lz.LazyRuleModel("models/nfsim/fceri_x1.xml")
+lm.auto_scale()
+eng = lz.LazyGpuEngine(lm, 96, rules="incr", lanes=8)  # CPU: LazyCpuEngine
+SID, CNT, N = eng.start(65536)
+out = eng.segment(SID, CNT, N, seed=1, tau=1.0, defer=True, budget=200)
+\end{verbatim}
+\end{small}
+
+\paragraph{Graph store for aggregating systems (BioNetGen XML).}
+For polymerizing or aggregating models whose rules satisfy the forest invariant (Section~\ref{si:gstore}), \texttt{ezgillespz.nf.gstore} represents each trajectory as a labelled site graph, enabling warp-cooperative tree searches on the GPU by default.
+\begin{small}
+\begin{verbatim}
+from ezgillespz.nf import gstore
+
+gm = gstore.GStoreModel("ft_tlbr.xml")
+eng = gstore.Engine(gm, n=65536, seed=1, device="gpu")  # or device="cpu"
+eng.run(10.0)
+largest, bonds, complexes = eng.largest(), eng.bonds(), eng.complexes()
+\end{verbatim}
+\end{small}
+
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+
+\end{document}

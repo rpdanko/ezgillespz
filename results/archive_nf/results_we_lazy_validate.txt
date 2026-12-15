@@ -1,0 +1,16 @@
+Weighted-ensemble loop without a network (generate as you go), device gpu: weighted means against plain simulation of BioNetGen's network
+
+=== FceRI x 1: network 3744 species, 58276 reactions (reference only); 22 rules; segment of about 400 events; reference 3 x 20000 walkers (32 s)
+    the three plain simulations against each other: largest |z| 1.7, 2.3, 2.3
+    bins along RecPbeta with edges 1 2 3 4 5 6; 16 walkers per bin; observables RecPbeta, RecPgamma, RecSyk, LynFree
+    lazy loop    192 runs of about 112 walkers: 29 comparisons, root mean square z 1.01, largest |z| 1.6, beyond 3: 0 | last iteration: RecPbeta 6.35 (reference 6.35), RecPgamma 11.57 (reference 11.65), RecSyk 11.35 (reference 11.43), LynFree 12.39 (reference 12.39) (27 s)
+                 tables at the end: 2598 species, 13297 reactions, 10144 dictionary entries; time in all runs: propagate 25.7 s, kernel 10.2 s, fill 0.2 s, observables 0.2 s, pcoord_bins 0.1 s, resample 0.1 s, gather 0.0 s, bin_update 0.0 s
+
+=== EGFR x 0.01: network 356 species, 3749 reactions (reference only); 39 rules; segment of about 400 events; reference 3 x 20000 walkers (14 s)
+    the three plain simulations against each other: largest |z| 2.4, 2.0, 2.3
+    bins along RP with edges 0 1 2 3 4; 16 walkers per bin; observables RP, Dimers, ShcP, R_Grb2, Shc_Grb
+    lazy loop    192 runs of about 80 walkers: 20 comparisons, root mean square z 1.18, largest |z| 2.3, beyond 3: 0 | last iteration: RP 2.30 (reference 2.31), Dimers 10.43 (reference 10.42), ShcP 2.77 (reference 2.73), R_Grb2 0.03 (reference 0.03), Shc_Grb 0.29 (reference 0.29) (26 s)
+                 tables at the end: 166 species, 704 reactions, 654 dictionary entries; time in all runs: propagate 25.5 s, kernel 10.1 s, fill 0.0 s, observables 0.0 s, pcoord_bins 0.1 s, resample 0.1 s, gather 0.0 s, bin_update 0.0 s
+
+All weighted means agree with plain simulation (no |z| above 3).
+Wrote <project>\gpu\results_we_lazy_validate.txt

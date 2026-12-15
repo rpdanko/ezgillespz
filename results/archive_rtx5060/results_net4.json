@@ -1,0 +1,2178 @@
+{
+ "version": 4,
+ "pre_segments": 20,
+ "time": "2026-10-02 19:55:52",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.13.16",
+ "numba": "0.68.0",
+ "numpy": "2.4.6",
+ "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+ "cpu_threads": 16,
+ "models": {
+  "exmisa": {
+   "species": 8,
+   "reactions": 16,
+   "mean_dependents": 5.0,
+   "max_dependents": 7,
+   "memory_KB_per_walker": {
+    "v2": 0.546875,
+    "v4": 0.6484375
+   },
+   "start": {
+    "tau": 280.94995791544795,
+    "t_pre": 0.0,
+    "scale_bits": 50,
+    "rate_rounding": 3.78578279836006e-11,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.007702500093728304,
+      "events": 1317626,
+      "events_per_s": 171064717.1653871,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.015376500086858869,
+      "events": 1318187,
+      "events_per_s": 85727375.70668338,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5149.16796875,
+    "species_present": 4.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 8,
+     "species_max_abs_z": 1.701604228555732,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 14,
+     "reactions_max_abs_z": 1.0151448363199904,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 5120.335,
+     "events_bngsim": 5092.645,
+     "events_z": 0.5425828445149853
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5092.645,
+     "all_threads_events_per_s": 134349231.41186425,
+     "all_threads_events_per_s_with_call_overhead": 127631916.97434492,
+     "one_thread_events_per_s": 14802046.598359035,
+     "call_overhead_ms": 0.018124963389709592
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.03956139995716512,
+      "init_seconds": 0.0004918000195175409,
+      "events": 5119666,
+      "events_per_s": 129410637.78186032,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.04244200000539422,
+      "init_seconds": 0.0003980000037699938,
+      "events": 20497518,
+      "events_per_s": 482953630.77599645,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.08195159980095923,
+      "init_seconds": 0.0003162999637424946,
+      "events": 81775125,
+      "events_per_s": 997846597.2429111,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.24300169991329312,
+      "init_seconds": 0.0008700001053512096,
+      "events": 327151636,
+      "events_per_s": 1346293610.7719944,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 2,
+      "seconds": 0.8830353999510407,
+      "init_seconds": 0.002037599915638566,
+      "events": 1308115654,
+      "events_per_s": 1481385292.22331,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.08089899993501604,
+      "init_seconds": 0.0001938999630510807,
+      "events": 81775125,
+      "events_per_s": 1010829862.7385719,
+      "MB_per_walker": 0.00026702880859375
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.24528110004030168,
+      "init_seconds": 0.002715699840337038,
+      "events": 327151636,
+      "events_per_s": 1333782488.5253952,
+      "MB_per_walker": 0.0006256103515625
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.06374110002070665,
+      "init_seconds": 0.0001713999081403017,
+      "events": 81820094,
+      "events_per_s": 1283631659.5323942,
+      "MB_per_walker": 0.0005645751953125
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 1481385292.22331,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 171064717.1653871,
+     "speedup_vs_best_cpu": 8.659794472936765,
+     "gpu_v2_events_per_s": 1283631659.5323942,
+     "gpu_previous_events_per_s": 1333782488.5253952,
+     "gpu_same_size_events_per_s": 1346293610.7719944
+    }
+   },
+   "evolved": {
+    "tau": 167.9470486491386,
+    "t_pre": 5618.9991583089595,
+    "scale_bits": 49,
+    "rate_rounding": 3.78578279836006e-11,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.004872800083830953,
+      "events": 1278658,
+      "events_per_s": 262407235.67602846,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.010413399897515774,
+      "events": 1277641,
+      "events_per_s": 122692013.42251292,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4990.78515625,
+    "species_present": 3.9453125,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 8,
+     "species_max_abs_z": 1.559749000941305,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 13,
+     "reactions_max_abs_z": 1.5684058968844945,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 5007.166666666667,
+     "events_bngsim": 4489.989583333333,
+     "events_z": 1.5106994403501572
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4489.989583333333,
+     "all_threads_events_per_s": 130511190.84921855,
+     "all_threads_events_per_s_with_call_overhead": 124905067.02987902,
+     "one_thread_events_per_s": 10867041.490993794,
+     "call_overhead_ms": 0.018224993254989386
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.08314160001464188,
+      "init_seconds": 0.0004284000024199486,
+      "events": 77998714,
+      "events_per_s": 938143047.3585284,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.22663259995169938,
+      "init_seconds": 0.0007112000603228807,
+      "events": 311782700,
+      "events_per_s": 1375718674.482171,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 2,
+      "seconds": 0.8363908999599516,
+      "init_seconds": 0.0023220002185553312,
+      "events": 1246810787,
+      "events_per_s": 1490703434.3148644,
+      "MB_per_walker": 0.00063323974609375
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.07905770000070333,
+      "init_seconds": 0.0003162000793963671,
+      "events": 77998714,
+      "events_per_s": 986604897.4268931,
+      "MB_per_walker": 0.00026702880859375
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.22989590000361204,
+      "init_seconds": 0.000568700022995472,
+      "events": 311782700,
+      "events_per_s": 1356190780.240541,
+      "MB_per_walker": 0.0006256103515625
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.06287519983015954,
+      "init_seconds": 0.00016400008462369442,
+      "events": 77932073,
+      "events_per_s": 1239472370.8316245,
+      "MB_per_walker": 0.0005645751953125
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 1490703434.3148644,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 262407235.67602846,
+     "speedup_vs_best_cpu": 5.680877779434813,
+     "gpu_v2_events_per_s": 1239472370.8316245,
+     "gpu_previous_events_per_s": 1356190780.240541,
+     "gpu_same_size_events_per_s": 1375718674.482171
+    }
+   }
+  },
+  "erk_activation": {
+   "species": 34,
+   "reactions": 65,
+   "mean_dependents": 6.8,
+   "max_dependents": 15,
+   "memory_KB_per_walker": {
+    "v2": 1.6484375,
+    "v4": 0.953125
+   },
+   "start": {
+    "tau": 7.246711578161673,
+    "t_pre": 0.0,
+    "scale_bits": 46,
+    "rate_rounding": 5.838449093631404e-06,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.004933599848300219,
+      "events": 1107818,
+      "events_per_s": 224545572.00898212,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.014647900126874447,
+      "events": 1109781,
+      "events_per_s": 75763828.97121814,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4335.08203125,
+    "species_present": 9.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 17,
+     "species_max_abs_z": 1.8358929299908635,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 22,
+     "reactions_max_abs_z": 1.7174694767250949,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 4331.865,
+     "events_bngsim": 4326.3825,
+     "events_z": 0.7484765998411117
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4326.3825,
+     "all_threads_events_per_s": 136969496.99115688,
+     "all_threads_events_per_s_with_call_overhead": 128634204.18378843,
+     "one_thread_events_per_s": 11396839.040099997,
+     "call_overhead_ms": 0.021400046534836292
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.033516000024974346,
+      "init_seconds": 0.0004225000739097595,
+      "events": 4326508,
+      "events_per_s": 129087838.54804021,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.046494799898937345,
+      "init_seconds": 0.0004429998807609081,
+      "events": 17318168,
+      "events_per_s": 372475374.39978987,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.10903099994175136,
+      "init_seconds": 0.0010891000274568796,
+      "events": 69241474,
+      "events_per_s": 635062267.0340685,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.27484470000490546,
+      "init_seconds": 0.0016377998981624842,
+      "events": 276966518,
+      "events_per_s": 1007720061.5294989,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 2,
+      "seconds": 0.9752760999836028,
+      "init_seconds": 0.004347699927166104,
+      "events": 1107980583,
+      "events_per_s": 1136068630.2254596,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.10920660011470318,
+      "init_seconds": 0.00030700000934302807,
+      "events": 69241474,
+      "events_per_s": 634041110.402425,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.2683494999073446,
+      "init_seconds": 0.0012370999902486801,
+      "events": 276966518,
+      "events_per_s": 1032111176.2668859,
+      "MB_per_walker": 0.00092315673828125
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.051440600072965026,
+      "init_seconds": 0.0003465998452156782,
+      "events": 69267517,
+      "events_per_s": 1346553440.3126848,
+      "MB_per_walker": 0.00164031982421875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 1136068630.2254596,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 224545572.00898212,
+     "speedup_vs_best_cpu": 5.0594123057568705,
+     "gpu_v2_events_per_s": 1346553440.3126848,
+     "gpu_previous_events_per_s": 1032111176.2668859,
+     "gpu_same_size_events_per_s": 1007720061.5294989
+    }
+   },
+   "evolved": {
+    "tau": 0.060977598122829366,
+    "t_pre": 144.93423156323345,
+    "scale_bits": 40,
+    "rate_rounding": 0.0004441719502210617,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.005857399897649884,
+      "events": 1056573,
+      "events_per_s": 180382596.11127457,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.012636299943551421,
+      "events": 1057816,
+      "events_per_s": 83712479.50155112,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4132.09375,
+    "species_present": 27.44921875,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 31,
+     "species_max_abs_z": 2.182482805836415,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 45,
+     "reactions_max_abs_z": 2.6838556970154035,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 4088.0520833333335,
+     "events_bngsim": 4084.90625,
+     "events_z": 0.05159788842735618
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4084.90625,
+     "all_threads_events_per_s": 76432388.59372383,
+     "all_threads_events_per_s_with_call_overhead": 73706817.81042032,
+     "one_thread_events_per_s": 8315331.514596528,
+     "call_overhead_ms": 0.03684998955577612
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.12450939998961985,
+      "init_seconds": 0.0007307999767363071,
+      "events": 65588844,
+      "events_per_s": 526778251.3245429,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.34148190007545054,
+      "init_seconds": 0.0015146001242101192,
+      "events": 262333025,
+      "events_per_s": 768219413.5092883,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 2,
+      "seconds": 1.1891690001357347,
+      "init_seconds": 0.004509300226345658,
+      "events": 1049382374,
+      "events_per_s": 882450159.6326686,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.1192635998595506,
+      "init_seconds": 0.00031489995308220387,
+      "events": 65588844,
+      "events_per_s": 549948551.5885814,
+      "MB_per_walker": 0.0009307861328125
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.33364580012857914,
+      "init_seconds": 0.001186799956485629,
+      "events": 262333025,
+      "events_per_s": 786262032.667287,
+      "MB_per_walker": 0.00092315673828125
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.08226800011470914,
+      "init_seconds": 0.0003254001494497061,
+      "events": 65595485,
+      "events_per_s": 797339000.6872408,
+      "MB_per_walker": 0.00164031982421875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 882450159.6326686,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 180382596.11127457,
+     "speedup_vs_best_cpu": 4.892102556769402,
+     "gpu_v2_events_per_s": 797339000.6872408,
+     "gpu_previous_events_per_s": 786262032.667287,
+     "gpu_same_size_events_per_s": 768219413.5092883
+    }
+   }
+  },
+  "Motivating_example": {
+   "species": 78,
+   "reactions": 354,
+   "mean_dependents": 18.646892655367232,
+   "max_dependents": 34,
+   "memory_KB_per_walker": {
+    "v2": 3.828125,
+    "v4": 2.4765625
+   },
+   "start": {
+    "tau": 3.3897392691895223,
+    "t_pre": 0.0,
+    "scale_bits": 45,
+    "rate_rounding": 9.094947017729282e-13,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.015957799972966313,
+      "events": 1191241,
+      "events_per_s": 74649450.5519589,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.023874100064858794,
+      "events": 1190944,
+      "events_per_s": 49884351.52590301,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4652.125,
+    "species_present": 6.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 63,
+     "species_max_abs_z": 2.9717897574723944,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 310,
+     "reactions_max_abs_z": 2.8703129447087252,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 4649.1325,
+     "events_bngsim": 4657.98,
+     "events_z": -1.5409908669490842
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4657.98,
+     "all_threads_events_per_s": 47443167.812772,
+     "all_threads_events_per_s_with_call_overhead": 45934373.94886203,
+     "one_thread_events_per_s": 4803154.978409751,
+     "call_overhead_ms": 0.035799952456727624
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.10708829993382096,
+      "init_seconds": 0.00037129991687834263,
+      "events": 4652839,
+      "events_per_s": 43448621.398186244,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.11650640005245805,
+      "init_seconds": 0.0003567999228835106,
+      "events": 18615993,
+      "events_per_s": 159785153.3616864,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.24842069996520877,
+      "init_seconds": 0.0008150001522153616,
+      "events": 74468604,
+      "events_per_s": 299768111.1534961,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 2,
+      "seconds": 0.6949169998988509,
+      "init_seconds": 0.004112299997359514,
+      "events": 297921742,
+      "events_per_s": 428715576.1671742,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 4,
+      "seconds": 2.4259895000141114,
+      "init_seconds": 0.015805800212547183,
+      "events": 1191644233,
+      "events_per_s": 491199254.1571464,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.22215119982138276,
+      "init_seconds": 0.0005389999132603407,
+      "events": 74468604,
+      "events_per_s": 335215853.25613964,
+      "MB_per_walker": 0.00168609619140625
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.682720199925825,
+      "init_seconds": 0.003900000127032399,
+      "events": 297939682,
+      "events_per_s": 436400859.433147,
+      "MB_per_walker": 0.002410888671875
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.342956299893558,
+      "init_seconds": 0.0011022998951375484,
+      "events": 74461655,
+      "events_per_s": 217117035.0948805,
+      "MB_per_walker": 0.0037689208984375
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 491199254.1571464,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 74649450.5519589,
+     "speedup_vs_best_cpu": 6.580078627842716,
+     "gpu_v2_events_per_s": 217117035.0948805,
+     "gpu_previous_events_per_s": 436400859.433147,
+     "gpu_same_size_events_per_s": 428715576.1671742
+    }
+   },
+   "evolved": {
+    "tau": 3.3897392691895223,
+    "t_pre": 67.79478538379044,
+    "scale_bits": 46,
+    "rate_rounding": 9.094947017729282e-13,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.02760839997790754,
+      "events": 1150508,
+      "events_per_s": 41672389.595943466,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.020618900191038847,
+      "events": 1150015,
+      "events_per_s": 55774798.33283283,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4492.24609375,
+    "species_present": 45.59375,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 77,
+     "species_max_abs_z": 2.707360952715849,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 353,
+     "reactions_max_abs_z": 2.6885851182737617,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 4492.260416666667,
+     "events_bngsim": 4495.760416666667,
+     "events_z": -0.26746156261765613
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4495.760416666667,
+     "all_threads_events_per_s": 36751339.76992843,
+     "all_threads_events_per_s_with_call_overhead": 35684830.4768774,
+     "one_thread_events_per_s": 4372244.630173373,
+     "call_overhead_ms": 0.036400044336915016
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.3150809002108872,
+      "init_seconds": 0.0008883997797966003,
+      "events": 71817093,
+      "events_per_s": 227932232.48991612,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 2,
+      "seconds": 0.8988731000572443,
+      "init_seconds": 0.004131000023335218,
+      "events": 287311553,
+      "events_per_s": 319635277.7513341,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 5,
+      "seconds": 3.105077899992466,
+      "init_seconds": 0.016068500000983477,
+      "events": 1149228987,
+      "events_per_s": 370112771.40672976,
+      "MB_per_walker": 0.00241851806640625
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.2668478998821229,
+      "init_seconds": 0.0005536000244319439,
+      "events": 71817093,
+      "events_per_s": 269131190.5835662,
+      "MB_per_walker": 0.00168609619140625
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.8764115001540631,
+      "init_seconds": 0.003786900080740452,
+      "events": 287309771,
+      "events_per_s": 327825195.0704597,
+      "MB_per_walker": 0.002410888671875
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.4751231998670846,
+      "init_seconds": 0.001128799980506301,
+      "events": 71815277,
+      "events_per_s": 151150853.12628445,
+      "MB_per_walker": 0.0037689208984375
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 370112771.40672976,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 55774798.33283283,
+     "speedup_vs_best_cpu": 6.635842396024519,
+     "gpu_v2_events_per_s": 151150853.12628445,
+     "gpu_previous_events_per_s": 327825195.0704597,
+     "gpu_same_size_events_per_s": 319635277.7513341
+    }
+   }
+  },
+  "metapop_sir_100": {
+   "species": 300,
+   "reactions": 600,
+   "mean_dependents": 6.333333333333333,
+   "max_dependents": 8,
+   "memory_KB_per_walker": {
+    "v2": 6.71875,
+    "v4": 6.6015625
+   },
+   "start": {
+    "tau": 0.26432998746285513,
+    "t_pre": 0.0,
+    "scale_bits": 39,
+    "rate_rounding": 2.1827872842550278e-11,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.008929400006309152,
+      "events": 1325761,
+      "events_per_s": 148471453.7441789,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.01373170013539493,
+      "events": 1332464,
+      "events_per_s": 97035617.3570548,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5204.9375,
+    "species_present": 101.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 125,
+     "species_max_abs_z": 2.946696663368043,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 247,
+     "reactions_max_abs_z": 3.087609647175842,
+     "reactions_frac_abs_z_gt_3": 0.004048582995951417,
+     "events_kernel": 5262.97,
+     "events_bngsim": 5226.525,
+     "events_z": 0.3303463658267173
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5226.525,
+     "all_threads_events_per_s": 116033242.6561115,
+     "all_threads_events_per_s_with_call_overhead": 101838626.71619727,
+     "one_thread_events_per_s": 11557674.904638752,
+     "call_overhead_ms": 0.06581246270798147
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.07274820003658533,
+      "init_seconds": 0.0005671000108122826,
+      "events": 5069183,
+      "events_per_s": 69681215.44520262,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.08380110003054142,
+      "init_seconds": 0.0005260000471025705,
+      "events": 20549872,
+      "events_per_s": 245221983.8702663,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.16632200009189546,
+      "init_seconds": 0.0021802999544888735,
+      "events": 82284550,
+      "events_per_s": 494730402.19896656,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.4640067999716848,
+      "init_seconds": 0.011515500023961067,
+      "events": 329286366,
+      "events_per_s": 709658492.1171287,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 3,
+      "seconds": 1.9567458000965416,
+      "init_seconds": 0.043043100042268634,
+      "events": 1317402188,
+      "events_per_s": 673261794.1150057,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.1646330999210477,
+      "init_seconds": 0.002055299933999777,
+      "events": 82284550,
+      "events_per_s": 499805628.6339795,
+      "MB_per_walker": 0.00620269775390625
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.520253200083971,
+      "init_seconds": 0.010361199965700507,
+      "events": 329286366,
+      "events_per_s": 632934820.8657857,
+      "MB_per_walker": 0.006439208984375
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.11989119998179376,
+      "init_seconds": 0.001960699912160635,
+      "events": 82318192,
+      "events_per_s": 686607457.5323339,
+      "MB_per_walker": 0.006591796875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 709658492.1171287,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 64000,
+     "best_cpu_events_per_s": 148471453.7441789,
+     "speedup_vs_best_cpu": 4.779763882017975,
+     "gpu_v2_events_per_s": 686607457.5323339,
+     "gpu_previous_events_per_s": 632934820.8657857,
+     "gpu_same_size_events_per_s": 709658492.1171287
+    }
+   },
+   "evolved": {
+    "tau": 0.26432998746285513,
+    "t_pre": 5.286599749257102,
+    "scale_bits": 39,
+    "rate_rounding": 2.1827872842550278e-11,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.012149200076237321,
+      "events": 1562478,
+      "events_per_s": 128607479.52089934,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.018367899814620614,
+      "events": 1556825,
+      "events_per_s": 84757920.9224991,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 6081.34765625,
+    "species_present": 184.6015625,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 244,
+     "species_max_abs_z": 3.292502964639427,
+     "species_frac_abs_z_gt_3": 0.004098360655737705,
+     "reactions_compared": 440,
+     "reactions_max_abs_z": 3.4554141051067124,
+     "reactions_frac_abs_z_gt_3": 0.006818181818181818,
+     "events_kernel": 6454.25,
+     "events_bngsim": 6086.84375,
+     "events_z": 1.3888997514529278
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 6086.84375,
+     "all_threads_events_per_s": 104930839.33912565,
+     "all_threads_events_per_s_with_call_overhead": 95165753.78986487,
+     "one_thread_events_per_s": 10988074.901789133,
+     "call_overhead_ms": 0.06705004489049315
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.38005009992048144,
+      "init_seconds": 0.0021377999801188707,
+      "events": 97673983,
+      "events_per_s": 257002913.61701128,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 2,
+      "seconds": 1.1015294000972062,
+      "init_seconds": 0.012110799783840775,
+      "events": 389823097,
+      "events_per_s": 353892594.2109211,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 6,
+      "seconds": 4.128714199876413,
+      "init_seconds": 0.043576500145718455,
+      "events": 1560451089,
+      "events_per_s": 377950861.5652568,
+      "MB_per_walker": 0.00644683837890625
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.32262340001761913,
+      "init_seconds": 0.0020296000875532627,
+      "events": 97673983,
+      "events_per_s": 302749220.9017257,
+      "MB_per_walker": 0.00620269775390625
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 1.164183699991554,
+      "init_seconds": 0.01056100009009242,
+      "events": 389888613,
+      "events_per_s": 334902999.41738456,
+      "MB_per_walker": 0.006439208984375
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.25904219993390143,
+      "init_seconds": 0.0019936999306082726,
+      "events": 97629996,
+      "events_per_s": 376888383.5333076,
+      "MB_per_walker": 0.006591796875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 377950861.5652568,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 128607479.52089934,
+     "speedup_vs_best_cpu": 2.938793785347748,
+     "gpu_v2_events_per_s": 376888383.5333076,
+     "gpu_previous_events_per_s": 334902999.41738456,
+     "gpu_same_size_events_per_s": 353892594.2109211
+    }
+   }
+  },
+  "fceri_ji": {
+   "species": 354,
+   "reactions": 3680,
+   "mean_dependents": 113.2336956521739,
+   "max_dependents": 374,
+   "memory_KB_per_walker": {
+    "v2": 30.9375,
+    "v4": 7.7421875
+   },
+   "start": {
+    "tau": 8.918416264589265,
+    "t_pre": 0.0,
+    "scale_bits": 46,
+    "rate_rounding": 7.278752489625617e-09,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.0646287000272423,
+      "events": 1310267,
+      "events_per_s": 20273763.814647302,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.016423300141468644,
+      "events": 1311045,
+      "events_per_s": 79828352.93191935,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5121.26953125,
+    "species_present": 4.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 76,
+     "species_max_abs_z": 2.2473613219490165,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 796,
+     "reactions_max_abs_z": 2.9060895326005154,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 5109.0725,
+     "events_bngsim": 5129.7875,
+     "events_z": -1.246093060993893
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5129.7875,
+     "all_threads_events_per_s": 2023820.141927999,
+     "all_threads_events_per_s_with_call_overhead": 2014063.242441017,
+     "one_thread_events_per_s": 270596.76742549,
+     "call_overhead_ms": 0.13328748173080385
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.05943340016528964,
+      "init_seconds": 0.0008911001496016979,
+      "events": 5113225,
+      "events_per_s": 86032853.34138146,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.0698329999577254,
+      "init_seconds": 0.0023749000392854214,
+      "events": 20454579,
+      "events_per_s": 292907064.17284846,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.15574369998648763,
+      "init_seconds": 0.015801799949258566,
+      "events": 81844040,
+      "events_per_s": 525504659.3030782,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.4003041998948902,
+      "init_seconds": 0.014617400011047721,
+      "events": 327449386,
+      "events_per_s": 818001375.1691338,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 3,
+      "seconds": 1.4542308000382036,
+      "init_seconds": 0.054123900132253766,
+      "events": 1309527132,
+      "events_per_s": 900494702.7429194,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.16024670004844666,
+      "init_seconds": 0.002561200177296996,
+      "events": 81844040,
+      "events_per_s": 510737756.067716,
+      "MB_per_walker": 0.00731658935546875
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 0.42201259988360107,
+      "init_seconds": 0.013360500102862716,
+      "events": 327449386,
+      "events_per_s": 775923245.1597811,
+      "MB_per_walker": 0.0075531005859375
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.5448739998973906,
+      "init_seconds": 0.009901100071147084,
+      "events": 81801057,
+      "events_per_s": 150128391.17925352,
+      "MB_per_walker": 0.030242919921875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 900494702.7429194,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 79828352.93191935,
+     "speedup_vs_best_cpu": 11.280386850908668,
+     "gpu_v2_events_per_s": 150128391.17925352,
+     "gpu_previous_events_per_s": 775923245.1597811,
+     "gpu_same_size_events_per_s": 818001375.1691338
+    }
+   },
+   "evolved": {
+    "tau": 2.761339323556431,
+    "t_pre": 178.3683252917853,
+    "scale_bits": 45,
+    "rate_rounding": 4.6207751402960184e-08,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.03308930015191436,
+      "events": 1274721,
+      "events_per_s": 38523661.55064334,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.01704300008714199,
+      "events": 1279912,
+      "events_per_s": 75098984.53650913,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4999.65625,
+    "species_present": 18.07421875,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 104,
+     "species_max_abs_z": 2.2846838336584403,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 1071,
+     "reactions_max_abs_z": 2.7497306682271936,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 5052.489583333333,
+     "events_bngsim": 4977.177083333333,
+     "events_z": 1.1981996001665032
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4977.177083333333,
+     "all_threads_events_per_s": 10713012.74100585,
+     "all_threads_events_per_s_with_call_overhead": 10449956.68302963,
+     "one_thread_events_per_s": 1420670.5082094888,
+     "call_overhead_ms": 0.13697496615350246
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.45628760010004044,
+      "init_seconds": 0.03084000013768673,
+      "events": 80024750,
+      "events_per_s": 175382258.87018338,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 3,
+      "seconds": 1.4859680999070406,
+      "init_seconds": 0.013870999915525317,
+      "events": 320085802,
+      "events_per_s": 215405567.6027123,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 8,
+      "seconds": 5.50792960007675,
+      "init_seconds": 0.051880099810659885,
+      "events": 1280467213,
+      "events_per_s": 232477047.8152367,
+      "MB_per_walker": 0.00756072998046875
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.46665049996227026,
+      "init_seconds": 0.002495399909093976,
+      "events": 80024750,
+      "events_per_s": 171487547.97534811,
+      "MB_per_walker": 0.00731658935546875
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 1.4964272999204695,
+      "init_seconds": 0.012402300024405122,
+      "events": 320163661,
+      "events_per_s": 213952031.6269395,
+      "MB_per_walker": 0.0075531005859375
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 1.2359057001303881,
+      "init_seconds": 0.009856500197201967,
+      "events": 80000659,
+      "events_per_s": 64730390.83124216,
+      "MB_per_walker": 0.030242919921875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 232477047.8152367,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 75098984.53650913,
+     "speedup_vs_best_cpu": 3.0956084060260327,
+     "gpu_v2_events_per_s": 64730390.83124216,
+     "gpu_previous_events_per_s": 213952031.6269395,
+     "gpu_same_size_events_per_s": 215405567.6027123
+    }
+   }
+  },
+  "egfr_net": {
+   "species": 356,
+   "reactions": 3749,
+   "mean_dependents": 163.1275006668445,
+   "max_dependents": 785,
+   "memory_KB_per_walker": {
+    "v2": 31.4453125,
+    "v4": 7.765625
+   },
+   "start": {
+    "tau": 2.513486574106744,
+    "t_pre": 0.0,
+    "scale_bits": 45,
+    "rate_rounding": 1.665353521751456e-09,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.026987599907442927,
+      "events": 1328076,
+      "events_per_s": 49210600.59267179,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.020009499974548817,
+      "events": 1328867,
+      "events_per_s": 66411804.47738619,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5190.88671875,
+    "species_present": 6.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 280,
+     "species_max_abs_z": 3.00287163640453,
+     "species_frac_abs_z_gt_3": 0.0035714285714285713,
+     "reactions_compared": 1625,
+     "reactions_max_abs_z": 3.673817593917796,
+     "reactions_frac_abs_z_gt_3": 0.0043076923076923075,
+     "events_kernel": 5199.38,
+     "events_bngsim": 5204.1225,
+     "events_z": -0.6307217129678219
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5204.1225,
+     "all_threads_events_per_s": 16655021.025140416,
+     "all_threads_events_per_s_with_call_overhead": 15997499.832252625,
+     "one_thread_events_per_s": 2012567.5932007676,
+     "call_overhead_ms": 0.14454996562562883
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.11908599990420043,
+      "init_seconds": 0.00045279995538294315,
+      "events": 5193224,
+      "events_per_s": 43609022.08637225,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.1313145998865366,
+      "init_seconds": 0.0005504998844116926,
+      "events": 20788670,
+      "events_per_s": 158311947.17086,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.3414883001241833,
+      "init_seconds": 0.0025406000204384327,
+      "events": 83134307,
+      "events_per_s": 243447014.0551461,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 2,
+      "seconds": 1.0236887999344617,
+      "init_seconds": 0.013967500068247318,
+      "events": 332543231,
+      "events_per_s": 324847972.37333256,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 6,
+      "seconds": 3.7072377000004053,
+      "init_seconds": 0.05350309982895851,
+      "events": 1330166844,
+      "events_per_s": 358802685.89193904,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.3773570000194013,
+      "init_seconds": 0.0024568999651819468,
+      "events": 83134307,
+      "events_per_s": 220306783.7504691,
+      "MB_per_walker": 0.0073394775390625
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 1.018435100093484,
+      "init_seconds": 0.01345010008662939,
+      "events": 332507311,
+      "events_per_s": 326488463.49608195,
+      "MB_per_walker": 0.00757598876953125
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.5329966000281274,
+      "init_seconds": 0.010257599875330925,
+      "events": 83123151,
+      "events_per_s": 155954373.80953914,
+      "MB_per_walker": 0.03073883056640625
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 358802685.89193904,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 66411804.47738619,
+     "speedup_vs_best_cpu": 5.4026944263216725,
+     "gpu_v2_events_per_s": 155954373.80953914,
+     "gpu_previous_events_per_s": 326488463.49608195,
+     "gpu_same_size_events_per_s": 324847972.37333256
+    }
+   },
+   "evolved": {
+    "tau": 1.7866565456185688,
+    "t_pre": 50.26973148213487,
+    "scale_bits": 45,
+    "rate_rounding": 1.665353521751456e-09,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.03051199996843934,
+      "events": 1277644,
+      "events_per_s": 41873492.43974682,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.029981300001963973,
+      "events": 1280746,
+      "events_per_s": 42718160.98421692,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5002.9140625,
+    "species_present": 49.5625,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 193,
+     "species_max_abs_z": 2.2475000267461978,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 1155,
+     "reactions_max_abs_z": 2.812095327897927,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 5004.364583333333,
+     "events_bngsim": 5011.59375,
+     "events_z": -0.4986363757336562
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5011.59375,
+     "all_threads_events_per_s": 9514702.558812438,
+     "all_threads_events_per_s_with_call_overhead": 9298603.987871986,
+     "one_thread_events_per_s": 1330932.6827195047,
+     "call_overhead_ms": 0.14245003694668412
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.47214660001918674,
+      "init_seconds": 0.0026904998812824488,
+      "events": 79982351,
+      "events_per_s": 169401518.50452748,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 3,
+      "seconds": 1.4111916001420468,
+      "init_seconds": 0.014030100079253316,
+      "events": 319868076,
+      "events_per_s": 226665235.22943512,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 256000,
+      "launches": 8,
+      "seconds": 5.044441199861467,
+      "init_seconds": 0.05398550000973046,
+      "events": 1279602304,
+      "events_per_s": 253665818.1356423,
+      "MB_per_walker": 0.0075836181640625
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.5519820000045002,
+      "init_seconds": 0.0023350000847131014,
+      "events": 79982351,
+      "events_per_s": 144900288.41402063,
+      "MB_per_walker": 0.0073394775390625
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 1.4183382999617606,
+      "init_seconds": 0.012724800035357475,
+      "events": 319906410,
+      "events_per_s": 225550145.5531624,
+      "MB_per_walker": 0.00757598876953125
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 2,
+      "seconds": 0.962808599928394,
+      "init_seconds": 0.010200500022619963,
+      "events": 79987406,
+      "events_per_s": 83077161.96754871,
+      "MB_per_walker": 0.03073883056640625
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 253665818.1356423,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 256000,
+     "best_cpu_events_per_s": 42718160.98421692,
+     "speedup_vs_best_cpu": 5.93812589988048,
+     "gpu_v2_events_per_s": 83077161.96754871,
+     "gpu_previous_events_per_s": 225550145.5531624,
+     "gpu_same_size_events_per_s": 226665235.22943512
+    }
+   }
+  },
+  "multisite_phos": {
+   "species": 1026,
+   "reactions": 7680,
+   "mean_dependents": 1292.3333333333333,
+   "max_dependents": 1299,
+   "memory_KB_per_walker": {
+    "v2": 65.6484375,
+    "v4": 21.203125
+   },
+   "start": {
+    "tau": 0.5799617525432592,
+    "t_pre": 0.0,
+    "scale_bits": 35,
+    "rate_rounding": 1.663091886427992e-11,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.27057609986513853,
+      "events": 1297689,
+      "events_per_s": 4796022.267475947,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.020658800145611167,
+      "events": 1298553,
+      "events_per_s": 62857135.49902701,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5072.47265625,
+    "species_present": 3.0,
+    "cpu_vs_bngsim": {
+     "replicates": 400,
+     "species_compared": 371,
+     "species_max_abs_z": 2.659673006096026,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 2426,
+     "reactions_max_abs_z": 3.4555534235381975,
+     "reactions_frac_abs_z_gt_3": 0.0016488046166529267,
+     "events_kernel": 5071.97,
+     "events_bngsim": 5055.9525,
+     "events_z": 1.8436794932373188
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5055.9525,
+     "all_threads_events_per_s": 458172.731597227,
+     "all_threads_events_per_s_with_call_overhead": 456854.27048891335,
+     "one_thread_events_per_s": 68185.20430958553,
+     "call_overhead_ms": 0.2805000403895974
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.14802840002812445,
+      "init_seconds": 0.0007722999434918165,
+      "events": 5060498,
+      "events_per_s": 34185994.03248659,
+      "MB_per_walker": 0.0207061767578125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.16297649987973273,
+      "init_seconds": 0.0013677999377250671,
+      "events": 20250144,
+      "events_per_s": 124251925.98284686,
+      "MB_per_walker": 0.0207061767578125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.4269300999585539,
+      "init_seconds": 0.006927200127393007,
+      "events": 81003339,
+      "events_per_s": 189734429.6123973,
+      "MB_per_walker": 0.0207061767578125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 3,
+      "seconds": 1.2763966000638902,
+      "init_seconds": 0.039189300034195185,
+      "events": 323993496,
+      "events_per_s": 253834502.52357492,
+      "MB_per_walker": 0.0207061767578125
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.45158959995023906,
+      "init_seconds": 0.007287499960511923,
+      "events": 81003339,
+      "events_per_s": 179373792.06457767,
+      "MB_per_walker": 0.0205841064453125
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 1.5376774999313056,
+      "init_seconds": 0.03654660005122423,
+      "events": 324031990,
+      "events_per_s": 210728185.86112878,
+      "MB_per_walker": 0.02069854736328125
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 2,
+      "seconds": 3.6540566999465227,
+      "init_seconds": 0.021926800021901727,
+      "events": 81030475,
+      "events_per_s": 22175483.757869955,
+      "MB_per_walker": 0.06414031982421875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 253834502.52357492,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 64000,
+     "best_cpu_events_per_s": 62857135.49902701,
+     "speedup_vs_best_cpu": 4.038276649235855,
+     "gpu_v2_events_per_s": 22175483.757869955,
+     "gpu_previous_events_per_s": 210728185.86112878,
+     "gpu_same_size_events_per_s": 253834502.52357492
+    }
+   },
+   "evolved": {
+    "tau": 0.5799617525432592,
+    "t_pre": 11.599235050865184,
+    "scale_bits": 40,
+    "rate_rounding": 2.5979218776228663e-13,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.3666447999421507,
+      "events": 1413027,
+      "events_per_s": 3853939.8355655055,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.0252942000515759,
+      "events": 1413950,
+      "events_per_s": 55900166.72268341,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 5523.2421875,
+    "species_present": 87.375,
+    "cpu_vs_bngsim": {
+     "replicates": 96,
+     "species_compared": 428,
+     "species_max_abs_z": 2.865692571989318,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 3020,
+     "reactions_max_abs_z": 3.656190617452059,
+     "reactions_frac_abs_z_gt_3": 0.0016556291390728477,
+     "events_kernel": 5532.104166666667,
+     "events_bngsim": 5534.03125,
+     "events_z": -0.12119703827251893
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 5534.03125,
+     "all_threads_events_per_s": 479195.5924691187,
+     "all_threads_events_per_s_with_call_overhead": 477965.0008962366,
+     "one_thread_events_per_s": 69934.72884125068,
+     "call_overhead_ms": 0.28407503850758076
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.7263998999260366,
+      "init_seconds": 0.007364500081166625,
+      "events": 88332269,
+      "events_per_s": 121602809.97972901,
+      "MB_per_walker": 0.0207061767578125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 4,
+      "seconds": 2.2372026001103222,
+      "init_seconds": 0.03811460011638701,
+      "events": 353290761,
+      "events_per_s": 157916301.80591527,
+      "MB_per_walker": 0.0207061767578125
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.7471417998895049,
+      "init_seconds": 0.006979100173339248,
+      "events": 88332269,
+      "events_per_s": 118226913.56990533,
+      "MB_per_walker": 0.0205841064453125
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 2.578892400022596,
+      "init_seconds": 0.03202589997090399,
+      "events": 353302544,
+      "events_per_s": 136997784.00871024,
+      "MB_per_walker": 0.02069854736328125
+     },
+     {
+      "kernel": "v2",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 5,
+      "seconds": 6.6405251999385655,
+      "init_seconds": 0.0211368000600487,
+      "events": 88330110,
+      "events_per_s": 13301675.295324108,
+      "MB_per_walker": 0.06414031982421875
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 157916301.80591527,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 64000,
+     "best_cpu_events_per_s": 55900166.72268341,
+     "speedup_vs_best_cpu": 2.8249701398803757,
+     "gpu_v2_events_per_s": 13301675.295324108,
+     "gpu_previous_events_per_s": 136997784.00871024,
+     "gpu_same_size_events_per_s": 157916301.80591527
+    }
+   }
+  },
+  "fceri_gamma": {
+   "species": 3744,
+   "reactions": 58276,
+   "mean_dependents": 1104.4937023817695,
+   "max_dependents": 4131,
+   "memory_KB_per_walker": {
+    "v2": 478.59375,
+    "v4": 74.3828125
+   },
+   "start": {
+    "tau": 5.393964453821981,
+    "t_pre": 0.0,
+    "scale_bits": 45,
+    "rate_rounding": 5.008186088062416e-09,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.37976790009997785,
+      "events": 968549,
+      "events_per_s": 2550370.8969215653,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.01392379985190928,
+      "events": 975543,
+      "events_per_s": 70062986.42437252,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 3810.71484375,
+    "species_present": 4.0,
+    "cpu_vs_bngsim": {
+     "replicates": 32,
+     "species_compared": 89,
+     "species_max_abs_z": 2.6965913554470218,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 2288,
+     "reactions_max_abs_z": 3.09304341536038,
+     "reactions_frac_abs_z_gt_3": 0.0013111888111888112,
+     "events_kernel": 3873.84375,
+     "events_bngsim": 3715.03125,
+     "events_z": 1.3300412900464829
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 3715.03125,
+     "all_threads_events_per_s": 182625.90774735995,
+     "all_threads_events_per_s_with_call_overhead": 179017.26706024853,
+     "one_thread_events_per_s": 30515.821879240422,
+     "call_overhead_ms": 1.7215999541804194
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 1000,
+      "launches": 1,
+      "seconds": 0.11023810016922653,
+      "init_seconds": 0.01790799992159009,
+      "events": 3817496,
+      "events_per_s": 34629551.79869538,
+      "MB_per_walker": 0.07263946533203125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 4000,
+      "launches": 1,
+      "seconds": 0.11419530003331602,
+      "init_seconds": 0.0041432001162320375,
+      "events": 15202975,
+      "events_per_s": 133131354.75422013,
+      "MB_per_walker": 0.07263946533203125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.25596999982371926,
+      "init_seconds": 0.023822300136089325,
+      "events": 60774116,
+      "events_per_s": 237426714.23156524,
+      "MB_per_walker": 0.07263946533203125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 2,
+      "seconds": 0.7429398000240326,
+      "init_seconds": 0.13968929997645319,
+      "events": 243304826,
+      "events_per_s": 327489287.81595707,
+      "MB_per_walker": 0.07263946533203125
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.21740259998477995,
+      "init_seconds": 0.024118599947541952,
+      "events": 60774116,
+      "events_per_s": 279546408.3881918,
+      "MB_per_walker": 0.07398223876953125
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 1.7591246999800205,
+      "init_seconds": 0.1317251999862492,
+      "events": 243337325,
+      "events_per_s": 138328638.67056367,
+      "MB_per_walker": 0.0726318359375
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 327489287.81595707,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 64000,
+     "best_cpu_events_per_s": 70062986.42437252,
+     "speedup_vs_best_cpu": 4.674212512614717,
+     "gpu_v2_events_per_s": null,
+     "gpu_previous_events_per_s": 138328638.67056367,
+     "gpu_same_size_events_per_s": 327489287.81595707
+    }
+   },
+   "evolved": {
+    "tau": 1.2456104982337959,
+    "t_pre": 107.87928907643962,
+    "scale_bits": 44,
+    "rate_rounding": 5.008186088062416e-09,
+    "cpu": {
+     "v2": {
+      "walkers": 256,
+      "seconds": 0.07067280006594956,
+      "events": 1270454,
+      "events_per_s": 17976562.394789137,
+      "consistent": true
+     },
+     "v4": {
+      "walkers": 256,
+      "seconds": 0.023999299854040146,
+      "events": 1269379,
+      "events_per_s": 52892334.681434765,
+      "consistent": true
+     }
+    },
+    "events_per_walker": 4958.51171875,
+    "species_present": 26.609375,
+    "cpu_vs_bngsim": {
+     "replicates": 32,
+     "species_compared": 194,
+     "species_max_abs_z": 2.0357762712876797,
+     "species_frac_abs_z_gt_3": 0.0,
+     "reactions_compared": 4195,
+     "reactions_max_abs_z": 2.674667484725186,
+     "reactions_frac_abs_z_gt_3": 0.0,
+     "events_kernel": 4974.5,
+     "events_bngsim": 4955.28125,
+     "events_z": 0.1980996896618574
+    },
+    "bngsim": {
+     "backend": "interpreted",
+     "events_per_replicate": 4955.28125,
+     "all_threads_events_per_s": 1902803.1704887848,
+     "all_threads_events_per_s_with_call_overhead": 1641139.8659117701,
+     "one_thread_events_per_s": 300981.32183447765,
+     "call_overhead_ms": 1.7509999452158809
+    },
+    "gpu": [
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.8730875998735428,
+      "init_seconds": 0.023720900062471628,
+      "events": 79526894,
+      "events_per_s": 91086958.52686329,
+      "MB_per_walker": 0.07263946533203125
+     },
+     {
+      "kernel": "v4",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 5,
+      "seconds": 3.008472800021991,
+      "init_seconds": 0.1381785999983549,
+      "events": 318080405,
+      "events_per_s": 105728197.04325561,
+      "MB_per_walker": 0.07263946533203125
+     },
+     {
+      "kernel": "v4",
+      "children": 16,
+      "walkers": 16000,
+      "launches": 1,
+      "seconds": 0.7768454998731613,
+      "init_seconds": 0.024719999870285392,
+      "events": 79526894,
+      "events_per_s": 102371570.68295391,
+      "MB_per_walker": 0.07398223876953125
+     },
+     {
+      "kernel": "v3",
+      "children": 64,
+      "walkers": 64000,
+      "launches": 1,
+      "seconds": 4.17471559997648,
+      "init_seconds": 0.11937569989822805,
+      "events": 318121605,
+      "events_per_s": 76201982.47799018,
+      "MB_per_walker": 0.0726318359375
+     }
+    ],
+    "gpu_matches_cpu": 1.0,
+    "summary": {
+     "gpu_best_events_per_s": 105728197.04325561,
+     "gpu_best_children": 64,
+     "gpu_best_walkers": 64000,
+     "best_cpu_events_per_s": 52892334.681434765,
+     "speedup_vs_best_cpu": 1.9989323156190013,
+     "gpu_v2_events_per_s": null,
+     "gpu_previous_events_per_s": 76201982.47799018,
+     "gpu_same_size_events_per_s": 105728197.04325561
+    }
+   }
+  }
+ },
+ "bngsim": "0.16.0",
+ "gpu": {
+  "index": 0,
+  "name": "NVIDIA GeForce RTX 5060",
+  "memory_total_GB": 7.95953369140625,
+  "memory_free_GB": 6.8544921875
+ }
+}

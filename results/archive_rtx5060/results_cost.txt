@@ -1,0 +1,59 @@
+GPU 0: NVIDIA GeForce RTX 5060; numba 0.68.0
+Compact kernel, evolved ensembles. 'us per step': microseconds one lockstep group takes per event, measured with 64 groups.
+'M ev/s': million events per second with 2048 groups (saturated).
+
+=== fceri_ji
+    354 species, 3680 reactions; 18 species present per walker; 96 slots; about 4981 events per walker
+    stage        | us per step,  1 live   us per step,  4 live   us per step, 32 live | M ev/s,  1 live   M ev/s,  4 live   M ev/s, 32 live
+    clock        |                 0.75                   0.36                   0.43 |          1021.7            3427.7           23806.7
+    + slot       |                 1.23                   1.46                   2.19 |           385.6            1060.4            4876.2
+    + reaction   |                 1.95                   2.41                   5.53 |           303.5             812.6            2783.0
+    full event   |                 4.19                   6.82                  20.49 |            87.7             178.7             449.8
+    full event: a group's step takes 4.89x as long with 32 live walkers as with 1; saturated throughput with 32 live is 16% of 32 times the 1-live figure
+
+=== fceri_gamma
+    3744 species, 58276 reactions; 27 species present per walker; 128 slots; about 4965 events per walker
+    stage        | us per step,  1 live   us per step,  4 live   us per step, 32 live | M ev/s,  1 live   M ev/s,  4 live   M ev/s, 32 live
+    clock        |                 0.32                   0.36                   0.38 |          1019.7            3728.7           24824.5
+    + slot       |                 1.02                   1.42                   1.93 |           416.9            1177.7            5211.0
+    + reaction   |                 1.72                   2.49                   6.22 |           305.8             769.6            2397.7
+    full event   |                 4.92                   9.12                  23.75 |            72.6             136.9             231.9
+    full event: a group's step takes 4.83x as long with 32 live walkers as with 1; saturated throughput with 32 live is 10% of 32 times the 1-live figure
+
+=== egfr_net
+    356 species, 3749 reactions; 50 species present per walker; 208 slots; about 5000 events per walker
+    stage        | us per step,  1 live   us per step,  4 live   us per step, 32 live | M ev/s,  1 live   M ev/s,  4 live   M ev/s, 32 live
+    clock        |                 0.29                   0.29                   0.29 |          1070.0            4160.1           32475.2
+    + slot       |                 0.88                   1.14                   1.70 |           435.7            1349.1            5210.0
+    + reaction   |                 1.38                   2.04                   7.23 |           334.7             818.9            1547.2
+    full event   |                 5.10                   8.79                  31.46 |            66.8             133.7             285.8
+    full event: a group's step takes 6.16x as long with 32 live walkers as with 1; saturated throughput with 32 live is 13% of 32 times the 1-live figure
+
+=== multisite_phos
+    1026 species, 7680 reactions; 87 species present per walker; 352 slots; about 5526 events per walker
+    stage        | us per step,  1 live   us per step,  4 live   us per step, 32 live | M ev/s,  1 live   M ev/s,  4 live   M ev/s, 32 live
+    clock        |                 0.53                   0.67                   0.93 |           910.8            2389.8           12315.4
+    + slot       |                 1.02                   1.68                   3.18 |           486.7            1057.8            3700.2
+    + reaction   |                 3.00                   5.82                  18.82 |           218.3             354.3             597.8
+    full event   |                 6.58                  15.90                  56.69 |            47.9              70.3             108.1
+    full event: a group's step takes 8.62x as long with 32 live walkers as with 1; saturated throughput with 32 live is 7% of 32 times the 1-live figure
+
+=== Motivating_example
+    78 species, 354 reactions; 46 species present per walker; 80 slots; about 4490 events per walker
+    stage        | us per step,  1 live   us per step,  4 live   us per step, 32 live | M ev/s,  1 live   M ev/s,  4 live   M ev/s, 32 live
+    clock        |                 0.30                   0.32                   0.35 |          1053.8            3947.3           28963.3
+    + slot       |                 0.89                   1.21                   1.71 |           486.6            1302.8            5568.2
+    + reaction   |                 1.28                   2.25                   6.29 |           367.9             776.5            1365.2
+    full event   |                 4.92                   8.41                  25.76 |            68.7             144.8             367.3
+    full event: a group's step takes 5.24x as long with 32 live walkers as with 1; saturated throughput with 32 live is 17% of 32 times the 1-live figure
+
+=== metapop_sir_100
+    300 species, 600 reactions; 185 species present per walker; 304 slots; about 5990 events per walker
+    stage        | us per step,  1 live   us per step,  4 live   us per step, 32 live | M ev/s,  1 live   M ev/s,  4 live   M ev/s, 32 live
+    clock        |                 0.59                   0.86                   1.42 |           877.1            1693.4            8141.4
+    + slot       |                 2.19                   3.46                   6.83 |           321.2             587.9            1934.7
+    + reaction   |                 3.38                   5.53                  12.18 |           229.1             437.5            1180.2
+    full event   |                 4.79                   6.79                  15.07 |            89.1             214.5             562.3
+    full event: a group's step takes 3.15x as long with 32 live walkers as with 1; saturated throughput with 32 live is 20% of 32 times the 1-live figure
+
+Wrote <project>\gpu\results_cost.json

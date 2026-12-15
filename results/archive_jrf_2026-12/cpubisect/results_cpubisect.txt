@@ -1,0 +1,40 @@
+# results_cpubisect.txt - compact kernel, evolved ensembles, CPU all threads; written 2026-12-04 17:41 by cpubisect.py --collate
+# rounds read: 9 files; copies: c5719a9 (numba 0.68.0, 16 threads, threading layer omp); cf4d240 (numba 0.68.0, 16 threads, threading layer omp); afb31c4 (numba 0.68.0, 16 threads, threading layer omp)
+# M events/s = events / the kernel's timed window (best over rounds x reps); 'tiny' column = its seconds (fixed cost per call)
+# net = 256 walkers ~5,000 ev each (net_bench's window); mid = 2,048 walkers; big = 16,384 walkers (same window)
+
+model              row      c5719a9    cf4d240    afb31c4   afb/cf4  afb/c57   reference
+fceri_ji           net       119.20     122.69     108.49     0.884    0.910   net_stim 40.0, net5 (2 Oct) 124.7
+fceri_ji           mid       123.68     124.52     121.37     0.975    0.981   
+fceri_ji           big       124.51     124.58     115.24     0.925    0.926   
+fceri_ji           tiny       0.05 ms      0.04 ms      0.10 ms     2.462    2.039   (ratio of seconds)
+multisite_phos     net        89.73      84.80      84.10     0.992    0.937   net_stim 36.8, net5 (2 Oct) 83.1
+multisite_phos     mid        94.33      91.54      96.77     1.057    1.026   
+multisite_phos     big        87.68      92.10      99.63     1.082    1.136   
+multisite_phos     tiny       0.05 ms      0.05 ms      0.11 ms     2.468    2.420   (ratio of seconds)
+Motivating_example net       103.46     110.27     141.69     1.285    1.370   net_stim 58.5, net5 (2 Oct) 110.6
+Motivating_example mid       113.89     117.74     155.75     1.323    1.368   
+Motivating_example big       119.39     114.06     143.59     1.259    1.203   
+Motivating_example tiny       0.05 ms      0.04 ms      0.13 ms     3.451    2.652   (ratio of seconds)
+egfr_net           net       110.65     110.43     154.02     1.395    1.392   net_stim 72.4, net5 (2 Oct) 124.6
+egfr_net           mid       127.21     127.19     170.82     1.343    1.343   
+egfr_net           big       121.41     128.37     170.30     1.327    1.403   
+egfr_net           tiny       0.05 ms      0.04 ms      0.14 ms     3.329    2.656   (ratio of seconds)
+fceri_gamma        net        93.98      95.06      86.26     0.907    0.918   net_stim 73.6, net5 (2 Oct) 111.4
+fceri_gamma        mid       103.08     100.17      94.18     0.940    0.914   
+fceri_gamma        big       102.28      97.99      93.42     0.953    0.913   
+fceri_gamma        tiny       0.05 ms      0.05 ms      0.13 ms     2.418    2.400   (ratio of seconds)
+exmisa             net       236.24     232.66     213.44     0.917    0.903   net_stim 220.0, net5 (2 Oct) 220.0
+exmisa             mid       251.31     242.64     264.08     1.088    1.051   
+exmisa             big       247.93     251.31     273.40     1.088    1.103   
+exmisa             tiny       0.04 ms      0.04 ms      0.11 ms     2.673    2.535   (ratio of seconds)
+
+I1 fceri_ji           'net' fingerprints: c5719a9 d43668ce34ab2f15 (= afb31c4); cf4d240 d43668ce34ab2f15 (= afb31c4); afb31c4 d43668ce34ab2f15
+I1 multisite_phos     'net' fingerprints: c5719a9 6a996f65c44ace59 (= afb31c4); cf4d240 6a996f65c44ace59 (= afb31c4); afb31c4 6a996f65c44ace59
+I1 Motivating_example 'net' fingerprints: c5719a9 ce3c5ea2c78c14be (= afb31c4); cf4d240 ce3c5ea2c78c14be (= afb31c4); afb31c4 ce3c5ea2c78c14be
+I1 egfr_net           'net' fingerprints: c5719a9 2c08c365d3b84985 (= afb31c4); cf4d240 2c08c365d3b84985 (= afb31c4); afb31c4 2c08c365d3b84985
+I1 fceri_gamma        'net' fingerprints: c5719a9 31bf4d69f0bb7e2b (= afb31c4); cf4d240 31bf4d69f0bb7e2b (= afb31c4); afb31c4 31bf4d69f0bb7e2b
+I1 exmisa             'net' fingerprints: c5719a9 cdca88ef6ce7722b (= afb31c4); cf4d240 cdca88ef6ce7722b (= afb31c4); afb31c4 cdca88ef6ce7722b
+
+sanity (afb31c4 'net' reproduces net_stim on fceri_ji, multisite_phos): NO
+VERDICT: JUDGE - sanity: afb31c4 'net' not within 0.6-1.6x of net_stim

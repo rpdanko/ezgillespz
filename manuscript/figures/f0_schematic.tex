@@ -1,0 +1,116 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\definecolor{cR}{HTML}{8C8C8C}
+\definecolor{cP}{HTML}{D9822B}
+\definecolor{cC}{HTML}{2B6CB0}
+\definecolor{cL}{HTML}{3C9D5D}
+\definecolor{cX}{HTML}{B03A48}
+\tikzset{
+  lab/.style={font=\bfseries\small, anchor=north west},
+  ttl/.style={font=\small, anchor=west},
+  cell/.style={draw=black!60, minimum width=3.2mm, minimum height=3.2mm, inner sep=0pt, line width=0.3pt},
+  box/.style={draw=black!70, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3pt, line width=0.5pt},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  mol/.style={circle, draw=black!70, line width=0.5pt, minimum size=7mm, font=\footnotesize},
+  site/.style={circle, fill=black!70, inner sep=0pt, minimum size=1.6mm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+
+\node[lab] at (0,100) {a};
+\node[ttl] at (5,97.5) {State of one trajectory};
+\node[ttl, font=\footnotesize] at (5,93.5) {reaction-centered: one propensity per reaction (all $R$)};
+\foreach \i in {0,...,19} { \node[cell, fill=cR!35] at (8+\i*3.4, 84) {}; }
+\node[font=\footnotesize] at (78,84) {$\cdots$};
+\draw[cR, line width=0.4pt] (8,86) -- (14.8,88.2) -- (21.6,86) (14.8,88.2) -- (25,90.2) (35.2,88.2) -- (25,90.2);
+\draw[cR, line width=0.4pt] (28.4,86) -- (35.2,88.2) -- (42,86);
+\node[font=\scriptsize, cR!80!black, anchor=west] at (44,88.5) {sum tree};
+\node[ttl, font=\footnotesize] at (5,76) {full PDM: group rates for every species of the network (all $N$)};
+\foreach \i in {0,...,19} { \node[cell, fill=cP!30] at (8+\i*3.4, 70) {}; }
+\foreach \i in {2,7,8,15} { \node[cell, fill=cP!85] at (8+\i*3.4, 70) {}; }
+\node[font=\footnotesize] at (78,70) {$\cdots$};
+\node[font=\scriptsize, anchor=west] at (82,70) {mostly 0};
+\node[ttl, font=\footnotesize] at (5,62) {compact: presence bitmap and slots for the species present};
+\foreach \i in {0,...,19} { \node[cell, minimum height=2.2mm, fill=white] (b\i) at (8+\i*3.4, 56) {}; }
+\foreach \i in {2,7,8,15} { \node[cell, minimum height=2.2mm, fill=cC!80] (b\i) at (8+\i*3.4, 56) {}; }
+\node[font=\footnotesize] at (78,56) {$\cdots$};
+\node[font=\scriptsize, anchor=west] at (82,56) {1 bit / species};
+\foreach \j/\s in {0/2,1/7,2/8,3/15} {
+  \node[cell, minimum width=9mm, minimum height=4mm, fill=cC!25, font=\scriptsize] (s\j) at (26+\j*10, 46) {slot \j};
+  \draw[cC, line width=0.4pt, -{Stealth[length=1.3mm]}] (b\s.south) -- (s\j.north);
+}
+\node[font=\scriptsize, anchor=west, align=left] at (66,46) {count, group rates,\\partner sums};
+
+\node[lab] at (105,100) {b};
+\node[ttl] at (110,97.5) {A binding rule};
+\node[mol, fill=cL!20] (L1) at (118,84) {L};
+\node[mol, fill=cX!15] (R1) at (134,84) {R};
+\node[site] (l1) at ($(L1.east)+(0.9,0)$) {};
+\node[site] (r1) at ($(R1.west)+(-0.9,0)$) {};
+\node[font=\scriptsize] at ($(l1)+(0,2.8)$) {r};
+\node[font=\scriptsize] at ($(r1)+(0,2.8)$) {l};
+\draw[arr] (142,84) -- node[above, font=\footnotesize] {$k$} (152,84);
+\node[mol, fill=cL!20] (L2) at (160,84) {L};
+\node[mol, fill=cX!15] (R2) at (172,84) {R};
+\node[site] (l2) at ($(L2.east)+(0.9,0)$) {};
+\node[site] (r2) at ($(R2.west)+(-0.9,0)$) {};
+\draw[line width=1.1pt] (l2) -- (r2);
+\node[font=\scriptsize, align=center, text width=60mm] at (145,74) {free site r of a ligand binds free site l of a receptor};
+\node[draw=black!40, fill=black!3, rounded corners=2pt, font=\ttfamily\footnotesize, inner sep=4pt] at (145,64) {L(r) + R(l) -> L(r!1).R(l!1)\ \ k};
+\node[font=\footnotesize] at (145,54) {rate over species counts: $k\,(M_1 M_2 - D)$};
+\node[font=\scriptsize] at (145,49) {$M_1, M_2$: matches of each pattern;\ $D$: pairs already within one complex};
+
+\node[lab] at (0,40.5) {c};
+\node[ttl] at (5,38) {Rule-level kernel};
+\node[box] (draw) at (20,21) {draw a rule\\and its reactant\\species};
+\node[box] (look) at (52,21) {look up\\(rule, species)\\in the dictionary};
+\node[box, fill=cC!12] (hit) at (88,27) {hit: update counts\\and match totals};
+\node[box, fill=cX!10] (miss) at (88,9) {miss: the trajectory waits};
+\node[box, fill=black!5] (fill) at (52,1) {rule engine (CPU) fills the entry,\\shared by every trajectory};
+\draw[arr] (draw) -- (look);
+\draw[arr] (look.east) -- ++(4,0) |- (hit.west);
+\draw[arr] (look.east) -- ++(4,0) |- (miss.west);
+\draw[arr] (miss.south) |- (fill.east);
+\draw[arr] (fill.west) -| node[pos=0.75, left, font=\scriptsize, align=right] {replay\\event} (draw.south);
+\draw[arr] (hit.north) -- ++(0,2.5) -| node[pos=0.25, above, font=\scriptsize] {next event} (draw.north);
+
+\node[lab] at (105,40.5) {d};
+\node[ttl] at (110,38) {One GPU thread per trajectory};
+\node[box, fill=black!5, minimum width=68mm, minimum height=5mm, font=\scriptsize] (shared) at (144,31.5) {shared read-only network or dictionary (one copy)};
+
+\draw[cC!55, rounded corners=2pt, dashed, line width=0.45pt] (109.5,11.8) rectangle (178,25.2);
+\node[font=\scriptsize, cC!85!black, anchor=south east] at (178,25.2) {32-thread warp};
+
+\draw[arr, black!55, line width=0.45pt] (123.5,29) -- (123.5,25.2);
+
+\draw[black!45, dashed, line width=0.4pt] (140,24.6) -- (140,4.2);
+\draw[black!45, dashed, line width=0.4pt] (176,24.6) -- (176,4.2);
+\node[font=\scriptsize, black!70] at (140,2.6) {$t=0$};
+\node[font=\scriptsize, black!70] at (176,2.6) {$t=\tau$};
+
+\node[box, fill=cC!18, minimum width=25.5mm, minimum height=3.8mm, font=\scriptsize, inner sep=1.2pt] (t0) at (123.5,22.8) {traj 0: seed, state};
+\draw[cC!80!black, line width=0.6pt, -{Stealth[length=1.4mm]}] (140,22.8) -- (176,22.8);
+\foreach \x in {145,154,163,171} { \fill[cC!85!black] (\x,22.8) circle (0.68mm); }
+
+\node[box, fill=cC!18, minimum width=25.5mm, minimum height=3.8mm, font=\scriptsize, inner sep=1.2pt] (t1) at (123.5,18.4) {traj 1: seed, state};
+\draw[cC!80!black, line width=0.6pt, -{Stealth[length=1.4mm]}] (140,18.4) -- (176,18.4);
+\foreach \x in {143,147,152,157,162,168,173} { \fill[cC!85!black] (\x,18.4) circle (0.68mm); }
+
+\node[box, fill=cC!18, minimum width=25.5mm, minimum height=3.8mm, font=\scriptsize, inner sep=1.2pt] (t2) at (123.5,14.0) {traj 2: seed, state};
+\draw[cC!80!black, line width=0.6pt, -{Stealth[length=1.4mm]}] (140,14.0) -- (176,14.0);
+\foreach \x in {148,160,170} { \fill[cC!85!black] (\x,14.0) circle (0.68mm); }
+
+\node[font=\footnotesize] at (123.5,10.2) {$\vdots$};
+\node[font=\footnotesize] at (158,10.2) {$\vdots$};
+
+\node[box, fill=cC!18, minimum width=25.5mm, minimum height=3.8mm, font=\scriptsize, inner sep=1.2pt] (tn) at (123.5,6.4) {traj $N{-}1$: seed, state};
+\draw[cC!80!black, line width=0.6pt, -{Stealth[length=1.4mm]}] (140,6.4) -- (176,6.4);
+\foreach \x in {144,151,158,165,172} { \fill[cC!85!black] (\x,6.4) circle (0.68mm); }
+
+\node[font=\scriptsize, align=left, anchor=west] at (109.5,-1.2) {dots: independent events per thread; 64-bit integer\\arithmetic reproduces CPU trajectories bit for bit};
+
+\end{tikzpicture}
+\end{document}

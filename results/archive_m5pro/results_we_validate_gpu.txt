@@ -1,0 +1,31 @@
+Weighted-ensemble validation, device gpu, engines generated, compact, species-centred
+
+=== Birth-death, probability of a count of at least a at time 5 (exact: Poisson with mean 19.8652)
+    32 independent runs per engine, 50 iterations each, bins 2 wide from 22 to 70, 32 walkers per bin
+    generated         (4 s, up to 800 walkers, 4.5e+06 events in all runs)
+        P(A >= 30): exact 2.0182e-02, weighted ensemble 1.9889e-02 +- 1.0e-03 (-1.5%, z -0.3)
+        P(A >= 40): exact 4.6177e-05, weighted ensemble 4.5436e-05 +- 5.4e-06 (-1.6%, z -0.1)
+        P(A >= 50): exact 1.0125e-08, weighted ensemble 7.9154e-09 +- 2.2e-09 (-21.8%, z -1.0)
+        P(A >= 60): exact 3.2184e-13, weighted ensemble 3.5578e-13 +- 2.7e-13 (+10.5%, z +0.1)
+    compact           (3 s, up to 800 walkers, 4.6e+06 events in all runs)
+        P(A >= 30): exact 2.0182e-02, weighted ensemble 2.1203e-02 +- 1.2e-03 (+5.1%, z +0.9)
+        P(A >= 40): exact 4.6177e-05, weighted ensemble 4.1894e-05 +- 4.3e-06 (-9.3%, z -1.0)
+        P(A >= 50): exact 1.0125e-08, weighted ensemble 1.0150e-08 +- 2.8e-09 (+0.3%, z +0.0)
+        P(A >= 60): exact 3.2184e-13, weighted ensemble 1.7709e-13 +- 1.3e-13 (-45.0%, z -1.1)
+    species-centred   (2 s, up to 800 walkers, 4.5e+06 events in all runs)
+        P(A >= 30): exact 2.0182e-02, weighted ensemble 1.9313e-02 +- 1.0e-03 (-4.3%, z -0.8)
+        P(A >= 40): exact 4.6177e-05, weighted ensemble 3.6700e-05 +- 3.7e-06 (-20.5%, z -2.6)
+        P(A >= 50): exact 1.0125e-08, weighted ensemble 7.2756e-09 +- 2.0e-09 (-28.1%, z -1.4)
+        P(A >= 60): exact 3.2184e-13, weighted ensemble 5.9119e-14 +- 2.9e-14 (-81.6%, z -9.2)
+
+=== Schlogl model, flux from the lower state (X = 82) into X >= 400, segment length 0.25
+    exact mean first-passage time 5.029e+04 time units; exact flux per iteration 4.9708e-06 at steady state, 4.9708e-06 averaged over iterations 101-300
+    16 independent runs per engine, 300 iterations each, bins 10 wide from 100 to 400, 24 walkers per bin
+    generated         (10 s, up to 744 walkers, 2.2e+09 events in all runs): flux 5.2184e-06 +- 1.3e-07 (+5.0%, z +1.9); mean first-passage time 4.791e+04 (exact 5.029e+04)
+        brute force would need about 3.0e+07 events per transition; these runs used 2.2e+09 events in total
+    compact           (30 s, up to 744 walkers, 2.2e+09 events in all runs): flux 4.9830e-06 +- 2.1e-07 (+0.2%, z +0.1); mean first-passage time 5.017e+04 (exact 5.029e+04)
+        brute force would need about 3.0e+07 events per transition; these runs used 2.2e+09 events in total
+    species-centred   (23 s, up to 744 walkers, 2.2e+09 events in all runs): flux 5.0789e-06 +- 1.6e-07 (+2.2%, z +0.7); mean first-passage time 4.922e+04 (exact 5.029e+04)
+        brute force would need about 3.0e+07 events per transition; these runs used 2.2e+09 events in total
+
+Wrote ~/Documents/ezgillespz/results/results_we_validate.txt

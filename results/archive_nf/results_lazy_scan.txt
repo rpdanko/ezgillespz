@@ -1,0 +1,51 @@
+lazy scan 2026-10-06 13:14: 751 models, 64 walkers, 5% of t_end, 14 at a time, 90 s limit each
+  190127_CHO_EGFR_Epigen_f374ddc6                    error ValueError: a seed species has 12044280000 copies; the kernels hold copy numbers below 2^32
+  4var_model_0a257e1b                                error ValueError: a seed species has 289889800000 copies; the kernels hold copy numbers below 2^32
+  4var_model_with_FDC_4e41aa6a                       error ValueError: a seed species has 289889800000 copies; the kernels hold copy numbers below 2^32
+  ... 50 of 751 done (20 s)
+  FDC_aCD21_v1_18e6ebe9                              error ValueError: a seed species has 580567530000000 copies; the kernels hold copy numbers below 2^32
+  ... 100 of 751 done (61 s)
+  ... 150 of 751 done (90 s)
+  RAF_dimerization_only_v1_00d3e6c7                  error ValueError: a seed species has -23913 copies (negative)
+  ... 200 of 751 done (113 s)
+  HIV_v1_1_525069a1                                  time  
+  actCells_v11b_2ceb19b8                             error ValueError: a seed species has 102242450000 copies; the kernels hold copy numbers below 2^32
+  all_data_v3_scatter_search_3cbd3ee3                error ValueError: a seed species has 133231830000 copies; the kernels hold copy numbers below 2^32
+  ... 250 of 751 done (150 s)
+  LV_1_6974b4ce                                      time  
+  LV_9a801d83                                        time  
+  ... 300 of 751 done (172 s)
+  diversity_a373bdb2                                 error ValueError: a seed species has 200000000000000 copies; the kernels hold copy numbers below 2^32
+  double_exp_0bb971cd                                error ValueError: a seed species has 1000000000000 copies; the kernels hold copy numbers below 2^32
+  ... 350 of 751 done (186 s)
+  ... 400 of 751 done (199 s)
+  full_model_v1_a946de71                             error ValueError: a seed species has 641163730000 copies; the kernels hold copy numbers below 2^32
+  immob_compart_v1_dff20873                          error ValueError: a seed species has 47583104000000 copies; the kernels hold copy numbers below 2^32
+  immob_unavailR_v2_5fe04e7f                         error ValueError: a seed species has 38066483000000 copies; the kernels hold copy numbers below 2^32
+  immob_unavailR_v4_ff02d37e                         error ValueError: a seed species has 4514477400000000 copies; the kernels hold copy numbers below 2^32
+  immob_unavailR_v6_74a2a188                         error ValueError: a seed species has 4514477400000000 copies; the kernels hold copy numbers below 2^32
+  ... 450 of 751 done (217 s)
+  junk_2_61afc54e                                    error ValueError: a seed species has 10301238000 copies; the kernels hold copy numbers below 2^32
+  ... 500 of 751 done (238 s)
+  m_vs_p_v1_ddd4c358                                 error ValueError: a seed species has 1000000000000 copies; the kernels hold copy numbers below 2^32
+  model_for_phase2_v12_a54a8b9f                      error ValueError: a seed species has 675075080000 copies; the kernels hold copy numbers below 2^32
+  model_for_phase2_v2_38e1bcf5                       error ValueError: a seed species has 166657790000000 copies; the kernels hold copy numbers below 2^32
+  model_step2_v1_5b059b15                            error ValueError: a seed species has 468252290000 copies; the kernels hold copy numbers below 2^32
+  model_with_ActivatedCells_PyBNF_v8_eeddec72        error ValueError: a seed species has 38103594000 copies; the kernels hold copy numbers below 2^32
+  ... 550 of 751 done (272 s)
+  no_frees_11a49dea                                  error ValueError: a seed species has -10 copies (negative)
+  parabola_f3119e83                                  error ValueError: a seed species has -10 copies (negative)
+  primary_infection_v4_fef3bb1d                      error ValueError: a seed species has 120000000000 copies; the kernels hold copy numbers below 2^32
+  primary_infection_withFDCs_7915c82a                error ValueError: a seed species has 180000000000 copies; the kernels hold copy numbers below 2^32
+  pt20485_d9dabd57                                   error ValueError: a seed species has 1754000000000 copies; the kernels hold copy numbers below 2^32
+  ... 600 of 751 done (306 s)
+  simple_1_31161c80                                  error ValueError: a seed species has 38103594000 copies; the kernels hold copy numbers below 2^32
+  simplifications_v1_ea997578                        error ValueError: rate constants from 2.47e-08 to 3.01e+21 (initial total rate 9.06e+28) do not fit the 64-bit fixed point (fixed-point scale 2^-51 cannot hold the smallest rate constant)
+  ... 650 of 751 done (331 s)
+  test_6_3b03f67e                                    error ValueError: a seed species has 1800000000000 copies; the kernels hold copy numbers below 2^32
+  model_1_e9b4779d                                   time  
+  model_tofit_iter137p1h5_794d67e2                   time  
+  model_tofit_iter176262run23_8ae57987               time  
+  ... 700 of 751 done (348 s)
+  ... 750 of 751 done (363 s)
+lazy scan: 751 models in 364 s: {'error': 28, 'ok': 717, 'time': 6}

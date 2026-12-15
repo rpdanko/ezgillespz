@@ -1,0 +1,123 @@
+check_gstore.py (29 Oct 2026)
+linux-ws; Linux-6.8.0-147-generic-x86_64-with-glibc2.39 python 3.13.16, numpy 2.4.6, numba 0.68.0, 6 threads
+tool versions: gstore 2 (30 Oct 2026): CPU kernels compiled with numba's NRT off (no array refcounting: KSRC unchanged, bit-identical, 1.7-2.3x per event); gstore 1 (29 Oct 2026): labelled site-graph store for record-26 local rules (v1a: bond/unbond/state, static molecule pool); prototype; kernel copy: none of the trunk kernels - the graph store own source (KSRC md5 08cf1878b8d2) on the package primitives (species_kernel _mix/_mulhi/_nlog, nf.rule_kernel krate/rule_constants) from ~/gillespie/gstore/../../../ezgillespz (git no git); pass R: the package nf.lazy_model + rbe
+pre-registration: PREREG_gstore_v1a.md (with its one amendment, made before the first run)
+  hypothesis: gstore v1a samples record 26 exactly on the corpus gel models - integer rates (G1), the
+              centre-image and valid-pair sets (G2), the bookkeeping (G2b), the stationary law against
+              pass R in the sol (G3) and against theory exact reference (G4), GPU = CPU (G5).
+  threshold:  G0-G2b and G5 exact equality; G3, G4a |z| <= 4 over 40 checks (budget 0.0025); G4b theory
+              own C4 bars (bond fraction 1.5 %, largest share 0.03, D/(M1 M2) 0.03).
+  decides:    PASS -> the law is CLOSED and the speed run is quotable; FAIL -> the law is OPEN and the
+              failing section names the step; JUDGE -> only G3 at a point where pass R itself is not
+              stationary within its wall cap.
+
+G0 load: the graph store class on the corpus network-free models (refusals named)
+  ft_tlbr                  IN   ft_tlbr: 80 molecules (L 30 R 50), 3 components max, 2 rules, 3 patterns (molecule molecule bond); centre groups 1,1; fixed-point 2^26, worst constant rounding 5.96e-08
+  ss_tlbr_rings            IN   ss_tlbr_rings: 200 molecules (L 80 R 120), 3 components max, 2 rules, 3 patterns (molecule molecule bond); centre groups 1,1; fixed-point 2^26, worst constant rounding 5.36e-07
+  ft_blbr                  IN   ft_blbr: 100 molecules (L 50 R 50), 2 components max, 2 rules, 3 patterns (molecule molecule bond); centre groups 1,1; fixed-point 2^26, worst constant rounding 5.96e-08
+  combo_symmetric_rings    IN   combo_symmetric_rings: 70 molecules (L 40 R 30), 2 components max, 2 rules, 3 patterns (molecule molecule bond); centre groups 1,1; fixed-point 2^26, worst constant rounding 5.36e-07
+  edg_branched_polymer     IN   edg_branched_polymer: 10 molecules (A 10), 4 components max, 2 rules, 2 patterns (molecule bond); centre groups 2,2; fixed-point 2^26, worst constant rounding 2.09e-07
+  ss_symmetric_homopoly    IN   ss_symmetric_homopoly: 200 molecules (P 200), 2 components max, 2 rules, 2 patterns (molecule bond); centre groups 2,2; fixed-point 2^26, worst constant rounding 5.96e-08
+  nf_linear_polymer        IN   nf_linear_polymer: 50 molecules (M 50), 2 components max, 2 rules, 3 patterns (molecule molecule bond); centre groups 1,1; fixed-point 2^26, worst constant rounding 5.36e-07
+  ss_long_polymer          IN   ss_long_polymer: 300 molecules (M 300), 2 components max, 2 rules, 3 patterns (molecule molecule bond); centre groups 1,1; fixed-point 2^26, worst constant rounding 5.36e-07
+  A_plus_B_rings           OUT  graph store: rule _R2 - a bond pattern whose reaction centre is not the bond's two ends
+  testrings_wsh            OUT  graph store: rule _R3 - a bond pattern whose reaction centre is not the bond's two ends
+
+G1 rates: gstore integer a_r and fixed-point rate vs record 26 M1 M2 - D_r, copy by copy (rbengine)
+  ft_tlbr                    224 states x 2 rules:   896 comparisons, 0 differ
+  ss_tlbr_rings              224 states x 2 rules:   896 comparisons, 0 differ
+  combo_symmetric_rings      224 states x 2 rules:   896 comparisons, 0 differ
+  edg_branched_polymer       224 states x 2 rules:   896 comparisons, 0 differ
+  ss_symmetric_homopoly      224 states x 2 rules:   896 comparisons, 0 differ
+  nf_linear_polymer          224 states x 2 rules:   896 comparisons, 0 differ
+  ss_long_polymer            224 states x 2 rules:   896 comparisons, 0 differ
+
+G2 images and pairs: the store image lists vs record 26 centre-image sets; accepted pairs vs M1 M2 - D
+  ft_tlbr                    224 states: image-set differences 0, pair-count differences 0
+  ss_tlbr_rings              224 states: image-set differences 0, pair-count differences 0
+  combo_symmetric_rings      224 states: image-set differences 0, pair-count differences 0
+  edg_branched_polymer       224 states: image-set differences 0, pair-count differences 0
+  ss_symmetric_homopoly      224 states: image-set differences 0, pair-count differences 0
+  nf_linear_polymer          224 states: image-set differences 0, pair-count differences 0
+  ss_long_polymer            224 states: image-set differences 0, pair-count differences 0
+
+G2b bookkeeping: the incremental store vs a from-scratch recomputation from (ST, PR)
+  ft_tlbr                    224 states: all equal
+  ss_tlbr_rings              224 states: all equal
+  combo_symmetric_rings      224 states: all equal
+  edg_branched_polymer       224 states: all equal
+  ss_symmetric_homopoly      224 states: all equal
+  nf_linear_polymer          224 states: all equal
+  ss_long_polymer            224 states: all equal
+
+G3 same law as pass R: gstore vs the package lazy dictionary engine, sol phase, |z| <= 4
+  ft_tlbr                  pass R: 16 walkers, burn-in 400 + 24 x 100; dictionary 965792 species; its own bond drift (halves) 0.770 %
+  ft_tlbr                  bonds      gstore    59.4249 +- 0.0426   pass R    59.3281 +- 0.1592   z   0.59 
+  ft_tlbr                  complexes  gstore    20.5751 +- 0.0426   pass R    20.6719 +- 0.1592   z  -0.59 
+  ft_tlbr                  largest    gstore    21.0646 +- 0.0985   pass R    20.8542 +- 0.3123   z   0.64 
+  ft_tlbr                  wavg size  gstore    10.8854 +- 0.0610   pass R    10.7771 +- 0.1804   z   0.57 
+  ft_tlbr                  monomers   gstore     9.0221 +- 0.0334   pass R     9.0911 +- 0.1787   z  -0.38 
+  nf_linear_polymer        pass R: 16 walkers, burn-in 800 + 24 x 200; dictionary 39 species; its own bond drift (halves) 0.389 %
+  nf_linear_polymer        bonds      gstore    36.2386 +- 0.0270   pass R    36.0443 +- 0.1285   z   1.48 
+  nf_linear_polymer        complexes  gstore    13.7614 +- 0.0270   pass R    13.9557 +- 0.1285   z  -1.48 
+  nf_linear_polymer        largest    gstore    10.7644 +- 0.0336   pass R    10.5573 +- 0.1261   z   1.59 
+  nf_linear_polymer        wavg size  gstore     6.0944 +- 0.0179   pass R     5.9246 +- 0.0633   z   2.58 
+  nf_linear_polymer        monomers   gstore     3.6897 +- 0.0228   pass R     3.7109 +- 0.1059   z  -0.20 
+  edg_branched_polymer     pass R: 16 walkers, burn-in 200 + 24 x 50; dictionary 150 species; its own bond drift (halves) 0.609 %
+  edg_branched_polymer     bonds      gstore     8.5632 +- 0.0075   pass R     8.5833 +- 0.0287   z  -0.68 
+  edg_branched_polymer     complexes  gstore     1.4368 +- 0.0075   pass R     1.4167 +- 0.0287   z   0.68 
+  edg_branched_polymer     largest    gstore     9.1978 +- 0.0147   pass R     9.2682 +- 0.0603   z  -1.14 
+  edg_branched_polymer     wavg size  gstore     8.8504 +- 0.0193   pass R     8.9286 +- 0.0786   z  -0.97 
+  edg_branched_polymer     monomers   gstore     0.2376 +- 0.0061   pass R     0.2344 +- 0.0193   z   0.16 
+  ss_symmetric_homopoly    pass R: 16 walkers, burn-in 200 + 24 x 50; dictionary 47 species; its own bond drift (halves) 0.011 %
+  ss_symmetric_homopoly    bonds      gstore   145.7069 +- 0.0532   pass R   145.9766 +- 0.2279   z  -1.15 
+  ss_symmetric_homopoly    complexes  gstore    54.2931 +- 0.0532   pass R    54.0234 +- 0.2279   z   1.15 
+  ss_symmetric_homopoly    largest    gstore    15.0475 +- 0.0451   pass R    15.0729 +- 0.1788   z  -0.14 
+  ss_symmetric_homopoly    wavg size  gstore     6.3295 +- 0.0112   pass R     6.3484 +- 0.0495   z  -0.37 
+  ss_symmetric_homopoly    monomers   gstore    14.6794 +- 0.0426   pass R    14.4557 +- 0.1834   z   1.19 
+
+G4 theory exact reference (O11 Theorem O11.3 / Proposition O11.5)
+  G4a corpus size (S = 1), gstore vs o11_gelation.exact_laws, |z| <= 4
+    ft_tlbr                kfx 1     E[bonds]      sampler   59.39528 +- 0.04316   exact   59.42368   z  -0.66 
+    ft_tlbr                kfx 1     E[largest]    sampler   21.01028 +- 0.10081   exact   20.96557   z   0.44 
+    ft_tlbr                kfx 1     P(max>=12)    sampler    0.91653 +- 0.00327   exact    0.92192   z  -1.65 
+    ft_tlbr                kfx 1     P(max>=20)    sampler    0.47972 +- 0.00604   exact    0.47966   z   0.01 
+    ft_tlbr                kfx 1     P(max>=33)    sampler    0.10208 +- 0.00336   exact    0.10191   z   0.05 
+    ft_tlbr                kfx 10    E[bonds]      sampler   75.87458 +- 0.02028   exact   75.91774   z  -2.13 
+    ft_tlbr                kfx 10    E[largest]    sampler   65.25431 +- 0.16304   exact   65.27654   z  -0.14 
+    ft_tlbr                kfx 10    P(max>=45)    sampler    0.89125 +- 0.00380   exact    0.89559   z  -1.14 
+    ft_tlbr                kfx 10    P(max>=70)    sampler    0.50208 +- 0.00618   exact    0.50406   z  -0.32 
+    ft_tlbr                kfx 10    P(max>=79)    sampler    0.10000 +- 0.00349   exact    0.10556   z  -1.59 
+    edg_branched_polymer   kfx 1     E[bonds]      sampler    8.56042 +- 0.00748   exact    8.56214   z  -0.23 
+    edg_branched_polymer   kfx 1     E[largest]    sampler    9.19681 +- 0.01513   exact    9.19246   z   0.29 
+    edg_branched_polymer   kfx 1     P(max>=7)     sampler    0.92667 +- 0.00293   exact    0.92437   z   0.78 
+    edg_branched_polymer   kfx 1     P(max>=10)    sampler    0.63708 +- 0.00556   exact    0.64196   z  -0.88 
+    ss_symmetric_homopoly  kfx 1     E[bonds]      sampler  145.75292 +- 0.05443   exact  145.72336   z   0.54 
+    ss_symmetric_homopoly  kfx 1     E[largest]    sampler   15.10736 +- 0.04294   exact   15.06080   z   1.08 
+    ss_symmetric_homopoly  kfx 1     P(max>=11)    sampler    0.93931 +- 0.00266   exact    0.93755   z   0.66 
+    ss_symmetric_homopoly  kfx 1     P(max>=15)    sampler    0.49375 +- 0.00579   exact    0.48771   z   1.04 
+    ss_symmetric_homopoly  kfx 1     P(max>=20)    sampler    0.11639 +- 0.00353   exact    0.11544   z   0.27 
+  G4b S = 100, gstore vs Proposition O11.5 (heuristic), theory C4 bars: bond fraction 1.5 % relative, largest share 0.03, D/(M1 M2) 0.03
+    ft_tlbr                kfx 1     S 100  bond fraction   0.6666 vs   0.6667 (Flory   0.6667) | largest share  0.0142 vs  0.0000 | D/(M1 M2)  0.0007 vs  0.0000 | halves  2.2e-04   within the bars
+    ft_tlbr                kfx 3     S 100  bond fraction   0.7968 vs   0.7973 (Flory   0.8051) | largest share  0.3633 vs  0.3845 | D/(M1 M2)  0.0748 vs  0.0714 | halves  5.1e-05   within the bars
+    ft_tlbr                kfx 10    S 100  bond fraction   0.8562 vs   0.8563 (Flory   0.9034) | largest share  0.7877 vs  0.7953 | D/(M1 M2)  0.4808 vs  0.4802 | halves  5.4e-05   within the bars
+    edg_branched_polymer   kfx 1     S 100  bond fraction   0.4838 vs   0.4844 (Flory   0.7035) | largest share  0.9007 vs  0.9062 | D/(M1 M2)  0.7726 vs  0.7723 | halves  7.6e-05   within the bars
+
+G6 variant identity: each variant against base, same seeds (leaf: every semantic array; uf: the law's
+   arrays, the partition and the complex-size multiset - a label is a slot there)
+  ft_tlbr                leaf      events   184335  arrays(all) equal  partition True  size multiset True   
+  ft_tlbr                base+uf   events   184335  arrays(no-label) equal  partition True  size multiset True   
+  ft_tlbr                leaf+uf   events   184335  arrays(no-label) equal  partition True  size multiset True   
+  edg_branched_polymer   leaf      events    26479  arrays(all) equal  partition True  size multiset True   
+  edg_branched_polymer   base+uf   events    26479  arrays(no-label) equal  partition True  size multiset True   
+  edg_branched_polymer   leaf+uf   events    26479  arrays(no-label) equal  partition True  size multiset True   
+  ss_symmetric_homopoly  leaf      events   454307  arrays(all) equal  partition True  size multiset True   
+  ss_symmetric_homopoly  base+uf   events   454307  arrays(no-label) equal  partition True  size multiset True   
+  ss_symmetric_homopoly  leaf+uf   events   454307  arrays(no-label) equal  partition True  size multiset True   
+
+G5 GPU = CPU walker for walker (every state array, same seeds)
+  ft_tlbr                  events 71619; every array equal: True
+  edg_branched_polymer     events 19558; every array equal: True
+
+sections G0,G1,G2,G2b,G3,G4,G6,G5; wall 4888 s
+VERDICT: PASS

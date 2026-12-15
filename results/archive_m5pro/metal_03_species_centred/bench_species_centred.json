@@ -1,0 +1,77 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "species_centred": [
+    {
+      "model": "erk_activation",
+      "walkers": 16384,
+      "target_events": 1500,
+      "pre_evolve": 0,
+      "events_sum": 22146514,
+      "main_mevs": 840.0518282450747,
+      "branch_mevs": 1926.2131214527997,
+      "speedup": 2.292969381992525,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "fceri_ji",
+      "walkers": 16384,
+      "target_events": 1500,
+      "pre_evolve": 0,
+      "events_sum": 24314792,
+      "main_mevs": 676.687515948617,
+      "branch_mevs": 1483.8439343496586,
+      "speedup": 2.1928052452238997,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "egfr_net",
+      "walkers": 16384,
+      "target_events": 1500,
+      "pre_evolve": 0,
+      "events_sum": 17355873,
+      "main_mevs": 720.6478607853011,
+      "branch_mevs": 1426.5150540220022,
+      "speedup": 1.9794897503303581,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "multisite_phos",
+      "walkers": 8192,
+      "target_events": 1500,
+      "pre_evolve": 0,
+      "events_sum": 9081991,
+      "main_mevs": 274.6554298979344,
+      "branch_mevs": 660.5334647676785,
+      "speedup": 2.4049532354526595,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "fceri_gamma",
+      "walkers": 8192,
+      "target_events": 1000,
+      "pre_evolve": 5,
+      "events_sum": 24094333,
+      "main_mevs": 108.98812051255392,
+      "branch_mevs": 277.7318010340229,
+      "speedup": 2.548275901335798,
+      "bit_exact_parity": true
+    }
+  ],
+  "species_guard": [
+    {
+      "model": "erk_activation",
+      "walkers": 8192,
+      "guard_metal_mevs": 1190.3248269954256,
+      "events_sum": 11074881,
+      "sha_x": "4f324f6943ffd8b3a2dbec229104c9cca13c5860090cfc54b824c04563a9a56c"
+    },
+    {
+      "model": "fceri_ji",
+      "walkers": 8192,
+      "guard_metal_mevs": 703.7276998485577,
+      "events_sum": 12158010,
+      "sha_x": "c345336d64a4ef05de2a56d1b427fe2fbe09a509aec232da5aa820c4450fec70"
+    }
+  ]
+}

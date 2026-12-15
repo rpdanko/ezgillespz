@@ -1,0 +1,75 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. Million events per second, best of 3; evolved ensembles, about 5000 events per walker per segment.
+Variants: u = unsigned indices; sums / scan / slots / all = which per-walker arrays are transposed; sort = slots in order of copy number.
+
+=== egfr x1: 356 species, 3749 reactions; evolved 200 segments: up to 286 species present per walker, capacity 368 slots (16 s)
+  GPU, 64000 walkers, 10 launches per segment:
+    base              108.7  (   +0%)   identical to base: True; GPU = CPU: True
+    all                97.1  (  -11%)   identical to base: True; GPU = CPU: True
+    core               97.3  (  -10%)   identical to base: True; GPU = CPU: True
+    sort+u+all        106.3  (   -2%)   vs base: largest |z| 1.7 over 246 species, events z +0.0; sort 54 ms; GPU = CPU: True
+    sort+u+core       106.3  (   -2%)   vs base: largest |z| 1.7 over 246 species, events z +0.0; sort 63 ms; GPU = CPU: True
+    sort+u+scan       124.0  (  +14%)   vs base: largest |z| 1.7 over 246 species, events z +0.0; sort 54 ms; GPU = CPU: True
+    sort+u+slots      102.0  (   -6%)   vs base: largest |z| 1.7 over 246 species, events z +0.0; sort 62 ms; GPU = CPU: True
+
+=== fceri x100: 3744 species, 58276 reactions; evolved 200 segments: up to 205 species present per walker, capacity 640 slots (62 s)
+  GPU, 64000 walkers, 6 launches per segment:
+    base              196.7  (   +0%)   identical to base: True; GPU = CPU: True
+    all               201.9  (   +3%)   identical to base: True; GPU = CPU: True
+    core              200.9  (   +2%)   identical to base: True; GPU = CPU: True
+    sort+u+all        211.0  (   +7%)   vs base: largest |z| 2.9 over 132 species, events z +0.2; sort 55 ms; GPU = CPU: True
+    sort+u+core       210.6  (   +7%)   vs base: largest |z| 2.9 over 132 species, events z +0.2; sort 52 ms; GPU = CPU: True
+    sort+u+scan       231.6  (  +18%)   vs base: largest |z| 2.9 over 132 species, events z +0.2; sort 53 ms; GPU = CPU: True
+    sort+u+slots      207.4  (   +5%)   vs base: largest |z| 2.9 over 132 species, events z +0.2; sort 54 ms; GPU = CPU: True
+
+=== fceri x1: 3744 species, 58276 reactions; evolved 200 segments: up to 33 species present per walker, capacity 128 slots (63 s)
+  GPU, 64000 walkers, 7 launches per segment:
+    base              224.6  (   +0%)   identical to base: True; GPU = CPU: True
+    all               394.9  (  +76%)   identical to base: True; GPU = CPU: True
+    core              396.5  (  +77%)   identical to base: True; GPU = CPU: True
+    sort+u+all        357.7  (  +59%)   vs base: largest |z| 2.1 over 14 species, events z -0.2; sort 9 ms; GPU = CPU: True
+    sort+u+core       355.5  (  +58%)   vs base: largest |z| 2.1 over 14 species, events z -0.2; sort 9 ms; GPU = CPU: True
+    sort+u+scan       267.7  (  +19%)   vs base: largest |z| 2.1 over 14 species, events z -0.2; sort 9 ms; GPU = CPU: True
+    sort+u+slots      270.2  (  +20%)   vs base: largest |z| 2.1 over 14 species, events z -0.2; sort 10 ms; GPU = CPU: True
+
+=== egfr_net: 356 species, 3749 reactions; evolved 20 segments: up to 61 species present per walker, capacity 208 slots (1 s)
+  GPU, 64000 walkers, 6 launches per segment:
+    base              266.3  (   +0%)   identical to base: True; GPU = CPU: True
+    all               287.3  (   +8%)   identical to base: True; GPU = CPU: True
+    core              290.1  (   +9%)   identical to base: True; GPU = CPU: True
+    sort+u+all        354.4  (  +33%)   vs base: largest |z| 2.1 over 36 species, events z -0.1; sort 15 ms; GPU = CPU: True
+    sort+u+core       352.5  (  +32%)   vs base: largest |z| 2.1 over 36 species, events z -0.1; sort 14 ms; GPU = CPU: True
+    sort+u+scan       325.4  (  +22%)   vs base: largest |z| 2.1 over 36 species, events z -0.1; sort 14 ms; GPU = CPU: True
+    sort+u+slots      306.4  (  +15%)   vs base: largest |z| 2.1 over 36 species, events z -0.1; sort 15 ms; GPU = CPU: True
+
+=== multisite_phos: 1026 species, 7680 reactions; evolved 20 segments: up to 110 species present per walker, capacity 352 slots (1 s)
+  GPU, 64000 walkers, 11 launches per segment:
+    base              103.2  (   +0%)   identical to base: True; GPU = CPU: True
+    all                97.4  (   -6%)   identical to base: True; GPU = CPU: True
+    core               97.4  (   -6%)   identical to base: True; GPU = CPU: True
+    sort+u+all        100.7  (   -2%)   vs base: largest |z| 2.6 over 67 species, events z +0.5; sort 25 ms; GPU = CPU: True
+    sort+u+core       101.5  (   -2%)   vs base: largest |z| 2.6 over 67 species, events z +0.5; sort 26 ms; GPU = CPU: True
+    sort+u+scan       112.3  (   +9%)   vs base: largest |z| 2.6 over 67 species, events z +0.5; sort 25 ms; GPU = CPU: True
+    sort+u+slots      103.5  (   +0%)   vs base: largest |z| 2.6 over 67 species, events z +0.5; sort 29 ms; GPU = CPU: True
+
+=== fceri_ji_fn: 354 species, 3680 reactions, 128 with functional rates; evolved 20 segments: up to 25 species present per walker, capacity 96 slots (1 s)
+  GPU, 64000 walkers, 13 launches per segment:
+    base              234.3  (   +0%)   identical to base: True; GPU = CPU: True
+    all               204.5  (  -13%)   identical to base: True; GPU = CPU: True
+    core              255.3  (   +9%)   identical to base: True; GPU = CPU: True
+    sort+u+all        213.9  (   -9%)   vs base: largest |z| 1.2 over 12 species, events z +0.5; sort 7 ms; GPU = CPU: True
+    sort+u+core       268.3  (  +15%)   vs base: largest |z| 1.2 over 12 species, events z +0.5; sort 7 ms; GPU = CPU: True
+    sort+u+scan       249.5  (   +7%)   vs base: largest |z| 1.2 over 12 species, events z +0.5; sort 7 ms; GPU = CPU: True
+    sort+u+slots      254.5  (   +9%)   vs base: largest |z| 1.2 over 12 species, events z +0.5; sort 7 ms; GPU = CPU: True
+
+Speed-up against the kernel as it is (best of 3):
+  GPU   model                  |         base |          all |         core |   sort+u+all |  sort+u+core |  sort+u+scan | sort+u+slots
+        egfr x1                |        1.00x |        0.89x |        0.90x |        0.98x |        0.98x |        1.14x |        0.94x
+        fceri x100             |        1.00x |        1.03x |        1.02x |        1.07x |        1.07x |        1.18x |        1.05x
+        fceri x1               |        1.00x |        1.76x |        1.77x |        1.59x |        1.58x |        1.19x |        1.20x
+        egfr_net               |        1.00x |        1.08x |        1.09x |        1.33x |        1.32x |        1.22x |        1.15x
+        multisite_phos         |        1.00x |        0.94x |        0.94x |        0.98x |        0.98x |        1.09x |        1.00x
+        fceri_ji_fn            |        1.00x |        0.87x |        1.09x |        0.91x |        1.15x |        1.07x |        1.09x
+
+Every check passed.
+Wrote results_compact_variants2.txt

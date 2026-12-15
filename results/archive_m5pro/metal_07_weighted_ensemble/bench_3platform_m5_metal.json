@@ -1,0 +1,36 @@
+{
+  "pr": "pr95",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "we/exmisa_rect",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.00879,
+      "pr_med_s": 0.00972,
+      "speedup": 0.904,
+      "parity": false,
+      "main_sha": "7f1a56a60a96effc",
+      "pr_sha": "e8a7efbf16a6dc24",
+      "main_times": [
+        0.018251,
+        0.00853,
+        0.008472,
+        0.014297,
+        0.007857,
+        0.009052
+      ],
+      "pr_times": [
+        0.018405,
+        0.007945,
+        0.008054,
+        0.015516,
+        0.010862,
+        0.008579
+      ]
+    }
+  ]
+}

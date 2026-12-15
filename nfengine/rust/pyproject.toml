@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]   # 1.9: license-files (PEP 639)
+build-backend = "maturin"
+
+[project]
+name = "rbe"
+version = "0.6.0.dev3"
+requires-python = ">=3.9"
+# the licences of the Rust crates compiled into the wheel (regenerate with third_party_licenses.py)
+license-files = ["THIRD_PARTY_LICENSES.md"]
+
+[tool.maturin]
+features = ["pyo3/extension-module"]

@@ -1,0 +1,117 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m02
+configfile: pyproject.toml
+collecting ... collected 85 items / 3 deselected / 82 selected
+
+tests/test_metal_generated_params.py::test_generated_metal_direct_exact[exmisa] PASSED [  1%]
+tests/test_metal_generated_params.py::test_generated_metal_direct_exact[toggle2_fn] PASSED [  2%]
+tests/test_metal_generated_params.py::test_generated_metal_direct_exact[erk_activation] PASSED [  3%]
+tests/test_metal_generated_params.py::test_generated_metal_direct_exact[sir_ring_20] PASSED [  4%]
+tests/test_metal_generated_params.py::test_generated_metal_direct_exact[Motivating_example] PASSED [  6%]
+tests/test_metal_generated_params.py::test_generated_metal_guard_counts_and_overflow[True] PASSED [  7%]
+tests/test_metal_generated_params.py::test_generated_metal_guard_counts_and_overflow[False] PASSED [  8%]
+tests/test_metal_generated_params.py::test_generated_ast_pow_dpow_and_soft_f64_transcendentals PASSED [  9%]
+tests/test_metal_generated_params.py::test_generated_block_incr_fn_large_ns_and_small_nr[70-16] PASSED [ 10%]
+tests/test_metal_generated_params.py::test_generated_block_incr_fn_large_ns_and_small_nr[80-70] PASSED [ 12%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[False-exmisa] PASSED [ 13%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[False-erk_activation] PASSED [ 14%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[False-sir_ring_20] PASSED [ 15%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[False-toggle2_fn] PASSED [ 17%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[True-exmisa] PASSED [ 18%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[True-erk_activation] PASSED [ 19%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[True-sir_ring_20] PASSED [ 20%]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[True-toggle2_fn] PASSED [ 21%]
+tests/test_codegen_features.py::test_parameter_table_equals_literal_kernel_cpu PASSED [ 23%]
+tests/test_codegen_features.py::test_parameter_table_rejects_bad_index_and_shape PASSED [ 24%]
+tests/test_codegen_features.py::test_parameter_table_gpu_equals_cpu SKIPPED [ 25%]
+tests/test_codegen_features.py::test_time_varying_rates_match_exact_means_cpu PASSED [ 26%]
+tests/test_codegen_features.py::test_schedule_validation PASSED          [ 28%]
+tests/test_codegen_features.py::test_time_varying_rates_gpu_equals_cpu SKIPPED [ 29%]
+tests/test_generated_workspace.py::test_generated_workspace_reuses_exact_shape_and_keeps_host_snapshots PASSED [ 30%]
+tests/test_generated_workspace.py::test_generated_workspace_disabled_keeps_allocating_per_segment PASSED [ 31%]
+tests/test_generated_workspace.py::test_generated_gpu_workspace_matches_cpu_and_sync_across_reuse PASSED [ 32%]
+tests/test_generated_workspace.py::test_generated_thinning_subclass_forwards_workspace_option PASSED [ 34%]
+tests/test_wrapguard.py::test_wrap_cases[term wrap: 0 -> X, 3X -> 2X at K 3.5e18 ] PASSED [ 35%]
+tests/test_wrapguard.py::test_wrap_cases[sum wraps to exactly 0: four 0 -> X at 2] PASSED [ 36%]
+tests/test_wrapguard.py::test_wrap_cases[term wraps to exactly 0: X -> 0, K 2^40,] PASSED [ 37%]
+tests/test_wrapguard.py::test_wrap_cases[boundary: term exactly 2^62 - 1 does not] PASSED [ 39%]
+tests/test_wrapguard.py::test_wrap_cases[boundary: term 4 K >= 2^62 flags (no wra] PASSED [ 40%]
+tests/test_wrapguard.py::test_wrap_cases[order 3 over two species, x1 0 -> 1: the] PASSED [ 41%]
+tests/test_wrapguard.py::test_wrap_cases[order 3 over two species, x1 stays 0: a ] PASSED [ 42%]
+tests/test_wrapguard.py::test_wrap_cases[order 4, 2A + 2B (fallback), x1 1 -> 2] PASSED [ 43%]
+tests/test_wrapguard.py::test_wrap_cases[order 4, 2A + 2B, x1 stays 1: does not f] PASSED [ 45%]
+tests/test_wrapguard.py::test_wrap_cases[gate G1: A+B+C+D at (2^21, 2^21, 2^21, 0] PASSED [ 46%]
+tests/test_wrapguard.py::test_wrap_cases[gate G1 control: x3 = 1, term 2^63] PASSED [ 47%]
+tests/test_wrapguard.py::test_wrap_cases[two m >= 3 species, 3A + 3B at (2642247,] PASSED [ 48%]
+tests/test_wrapguard.py::test_wrap_cases[two m >= 3 species, mirrored order (3, 2] PASSED [ 50%]
+tests/test_wrapguard.py::test_wrap_cases[two m >= 3 species, x_B = 2: true term 0] PASSED [ 51%]
+tests/test_wrapguard.py::test_wrap_cases[count line: 0 -> X from 2^31 - 3 passes ] PASSED [ 52%]
+tests/test_wrapguard.py::test_wrap_cases[count line control: x 2^31 - 1, no event] PASSED [ 53%]
+tests/test_wrapguard.py::test_count_line_off PASSED                      [ 54%]
+tests/test_wrapguard.py::test_functional_fallback_gate[0.0-0] PASSED     [ 56%]
+tests/test_wrapguard.py::test_functional_fallback_gate[1.0-64] PASSED    [ 57%]
+tests/test_wrapguard.py::test_guarded_equals_unguarded[birth_death] PASSED [ 58%]
+tests/test_wrapguard.py::test_guarded_equals_unguarded[exmisa] PASSED    [ 59%]
+tests/test_wrapguard.py::test_guarded_equals_unguarded[schlogl] PASSED   [ 60%]
+tests/test_wrapguard.py::test_guarded_equals_unguarded[erk_activation] PASSED [ 62%]
+tests/test_wrapguard.py::test_guarded_equals_unguarded[toggle2_fn] PASSED [ 63%]
+tests/test_wrapguard.py::test_guarded_equals_unguarded[schlogl_fn] PASSED [ 64%]
+tests/test_wrapguard.py::test_default_is_off_and_source_unchanged PASSED [ 65%]
+tests/test_wrapguard.py::test_twopass_refused PASSED                     [ 67%]
+tests/test_gpu.py::test_gpu_equals_cpu[generated] PASSED                 [ 68%]
+tests/test_gpu.py::test_gpu_equals_cpu[compact] PASSED                   [ 69%]
+tests/test_gpu.py::test_gpu_equals_cpu[species-centred] PASSED           [ 70%]
+tests/test_gpu.py::test_gpu_equals_cpu[reaction-centred] PASSED          [ 71%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[sums] PASSED               [ 73%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[scan] PASSED               [ 74%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[slots] PASSED              [ 75%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[core] PASSED               [ 76%]
+tests/test_gpu.py::test_gpu_layouts_equal_cpu[all] PASSED                [ 78%]
+tests/test_gpu.py::test_gpu_sorted_slots_equal_cpu PASSED                [ 79%]
+tests/test_gpu.py::test_gpu_functional_rates[generated] PASSED           [ 80%]
+tests/test_gpu.py::test_gpu_functional_rates[compact] PASSED             [ 81%]
+tests/test_gpu.py::test_gpu_wrap_guard_equals_cpu[exmisa] PASSED         [ 82%]
+tests/test_gpu.py::test_gpu_wrap_guard_equals_cpu[toggle2_fn] PASSED     [ 84%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[birth_death] SKIPPED [ 85%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[schlogl] SKIPPED [ 86%]
+tests/test_gpu.py::test_gpu_species_wrap_guard_equals_cpu[exmisa] SKIPPED [ 87%]
+tests/test_gpu.py::test_gpu_more_models[schlogl] PASSED                  [ 89%]
+tests/test_gpu.py::test_gpu_more_models[schlogl_fn] PASSED               [ 90%]
+tests/test_gpu.py::test_gpu_more_models[Motivating_example] PASSED       [ 91%]
+tests/test_gpu.py::test_gpu_engine_selection PASSED                      [ 92%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[scan-generated] SKIPPED [ 93%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[bitmap-generated] SKIPPED [ 95%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[scan-incr] SKIPPED     [ 96%]
+tests/test_gpu.py::test_gpu_rule_level_equals_cpu[bitmap-incr] SKIPPED   [ 97%]
+tests/test_gpu.py::test_gpu_rule_level_segment_slots_equals_cpu[scan] SKIPPED [ 98%]
+tests/test_gpu.py::test_gpu_rule_level_segment_slots_equals_cpu[bitmap] SKIPPED [100%]
+
+=============================== warnings summary ===============================
+tests/test_metal_generated_params.py::test_generated_metal_direct_exact[erk_activation]
+  /private/tmp/wt-m02/tests/test_metal_generated_params.py:38: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 300)
+
+tests/test_metal_generated_params.py::test_generated_metal_guard_counts_and_overflow[True]
+tests/test_metal_generated_params.py::test_generated_metal_guard_counts_and_overflow[False]
+  /private/tmp/wt-m02/tests/test_metal_generated_params.py:52: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 250)
+
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[False-erk_activation]
+tests/test_metal_generated_params.py::test_gpu_engine_gp_metal_direct_modes_and_reuse[True-erk_activation]
+  /private/tmp/wt-m02/tests/test_metal_generated_params.py:128: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 200)
+
+tests/test_wrapguard.py::test_guarded_equals_unguarded[erk_activation]
+  /private/tmp/wt-m02/tests/test_wrapguard.py:137: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 300)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_codegen_features.py:72: no CUDA GPU (or simulator)
+SKIPPED [1] tests/test_codegen_features.py:111: no CUDA GPU (or simulator)
+SKIPPED [3] tests/test_gpu.py:128: guard=True is checked on CUDA only (Metal refuses it)
+SKIPPED [4] tests/test_gpu.py:187: Metal: the rule kernel amplifies a one-ulp waiting-time difference (KNOWN_ISSUES)
+SKIPPED [2] tests/test_gpu.py:208: Metal: the rule kernel amplifies a one-ulp waiting-time difference (KNOWN_ISSUES)
+===== 71 passed, 11 skipped, 3 deselected, 6 warnings in 104.12s (0:01:44) =====

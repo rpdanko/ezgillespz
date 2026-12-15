@@ -1,0 +1,2 @@
+=== pr96 | device=cpu | Linux-5.15.0-203-generic-x86_64-with-glibc2.35 ===
+  nf_lazy/fceri_x1                 main=   34.06 M/s  pr=   50.06 M/s  speedup=1.470x  parity=EXACT

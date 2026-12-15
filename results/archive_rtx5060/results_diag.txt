@@ -1,0 +1,97 @@
+GPU 0: NVIDIA GeForce RTX 5060, 6.9 GB free; numba 0.68.0; CPU threads 16
+Lockstep groups are 32 consecutive walkers. Rates are million events per second.
+
+=== fceri_ji
+    354 species, 3680 reactions; 32768 walkers (7.7 KB each); evolved for 20 segments on the GPU: 252406 events per walker, 36.5 s, 226.4 M events/s
+    species present per walker: 4 at the start, 18 evolved
+    ensemble                             overall 1st tenth      last  ev/walker   each tenth of the segment
+    start                                  687.3     852.6     541.9       5113   853 810 828 787 709 704 651 609 576 542
+    distinct                               201.6     202.3     201.7       5008   202 202 201 202 201 202 201 201 203 202
+    copies of one walker (#1)              201.2     201.1     200.9       5232   201 200 202 201 201 201 202 200 202 201
+    copies of one walker (#2)              196.6     193.6     198.8       4691   194 194 194 196 197 198 198 198 199 199
+    copies of one walker (#3)              217.9     233.2     211.0       4687   233 227 223 219 217 216 214 213 210 211
+    groups of 32 copies                    203.4     203.0     203.3       4992   203 205 203 204 203 204 204 202 204 203
+    siblings one segment on, adjacent      202.4     204.2     202.6       5009   204 202 203 203 200 202 204 201 202 203
+    siblings one segment on, shuffled      201.7     202.0     201.5       5011   202 202 202 202 201 202 202 200 202 202
+    same kernel on CPU, 16 threads, 1024 walkers: distinct 63.0, copies of one walker 62.3
+
+=== fceri_gamma
+    3744 species, 58276 reactions; 32768 walkers (74.4 KB each); evolved for 20 segments on the GPU: 365783 events per walker, 115.6 s, 103.7 M events/s
+    species present per walker: 4 at the start, 27 evolved
+    ensemble                             overall 1st tenth      last  ev/walker   each tenth of the segment
+    start                                  290.5     702.4     184.2       3798   702 647 524 419 349 295 250 230 206 184
+    distinct                               100.6     100.5     100.5       4995   100 101 100 101 101 100 101 101 101 101
+    copies of one walker (#1)               95.0      93.8      96.8       5136   94 93 94 95 95 95 94 96 97 97
+    copies of one walker (#2)              101.8     101.9     101.5       5112   102 102 102 102 102 102 102 102 101 102
+    copies of one walker (#3)               95.0      92.0      96.1       5746   92 94 95 95 95 96 96 96 96 96
+    groups of 32 copies                    101.2     101.7     101.6       4992   102 101 101 101 101 101 101 101 101 102
+    siblings one segment on, adjacent      100.9     101.2     100.6       4997   101 101 101 101 101 101 101 101 101 101
+    siblings one segment on, shuffled      100.4     100.8      99.3       4997   101 101 101 101 100 100 101 100 100 99
+    same kernel on CPU, 16 threads, 1024 walkers: distinct 43.1, copies of one walker 49.2
+
+=== metapop_sir_100
+    300 species, 600 reactions; 32768 walkers (6.6 KB each); evolved for 20 segments on the GPU: 111322 events per walker, 8.8 s, 412.4 M events/s
+    species present per walker: 101 at the start, 184 evolved
+    ensemble                             overall 1st tenth      last  ev/walker   each tenth of the segment
+    start                                  405.7     815.3     371.4       5137   815 331 375 372 346 370 350 368 363 371
+    distinct                               258.7     260.7     256.2       6130   261 261 256 260 260 264 255 253 261 256
+    copies of one walker (#1)              283.5     336.7     275.3       7539   337 278 266 271 273 271 267 266 267 275
+    copies of one walker (#2)              256.7     221.3     260.9       6030   221 264 256 252 255 259 266 256 261 261
+    copies of one walker (#3)              263.7     224.0     263.1       5975   224 270 264 272 266 265 271 263 262 263
+    groups of 32 copies                    267.5     293.5     259.5       6168   293 265 271 266 262 264 267 265 264 259
+    siblings one segment on, adjacent      256.4     257.2     252.8       5912   257 262 254 257 256 263 256 256 249 253
+    siblings one segment on, shuffled      253.5     254.0     250.7       5893   254 260 253 256 254 250 256 249 252 251
+    same kernel on CPU, 16 threads, 1024 walkers: distinct 88.0, copies of one walker 89.1
+
+=== multisite_phos
+    1026 species, 7680 reactions; 32768 walkers (21.2 KB each); evolved for 20 segments on the GPU: 109185 events per walker, 22.9 s, 156.5 M events/s
+    species present per walker: 3 at the start, 87 evolved
+    ensemble                             overall 1st tenth      last  ev/walker   each tenth of the segment
+    start                                  225.6     469.7     186.1       5063   470 271 242 221 213 204 198 193 190 186
+    distinct                               142.7     142.7     141.3       5522   143 143 143 143 142 143 142 144 144 141
+    copies of one walker (#1)              131.9     132.1     131.1       5546   132 132 133 132 132 132 132 132 132 131
+    copies of one walker (#2)              145.9     147.7     146.7       5517   148 146 146 146 145 145 147 144 146 147
+    copies of one walker (#3)              139.0     139.8     138.9       5536   140 140 139 137 139 139 139 139 138 139
+    groups of 32 copies                    141.9     143.8     141.8       5522   144 141 141 142 143 141 143 141 141 142
+    siblings one segment on, adjacent      141.7     141.1     141.4       5523   141 142 143 142 142 140 142 142 141 141
+    siblings one segment on, shuffled      141.9     142.8     142.1       5522   143 143 142 142 140 143 141 142 142 142
+    same kernel on CPU, 16 threads, 1024 walkers: distinct 54.5, copies of one walker 54.8
+
+=== egfr_net
+    356 species, 3749 reactions; 32768 walkers (7.8 KB each); evolved for 20 segments on the GPU: 138066 events per walker, 29.3 s, 154.5 M events/s
+    species present per walker: 6 at the start, 50 evolved
+    ensemble                             overall 1st tenth      last  ev/walker   each tenth of the segment
+    start                                  288.4     929.9     161.8       5196   930 828 650 479 360 276 217 187 173 162
+    distinct                               202.8     200.9     202.2       4994   201 204 203 202 201 204 204 204 203 202
+    copies of one walker (#1)              198.3     191.9     201.1       4968   192 197 199 199 197 197 200 201 201 201
+    copies of one walker (#2)              212.3     214.9     207.5       5029   215 216 216 215 215 210 212 209 208 207
+    copies of one walker (#3)              194.8     196.6     197.1       5031   197 193 195 194 196 194 194 193 195 197
+    groups of 32 copies                    204.0     203.5     204.5       4994   203 201 207 204 204 206 205 202 203 204
+    siblings one segment on, adjacent      203.9     203.1     205.3       4995   203 204 203 205 204 201 204 204 205 205
+    siblings one segment on, shuffled      204.9     202.8     205.1       4994   203 205 206 205 205 206 206 203 205 205
+    same kernel on CPU, 16 threads, 1024 walkers: distinct 49.0, copies of one walker 47.8
+
+=== exmisa
+    8 species, 16 reactions; 32768 walkers (0.6 KB each); evolved for 20 segments on the GPU: 133088 events per walker, 3.8 s, 1133.6 M events/s
+    species present per walker: 4 at the start, 4 evolved
+    ensemble                             overall 1st tenth      last  ev/walker   each tenth of the segment
+    start                                 1126.3    1237.7    1045.0       5118   1238 1188 1197 1126 1165 1107 1069 1105 1059 1045
+    distinct                              1150.6    1133.9    1171.8       5046   1134 1166 1118 1141 1169 1164 1185 1155 1108 1172
+    copies of one walker (#1)             1134.9    1205.8    1052.5       3154   1206 1108 1133 1140 1157 1193 1148 1110 1120 1053
+    copies of one walker (#2)             1692.2    1675.6    1727.1       8057   1676 1689 1699 1629 1734 1722 1731 1725 1602 1727
+    copies of one walker (#3)             1144.1    1227.0    1063.4       3159   1227 1186 1122 1131 1172 1139 1155 1126 1136 1063
+    groups of 32 copies                   1332.4    1338.9    1305.4       5034   1339 1355 1334 1332 1355 1344 1307 1344 1311 1305
+    siblings one segment on, adjacent     1283.0    1244.7    1295.7       5080   1245 1283 1299 1305 1281 1279 1257 1279 1308 1296
+    siblings one segment on, shuffled     1137.7    1085.2    1144.8       5080   1085 1123 1132 1149 1163 1153 1114 1165 1153 1145
+    same kernel on CPU, 16 threads, 1024 walkers: distinct 122.3, copies of one walker 113.4
+
+Summary (million events per second on the GPU, one segment each)
+    model               start  distinct    copies   groups32  sib. adj. sib. shuf. | CPU distinct / copies
+    fceri_ji              687       202       205        203        202        202 | 63 / 62
+    fceri_gamma           291       101        97        101        101        100 | 43 / 49
+    metapop_sir_100       406       259       268        268        256        253 | 88 / 89
+    multisite_phos        226       143       139        142        142        142 | 55 / 55
+    egfr_net              288       203       202        204        204        205 | 49 / 48
+    exmisa               1126      1151      1324       1332       1283       1138 | 122 / 113
+
+Wrote <project>\gpu\results_diag.json

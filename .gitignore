@@ -1,0 +1,23 @@
+# environments
+.venv/
+.venv*/
+venv/
+env/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# new benchmark output (the recorded results live in results/archive_rtx5060/)
+results/*.txt
+results/*.json
+results/error_log.txt
+results/tmp_tools/
+!results/archive_rtx5060/**
+!results/regs_reference.txt
+# rebop's Rust build
+_rebop_rust/
+# the Rust engine's build (nfengine/rust)
+nfengine/rust/target/

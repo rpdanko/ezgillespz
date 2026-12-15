@@ -1,0 +1,48 @@
+{
+ "name": "m081",
+ "family": 5,
+ "family_name": "conservation",
+ "species": [
+  "A",
+  "B",
+  "C"
+ ],
+ "x0": {
+  "A": 1,
+  "B": 2,
+  "C": 2
+ },
+ "reactions": [
+  [
+   {
+    "A": 1,
+    "B": 1
+   },
+   {
+    "C": 1
+   },
+   0.7648
+  ],
+  [
+   {
+    "C": 1
+   },
+   {
+    "A": 1,
+    "B": 1
+   },
+   0.8323
+  ]
+ ],
+ "cap": 40,
+ "T": 5.74287249903868,
+ "t1": 0.574287249903868,
+ "t2": 5.74287249903868,
+ "events": 20.000000000000007,
+ "lost": 1.5543122344752192e-15,
+ "pruned": 0.0,
+ "states": 4,
+ "attempts": 1,
+ "outcomes": 16,
+ "convention": "mass action: c * prod falling factorial, no 1/nu! (BioNetGen .net)"
+}

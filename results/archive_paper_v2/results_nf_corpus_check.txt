@@ -1,0 +1,261 @@
+# suite: paper  | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 | run rtx5070ti_c5719a99a88c | step nf_corpus_check
+Network-free engine vs NFsim on the corpus speed set | nf_corpus_check 5 (20 Oct 2026): --referee reads every results_bng_referee_cloud*.json beside the script by default (the large models and the MM model were in their own files, so the suite rerun would have left them FAIL); 4 (20 Oct 2026): both tools from one integer-seeded copy of each model (NFsim truncates fractional seed amounts, ours and BioNetGen round them); a FAIL that bng_referee.py (BioNetGen network SSA) settles as NFsim's is listed as "NFsim differs", not counted; 3 (19 Oct 2026): names the GPU lanes of the speed_bench run it reads; 2: --smoke takes two models NFsim timed in speed_bench (the first two were both refused, so nothing was compared and the smoke read FAIL); 1: NFsim failure causes (-gml, DeleteMolecules, composite functions, crash, time), per-model same-process check
+package at <project>\bench_suite\runs\rtx5070ti_c5719a99a88c\tree; NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe; 120 models from speed_bench.json; check: 2048 CPU walkers vs 64 NFsim runs (-cb -bscb), |z| > 4 fails
+speed columns from that speed_bench run at GPU lanes 1 (threads per walker; from its results_speed_bench.txt header)
+seed amounts: each model as one integer-seeded copy for both tools; referee: results_bng_referee_cloud.json, results_bng_referee_cloud_large.json, results_bng_referee_cloud_mm.json (16 models)
+Hat_2016_d9b3989a                                1 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+egfr_net_red_1_f2b29bf5                          1 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+atg_model_v2_be236665                           39 s  NFsim: runs | check: pass (T 117, 2 observables, max |z| 1.20, rms 1.09; events per run ours 9.17e+05, NFsim 9.16e+05)
+Model_V600E_BRAF_v4_fe020cd5                   186 s  NFsim: runs (needs -gml 993252: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 4.55, 21 observables, max |z| 2.56, rms 0.99; events per run ours 1.75e+06, NFsim 1.75e+06); 9 seed amounts rounded
+V600E_BRAF_v1_ab62e8f8                         101 s  NFsim: runs (needs -gml 1156252: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 4.6, 8 observables, max |z| 0.60, rms 0.32; events per run ours 1.71e+06, NFsim 1.71e+06); 2 seed amounts rounded
+Model_V600E_BRAF_v5_326ab954                   189 s  NFsim: runs (needs -gml 993252: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 5.41, 22 observables, max |z| 2.49, rms 1.13; events per run ours 1.74e+06, NFsim 1.74e+06); 2 seed amounts rounded
+degradation_test_2_873a2fc1                      0 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+RasSosGDP_v3_copy_fit11_3a0d0f51                13 s  NFsim: too large for NFsim here: more than 19726410 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -
+rab_rab7_ox_6643e7bc                            16 s  NFsim: too large for NFsim here: more than 19806033 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -; 2 seed amounts rounded
+Rab_v5_4_18416e24                              162 s  NFsim: runs (needs -gml 7372504: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 1.96, 14 observables, max |z| 3.62, rms 1.40; events per run ours 4.43e+05, NFsim 4.43e+05)
+Rab_endosome_dynamics_3a451d82                  74 s  NFsim: runs (needs -gml 3824752: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 2.3, 8 observables, max |z| 2.65, rms 1.20; events per run ours 9.96e+05, NFsim 1.02e+06)
+MS2007_tryptophan_operon_cf18bf0b                4 s  NFsim: crash (exit 1): Undefined token "func_v1" found at position 0.; also without -bscb and without -cb | check: -
+junk_babef7f3                                   13 s  NFsim: too large for NFsim here: more than 19971858 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -
+ml_q_learning_9fb2c5dd                           0 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -
+RAS_effectors_v2_90e14515                       12 s  NFsim: too large for NFsim here: more than 19949906 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -; 4 seed amounts rounded
+scaling_example_535c1170                        12 s  NFsim: too large for NFsim here: more than 19955322 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -
+model_phase1_SVD_v1_fc0eb959                    12 s  NFsim: too large for NFsim here: more than 19937568 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -
+model_step1_v1_e49b1272                         12 s  NFsim: too large for NFsim here: more than 19924705 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -
+model_NAC_phase1_v6_fe015ca6                    12 s  NFsim: too large for NFsim here: more than 19946836 molecules of one type (one object each, about 26 GB at 1300 bytes; half the free memory) | check: -
+model_tofit_gen212ind104_a6c4c15c                8 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -; 1 seed amounts rounded
+vaccine_v01_0dbcdc51                           600 s  NFsim: runs (needs -gml 18000000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 2.37, 13 observables, max |z| 1.83, rms 1.15; events per run ours 2.1e+06, NFsim 2.1e+06)
+Rag_Ragulator_assembly_v4_2c172470              99 s  NFsim: runs (needs -gml 2273360: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 12.4, 8 observables, max |z| 2.30, rms 1.46; events per run ours 1.41e+06, NFsim 1.41e+06); 7 seed amounts rounded
+simple_Syk_tuning_phos_70f61c98                129 s  NFsim: runs (needs -gml 1600000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 1.29, 5 observables, max |z| 1.30, rms 0.90; events per run ours 1.99e+06, NFsim 1.99e+06)
+nfkb_8f271f4a                                    0 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+detailed_balance_2009b0d4                      914 s  NFsim: runs (needs -gml 19925631: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 96.3, 5 observables, max |z| 2.09, rms 1.40; events per run ours 1.18e+06, NFsim 1.18e+06); 2 seed amounts rounded
+MTORC1_assembly_v3_08f7823e                    151 s  NFsim: runs (needs -gml 1415280: above NFsim's default cap of 200,000 molecules per type) | check: NFsim differs (T 329, 16 observables, max |z| 404.72, rms 183.83; events per run ours 2e+06, NFsim 1.88e+06); 5 seed amounts rounded | referee: BioNetGen network SSA at T 329: ours max |z| 2.02, NFsim max |z| nan (network 330 species, 32 runs, 2111 s)
+MAPK_v1_b08228e3                               133 s  NFsim: runs (needs -gml 1586896: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 4.06, 15 observables, max |z| 1.87, rms 0.97; events per run ours 2.24e+06, NFsim 2.24e+06)
+Pekalski_2013_004b1f8d                           0 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+ErrNoFrees_46583be5                            734 s  NFsim: runs (needs -gml 12044280: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 0.744, 6 observables, max |z| 0.55, rms 0.51; events per run ours 1.33e+07, NFsim 1.33e+07)
+test_933b1a88                                 1000 s  NFsim: runs (needs -gml 20068964: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 211, 9 observables, max |z| 1.16, rms 0.81; events per run ours 1.31e+06, NFsim 1.31e+06); 3 seed amounts rounded
+Kocieniewski_2012_348bc8a2                     104 s  NFsim: runs (needs -gml 2000000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 19.9, 4 observables, max |z| 0.99, rms 0.78; events per run ours 1.84e+06, NFsim 1.84e+06)
+RAS_module_5724dd9d                            126 s  NFsim: runs (needs -gml 1445316: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 3.53, 3 observables, max |z| 1.43, rms 1.10; events per run ours 1.65e+06, NFsim 1.65e+06); 4 seed amounts rounded
+190127_CHO_EGFR_best-fit_467d4272                8 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -; 2 seed amounts rounded
+egfr_simple_4b7eb1d1                            25 s  NFsim: runs | check: pass (T 2.99e+04, 1 observables, max |z| 0.01, rms 0.01; events per run ours 1.99e+06, NFsim 1.99e+06)
+fixedabundance_a2a478e0                        103 s  NFsim: runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type) | check: NFsim differs (T 15.5, 15 observables, max |z| 1017.22, rms 266.81; events per run ours 1.99e+06, NFsim 1.99e+06); 5 seed amounts rounded | referee: BioNetGen network SSA at T 15.5: ours max |z| 2.79, NFsim max |z| nan (network 15 species, 32 runs, 14 s)
+population_scaling_1dddade1                     44 s  NFsim: runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 28.1, 6 observables, max |z| 1.77, rms 1.27; events per run ours 1.22e+06, NFsim 1.22e+06)
+model2_1_b7252b38                                0 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+IgE_v3_it_works_fbe6a2e0                       259 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 4.04, 22 observables, max |z| 2.41, rms 0.98; events per run ours 1.93e+06, NFsim 1.93e+06); 2 seed amounts rounded
+calcium2_10051214                               16 s  NFsim: too large for NFsim here: more than 23092970 molecules of one type (one object each, about 30 GB at 1300 bytes; half the free memory) | check: -; 1 seed amounts rounded
+Blinov_2006_80d5ca99                           241 s  NFsim: runs (needs -gml 4800000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 9.52, 6 observables, max |z| 0.84, rms 0.49; events per run ours 2.44e+06, NFsim 2.44e+06)
+THEM_6c1aae3d                                 1002 s  NFsim: runs (needs -gml 22702360: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 142, 8 observables, max |z| 2.14, rms 1.38; events per run ours 1.65e+06, NFsim 1.65e+06); 3 seed amounts rounded
+ATG_update_mTORC1_assembly_v1_6d4b5e89          12 s  NFsim: runs | check: pass (T 3e+03, 5 observables, max |z| 0.49, rms 0.25; events per run ours 1.79e+05, NFsim 1.79e+05)
+eff_val_v4_55a43cb8                            206 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 5.5, 16 observables, max |z| 1.34, rms 0.55; events per run ours 1.42e+06, NFsim 1.42e+06)
+ExampleModel3_9de7d627                           3 s  NFsim: too large for NFsim here: more than 4000000 molecules of one type (one object each, about 5 GB at 1300 bytes; half the free memory) | check: -
+synaptic-plasticity-ltp_68a31b8a                20 s  NFsim: runs | check: pass (T 9.94, 4 observables, max |z| 2.11, rms 1.21; events per run ours 1.99e+06, NFsim 1.99e+06); 8 seed amounts rounded
+BP_theory_DCT_ae8eb7df                         486 s  NFsim: runs (needs -gml 11562508: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 32.1, 6 observables, max |z| 0.71, rms 0.51; events per run ours 1.42e+06, NFsim 1.42e+06); 3 seed amounts rounded
+trafficking_v2_72db02d8                        614 s  NFsim: runs (needs -gml 22799002: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 11.3, 4 observables, max |z| 1.06, rms 0.86; events per run ours 1.95e+06, NFsim 1.95e+06)
+NsrR_NO_60437e6b                               118 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 9.36, 5 observables, max |z| 0.99, rms 0.76; events per run ours 1.05e+06, NFsim 1.05e+06); 2 seed amounts rounded
+basal_receptor_signaling_e41ba248               15 s  NFsim: too large for NFsim here: more than 22383521 molecules of one type (one object each, about 29 GB at 1300 bytes; half the free memory) | check: -
+IgE_v3_restructOnly_f70bf101                   161 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 7.98, 11 observables, max |z| 1.53, rms 0.95; events per run ours 2.07e+06, NFsim 2.07e+06); 1 seed amounts rounded
+egfr_path_1_252d73cf                           108 s  NFsim: runs (needs -gml 1080000: above NFsim's default cap of 200,000 molecules per type) | check: no observable varies
+IgE_v3_naturalOnly_72b91e1f                    173 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 8.81, 11 observables, max |z| 1.31, rms 0.77; events per run ours 1.79e+06, NFsim 1.79e+06); 1 seed amounts rounded
+MTORC1_assembly_v2_00c442a9                     60 s  NFsim: runs | check: pass (T 9.47e+03, 8 observables, max |z| 1.76, rms 1.07; events per run ours 1.23e+06, NFsim 1.23e+06); 3 seed amounts rounded
+Ras_WT_in_vitro_3718f96f                        19 s  NFsim: too large for NFsim here: more than 22269050 molecules of one type (one object each, about 29 GB at 1300 bytes; half the free memory) | check: -; 6 seed amounts rounded
+CaM_KRas4B_PI3K_v1_25a1c8ce                     72 s  NFsim: runs | check: NFsim differs (T 16.2, 2 observables, max |z| 338.66, rms 241.28; events per run ours 2.09e+06, NFsim 2.06e+06) | referee: BioNetGen network SSA at T 16.2: ours max |z| 0.64, NFsim max |z| 212.81 (network 10 species, 48 runs, 44 s)
+Ras_bistability_v2_ea9bd011                     19 s  NFsim: too large for NFsim here: more than 22208995 molecules of one type (one object each, about 29 GB at 1300 bytes; half the free memory) | check: -; 3 seed amounts rounded
+t3_6bdae4a2                                     40 s  NFsim: runs | check: pass (T 23.6, 8 observables, max |z| 2.28, rms 1.33; events per run ours 1.8e+06, NFsim 1.8e+06)
+AMPK_assembly_v1_ce5c581e                       55 s  NFsim: runs (needs -gml 1677360: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 100, 8 observables, max |z| 1.70, rms 0.77; events per run ours 6.5e+05, NFsim 6.5e+05); 8 seed amounts rounded
+mCaMKII_Ca_Spike_2b9434cc                       99 s  NFsim: runs | check: ours = BioNetGen (T 96.8, 32 observables, max |z| 4.70, rms 1.65; events per run ours 2.01e+06, NFsim 2.01e+06); 3 seed amounts rounded | referee: BioNetGen network SSA at T 96.8: ours max |z| 2.87, NFsim max |z| 3.52 (network 375 species, 48 runs, 776 s)
+test2_5cd7e6a9                                  44 s  NFsim: runs | check: pass (T 583, 13 observables, max |z| 1.61, rms 0.71; events per run ours 1.05e+06, NFsim 1.05e+06); 3 seed amounts rounded
+IgE_5f9bd70f                                    92 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 12.3, 5 observables, max |z| 0.99, rms 0.85; events per run ours 1.84e+06, NFsim 1.84e+06); 1 seed amounts rounded
+sensitivity_1_9074c5f3                          81 s  NFsim: runs (needs -gml 481772: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 689, 4 observables, max |z| 1.09, rms 0.98; events per run ours 2.03e+06, NFsim 2.03e+06); 2 seed amounts rounded
+simple1_4ac7bc8c                               114 s  NFsim: runs (needs -gml 2400000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 60.8, 3 observables, max |z| 2.23, rms 1.76; events per run ours 2.57e+06, NFsim 2.57e+06)
+file_16ea21b3                                   34 s  NFsim: runs | check: pass (T 62.3, 3 observables, max |z| 0.87, rms 0.65; events per run ours 1.46e+06, NFsim 1.46e+06)
+voodoo_8f936052                                 50 s  NFsim: runs (needs -gml 5200000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 3.53, 6 observables, max |z| 1.12, rms 0.69; events per run ours 5.87e+05, NFsim 5.86e+05)
+MWC_v1_ca75c1d3                                250 s  NFsim: runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 25.5, 9 observables, max |z| 0.96, rms 0.64; events per run ours 2.1e+06, NFsim 2.1e+06); 2 seed amounts rounded
+SOS_with_4_PRS_sites_eff09ac7                    1 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -
+sensitivity_23ef3293                            62 s  NFsim: runs | check: pass (T 311, 8 observables, max |z| 0.91, rms 0.60; events per run ours 1.85e+06, NFsim 1.85e+06)
+compression_v1_eecf2e6f                         70 s  NFsim: runs (needs -gml 4800000: above NFsim's default cap of 200,000 molecules per type) | check: NFsim differs (T 8.66, 8 observables, max |z| 132.71, rms 66.72; events per run ours 8.41e+05, NFsim 8.32e+05) | referee: BioNetGen network SSA at T 8.66: ours max |z| 0.89, NFsim max |z| 56.15 (network 8 species, 48 runs, 13 s)
+MI_demo_v2_569320ee                              0 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -
+oscSystem_f765aef6                               6 s  NFsim: runs | check: pass (T 196, 4 observables, max |z| 2.03, rms 1.18; events per run ours 5.96e+05, NFsim 6.02e+05)
+compartments_ad1c0ec0                            0 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -; 3 seed amounts rounded
+ERK_model_f5d13158                           15921 s  NFsim: runs (needs -gml 12000000: above NFsim's default cap of 200,000 molecules per type) | check: NFsim runs failed (0 of 64 ran)
+PushPull_5bb11cc1                               24 s  NFsim: runs | check: pass (T 2.27e+03, 3 observables, max |z| 0.46, rms 0.35; events per run ours 1.82e+06, NFsim 1.82e+06)
+ATG_model_v12_ae913750                           0 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -; 8 seed amounts rounded
+after_scaling_4f84c182                           1 s  NFsim: crash (exit 1): DOR rxn should never directly call a local function.; also without -bscb and without -cb | check: -; 1 seed amounts rounded
+stiff_76e2c69c                                   5 s  NFsim: runs | check: pass (T 10, 1 observables, max |z| 0.32, rms 0.32; events per run ours 2e+05, NFsim 2e+05)
+CaM_Ca_interaction_v1_1_9fa31684              1304 s  NFsim: runs (needs -gml 22333362: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 2.21e+03, 3 observables, max |z| 0.78, rms 0.53; events per run ours 9.14e+06, NFsim 9.15e+06); 1 seed amounts rounded
+MI_2nd_demo_v1_75fef66a                          0 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -
+MI_2nd_demo_v2b_b9675186                         1 s  NFsim: refused: composite functions that read observables (NFsim needs them in base-level functions) | check: -
+debug_708f44b2                                   9 s  NFsim: runs | check: NFsim differs (T 1.08e+04, 2 observables, max |z| 3076.64, rms 2177.92; events per run ours 8.62e+05, NFsim 2.92e+05) | referee: BioNetGen network SSA at T 1.08e+04: ours max |z| 2.39, NFsim max |z| 432.98 (network 7 species, 48 runs, 18 s)
+e4_5fd24ab8                                     66 s  NFsim: runs | check: pass (T 200, 3 observables, max |z| 0.71, rms 0.56; events per run ours 1.91e+06, NFsim 1.91e+06)
+e3_a0f2c79f                                     52 s  NFsim: runs | check: pass (T 200, 3 observables, max |z| 2.05, rms 1.42; events per run ours 1.91e+06, NFsim 1.91e+06)
+e2_8c9e4266                                     38 s  NFsim: runs | check: pass (T 200, 3 observables, max |z| 0.62, rms 0.50; events per run ours 1.91e+06, NFsim 1.91e+06)
+e5_c7aad551                                     86 s  NFsim: runs | check: pass (T 200, 3 observables, max |z| 1.32, rms 1.11; events per run ours 1.91e+06, NFsim 1.91e+06)
+agentCellSystem_9458cd08                        42 s  NFsim: runs | check: pass (T 10, 16 observables, max |z| 2.95, rms 1.44; events per run ours 1.59e+06, NFsim 1.59e+06)
+kp_407f301e                                    121 s  NFsim: runs (needs -gml 800000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 90.8, 8 observables, max |z| 3.17, rms 1.70; events per run ours 2.16e+06, NFsim 2.16e+06)
+before_scaling_f0a0d12d                          1 s  NFsim: crash (exit 1): DOR rxn should never directly call a local function.; also without -bscb and without -cb | check: -; 1 seed amounts rounded
+Compressed_model_Hela_659fbeee                 304 s  NFsim: too slow: no result in 300 s for simulated time 42.8 | check: -
+check_scaling_a8831455                         414 s  NFsim: runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 7.4e+03, 11 observables, max |z| 1.75, rms 0.81; events per run ours 1.47e+07, NFsim 1.47e+07); 1 seed amounts rounded
+Rab_v15.mlrules_1c34724a                         7 s  NFsim: runs | check: pass (T 3.6e+03, 21 observables, max |z| 2.52, rms 1.11; events per run ours 2.83e+05, NFsim 2.83e+05); 5 seed amounts rounded
+vilar_2002c_c7cec272                            18 s  NFsim: runs | check: pass (T 400, 2 observables, max |z| 0.80, rms 0.78; events per run ours 1.31e+06, NFsim 1.3e+06)
+meta_formal_molecular_clock_d3a86c3b             9 s  NFsim: runs | check: pass (T 100, 1 observables, max |z| 3.37, rms 3.37; events per run ours 1e+06, NFsim 1e+06)
+TRIAD_with_drugs_c63e8d28                       12 s  NFsim: runs | check: pass (T 100, 2 observables, max |z| 1.31, rms 0.93; events per run ours 5.92e+05, NFsim 5.92e+05)
+McMillen_2002_5892007c                           4 s  NFsim: runs | check: pass (T 12, 4 observables, max |z| 1.25, rms 0.87; events per run ours 3.65e+05, NFsim 3.64e+05)
+before_bunching_0d95470a                      1871 s  NFsim: runs (needs -gml 22466508: above NFsim's default cap of 200,000 molecules per type) | check: NFsim differs (T 60, 3 observables, max |z| 20.67, rms 17.37; events per run ours 3.29e+06, NFsim 3.3e+06) | referee: BioNetGen network SSA at T 60: ours max |z| 2.93, NFsim max |z| nan (network 593 species, 32 runs, 3135 s)
+after_bunching_7e4a9b2c                       1450 s  NFsim: runs (needs -gml 22028007: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 60, 3 observables, max |z| 1.31, rms 1.10; events per run ours 3.83e+06, NFsim 3.83e+06)
+vilar_2002b_f2357821                            15 s  NFsim: runs | check: pass (T 400, 2 observables, max |z| 1.14, rms 0.95; events per run ours 1.1e+06, NFsim 1.1e+06)
+v02_a63c2651                                    11 s  NFsim: runs | check: pass (T 100, 3 observables, max |z| 0.46, rms 0.38; events per run ours 6.62e+05, NFsim 6.62e+05)
+CircadianOscillator_50d21094                     0 s  NFsim: refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen then deletes the whole complex; NFsim does not implement that semantics) | check: -
+IGF1R_model_v1_7acba73c                         72 s  NFsim: runs (needs -gml 447864: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 5.42e+03, 11 observables, max |z| 0.91, rms 0.50; events per run ours 1.09e+06, NFsim 1.09e+06); 3 seed amounts rounded
+Models_c_45411bba                              131 s  NFsim: runs (needs -gml 5058596: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 1e+03, 9 observables, max |z| 2.01, rms 1.01; events per run ours 1.79e+06, NFsim 1.79e+06); 2 seed amounts rounded
+fceri_ji_0a89f087                               66 s  NFsim: runs | check: pass (T 600, 7 observables, max |z| 1.11, rms 0.65; events per run ours 1.09e+06, NFsim 1.1e+06)
+fcr_9545f089                                    63 s  NFsim: runs | check: pass (T 1e+03, 8 observables, max |z| 0.93, rms 0.55; events per run ours 1.22e+06, NFsim 1.21e+06)
+Susan_55fdaf0f                                  27 s  NFsim: runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 100, 2 observables, max |z| 1.42, rms 1.03; events per run ours 2.84e+05, NFsim 2.84e+05); 1 seed amounts rounded
+fceri_ji_red_3_34b6ff7a                          9 s  NFsim: runs | check: pass (T 200, 7 observables, max |z| 1.02, rms 0.45; events per run ours 2.16e+05, NFsim 2.15e+05)
+Hawse_full_03aae680                              0 s  NFsim: runs | check: pass (T 30, 14 observables, max |z| 1.48, rms 0.81; events per run ours 1.32e+03, NFsim 1.32e+03)
+L_plus_R_v3b_1af5284a                          175 s  NFsim: runs (needs -gml 10117196: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 3e+03, 10 observables, max |z| 0.82, rms 0.46; events per run ours 2.72e+06, NFsim 2.72e+06); 3 seed amounts rounded
+fgf-signaling-pathway_27d2d903                   0 s  NFsim: runs | check: pass (T 40, 5 observables, max |z| 1.62, rms 0.89; events per run ours 7.7e+03, NFsim 7.69e+03); 86 seed amounts rounded
+v07_0046be3c                                     6 s  NFsim: runs | check: pass (T 20, 3 observables, max |z| 0.24, rms 0.16; events per run ours 1.24e+05, NFsim 1.24e+05)
+JNKmodel_180724_bnf_gen43ind6_de21d360           3 s  NFsim: runs | check: pass (T 10, 19 observables, max |z| 1.20, rms 0.65; events per run ours 6.8e+04, NFsim 6.79e+04); 1 seed amounts rounded
+egfr-signaling-pathway_07f35a28                  1 s  NFsim: runs | check: pass (T 100, 7 observables, max |z| 2.45, rms 1.17; events per run ours 1.03e+04, NFsim 1.04e+04); 66 seed amounts rounded
+gas6-axl-signaling_8cbdf6ba                      1 s  NFsim: runs | check: NFsim differs (T 150, 5 observables, max |z| 15.18, rms 6.82; events per run ours 5.12e+04, NFsim 5.13e+04); 50 seed amounts rounded | referee: BioNetGen network SSA at T 150: ours max |z| 2.01, NFsim max |z| 7.34 (network 50 species, 48 runs, 8 s)
+study_849fbac1                                   4 s  NFsim: runs | check: pass (T 10, 8 observables, max |z| 3.28, rms 1.74; events per run ours 1.51e+05, NFsim 1.51e+05)
+stat3-mediated-transcription_1391b516            1 s  NFsim: runs | check: pass (T 100, 5 observables, max |z| 2.47, rms 1.36; events per run ours 4.56e+04, NFsim 4.58e+04); 43 seed amounts rounded
+Lin_TCR_2019_5b3012f5                         1245 s  NFsim: runs (needs -gml 1200000: above NFsim's default cap of 200,000 molecules per type) | check: pass (T 1.78e+03, 2 observables, max |z| 0.84, rms 0.82; events per run ours 3.29e+07, NFsim 3.29e+07)
+sp_image_convolution_c8ee5ead                    0 s  NFsim: runs | check: pass (T 10, 2 observables, max |z| 2.46, rms 1.81; events per run ours 1.52e+04, NFsim 1.52e+04)
+wnt-beta-catenin-signaling_6b09f44f              2 s  NFsim: runs | check: pass (T 100, 3 observables, max |z| 1.63, rms 1.43; events per run ours 9.21e+04, NFsim 9.21e+04); 32 seed amounts rounded
+il6-jak-stat-pathway_d179f813                    1 s  NFsim: runs | check: no observable varies; 28 seed amounts rounded
+IGF1R_fit_all_gen20ind12_01454b9c                2 s  NFsim: runs | check: pass (T 7.2e+03, 1 observables, max |z| 0.22, rms 0.22; events per run ours 4.22e+04, NFsim 4.21e+04); 1 seed amounts rounded
+
+NFsim's outcome, by class:
+   87  runs
+   16  refused
+   13  too large for NFsim here
+    3  crash
+    1  too slow
+
+speed on the models every tool ran in speed_bench (59): trajectories to t_end per hour on the whole machine, geometric mean GPU / NFsim 380x, CPU / NFsim 65.9x
+NFsim runs here but has no timing in speed_bench.json for 28 models (rerun speed_bench.py --nf-only): atg_model_v2_be236665, Model_V600E_BRAF_v4_fe020cd5, V600E_BRAF_v1_ab62e8f8, Model_V600E_BRAF_v5_326ab954, Rab_v5_4_18416e24, Rab_endosome_dynamics_3a451d82, vaccine_v01_0dbcdc51, RAS_module_5724dd9d, IgE_v3_it_works_fbe6a2e0, eff_val_v4_55a43cb8, BP_theory_DCT_ae8eb7df, IgE_v3_restructOnly_f70bf101, t3_6bdae4a2, mCaMKII_Ca_Spike_2b9434cc, test2_5cd7e6a9, simple1_4ac7bc8c, voodoo_8f936052, oscSystem_f765aef6, CaM_Ca_interaction_v1_1_9fa31684, Rab_v15.mlrules_1c34724a, TRIAD_with_drugs_c63e8d28, McMillen_2002_5892007c, IGF1R_model_v1_7acba73c, Hawse_full_03aae680, JNKmodel_180724_bnf_gen43ind6_de21d360, gas6-axl-signaling_8cbdf6ba, sp_image_convolution_c8ee5ead, il6-jak-stat-pathway_d179f813
+NFsim differs from BioNetGen's network SSA where ours agrees (referee; not counted as failures): 7: MTORC1_assembly_v3_08f7823e, fixedabundance_a2a478e0, CaM_KRas4B_PI3K_v1_25a1c8ce, compression_v1_eecf2e6f, debug_708f44b2, before_bunching_0d95470a, gas6-axl-signaling_8cbdf6ba
+ours and NFsim both within |z| 4 of BioNetGen at the referee's sample, ours != NFsim here (marginal; not counted): 1: mCaMKII_Ca_Spike_2b9434cc
+same-process checks: 84 models compared, 0 fail (|z| > 4); all z: 625 values, rms 134.16
+
+model                                        GPU l1 tr/h CPU tr/h   NFsim tr/h GPU/NF   check    NFsim
+Hat_2016_d9b3989a                            -          -          -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+egfr_net_red_1_f2b29bf5                      -          -          -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+atg_model_v2_be236665                        -          -          -          -        pass     runs
+Model_V600E_BRAF_v4_fe020cd5                 -          -          -          -        pass     runs (needs -gml 993252: above NFsim's default cap of 200,000 molecules per type)
+V600E_BRAF_v1_ab62e8f8                       -          -          -          -        pass     runs (needs -gml 1156252: above NFsim's default cap of 200,000 molecules per type)
+Model_V600E_BRAF_v5_326ab954                 -          -          -          -        pass     runs (needs -gml 993252: above NFsim's default cap of 200,000 molecules per type)
+degradation_test_2_873a2fc1                  2.5e+04    2.16e+03   -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+RasSosGDP_v3_copy_fit11_3a0d0f51             935        148        -          -        -        too large for NFsim here: more than 19726410 molecules of one type (one object each, about
+rab_rab7_ox_6643e7bc                         -          -          -          -        -        too large for NFsim here: more than 19806033 molecules of one type (one object each, about
+Rab_v5_4_18416e24                            -          -          -          -        pass     runs (needs -gml 7372504: above NFsim's default cap of 200,000 molecules per type)
+Rab_endosome_dynamics_3a451d82               -          -          -          -        pass     runs (needs -gml 3824752: above NFsim's default cap of 200,000 molecules per type)
+MS2007_tryptophan_operon_cf18bf0b            -          -          -          -        -        crash (exit 1): Undefined token "func_v1" found at position 0.; also without -bscb and wit
+junk_babef7f3                                3e+03      610        -          -        -        too large for NFsim here: more than 19971858 molecules of one type (one object each, about
+ml_q_learning_9fb2c5dd                       -          -          -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+RAS_effectors_v2_90e14515                    3.72e+03   1.97e+03   -          -        -        too large for NFsim here: more than 19949906 molecules of one type (one object each, about
+scaling_example_535c1170                     4.32e+04   3.89e+03   -          -        -        too large for NFsim here: more than 19955322 molecules of one type (one object each, about
+model_phase1_SVD_v1_fc0eb959                 5.95e+04   4.6e+03    -          -        -        too large for NFsim here: more than 19937568 molecules of one type (one object each, about
+model_step1_v1_e49b1272                      2.83e+04   4.36e+03   -          -        -        too large for NFsim here: more than 19924705 molecules of one type (one object each, about
+model_NAC_phase1_v6_fe015ca6                 -          -          -          -        -        too large for NFsim here: more than 19946836 molecules of one type (one object each, about
+model_tofit_gen212ind104_a6c4c15c            2.55e+04   3.27e+03   -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+vaccine_v01_0dbcdc51                         -          -          -          -        pass     runs (needs -gml 18000000: above NFsim's default cap of 200,000 molecules per type)
+Rag_Ragulator_assembly_v4_2c172470           3.75e+04   6.53e+03   67.6       555      pass     runs (needs -gml 2273360: above NFsim's default cap of 200,000 molecules per type)
+simple_Syk_tuning_phos_70f61c98              1.47e+04   4.55e+03   39         378      pass     runs (needs -gml 1600000: above NFsim's default cap of 200,000 molecules per type)
+nfkb_8f271f4a                                -          -          -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+detailed_balance_2009b0d4                    7.64e+05   6.71e+04   190        4.02e+03 pass     runs (needs -gml 19925631: above NFsim's default cap of 200,000 molecules per type)
+MTORC1_assembly_v3_08f7823e                  4e+04      9.32e+03   76.6       522      NF!=BNG  runs (needs -gml 1415280: above NFsim's default cap of 200,000 molecules per type)
+MAPK_v1_b08228e3                             2.63e+04   6.82e+03   79.5       331      pass     runs (needs -gml 1586896: above NFsim's default cap of 200,000 molecules per type)
+Pekalski_2013_004b1f8d                       -          -          -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+ErrNoFrees_46583be5                          1.72e+05   1.42e+04   96.4       1.78e+03 pass     runs (needs -gml 12044280: above NFsim's default cap of 200,000 molecules per type)
+test_933b1a88                                4.18e+04   5.14e+03   14.8       2.83e+03 pass     runs (needs -gml 20068964: above NFsim's default cap of 200,000 molecules per type)
+Kocieniewski_2012_348bc8a2                   5.11e+04   1.55e+04   160        319      pass     runs (needs -gml 2000000: above NFsim's default cap of 200,000 molecules per type)
+RAS_module_5724dd9d                          -          -          -          -        pass     runs (needs -gml 1445316: above NFsim's default cap of 200,000 molecules per type)
+190127_CHO_EGFR_best-fit_467d4272            2.94e+04   7.28e+03   -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+egfr_simple_4b7eb1d1                         1.85e+06   1.38e+05   8.35e+03   222      pass     runs
+fixedabundance_a2a478e0                      1.63e+05   2.38e+04   295        552      NF!=BNG  runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type)
+population_scaling_1dddade1                  2.3e+06    2.18e+05   4.13e+03   557      pass     runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type)
+model2_1_b7252b38                            3.72e+05   3.17e+04   -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+IgE_v3_it_works_fbe6a2e0                     -          -          -          -        pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+calcium2_10051214                            -          -          -          -        -        too large for NFsim here: more than 23092970 molecules of one type (one object each, about
+Blinov_2006_80d5ca99                         7.67e+04   2.09e+04   143        536      pass     runs (needs -gml 4800000: above NFsim's default cap of 200,000 molecules per type)
+THEM_6c1aae3d                                3.74e+05   3.13e+04   84         4.45e+03 pass     runs (needs -gml 22702360: above NFsim's default cap of 200,000 molecules per type)
+ATG_update_mTORC1_assembly_v1_6d4b5e89       3.53e+07   4.08e+06   3.63e+04   974      pass     runs
+eff_val_v4_55a43cb8                          -          -          -          -        pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+ExampleModel3_9de7d627                       5.85e+06   1.08e+06   -          -        -        too large for NFsim here: more than 4000000 molecules of one type (one object each, about 
+synaptic-plasticity-ltp_68a31b8a             1.1e+06    6.59e+04   3.08e+03   357      pass     runs
+BP_theory_DCT_ae8eb7df                       -          -          -          -        pass     runs (needs -gml 11562508: above NFsim's default cap of 200,000 molecules per type)
+trafficking_v2_72db02d8                      6.73e+05   5.83e+04   234        2.88e+03 pass     runs (needs -gml 22799002: above NFsim's default cap of 200,000 molecules per type)
+NsrR_NO_60437e6b                             2.99e+06   4.66e+05   4.61e+03   649      pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+basal_receptor_signaling_e41ba248            4.28e+05   6.24e+04   -          -        -        too large for NFsim here: more than 22383521 molecules of one type (one object each, about
+IgE_v3_restructOnly_f70bf101                 -          -          -          -        pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+egfr_path_1_252d73cf                         3.23e+05   3.45e+04   496        651      -        runs (needs -gml 1080000: above NFsim's default cap of 200,000 molecules per type)
+IgE_v3_naturalOnly_72b91e1f                  2.24e+05   4.99e+04   301        743      pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+MTORC1_assembly_v2_00c442a9                  3.52e+06   4.06e+05   5.27e+03   668      pass     runs
+Ras_WT_in_vitro_3718f96f                     5.65e+05   4.76e+04   -          -        -        too large for NFsim here: more than 22269050 molecules of one type (one object each, about
+CaM_KRas4B_PI3K_v1_25a1c8ce                  3.45e+05   5.06e+04   951        362      NF!=BNG  runs
+Ras_bistability_v2_ea9bd011                  2.85e+05   4.38e+04   -          -        -        too large for NFsim here: more than 22208995 molecules of one type (one object each, about
+t3_6bdae4a2                                  -          -          -          -        pass     runs
+AMPK_assembly_v1_ce5c581e                    5.18e+06   9.26e+05   1.04e+04   500      pass     runs (needs -gml 1677360: above NFsim's default cap of 200,000 molecules per type)
+mCaMKII_Ca_Spike_2b9434cc                    -          -          -          -        =BNG     runs
+test2_5cd7e6a9                               -          -          -          -        pass     runs
+IgE_5f9bd70f                                 8.61e+05   9.01e+04   1.34e+03   641      pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+sensitivity_1_9074c5f3                       7.8e+05    1.67e+05   2.79e+03   279      pass     runs (needs -gml 481772: above NFsim's default cap of 200,000 molecules per type)
+simple1_4ac7bc8c                             -          -          -          -        pass     runs (needs -gml 2400000: above NFsim's default cap of 200,000 molecules per type)
+file_16ea21b3                                5.22e+06   4.31e+05   7.72e+03   677      pass     runs
+voodoo_8f936052                              -          -          -          -        pass     runs (needs -gml 5200000: above NFsim's default cap of 200,000 molecules per type)
+MWC_v1_ca75c1d3                              1.09e+06   1.3e+05    601        1.81e+03 pass     runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type)
+SOS_with_4_PRS_sites_eff09ac7                -          -          -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+sensitivity_23ef3293                         7.19e+04   2.2e+04    556        129      pass     runs
+compression_v1_eecf2e6f                      7.51e+06   6.93e+05   7.4e+03    1.02e+03 NF!=BNG  runs (needs -gml 4800000: above NFsim's default cap of 200,000 molecules per type)
+MI_demo_v2_569320ee                          1.58e+07   1.2e+06    -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+oscSystem_f765aef6                           -          -          -          -        pass     runs
+compartments_ad1c0ec0                        -          -          -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+ERK_model_f5d13158                           4.59e+04   1.32e+04   82.4       557      -        runs (needs -gml 12000000: above NFsim's default cap of 200,000 molecules per type)
+PushPull_5bb11cc1                            2.94e+06   2.74e+05   1.72e+04   171      pass     runs
+ATG_model_v12_ae913750                       -          -          -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+after_scaling_4f84c182                       -          -          -          -        -        crash (exit 1): DOR rxn should never directly call a local function.; also without -bscb a
+stiff_76e2c69c                               8.11e+07   6.81e+06   1.88e+05   431      pass     runs
+CaM_Ca_interaction_v1_1_9fa31684             -          -          -          -        pass     runs (needs -gml 22333362: above NFsim's default cap of 200,000 molecules per type)
+MI_2nd_demo_v1_75fef66a                      2.79e+06   3.21e+05   -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+MI_2nd_demo_v2b_b9675186                     6.18e+06   9.19e+05   -          -        -        refused: composite functions that read observables (NFsim needs them in base-level functio
+debug_708f44b2                               1.24e+07   1.14e+06   2.87e+04   433      NF!=BNG  runs
+e4_5fd24ab8                                  5.75e+05   2.17e+05   8.6e+03    66.9     pass     runs
+e3_a0f2c79f                                  8.61e+05   2.61e+05   1.13e+04   76.4     pass     runs
+e2_8c9e4266                                  1.91e+06   3.39e+05   1.62e+04   118      pass     runs
+e5_c7aad551                                  6.35e+05   1.84e+05   6.78e+03   93.7     pass     runs
+agentCellSystem_9458cd08                     1.78e+06   4.67e+05   1.18e+04   151      pass     runs
+kp_407f301e                                  3.33e+06   2.97e+05   2.87e+03   1.16e+03 pass     runs (needs -gml 800000: above NFsim's default cap of 200,000 molecules per type)
+before_scaling_f0a0d12d                      -          -          -          -        -        crash (exit 1): DOR rxn should never directly call a local function.; also without -bscb a
+Compressed_model_Hela_659fbeee               3.54e+04   1.71e+04   -          -        -        too slow: no result in 300 s for simulated time 42.8
+check_scaling_a8831455                       3.47e+05   5.34e+04   1.61e+03   215      pass     runs (needs -gml 2408856: above NFsim's default cap of 200,000 molecules per type)
+Rab_v15.mlrules_1c34724a                     -          -          -          -        pass     runs
+vilar_2002c_c7cec272                         3.39e+06   6.3e+05    3.96e+04   85.5     pass     runs
+meta_formal_molecular_clock_d3a86c3b         1.66e+07   1.1e+06    1.24e+05   134      pass     runs
+TRIAD_with_drugs_c63e8d28                    -          -          -          -        pass     runs
+McMillen_2002_5892007c                       -          -          -          -        pass     runs
+before_bunching_0d95470a                     4.84e+05   2.13e+05   253        1.92e+03 NF!=BNG  runs (needs -gml 22466508: above NFsim's default cap of 200,000 molecules per type)
+after_bunching_7e4a9b2c                      6.71e+05   2.39e+05   304        2.2e+03  pass     runs (needs -gml 22028007: above NFsim's default cap of 200,000 molecules per type)
+vilar_2002b_f2357821                         4.37e+06   7.65e+05   5.76e+04   75.8     pass     runs
+v02_a63c2651                                 1.48e+07   1.35e+06   4.98e+04   297      pass     runs
+CircadianOscillator_50d21094                 7.59e+06   1.33e+06   -          -        -        refused: a rule deletes part of a complex without the DeleteMolecules keyword (BioNetGen t
+IGF1R_model_v1_7acba73c                      -          -          -          -        pass     runs (needs -gml 447864: above NFsim's default cap of 200,000 molecules per type)
+Models_c_45411bba                            1.47e+06   4.85e+05   4.94e+03   298      pass     runs (needs -gml 5058596: above NFsim's default cap of 200,000 molecules per type)
+fceri_ji_0a89f087                            2.23e+06   5.82e+05   6.95e+03   320      pass     runs
+fcr_9545f089                                 1.89e+06   5.26e+05   6.75e+03   280      pass     runs
+Susan_55fdaf0f                               7.86e+06   2.19e+06   3.06e+04   257      pass     runs (needs -gml 4000000: above NFsim's default cap of 200,000 molecules per type)
+fceri_ji_red_3_34b6ff7a                      1.16e+07   3.02e+06   4.34e+04   268      pass     runs
+Hawse_full_03aae680                          -          -          -          -        pass     runs
+L_plus_R_v3b_1af5284a                        8.65e+05   3.01e+05   3.42e+03   253      pass     runs (needs -gml 10117196: above NFsim's default cap of 200,000 molecules per type)
+fgf-signaling-pathway_27d2d903               1.56e+08   7.02e+07   2.41e+06   64.7     pass     runs
+v07_0046be3c                                 4.74e+07   6.87e+06   6.51e+04   728      pass     runs
+JNKmodel_180724_bnf_gen43ind6_de21d360       -          -          -          -        pass     runs
+egfr-signaling-pathway_07f35a28              1.69e+08   6.62e+07   1.6e+06    106      pass     runs
+gas6-axl-signaling_8cbdf6ba                  -          -          -          -        NF!=BNG  runs
+study_849fbac1                               1.54e+07   4e+06      1.61e+05   95.4     pass     runs
+stat3-mediated-transcription_1391b516        8.22e+07   1.83e+07   7.16e+05   115      pass     runs
+Lin_TCR_2019_5b3012f5                        1.61e+04   7.5e+03    111        144      pass     runs (needs -gml 1200000: above NFsim's default cap of 200,000 molecules per type)
+sp_image_convolution_c8ee5ead                -          -          -          -        pass     runs
+wnt-beta-catenin-signaling_6b09f44f          6.88e+07   9.9e+06    6.95e+05   98.9     pass     runs
+il6-jak-stat-pathway_d179f813                -          -          -          -        -        runs
+IGF1R_fit_all_gen20ind12_01454b9c            1.3e+08    2.21e+07   4.8e+05    270      pass     runs
+VERDICT: PASS

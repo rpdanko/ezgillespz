@@ -1,0 +1,6 @@
+Model: 8 species, 16 reactions, tau=100, propensity semantics=sbml
+Python 3.14.6, numba 0.68.0, numpy 2.4.6, CPU threads 16, Windows-11-10.0.26200-SP0
+Starting ensemble: 3400 walker states from a WEBNG run (iteration 40)
+Fixed point: rates scaled by 2^45; largest rounding of a rate constant 2.5e-09 (relative); safe up to a total rate of 131072
+
+[CPU] compiling ...

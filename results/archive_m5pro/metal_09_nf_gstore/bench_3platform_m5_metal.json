@@ -1,0 +1,28 @@
+{
+  "pr": "pr97",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 589, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 582, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 349, in _run_case_worker\n    eng0.run(0.05)\n    ~~~~~~~~^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/nf/gstore.py\", line 2229, in run\n    d = self._d\n        ^^^^^^^\nAttributeError: 'Engine' object has no attribute '_d'\n"
+    },
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 589, in <module>\n  File \"~/scratch/paired_bench.py\", line 582, in main\n    print(\"JSON_RESULT:\" + json.dumps(res))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/paired_bench.py\", line 349, in _run_case_worker\n    eng0.run(0.05)\n    ~~~~~~~~^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/nf/gstore.py\", line 2229, in run\n    d = self._d\n        ^^^^^^^\nAttributeError: 'Engine' object has no attribute '_d'\n"
+    }
+  ],
+  "cases": [
+    {
+      "case": "nf_gstore/tlbr_sol_L20",
+      "main_mevs": null,
+      "pr_mevs": 6.09,
+      "pr_med_s": 0.00683,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "944f397185025fd7",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

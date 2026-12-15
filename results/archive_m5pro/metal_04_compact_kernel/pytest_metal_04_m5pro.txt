@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: ~/Documents/ezgillespz
+configfile: pyproject.toml
+collecting ... collected 54 items / 26 deselected / 28 selected
+
+tests/test_metal_compact.py::test_compact_metal_direct_exact[exmisa] PASSED [  3%]
+tests/test_metal_compact.py::test_compact_metal_direct_exact[toggle2_fn] PASSED [  7%]
+tests/test_metal_compact.py::test_compact_metal_direct_exact[fceri_ji_fn] PASSED [ 10%]
+tests/test_metal_compact.py::test_compact_metal_direct_exact[erk_activation] PASSED [ 14%]
+tests/test_metal_compact.py::test_compact_metal_direct_exact[fceri_ji] PASSED [ 17%]
+tests/test_metal_compact.py::test_compact_metal_direct_exact[egfr_net] PASSED [ 21%]
+tests/test_metal_compact.py::test_compact_metal_direct_exact[fceri_gamma] PASSED [ 25%]
+tests/test_metal_compact.py::test_compact_cache_key_includes_reactants PASSED [ 28%]
+tests/test_metal_compact.py::test_compact_kinit_boundary_active_counts_and_gpu_sort PASSED [ 32%]
+tests/test_metal_compact.py::test_compact_ast_pow_dpow_exact PASSED      [ 35%]
+tests/test_backend.py::test_tau_is_float64_in_every_walk_spec PASSED     [ 39%]
+tests/test_backend.py::test_tau_reaches_the_launch_unrounded PASSED      [ 42%]
+tests/test_backend.py::test_cuda_init_entry PASSED                       [ 46%]
+tests/test_backend.py::test_cuda_walk_entry PASSED                       [ 50%]
+tests/test_backend.py::test_cuda_entry_is_executable PASSED              [ 53%]
+tests/test_backend.py::test_compact_gpu_reuses_exact_shape_workspace PASSED [ 57%]
+tests/test_backend.py::test_compact_gpu_does_not_retain_a_workspace_by_default PASSED [ 60%]
+tests/test_backend.py::test_compact_gpu_counting_segment_is_never_reused PASSED [ 64%]
+tests/test_netobs.py::test_rnet_marks_only_reactions_that_leave_every_rate_expression_unchanged PASSED [ 67%]
+tests/test_netobs.py::test_netobs_on_and_off_give_identical_walkers_cpu PASSED [ 71%]
+tests/test_netobs.py::test_netobs_gpu_equals_cpu SKIPPED (no CUDA GPU)   [ 75%]
+tests/test_thinning.py::test_off_and_nothing_to_thin_is_the_trunk[compact] PASSED [ 78%]
+tests/test_thinning.py::test_patched_with_nothing_thinned_equals_trunk[compact] PASSED [ 82%]
+tests/test_thinning.py::test_thinned_law_b1[compact] PASSED              [ 85%]
+tests/test_thinning.py::test_exact_choice_b1_fine_scale[compact] PASSED  [ 89%]
+tests/test_thinning.py::test_gpu_equals_cpu_b1_thinned[False-compact] PASSED [ 92%]
+tests/test_thinning.py::test_gpu_equals_cpu_b1_thinned[True-compact] PASSED [ 96%]
+tests/test_thinning.py::test_gpu_equals_cpu_erk_thinned[compact] PASSED  [100%]
+
+=============================== warnings summary ===============================
+tests/test_metal_compact.py::test_compact_metal_direct_exact[erk_activation]
+  ~/Documents/ezgillespz/tests/test_metal_compact.py:37: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 250)
+
+tests/test_metal_compact.py::test_compact_kinit_boundary_active_counts_and_gpu_sort
+  ~/Documents/ezgillespz/tests/test_metal_compact.py:82: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 200)
+
+tests/test_thinning.py::test_gpu_equals_cpu_erk_thinned[compact]
+  ~/Documents/ezgillespz/tests/test_thinning.py:166: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 500)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_netobs.py:63: no CUDA GPU
+===== 27 passed, 1 skipped, 26 deselected, 3 warnings in 99.00s (0:01:39) ======

@@ -1,0 +1,524 @@
+{
+ "environment": {
+  "date": "2026-12-04 08:48",
+  "machine": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "cpu_count": 16,
+  "procs": 16,
+  "python": "3.13.16",
+  "ezgillespz": "<project>\\jim1203\\sbml\\ezgillespz\\__init__.py",
+  "commit": "cf4d240",
+  "dirty": false,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti"
+ },
+ "args": {
+  "models": "kholodenko2000,markevich2004,schoeberl2002",
+  "tools": [
+   "ezg-gpu"
+  ],
+  "converted": "<project>\\jim1203\\sbml\\benchmarks\\biomodels\\converted",
+  "compare_python": "~/.venvs/sbml-compare/bin/python",
+  "julia": "julia",
+  "jump_aggregator": "SortingDirect",
+  "jump_massaction": false,
+  "procs": 16,
+  "ezg_kinds": [
+   "generated",
+   "compact"
+  ],
+  "n_ref": 10000,
+  "n_check": 1000,
+  "z_max": 4.0,
+  "target_seconds": 30.0,
+  "n_max_tool": 100000,
+  "n_max_ezg_cpu": 16384,
+  "n_max_ezg_gpu": 65536,
+  "n_min_ezg_gpu": 16384,
+  "skip_check": true,
+  "skip_time": false,
+  "time_anyway": false,
+  "tool_timeout": 7200.0,
+  "out": "<project>\\jim1203\\sbml_env\\results_biomodels_compare_desktop_gpufill"
+ },
+ "models": [
+  {
+   "id": "kholodenko2000",
+   "name": "Kholodenko 2000 MAPK cascade with negative feedback",
+   "biomodels": "BIOMD0000000010",
+   "t_end": 3000.0,
+   "points": 31,
+   "observables": [
+    "MKKK_P",
+    "MKK_PP",
+    "MAPK_PP"
+   ],
+   "species": 8,
+   "reactions": 10,
+   "conversion": {
+    "source": "BIOMD0000000010.xml",
+    "name": "Kholodenko2000 - Ultrasensitivity and negative feedback bring oscillations in MAPK cascade",
+    "level": "L2V4",
+    "volume_scale": 1e-13,
+    "notes": [],
+    "rules": {
+     "inlined": [],
+     "dropped": []
+    },
+    "molecules_per_substance": 602214076000000.0,
+    "size_scale": 1.0,
+    "boundary_to_parameter": [],
+    "split": [],
+    "falling_factorials": [],
+    "rounded": 8,
+    "largest_rounding": 0.0003554815613442707,
+    "rounded_examples": [
+     [
+      "MKKK_P",
+      602.2141,
+      602
+     ],
+     [
+      "MKK_P",
+      602.2141,
+      602
+     ],
+     [
+      "MKK_PP",
+      602.2141,
+      602
+     ],
+     [
+      "MAPK_P",
+      602.2141,
+      602
+     ],
+     [
+      "MAPK_PP",
+      602.2141,
+      602
+     ]
+    ],
+    "species": 8,
+    "reactions": 10,
+    "source_sha256": "906964e07ffd570ad94a03c1222e230b54b913cd536b008392bfb6155930a966",
+    "biomodels": "BIOMD0000000010",
+    "deterministic_check": {
+     "points": 11,
+     "T": 3000,
+     "species": 8,
+     "max_rel_diff": 0.00021268148546874194,
+     "worst": {
+      "species": "MKK_P",
+      "time": 300.0,
+      "original": 2942.3208772096136,
+      "converted": 2941.2456779368636
+     },
+     "end_original": {
+      "MKKK": 3345.631839714158,
+      "MKKK_P": 2676.508920285864,
+      "MKK": 14709.13827053244,
+      "MKK_P": 1948.454692836128,
+      "MKK_PP": 1408.8293166314777,
+      "MAPK": 12202.862720156381
+     },
+     "pass": true
+    },
+    "split_count": 0,
+    "falling_factorials_count": 0
+   },
+   "tools": {
+    "ezg-gpu-generated": {
+     "time": {
+      "tool": "ezgillespz-gpu",
+      "n": 32768,
+      "wall_s": 21.504074900003616,
+      "kernel_s": 21.499811700021382,
+      "events": 20791926840.0,
+      "events_per_traj": 634519.2517089844,
+      "traj_per_h": 5485695.178637058,
+      "events_per_s": 966883111.0701026,
+      "kernel": "generated",
+      "final_mean": [
+       2644.387176513672,
+       1457.7124938964844,
+       2344.5477294921875
+      ]
+     }
+    },
+    "ezg-gpu-compact": {
+     "time": {
+      "tool": "ezgillespz-gpu",
+      "n": 16384,
+      "wall_s": 27.68483429995831,
+      "kernel_s": 27.666828499990515,
+      "events": 10395746182.0,
+      "events_per_traj": 634505.9925537109,
+      "traj_per_h": 2130494.9620048413,
+      "events_per_s": 375503283.4715451,
+      "kernel": "compact",
+      "final_mean": [
+       2646.5401611328125,
+       1460.3013916015625,
+       2343.9968872070312
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "markevich2004",
+   "name": "Markevich 2004 MAPK, random elementary phosphorylation",
+   "biomodels": "BIOMD0000000028",
+   "t_end": 1000.0,
+   "points": 21,
+   "observables": [
+    "M",
+    "MpY",
+    "MpT",
+    "Mpp"
+   ],
+   "species": 16,
+   "reactions": 27,
+   "conversion": {
+    "source": "BIOMD0000000028.xml",
+    "name": "Markevich2004_MAPK_phosphoRandomElementary",
+    "level": "L2V4",
+    "volume_scale": 1e-14,
+    "notes": [],
+    "rules": {
+     "inlined": [],
+     "dropped": []
+    },
+    "molecules_per_substance": 602214076000000.0,
+    "size_scale": 1.0,
+    "boundary_to_parameter": [],
+    "split": [
+     "reaction_0000001",
+     "reaction_0000003",
+     "reaction_0000005",
+     "reaction_0000007",
+     "reaction_0000009",
+     "reaction_0000011",
+     "reaction_0000013",
+     "reaction_0000015",
+     "reaction_0000017",
+     "reaction_0000019"
+    ],
+    "falling_factorials": [],
+    "rounded": 3,
+    "largest_rounding": 0.0003554815613442707,
+    "rounded_examples": [
+     [
+      "MKP3",
+      602.2141,
+      602
+     ],
+     [
+      "M",
+      4817.7126,
+      4818
+     ],
+     [
+      "MEK",
+      1083.9853,
+      1084
+     ]
+    ],
+    "species": 16,
+    "reactions": 27,
+    "source_sha256": "2ecdc543c6ecb323ae31d13f8fec1846905cc5b9567827f1da8b0efef30ee107",
+    "biomodels": "BIOMD0000000028",
+    "deterministic_check": {
+     "points": 11,
+     "T": 1000,
+     "species": 16,
+     "max_rel_diff": 0.0014231443607038716,
+     "worst": {
+      "species": "Mpp",
+      "time": 1000.0,
+      "original": 606.30669829069,
+      "converted": 607.1695602492193
+     },
+     "end_original": {
+      "M": 781.5107503181885,
+      "MpY": 1429.9999687094587,
+      "MpT": 422.1943864134228,
+      "Mpp": 606.30669829069,
+      "MEK": 78.06280700661934,
+      "MKP3": 30.435801525143464
+     },
+     "pass": true
+    },
+    "split_count": 10,
+    "falling_factorials_count": 0
+   },
+   "tools": {
+    "ezg-gpu-generated": {
+     "time": {
+      "tool": "ezgillespz-gpu",
+      "n": 65536,
+      "wall_s": 8.569575700035784,
+      "kernel_s": 8.565469200024381,
+      "events": 171593044314.0,
+      "events_per_traj": 2618302.067779541,
+      "traj_per_h": 27531071.34569274,
+      "events_per_s": 20023516953.503716,
+      "kernel": "generated",
+      "final_mean": [
+       780.53466796875,
+       1429.933090209961,
+       422.3476867675781,
+       607.7271575927734
+      ]
+     }
+    },
+    "ezg-gpu-compact": {
+     "time": {
+      "tool": "ezgillespz-gpu",
+      "n": 16384,
+      "wall_s": 30.988154000020586,
+      "kernel_s": 30.974057999963406,
+      "events": 42898236872.0,
+      "events_per_traj": 2618300.5903320312,
+      "traj_per_h": 1903385.4033370563,
+      "events_per_s": 1384343090.3296628,
+      "kernel": "compact",
+      "final_mean": [
+       781.1826171875,
+       1429.7755737304688,
+       422.199462890625,
+       607.5702514648438
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "schoeberl2002",
+   "name": "Schoeberl 2002 EGF receptor to MAPK",
+   "biomodels": "BIOMD0000000019",
+   "t_end": 10.0,
+   "points": 11,
+   "observables": [
+    "x2",
+    "x3",
+    "x4",
+    "x51",
+    "x59",
+    "x83"
+   ],
+   "species": 93,
+   "reactions": 216,
+   "conversion": {
+    "source": "BIOMD0000000019.xml",
+    "name": "Schoeberl2002 - EGF MAPK",
+    "level": "L2V4",
+    "volume_scale": 1.0,
+    "notes": [
+     "assignment rules put into the kinetic laws: C, k5",
+     "assignment rules no law reads, removed: Ras_GTP, MEK_PP, ERK_PP, Raf_act, SHC_P_t, EGF_EGFR_act, k5, C",
+     "reactions marked reversible whose law is not of the form f*(P - Q) are kept as written and marked irreversible (an SSA fires a reaction one way; COPASI's stochastic methods refuse reversible reactions): v5, v43, v45, v47, v49, v51, v53, v55, v57, v59, v85, v87, v89, v91, v93, v95, v97, v99, v101, v107, v110, v113, v116, v119, v122, v125",
+     "piecewise of constants replaced by their values: 8"
+    ],
+    "rules": {
+     "inlined": [
+      "C",
+      "k5"
+     ],
+     "dropped": [
+      "Ras_GTP",
+      "MEK_PP",
+      "ERK_PP",
+      "Raf_act",
+      "SHC_P_t",
+      "EGF_EGFR_act",
+      "k5",
+      "C"
+     ]
+    },
+    "molecules_per_substance": 0.001,
+    "size_scale": 0.001,
+    "boundary_to_parameter": [
+     "x1"
+    ],
+    "split": [
+     "v1",
+     "v2",
+     "v3",
+     "v4",
+     "v6",
+     "v8",
+     "v10",
+     "v11",
+     "v12",
+     "v14",
+     "v16",
+     "v17",
+     "v18",
+     "v19",
+     "v20",
+     "v21",
+     "v22",
+     "v23",
+     "v24",
+     "v25",
+     "v26",
+     "v27",
+     "v28",
+     "v29",
+     "v30",
+     "v31",
+     "v32",
+     "v33",
+     "v34",
+     "v35",
+     "v37",
+     "v38",
+     "v39",
+     "v40",
+     "v41",
+     "v42",
+     "v44",
+     "v46",
+     "v48",
+     "v50",
+     "v52",
+     "v54",
+     "v56",
+     "v58",
+     "v63",
+     "v64",
+     "v65",
+     "v66",
+     "v67",
+     "v68",
+     "v69",
+     "v70",
+     "v71",
+     "v72",
+     "v73",
+     "v74",
+     "v75",
+     "v76",
+     "v77",
+     "v78",
+     "v79",
+     "v80",
+     "v81",
+     "v82",
+     "v83",
+     "v84",
+     "v86",
+     "v88",
+     "v90",
+     "v92",
+     "v94",
+     "v96",
+     "v98",
+     "v100",
+     "v102",
+     "v103",
+     "v104",
+     "v105",
+     "v106",
+     "v108",
+     "v109",
+     "v111",
+     "v112",
+     "v114",
+     "v115",
+     "v117",
+     "v118",
+     "v120",
+     "v121",
+     "v123",
+     "v124"
+    ],
+    "falling_factorials": [
+     "v2(x3)",
+     "v11(x10)"
+    ],
+    "rounded": 1,
+    "largest_rounding": 0.011406844106463905,
+    "rounded_examples": [
+     [
+      "x24",
+      26.3,
+      26
+     ]
+    ],
+    "species": 93,
+    "reactions": 216,
+    "source_sha256": "541c2a16196dfcd0649df14cff51fb80fc4157bad041c562b17679552baeff48",
+    "biomodels": "BIOMD0000000019",
+    "deterministic_check": {
+     "points": 11,
+     "T": 10,
+     "species": 93,
+     "max_rel_diff": 0.0007742928230250288,
+     "worst": {
+      "species": "x10",
+      "time": 10.0,
+      "original": 634.1572614687933,
+      "converted": 634.6482848850178
+     },
+     "end_original": {
+      "x2": 22.525828381894705,
+      "x3": 890.8780354337713,
+      "x4": 120.28783134200867,
+      "x5": 11903.214098941626,
+      "x6": 6.26656728770733,
+      "x7": 58.84691081962854
+     },
+     "pass": true
+    },
+    "split_count": 91,
+    "falling_factorials_count": 2
+   },
+   "tools": {
+    "ezg-gpu-generated": {
+     "time": {
+      "tool": "ezgillespz-gpu",
+      "n": 16384,
+      "wall_s": 55.07296620000852,
+      "kernel_s": 55.065889800025616,
+      "events": 192500622275.0,
+      "events_per_traj": 11749305.558776855,
+      "traj_per_h": 1070986.4398041242,
+      "events_per_s": 3495374147.379231,
+      "kernel": "generated",
+      "final_mean": [
+       0.02191162109375,
+       0.92364501953125,
+       0.12432861328125,
+       35.71295166015625,
+       8420.290283203125,
+       220.578369140625
+      ]
+     }
+    },
+    "ezg-gpu-compact": {
+     "time": {
+      "tool": "ezgillespz-gpu",
+      "n": 16384,
+      "wall_s": 227.36152750003384,
+      "kernel_s": 227.2918134999927,
+      "events": 192462773228.0,
+      "events_per_traj": 11746995.436279297,
+      "traj_per_h": 259421.1986897881,
+      "events_per_s": 846505454.7452904,
+      "kernel": "compact",
+      "final_mean": [
+       0.022705078125,
+       0.9345703125,
+       0.11572265625,
+       34.87127685546875,
+       8395.845275878906,
+       228.58013916015625
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

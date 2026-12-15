@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m07
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+tests/test_metal_we.py::test_we_sort_by_key_counting_radix_and_int64_max_edge_cases PASSED [  6%]
+tests/test_metal_we.py::test_we_resample_large_bins_and_extreme_weights PASSED [ 12%]
+tests/test_metal_we.py::test_we_metal_matches_cpu_and_zc_matches_nonzc[generated-rect] PASSED [ 18%]
+tests/test_metal_we.py::test_we_metal_matches_cpu_and_zc_matches_nonzc[generated-voronoi] PASSED [ 25%]
+tests/test_metal_we.py::test_we_metal_matches_cpu_and_zc_matches_nonzc[species-centred-rect] PASSED [ 31%]
+tests/test_metal_we.py::test_we_metal_matches_cpu_and_zc_matches_nonzc[species-centred-voronoi] PASSED [ 37%]
+tests/test_metal_we.py::test_we_metal_matches_cpu_and_zc_matches_nonzc[compact-rect] PASSED [ 43%]
+tests/test_metal_we.py::test_we_metal_matches_cpu_and_zc_matches_nonzc[compact-voronoi] PASSED [ 50%]
+tests/test_weighted_ensemble.py::test_resample_conserves_weight_per_bin PASSED [ 56%]
+tests/test_weighted_ensemble.py::test_sort_orders PASSED                 [ 62%]
+tests/test_weighted_ensemble.py::test_run_keeps_total_weight_and_recycles PASSED [ 68%]
+tests/test_weighted_ensemble.py::test_adaptive_voronoi_rules PASSED      [ 75%]
+tests/test_weighted_ensemble.py::test_adaptive_voronoi_matches_westpa SKIPPED [ 81%]
+tests/test_weighted_ensemble.py::test_adaptive_voronoi_in_the_loop PASSED [ 87%]
+tests/test_weighted_ensemble.py::test_chunks_from_expected_events_only PASSED [ 93%]
+tests/test_weighted_ensemble.py::test_max_launch_events_reproducible PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_weighted_ensemble.py:75: could not import 'westpa': No module named 'westpa'
+======================== 15 passed, 1 skipped in 17.44s ========================

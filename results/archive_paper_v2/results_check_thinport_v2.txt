@@ -1,0 +1,192 @@
+check_thinport | check_thinport 2 (19 Oct 2026): + W, thinport 2 / netexact 2 (rejection by if) = 1 (continue) walker for walker
+tool versions: thinport 2 (19 Oct 2026): a rejected thinned firing skips the rest of the iteration by an if (thn_ok), not continue (GPU warps rejoin; same walkers as 1; wrap=False keeps 1); thinning + Lemire exact choice in the species-centred, compact and reaction-centred kernels; netexact 2 (19 Oct 2026): a rejected thinned firing skips the update by an if (thn_ok), not continue (GPU warps rejoin; same walkers as 1; wrap=False keeps 1); thinning for constants the scale rounds by more than tol; Lemire exact choice (option); generated kernel
+machine linux-ws | python 3.13.16 numba 0.68.0 numpy 2.4.6 | kernel copy: package ~/gillespie/ezgillespz at ? (species_kernel 3a11082f8280, compact_kernel d917ab43b8fe, network ef34d10b7507), patched in memory by thinport.py 5b0460552dfe
+GPU: NVIDIA GeForce RTX 5060
+
+A. identity: nothing thinned -> the package module; the patched copy forced on with nothing thinned -> the package's walkers
+  birth_death          1 species, 2 reactions, scale 2^50: Plan(scale 2^50, tol 1e-06: 0 reactions thinned; largest constant rounding 0 plain -> 0 thinned)
+  A    PASS birth_death          species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (510285 events, 53 s)
+  A    PASS birth_death          compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (509602 events, 69 s)
+  A    PASS birth_death          reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (512466 events, 21 s)
+  schlogl              1 species, 4 reactions, scale 2^45: Plan(scale 2^45, tol 1e-06: 0 reactions thinned; largest constant rounding 8.19e-10 plain -> 0 thinned)
+  A    PASS schlogl              species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (533979 events, 0 s)
+  A    PASS schlogl              compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (531368 events, 0 s)
+  A    PASS schlogl              reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (539379 events, 0 s)
+  exmisa               8 species, 16 reactions, scale 2^50: Plan(scale 2^50, tol 1e-06: 0 reactions thinned; largest constant rounding 3.79e-11 plain -> 0 thinned)
+  A    PASS exmisa               species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (504768 events, 0 s)
+  A    PASS exmisa               compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (506575 events, 0 s)
+  A    PASS exmisa               reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (517957 events, 0 s)
+  erk_activation       34 species, 65 reactions, scale 2^46: Plan(scale 2^46, tol 1e-06: 9 reactions thinned; largest constant rounding 5.84e-06 plain -> 5.21e-20 thinned)
+  A    PASS erk_activation       species-centred  package module when nothing is thinned: {37: (42222, 18446414873294115368), 38: (42222, 18446414873294115368), 39: (42222, 18446414873294115368), 40: (42222, 18446414873294115368), 41: (42222, 18446414873294115368), 42: (211107, 18446677011662904098), 43: (70369, 18446677011662905369), 60: (422213, 18446720702115381077), 62: (211107, 18446677011662904098)}; forced patched copy = package, 256 walkers: True (459840 events, 27 s)
+  A    PASS erk_activation       compact          package module when nothing is thinned: {37: (42222, 18446414873294115368), 38: (42222, 18446414873294115368), 39: (42222, 18446414873294115368), 40: (42222, 18446414873294115368), 41: (42222, 18446414873294115368), 42: (211107, 18446677011662904098), 43: (70369, 18446677011662905369), 60: (422213, 18446720702115381077), 62: (211107, 18446677011662904098)}; forced patched copy = package, 256 walkers: True (459881 events, 36 s)
+  A    PASS erk_activation       reaction-centred package module when nothing is thinned: {37: (42222, 18446414873294115368), 38: (42222, 18446414873294115368), 39: (42222, 18446414873294115368), 40: (42222, 18446414873294115368), 41: (42222, 18446414873294115368), 42: (211107, 18446677011662904098), 43: (70369, 18446677011662905369), 60: (422213, 18446720702115381077), 62: (211107, 18446677011662904098)}; forced patched copy = package, 256 walkers: True (463234 events, 10 s)
+  Motivating_example   78 species, 354 reactions, scale 2^44: Plan(scale 2^44, tol 1e-06: 0 reactions thinned; largest constant rounding 9.1e-13 plain -> 0 thinned)
+  A    PASS Motivating_example   species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (439069 events, 28 s)
+  A    PASS Motivating_example   compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (439354 events, 36 s)
+  A    PASS Motivating_example   reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (440554 events, 10 s)
+  sir_ring_20          60 species, 120 reactions, scale 2^38: Plan(scale 2^38, tol 1e-06: 0 reactions thinned; largest constant rounding 1.6e-10 plain -> 0 thinned)
+  A    PASS sir_ring_20          species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (569775 events, 0 s)
+  A    PASS sir_ring_20          compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (575091 events, 0 s)
+  A    PASS sir_ring_20          reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (579894 events, 0 s)
+  sir_ring_40          120 species, 240 reactions, scale 2^38: Plan(scale 2^38, tol 1e-06: 0 reactions thinned; largest constant rounding 1.6e-10 plain -> 0 thinned)
+  A    PASS sir_ring_40          species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (594384 events, 28 s)
+  A    PASS sir_ring_40          compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (598374 events, 35 s)
+  A    PASS sir_ring_40          reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (598003 events, 11 s)
+  toggle2_fn           2 species, 4 reactions, scale 2^48: Plan(scale 2^48, tol 1e-06: 0 reactions thinned; largest constant rounding 0 plain -> 0 thinned)
+  A    PASS toggle2_fn           compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (546287 events, 79 s)
+  gate_fn              1 species, 2 reactions, scale 2^49: Plan(scale 2^49, tol 1e-06: 0 reactions thinned; largest constant rounding 0 plain -> 0 thinned)
+  A    PASS gate_fn              compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (571507 events, 79 s)
+  fn_test              6 species, 9 reactions, scale 2^50: Plan(scale 2^50, tol 1e-06: 0 reactions thinned; largest constant rounding 1.1e-13 plain -> 0 thinned)
+  A    PASS fn_test              compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (564812 events, 80 s)
+  repressilator_fn     6 species, 12 reactions, scale 2^46: Plan(scale 2^46, tol 1e-06: 0 reactions thinned; largest constant rounding 0 plain -> 0 thinned)
+  A    PASS repressilator_fn     compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (505160 events, 79 s)
+  schlogl_fn           1 species, 2 reactions, scale 2^45: Plan(scale 2^45, tol 1e-06: 0 reactions thinned; largest constant rounding 0 plain -> 0 thinned)
+  A    PASS schlogl_fn           compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (531930 events, 79 s)
+  metapop_sir_100      300 species, 600 reactions, scale 2^38: Plan(scale 2^38, tol 1e-06: 0 reactions thinned; largest constant rounding 1.6e-10 plain -> 0 thinned)
+  A    PASS metapop_sir_100      species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (558592 events, 26 s)
+  A    PASS metapop_sir_100      compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (567305 events, 37 s)
+  A    PASS metapop_sir_100      reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (568877 events, 10 s)
+  fceri_ji             354 species, 3680 reactions, scale 2^46: Plan(scale 2^46, tol 1e-06: 0 reactions thinned; largest constant rounding 7.28e-09 plain -> 0 thinned)
+  A    PASS fceri_ji             species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (507535 events, 28 s)
+  A    PASS fceri_ji             compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (507138 events, 36 s)
+  A    PASS fceri_ji             reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (508567 events, 11 s)
+  egfr_net             356 species, 3749 reactions, scale 2^44: Plan(scale 2^44, tol 1e-06: 0 reactions thinned; largest constant rounding 3.45e-09 plain -> 0 thinned)
+  A    PASS egfr_net             species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (461737 events, 28 s)
+  A    PASS egfr_net             compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (461704 events, 36 s)
+  A    PASS egfr_net             reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (463576 events, 10 s)
+  multisite_phos       1026 species, 7680 reactions, scale 2^34: Plan(scale 2^34, tol 1e-06: 0 reactions thinned; largest constant rounding 1.66e-11 plain -> 0 thinned)
+  A    PASS multisite_phos       species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (470796 events, 28 s)
+  A    PASS multisite_phos       compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (469744 events, 36 s)
+  A    PASS multisite_phos       reaction-centred package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (471020 events, 11 s)
+  fceri_gamma          3744 species, 58276 reactions, scale 2^45: Plan(scale 2^45, tol 1e-06: 0 reactions thinned; largest constant rounding 5.01e-09 plain -> 0 thinned)
+  A    PASS fceri_gamma          species-centred  package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (570038 events, 28 s)
+  A    PASS fceri_gamma          compact          package module when nothing is thinned: True; forced patched copy = package, 256 walkers: True (568401 events, 40 s)
+
+B. exact law at a forced coarse scale: plain (package, rounded constants) must be off; thinned and thinned + exact must hold
+  B1 scale 2^3: K = [160, 6], Plan(scale 2^3, tol 1e-06: 1 reactions thinned; largest constant rounding 0.0714 plain -> 3.87e-20 thinned); exact mean of A 21.5258
+  B1   PASS species-centred  plain      mean 20.7210 (z   -77.6), chi2   6112.5 on  37 (p 0), consistent True  [plain must be off]
+  B1   PASS species-centred  thinned    mean 21.5425 (z    +1.6), chi2     30.0 on  37 (p 0.788), consistent True
+  B1   PASS species-centred  thin+exact mean 21.5425 (z    +1.6), chi2     30.0 on  37 (p 0.788), consistent True
+  B1   PASS compact          plain      mean 20.7098 (z   -78.7), chi2   6331.5 on  37 (p 0), consistent True  [plain must be off]
+  B1   PASS compact          thinned    mean 21.5294 (z    +0.3), chi2     36.8 on  37 (p 0.481), consistent True
+  B1   PASS compact          thin+exact mean 21.5294 (z    +0.3), chi2     36.8 on  37 (p 0.481), consistent True
+  B1   PASS reaction-centred plain      mean 20.7138 (z   -78.3), chi2   6258.2 on  37 (p 0), consistent True  [plain must be off]
+  B1   PASS reaction-centred thinned    mean 21.5291 (z    +0.3), chi2     38.4 on  37 (p 0.408), consistent True
+  B1   PASS reaction-centred thin+exact mean 21.5291 (z    +0.3), chi2     38.4 on  37 (p 0.408), consistent True
+  B2 scale 2^6: K = [640, 1], Plan(scale 2^6, tol 1e-06: 1 reactions thinned; largest constant rounding 0.202 plain -> 0 thinned); exact mean of A 17.9279
+  B2   PASS species-centred  plain      mean 16.7715 (z  -138.6), chi2  19787.1 on  29 (p 0), consistent True  [plain must be off]
+  B2   PASS species-centred  thinned    mean 17.9382 (z    +1.2), chi2     34.3 on  29 (p 0.23), consistent True
+  B2   PASS species-centred  thin+exact mean 17.9382 (z    +1.2), chi2     34.3 on  29 (p 0.23), consistent True
+  B2   PASS compact          plain      mean 16.7511 (z  -141.0), chi2  20531.8 on  29 (p 0), consistent True  [plain must be off]
+  B2   PASS compact          thinned    mean 17.9337 (z    +0.7), chi2     25.9 on  29 (p 0.633), consistent True
+  B2   PASS compact          thin+exact mean 17.9337 (z    +0.7), chi2     25.9 on  29 (p 0.633), consistent True
+  B2   PASS reaction-centred plain      mean 16.7636 (z  -139.5), chi2  20146.6 on  29 (p 0), consistent True  [plain must be off]
+  B2   PASS reaction-centred thinned    mean 17.9340 (z    +0.7), chi2     23.1 on  29 (p 0.774), consistent True
+  B2   PASS reaction-centred thin+exact mean 17.9340 (z    +0.7), chi2     23.1 on  29 (p 0.774), consistent True
+  B3 scale 2^3: K = [40, 40, 2], Plan(scale 2^3, tol 1e-06: 1 reactions thinned; largest constant rounding 0.316 plain -> 0 thinned); exact mean of A 4.7152
+  B3   PASS species-centred  plain      mean 4.3176 (z   -75.1), chi2  19461.0 on 206 (p 0), consistent True  [plain must be off]
+  B3   PASS species-centred  thinned    mean 4.7157 (z    +0.1), chi2    195.0 on 206 (p 0.698), consistent True
+  B3   PASS species-centred  thin+exact mean 4.7157 (z    +0.1), chi2    195.0 on 206 (p 0.698), consistent True
+  B3   PASS compact          plain      mean 4.3112 (z   -76.3), chi2  20219.0 on 206 (p 0), consistent True  [plain must be off]
+  B3   PASS compact          thinned    mean 4.7163 (z    +0.2), chi2    223.1 on 206 (p 0.197), consistent True
+  B3   PASS compact          thin+exact mean 4.7163 (z    +0.2), chi2    223.1 on 206 (p 0.197), consistent True
+  B3   PASS reaction-centred plain      mean 4.3164 (z   -75.3), chi2  19903.3 on 206 (p 0), consistent True  [plain must be off]
+  B3   PASS reaction-centred thinned    mean 4.7230 (z    +1.5), chi2    232.3 on 206 (p 0.101), consistent True
+  B3   PASS reaction-centred thin+exact mean 4.7230 (z    +1.5), chi2    232.3 on 206 (p 0.101), consistent True
+  B4 scale 2^8: K = [7680, 1], Plan(scale 2^8, tol 1e-06: 1 reactions thinned; largest constant rounding 0.347 plain -> 0 thinned); exact mean of A 15.4429
+  B4   PASS species-centred  plain      mean 14.0147 (z  -199.0), chi2  42167.6 on  25 (p 0), consistent True  [plain must be off]
+  B4   PASS species-centred  thinned    mean 15.4509 (z    +1.1), chi2     22.0 on  25 (p 0.637), consistent True
+  B4   PASS species-centred  thin+exact mean 15.4509 (z    +1.1), chi2     22.0 on  25 (p 0.637), consistent True
+  B4   PASS compact          plain      mean 14.0147 (z  -199.0), chi2  42167.6 on  25 (p 0), consistent True  [plain must be off]
+  B4   PASS compact          thinned    mean 15.4509 (z    +1.1), chi2     22.0 on  25 (p 0.637), consistent True
+  B4   PASS compact          thin+exact mean 15.4509 (z    +1.1), chi2     22.0 on  25 (p 0.637), consistent True
+  B4   PASS reaction-centred plain      mean 14.0259 (z  -197.5), chi2  41138.6 on  25 (p 0), consistent True  [plain must be off]
+  B4   PASS reaction-centred thinned    mean 15.4401 (z    -0.4), chi2     26.7 on  25 (p 0.369), consistent True
+  B4   PASS reaction-centred thin+exact mean 15.4401 (z    -0.4), chi2     26.7 on  25 (p 0.369), consistent True
+
+C. the exact choice in place: B1 at 2^55 (totals up to ~2^61, a redraw every few events)
+  C    PASS species-centred  exact choice: mean 21.5141 (exact 21.5258, z -1.1), chi2 58.0 on 37 (p 0.0153); 90.0% of walkers differ from exact off (met a redraw)
+  C    PASS compact          exact choice: mean 21.5198 (exact 21.5258, z -0.6), chi2 44.9 on 37 (p 0.175); 90.0% of walkers differ from exact off (met a redraw)
+  C    PASS reaction-centred exact choice: mean 21.5280 (exact 21.5258, z +0.2), chi2 42.0 on 37 (p 0.263); 76.4% of walkers differ from exact off (met a redraw)
+
+D. GPU = CPU, 4096 walkers: X, events and peak totals bit for bit
+  D    PASS B1 2^3 thinned                     species-centred  GPU identical to the CPU (239322 events)
+  D    PASS B1 2^3 thinned                     compact          GPU identical to the CPU (238904 events)
+  D    PASS B1 2^3 thinned                     reaction-centred GPU identical to the CPU (238658 events)
+  D    PASS B1 2^3 thinned+exact               species-centred  GPU identical to the CPU (239322 events)
+  D    PASS B1 2^3 thinned+exact               compact          GPU identical to the CPU (238904 events)
+  D    PASS B1 2^3 thinned+exact               reaction-centred GPU identical to the CPU (238658 events)
+  D    PASS B2 2^6 thinned                     species-centred  GPU identical to the CPU (147262 events)
+  D    PASS B2 2^6 thinned                     compact          GPU identical to the CPU (147069 events)
+  D    PASS B2 2^6 thinned                     reaction-centred GPU identical to the CPU (147446 events)
+  D    PASS B2 2^6 thinned+exact               species-centred  GPU identical to the CPU (147262 events)
+  D    PASS B2 2^6 thinned+exact               compact          GPU identical to the CPU (147069 events)
+  D    PASS B2 2^6 thinned+exact               reaction-centred GPU identical to the CPU (147446 events)
+  D    PASS B3 2^3 thinned                     species-centred  GPU identical to the CPU (72594 events)
+  D    PASS B3 2^3 thinned                     compact          GPU identical to the CPU (72381 events)
+  D    PASS B3 2^3 thinned                     reaction-centred GPU identical to the CPU (73164 events)
+  D    PASS B3 2^3 thinned+exact               species-centred  GPU identical to the CPU (72594 events)
+  D    PASS B3 2^3 thinned+exact               compact          GPU identical to the CPU (72381 events)
+  D    PASS B3 2^3 thinned+exact               reaction-centred GPU identical to the CPU (73164 events)
+  D    PASS B4 2^8 thinned                     species-centred  GPU identical to the CPU (305840 events)
+  D    PASS B4 2^8 thinned                     compact          GPU identical to the CPU (305840 events)
+  D    PASS B4 2^8 thinned                     reaction-centred GPU identical to the CPU (306348 events)
+  D    PASS B4 2^8 thinned+exact               species-centred  GPU identical to the CPU (305840 events)
+  D    PASS B4 2^8 thinned+exact               compact          GPU identical to the CPU (305840 events)
+  D    PASS B4 2^8 thinned+exact               reaction-centred GPU identical to the CPU (306348 events)
+  D    PASS B1 2^55 exact                      species-centred  GPU identical to the CPU (239257 events)
+  D    PASS B1 2^55 exact                      compact          GPU identical to the CPU (239526 events)
+  D    PASS B1 2^55 exact                      reaction-centred GPU identical to the CPU (239212 events)
+  D    PASS erk_activation 2^40 (18 thinned)   species-centred  GPU identical to the CPU (7378241 events)
+  D    PASS erk_activation 2^40 (18 thinned)   compact          GPU identical to the CPU (7380757 events)
+  D    PASS erk_activation 2^40 (18 thinned)   reaction-centred GPU identical to the CPU (7378869 events)
+  D    PASS erk_activation 2^40 (18 thinned) exact species-centred  GPU identical to the CPU (7376941 events)
+  D    PASS erk_activation 2^40 (18 thinned) exact compact          GPU identical to the CPU (7379639 events)
+  D    PASS erk_activation 2^40 (18 thinned) exact reaction-centred GPU identical to the CPU (7379075 events)
+  D    PASS exmisa forced, nothing thinned     species-centred  GPU identical to the CPU (8165877 events); = the package kernel on the GPU: True
+  D    PASS exmisa forced, nothing thinned     compact          GPU identical to the CPU (8173875 events); = the package kernel on the GPU: True
+  D    PASS exmisa forced, nothing thinned     reaction-centred GPU identical to the CPU (8186120 events); = the package kernel on the GPU: True
+
+W. thinport 2 (if thn_ok) = thinport 1 (continue), CPU, 20000 walkers (erk_activation 2,048): X, events, peak totals
+  W    PASS B1 2^3                 species-centred  thinned       1 thinned: if = continue: True (1168524 events)
+  W    PASS B1 2^3                 compact          thinned       1 thinned: if = continue: True (1170596 events)
+  W    PASS B1 2^3                 reaction-centred thinned       1 thinned: if = continue: True (1170895 events)
+  W    PASS B1 2^3                 generated        thinned       1 thinned: if = continue: True (1170895 events)
+  W    PASS B1 2^3                 species-centred  thinned+exact 1 thinned: if = continue: True (1168524 events)
+  W    PASS B1 2^3                 compact          thinned+exact 1 thinned: if = continue: True (1170596 events)
+  W    PASS B1 2^3                 reaction-centred thinned+exact 1 thinned: if = continue: True (1170895 events)
+  W    PASS B1 2^3                 generated        thinned+exact 1 thinned: if = continue: True (1170895 events)
+  W    PASS B2 2^6                 species-centred  thinned       1 thinned: if = continue: True (720057 events)
+  W    PASS B2 2^6                 compact          thinned       1 thinned: if = continue: True (720750 events)
+  W    PASS B2 2^6                 reaction-centred thinned       1 thinned: if = continue: True (721424 events)
+  W    PASS B2 2^6                 generated        thinned       1 thinned: if = continue: True (721424 events)
+  W    PASS B2 2^6                 species-centred  thinned+exact 1 thinned: if = continue: True (720057 events)
+  W    PASS B2 2^6                 compact          thinned+exact 1 thinned: if = continue: True (720750 events)
+  W    PASS B2 2^6                 reaction-centred thinned+exact 1 thinned: if = continue: True (721424 events)
+  W    PASS B2 2^6                 generated        thinned+exact 1 thinned: if = continue: True (721424 events)
+  W    PASS B3 2^3                 species-centred  thinned       1 thinned: if = continue: True (354768 events)
+  W    PASS B3 2^3                 compact          thinned       1 thinned: if = continue: True (355414 events)
+  W    PASS B3 2^3                 reaction-centred thinned       1 thinned: if = continue: True (356407 events)
+  W    PASS B3 2^3                 generated        thinned       1 thinned: if = continue: True (356407 events)
+  W    PASS B3 2^3                 species-centred  thinned+exact 1 thinned: if = continue: True (354768 events)
+  W    PASS B3 2^3                 compact          thinned+exact 1 thinned: if = continue: True (355414 events)
+  W    PASS B3 2^3                 reaction-centred thinned+exact 1 thinned: if = continue: True (356407 events)
+  W    PASS B3 2^3                 generated        thinned+exact 1 thinned: if = continue: True (356407 events)
+  W    PASS B4 2^8                 species-centred  thinned       1 thinned: if = continue: True (1496263 events)
+  W    PASS B4 2^8                 compact          thinned       1 thinned: if = continue: True (1496263 events)
+  W    PASS B4 2^8                 reaction-centred thinned       1 thinned: if = continue: True (1498155 events)
+  W    PASS B4 2^8                 generated        thinned       1 thinned: if = continue: True (1498155 events)
+  W    PASS B4 2^8                 species-centred  thinned+exact 1 thinned: if = continue: True (1496263 events)
+  W    PASS B4 2^8                 compact          thinned+exact 1 thinned: if = continue: True (1496263 events)
+  W    PASS B4 2^8                 reaction-centred thinned+exact 1 thinned: if = continue: True (1498155 events)
+  W    PASS B4 2^8                 generated        thinned+exact 1 thinned: if = continue: True (1498155 events)
+  W    PASS erk_activation 2^40    species-centred  thinned       18 thinned: if = continue: True (13225434 events)
+  W    PASS erk_activation 2^40    compact          thinned       18 thinned: if = continue: True (13225202 events)
+  W    PASS erk_activation 2^40    reaction-centred thinned       18 thinned: if = continue: True (13226693 events)
+  W    PASS erk_activation 2^40    generated        thinned       18 thinned: if = continue: True (13226693 events)
+  W    PASS erk_activation 2^40    species-centred  thinned+exact 18 thinned: if = continue: True (13225893 events)
+  W    PASS erk_activation 2^40    compact          thinned+exact 18 thinned: if = continue: True (13224083 events)
+  W    PASS erk_activation 2^40    reaction-centred thinned+exact 18 thinned: if = continue: True (13227317 events)
+  W    PASS erk_activation 2^40    generated        thinned+exact 18 thinned: if = continue: True (13227317 events)
+
+VERDICT: PASS

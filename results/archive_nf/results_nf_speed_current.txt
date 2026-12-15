@@ -1,0 +1,18 @@
+nf_speed_current.py   2026-10-29 17:13
+Question: the network-free engine against NFsim on the corpus (one GPU thread per trajectory), as the suite's current reading, with NFsim's trajectories per hour as printed and on NFsim's own time (manuscript v2, Q3)
+Sources: <project>\bench_suite\runs\rtx5070ti_c5719a99a88c+fnlayout (the run), <project>\bench_suite\runs\rtx5070ti_c5719a99a88c (19 Oct, same commit), <project>\bench_suite\runs\rtx5070ti_c5719a99a88c+fnlayout\quiet_rerun2 (quiet re-run of 22 Oct); rows chosen as the run's SUITE.md says
+kernel copy: the package at c5719a99a88c + fn-auto-layout.patch cc8f550cec72 (the run's header); NFsim 1.14.3; RTX 5070 Ti, Ryzen 7 9700X 16 threads
+
+the run's own rows:
+  GPU / NFsim, printed basis             geometric mean  321.0x, median  304.7x, range 14.1x-7089x over 86 models
+  CPU / NFsim, printed basis             geometric mean   61.8x, median   67.2x, range 6.69x-1011x over 86 models
+  GPU / NFsim, NFsim's own time          geometric mean  314.5x, median  318.2x, range 14x-7165x over 86 models
+  CPU / NFsim, NFsim's own time          geometric mean   60.6x, median   66.0x, range 6.71x-1689x over 86 models
+current reading:
+  GPU / NFsim, printed basis             geometric mean  318.7x, median  301.0x, range 14.1x-4450x over 86 models
+  CPU / NFsim, printed basis             geometric mean   63.2x, median   68.3x, range 7.08x-842.8x over 86 models
+  GPU / NFsim, NFsim's own time          geometric mean  315.3x, median  318.2x, range 14x-4505x over 86 models
+  CPU / NFsim, NFsim's own time          geometric mean   62.5x, median   69.2x, range 7.1x-1386x over 86 models
+current reading's rows: run 26, 19 Oct 45, quiet re-run 15; under-CI models whose replacement row was unusable, run's row kept: 0
+check: printed basis on the run's own rows = 321.0x / 61.8x over 86 models (printed: 321x / 61.8x over 86)
+VERDICT: PASS

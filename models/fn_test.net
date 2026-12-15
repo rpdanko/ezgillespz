@@ -1,0 +1,45 @@
+# Test network for functional rate laws: Hill and saturating functions, if(), a function calling a function,
+# functional rates on reactions with no reactant, with a repeated reactant and with three reactants.
+# Created by BioNetGen 2.9.3
+begin parameters
+    1 k1         0.5  # Constant
+    2 Km         40  # Constant
+    3 vmax       30  # Constant
+    4 kd         0.1  # Constant
+    5 n          2  # Constant
+    6 kb         0.002  # Constant
+    7 ku         1.0  # Constant
+end parameters
+begin functions
+    1 hill() (vmax*(Btot^n))/((Km^n)+(Btot^n))
+    2 mm() k1/(Km+Atot)
+    3 comp() if((Sp>50),(0.5*kd),kd)+(hill()*0)
+    4 syn() vmax/(1+((Btot/Km)^n))
+    5 _rateLaw1() 0.001*mm()
+    6 _rateLaw2() mm()*1e-3
+end functions
+begin species
+    1 A() 10
+    2 B() 0
+    3 E(s) 20
+    4 S(e,p~0) 100
+    5 E(s!1).S(e!1,p~0) 0
+    6 S(e,p~1) 0
+end species
+begin reactions
+    1 0 1 syn #_R1
+    2 1 2 mm #_R2
+    3 2 0 comp #_R3
+    4 1,1 2 0.5*_rateLaw1 #_R4
+    5 3,4 5 kb #_R5
+    6 2,2,2 1 0.16666667*_rateLaw2 #_R8
+    7 5 3,4 ku #_reverse__R5
+    8 5 3,6 hill #_R6
+    9 6 4 kd #_R7
+end reactions
+begin groups
+    1 Atot                 1
+    2 Btot                 2
+    3 Sp                   6
+    4 Efree                3
+end groups

@@ -1,0 +1,165 @@
+Energy fill speed-up, started Wed 10/07/2026 12:23:24.09 
+1. rbe 0.6.0.dev1
+Steric_v1_c14b1496                                 {'events': 10841803, 'reactions': 10, 'rules': 10, 's': 6.3} 
+combo_localfcn_multisite_784d2082                  {'events': 11297, 'reactions': 22, 'rules': 5, 's': 4.8} 
+en_bng3_bound_mixed_reverse_d7f8a422               {'events': 3992, 'reactions': 2, 'rules': 2, 's': 0.0} 
+en_bng3_constant_binding_3c59a137                  {'events': 6012, 'reactions': 2, 'rules': 2, 's': 0.0} 
+en_bng3_correlated_two_hop_fallback_e350d2c8       {'events': 1543, 'reactions': 2, 'rules': 2, 's': 0.0} 
+en_bng3_mixed_reactant_state_context_373a691d      {'events': 3784, 'reactions': 8, 'rules': 6, 's': 0.0} 
+en_bng3_no_relevant_factor_ed18b0d1                {'events': 4673, 'reactions': 2, 'rules': 2, 's': 0.0} 
+en_bng3_reactant0_state_context_a19e3f17           {'events': 5163, 'reactions': 4, 'rules': 4, 's': 0.0} 
+en_bng3_reactant1_state_context_0dc37d41           {'events': 5163, 'reactions': 4, 'rules': 4, 's': 0.0} 
+en_bng3_same_type_binding_33ff35e0                 {'events': 2695, 'reactions': 6, 'rules': 7, 's': 0.0} 
+en_bng3_shared_predicate_factors_dcf51cfc          {'events': 6599, 'reactions': 2, 'rules': 2, 's': 0.0} 
+en_bng3_state_change_local_context_d54497af        {'events': 846, 'reactions': 2, 'rules': 2, 's': 0.0} 
+en_bng3_symmetric_sites_9514232d                   {'events': 2011, 'reactions': 4, 'rules': 5, 's': 0.0} 
+en_chain_twohop_12a5483f                           {'events': 926, 'reactions': 72, 'rules': 28, 's': 0.0} 
+en_context_both_7d948bb2                           {'events': 4768, 'reactions': 20, 'rules': 20, 's': 0.0} 
+en_delete_energy_db446329                          {'events': 2348, 'reactions': 6, 'rules': 6, 's': 0.0} 
+en_ring_closure_61fefc3c                           {'events': 717, 'reactions': 44, 'rules': 23, 's': 0.0} 
+energy_allostery_mwc_d53c7ea7                      {'events': 9446, 'reactions': 11, 'rules': 14, 's': 0.0} 
+energy_catalysis_mm_d2fa62c6                       {'events': 2839, 'reactions': 3, 'rules': 4, 's': 0.0} 
+energy_cooperativity_adh_ddad7d5e                  {'events': 6428, 'reactions': 3, 'rules': 5, 's': 0.0} 
+energy_example1_55498952                           {'error': "ValueError: model uses features the engine does not support yet: ['compartments']", 's': 0.0} 
+energy_linear_chain_03fa8287                       {'events': 125, 'reactions': 2, 'rules': 4, 's': 0.0} 
+energy_transport_pump_019ab95f                     {'error': "ValueError: model uses features the engine does not support yet: ['rule _R1 has 3 reactant patterns', 'rule _reverse__R1", 's': 0.0} 
+ft_energy_patterns_d2f6f06a                        {'events': 3126, 'reactions': 64, 'rules': 2, 's': 0.0} 
+ft_local_functions_362f0c68                        {'events': 967, 'reactions': 4, 'rules': 4, 's': 0.0} 
+genetic_bistability_energy_d093caca                {'events': 919, 'reactions': 24, 'rules': 22, 's': 0.0} 
+isingspin_localfcn_a6f40785                        {'events': 82, 'reactions': 14, 'rules': 6, 's': 0.0} 
+length_63db676a                                    {'events': 76, 'reactions': 4, 'rules': 4, 's': 0.0} 
+localfunc_2_bfd8faa5                               {'events': 7680, 'reactions': 2, 'rules': 2, 's': 0.0} 
+localfunc_3_922036fb                               {'events': 222, 'reactions': 9, 'rules': 7, 's': 0.0} 
+localfunc_4daee215                                 {'events': 222, 'reactions': 9, 'rules': 7, 's': 0.0} 
+v17_97d11794                                       {'events': 86, 'reactions': 2, 'rules': 1, 's': 0.0} 
+xml_speed/ctx_x10/ctx_x10.xml                      {'events': 88280, 'reactions': 20, 'rules': 20, 's': 0.0} 
+xml_speed/chain_30/chain_30.xml                    {'events': 2555, 'reactions': 408, 'rules': 28, 's': 0.0} 
+xml_eprof/chain300.xml                             {'events': 38252, 'reactions': 25974, 'rules': 28, 's': 7.7} 
+xml_eprof/chain300_g0.xml                          {'events': 106548, 'reactions': 8763, 'rules': 26, 's': 1.3} 
+  
+  profile, engine before: 
+model            rules   spec | pass    wall s   kernel     fill    other launch  misses shapes     events     Mev/s
+c300                28    300 | cold      6.41     0.04     6.22     0.15    167   13004      3   1.52e+05      3.77
+c300                28    300 | warm      1.04     0.01     1.02     0.01    102    2812      0   1.52e+05     23.52
+                 load 0.00 s; dictionary {'engine_seconds': 7.240976200031582, 'reactions': 34782}
+                 fill: planning 0.01, rule application 6.45, interning 0.01, new species' counts 0.40, tables 0.36 s; calls 229
+                       tables detail: intern 0.00, product sets 0.01, weights+checks+rows 0.35, add 0.01, insert 0.00 s
+c300_g0             26    195 | cold      1.98     0.01     1.95     0.02    135    6703      3   4.27e+05     33.28
+c300_g0             26    212 | warm      0.51     0.01     0.49     0.01     77     602      0   4.26e+05     52.24
+                 load 0.00 s; dictionary {'engine_seconds': 2.4478750000271248, 'reactions': 13313}
+                 fill: planning 0.01, rule application 2.00, interning 0.01, new species' counts 0.24, tables 0.19 s; calls 172
+                       tables detail: intern 0.00, product sets 0.01, weights+checks+rows 0.19, add 0.00, insert 0.00 s
+c300_p0              2    215 | cold      1.26     0.04     1.18     0.04    134    6230      0   4.25e+05     11.51
+c300_p0              2    215 | warm      0.31     0.01     0.29     0.01     81     631      0   4.28e+05     65.60
+                 load 0.00 s; dictionary {'engine_seconds': 1.467644000062137, 'reactions': 12898}
+                 fill: planning 0.01, rule application 1.44, interning 0.01, new species' counts 0.00, tables 0.01 s; calls 175
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+c300_plain           2    234 | cold      2.26     0.01     2.23     0.02    143    7407      0   3.26e+05     29.58
+c300_plain           2    263 | warm      0.90     0.01     0.88     0.01     89     857      0   3.28e+05     27.73
+                 load 0.00 s; dictionary {'engine_seconds': 3.1065957999089733, 'reactions': 18188}
+                 fill: planning 0.01, rule application 3.07, interning 0.01, new species' counts 0.00, tables 0.01 s; calls 192
+                       tables detail: intern 0.00, product sets 0.01, weights+checks+rows 0.01, add 0.00, insert 0.00 s
+ctx                 20      8 | cold      0.03     0.03     0.00     0.00     24     777      2   3.37e+06    128.44
+ctx                 20      8 | warm      0.02     0.02     0.00     0.00     20       0      0   3.37e+06    153.13
+                 load 0.01 s; dictionary {'engine_seconds': 0.000795299987657927, 'reactions': 20}
+                 fill: planning 0.00, rule application 0.00, interning 0.00, new species' counts 0.00, tables 0.00 s; calls 4
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+ctx_plain            6      8 | cold      0.02     0.02     0.00     0.00     24     774      0   3.44e+06    218.14
+ctx_plain            6      8 | warm      0.02     0.02     0.00     0.00     20       0      0   3.44e+06    220.94
+                 load 0.01 s; dictionary {'engine_seconds': 0.0003981000045314431, 'reactions': 20}
+                 fill: planning 0.00, rule application 0.00, interning 0.00, new species' counts 0.00, tables 0.00 s; calls 4
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+ 
+2. rbe 0.6.0.dev2
+Steric_v1_c14b1496                                 {'events': 10841803, 'reactions': 10, 'rules': 10, 's': 0.6} same
+combo_localfcn_multisite_784d2082                  {'events': 11297, 'reactions': 22, 'rules': 5, 's': 0.0} same
+en_bng3_bound_mixed_reverse_d7f8a422               {'events': 3992, 'reactions': 2, 'rules': 2, 's': 0.0} same
+en_bng3_constant_binding_3c59a137                  {'events': 6012, 'reactions': 2, 'rules': 2, 's': 0.0} same
+en_bng3_correlated_two_hop_fallback_e350d2c8       {'events': 1543, 'reactions': 2, 'rules': 2, 's': 0.0} same
+en_bng3_mixed_reactant_state_context_373a691d      {'events': 3784, 'reactions': 8, 'rules': 6, 's': 0.0} same
+en_bng3_no_relevant_factor_ed18b0d1                {'events': 4673, 'reactions': 2, 'rules': 2, 's': 0.0} same
+en_bng3_reactant0_state_context_a19e3f17           {'events': 5163, 'reactions': 4, 'rules': 4, 's': 0.0} same
+en_bng3_reactant1_state_context_0dc37d41           {'events': 5163, 'reactions': 4, 'rules': 4, 's': 0.0} same
+en_bng3_same_type_binding_33ff35e0                 {'events': 2695, 'reactions': 6, 'rules': 7, 's': 0.0} same
+en_bng3_shared_predicate_factors_dcf51cfc          {'events': 6599, 'reactions': 2, 'rules': 2, 's': 0.0} same
+en_bng3_state_change_local_context_d54497af        {'events': 846, 'reactions': 2, 'rules': 2, 's': 0.0} same
+en_bng3_symmetric_sites_9514232d                   {'events': 2011, 'reactions': 4, 'rules': 5, 's': 0.0} same
+en_chain_twohop_12a5483f                           {'events': 926, 'reactions': 72, 'rules': 28, 's': 0.0} same
+en_context_both_7d948bb2                           {'events': 4768, 'reactions': 20, 'rules': 20, 's': 0.0} same
+en_delete_energy_db446329                          {'events': 2348, 'reactions': 6, 'rules': 6, 's': 0.0} same
+en_ring_closure_61fefc3c                           {'events': 717, 'reactions': 44, 'rules': 23, 's': 0.0} same
+energy_allostery_mwc_d53c7ea7                      {'events': 9446, 'reactions': 11, 'rules': 14, 's': 0.0} same
+energy_catalysis_mm_d2fa62c6                       {'events': 2839, 'reactions': 3, 'rules': 4, 's': 0.0} same
+energy_cooperativity_adh_ddad7d5e                  {'events': 6428, 'reactions': 3, 'rules': 5, 's': 0.0} same
+energy_example1_55498952                           {'error': "ValueError: model uses features the engine does not support yet: ['compartments']", 's': 0.0} same
+energy_linear_chain_03fa8287                       {'events': 125, 'reactions': 2, 'rules': 4, 's': 0.0} same
+energy_transport_pump_019ab95f                     {'error': "ValueError: model uses features the engine does not support yet: ['rule _R1 has 3 reactant patterns', 'rule _reverse__R1", 's': 0.0} same
+ft_energy_patterns_d2f6f06a                        {'events': 3126, 'reactions': 64, 'rules': 2, 's': 0.0} same
+ft_local_functions_362f0c68                        {'events': 967, 'reactions': 4, 'rules': 4, 's': 0.0} same
+genetic_bistability_energy_d093caca                {'events': 919, 'reactions': 24, 'rules': 22, 's': 0.0} same
+isingspin_localfcn_a6f40785                        {'events': 82, 'reactions': 14, 'rules': 6, 's': 0.0} same
+length_63db676a                                    {'events': 76, 'reactions': 4, 'rules': 4, 's': 0.0} same
+localfunc_2_bfd8faa5                               {'events': 7680, 'reactions': 2, 'rules': 2, 's': 0.0} same
+localfunc_3_922036fb                               {'events': 222, 'reactions': 9, 'rules': 7, 's': 0.0} same
+localfunc_4daee215                                 {'events': 222, 'reactions': 9, 'rules': 7, 's': 0.0} same
+v17_97d11794                                       {'events': 86, 'reactions': 2, 'rules': 1, 's': 0.0} same
+xml_speed/ctx_x10/ctx_x10.xml                      {'events': 88280, 'reactions': 20, 'rules': 20, 's': 0.0} same
+xml_speed/chain_30/chain_30.xml                    {'events': 2555, 'reactions': 408, 'rules': 28, 's': 0.0} same
+xml_eprof/chain300.xml                             {'events': 38252, 'reactions': 25974, 'rules': 28, 's': 6.6} same
+xml_eprof/chain300_g0.xml                          {'events': 106548, 'reactions': 8763, 'rules': 26, 's': 1.0} same
+rbe 0.6.0.dev2 against 0.6.0.dev1: ALL IDENTICAL
+  
+3. profile, 0.6.0.dev2: 
+model            rules   spec | pass    wall s   kernel     fill    other launch  misses shapes     events     Mev/s
+c300                28    300 | cold      5.37     0.03     5.21     0.13    167   13004      3   1.52e+05      4.89
+c300                28    300 | warm      0.77     0.01     0.75     0.01    102    2812      0   1.52e+05     23.15
+                 load 0.00 s; dictionary {'engine_seconds': 5.954922300050384, 'reactions': 34782}
+                 fill: planning 0.01, rule application 5.49, interning 0.01, new species' counts 0.41, tables 0.02 s; calls 229
+                       tables detail: intern 0.00, product sets 0.01, weights+checks+rows 0.01, add 0.01, insert 0.00 s
+c300_g0             26    195 | cold      1.55     0.01     1.52     0.02    135    6703      3   4.27e+05     33.59
+c300_g0             26    212 | warm      0.41     0.01     0.40     0.01     77     602      0   4.26e+05     48.56
+                 load 0.00 s; dictionary {'engine_seconds': 1.9209920998837333, 'reactions': 13313}
+                 fill: planning 0.01, rule application 1.66, interning 0.01, new species' counts 0.24, tables 0.01 s; calls 172
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+c300_p0              2    215 | cold      1.24     0.03     1.19     0.03    134    6230      0   4.25e+05     16.65
+c300_p0              2    215 | warm      0.30     0.01     0.29     0.01     81     631      0   4.28e+05     67.35
+                 load 0.00 s; dictionary {'engine_seconds': 1.4767497999564512, 'reactions': 12898}
+                 fill: planning 0.01, rule application 1.45, interning 0.01, new species' counts 0.00, tables 0.01 s; calls 175
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+c300_plain           2    234 | cold      2.23     0.01     2.21     0.02    143    7407      0   3.26e+05     38.35
+c300_plain           2    263 | warm      0.87     0.01     0.86     0.01     89     857      0   3.28e+05     58.99
+                 load 0.00 s; dictionary {'engine_seconds': 3.065955100057181, 'reactions': 18188}
+                 fill: planning 0.01, rule application 3.04, interning 0.01, new species' counts 0.00, tables 0.01 s; calls 192
+                       tables detail: intern 0.00, product sets 0.01, weights+checks+rows 0.01, add 0.00, insert 0.00 s
+ctx                 20      8 | cold      0.02     0.02     0.00     0.00     24     777      2   3.37e+06    187.25
+ctx                 20      8 | warm      0.02     0.02     0.00     0.00     20       0      0   3.37e+06    190.61
+                 load 0.00 s; dictionary {'engine_seconds': 0.0009788000024855137, 'reactions': 20}
+                 fill: planning 0.00, rule application 0.00, interning 0.00, new species' counts 0.00, tables 0.00 s; calls 4
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+ctx_plain            6      8 | cold      0.02     0.01     0.00     0.00     24     774      0   3.44e+06    244.98
+ctx_plain            6      8 | warm      0.01     0.01     0.00     0.00     20       0      0   3.44e+06    260.85
+                 load 0.00 s; dictionary {'engine_seconds': 0.0003367000026628375, 'reactions': 20}
+                 fill: planning 0.00, rule application 0.00, interning 0.00, new species' counts 0.00, tables 0.00 s; calls 4
+                       tables detail: intern 0.00, product sets 0.00, weights+checks+rows 0.00, add 0.00, insert 0.00 s
+  
+4. energy checks: results_energy_check_dev2.txt 
+      22 of 22 exact
+   ALL IDENTICAL
+     22 pass, 0 fail, 0 skipped
+  
+5. energy speed against bngsim 
+Energy speed 2026-10-07 12:25: our engine (GPU 16384 walkers, CPU 4096 walkers) against bngsim SSA on BioNetGen's network, all 16 cores
+traj/h = trajectories to t_end per hour on the whole machine. Ours includes no network generation; bngsim's network
+generation (BioNetGen 2) is not timed here either: chain_30 took 111 s, chain_60 did not finish in 150 s.
+model             spec   rxns   ev/traj |  GPU ev/s  GPU tr/h |  CPU ev/s  CPU tr/h | bngsim tr/h (propens.)  | GPU/bngs CPU/bngs
+chain_30            30    450      40.1 |     14.6M     1.31G |     60.1M      5.4G |       48.6M interpreted |    26.9x     111x
+ctx_plain_x100       8     20     13.4k |      338M     90.4M |      255M     68.2M |       21.3M interpreted |    4.25x    3.21x
+ctx_x1               8     20       195 |     60.1M     1.11G |      131M     2.42G |       66.6M interpreted |    16.6x    36.3x
+ctx_x10              8     20     1.37k |      219M      574M |      154M      403M |       58.1M interpreted |    9.88x    6.94x
+ctx_x100             8     20     13.2k |      357M     97.6M |      193M     52.8M |       21.6M interpreted |    4.52x    2.45x
+ctx_x1000            8     20      131k |      419M     11.5M |      181M     4.99M |       2.56M interpreted |     4.5x    1.95x
+
+Cost of energy on the GPU (ctx_x100 against its mass-action twin): 3.57e+08 against 3.38e+08 events/s (0.95x); kernel rules 20 against 6
+Finished 2026-10-07 12:30.
+  
+Finished Wed 10/07/2026 12:30:15.15 

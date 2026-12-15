@@ -1,0 +1,117 @@
+{
+  "pr": "pr91",
+  "device": "cuda",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "species/erk_activation",
+      "main_mevs": 550.33,
+      "pr_mevs": 550.77,
+      "main_med_s": 0.04007,
+      "pr_med_s": 0.04003,
+      "speedup": 1.001,
+      "parity": true,
+      "main_sha": "1a6f4e301e55ec1a",
+      "pr_sha": "1a6f4e301e55ec1a",
+      "main_times": [
+        0.041184,
+        0.038444,
+        0.040052,
+        0.041477,
+        0.038156,
+        0.040079
+      ],
+      "pr_times": [
+        0.040745,
+        0.038379,
+        0.040061,
+        0.04087,
+        0.038513,
+        0.040006
+      ]
+    },
+    {
+      "case": "species/fceri_ji",
+      "main_mevs": 173.7,
+      "pr_mevs": 174.6,
+      "main_med_s": 0.13982,
+      "pr_med_s": 0.1391,
+      "speedup": 1.005,
+      "parity": true,
+      "main_sha": "9e362ebded96e703",
+      "pr_sha": "9e362ebded96e703",
+      "main_times": [
+        0.147613,
+        0.137456,
+        0.13608,
+        0.147585,
+        0.142178,
+        0.136196
+      ],
+      "pr_times": [
+        0.147631,
+        0.136181,
+        0.136128,
+        0.147551,
+        0.14202,
+        0.136062
+      ]
+    },
+    {
+      "case": "species/egfr_net",
+      "main_mevs": 87.02,
+      "pr_mevs": 87.08,
+      "main_med_s": 0.21302,
+      "pr_med_s": 0.21287,
+      "speedup": 1.001,
+      "parity": true,
+      "main_sha": "20e47c0a11060d39",
+      "pr_sha": "20e47c0a11060d39",
+      "main_times": [
+        0.22207,
+        0.213324,
+        0.212686,
+        0.224756,
+        0.212508,
+        0.212718
+      ],
+      "pr_times": [
+        0.228692,
+        0.212535,
+        0.212539,
+        0.222074,
+        0.212844,
+        0.212887
+      ]
+    },
+    {
+      "case": "species/multisite_phos",
+      "main_mevs": 88.79,
+      "pr_mevs": 82.35,
+      "main_med_s": 0.10113,
+      "pr_med_s": 0.10905,
+      "speedup": 0.927,
+      "parity": true,
+      "main_sha": "8145d6cbc8f3d79c",
+      "pr_sha": "8145d6cbc8f3d79c",
+      "main_times": [
+        0.115534,
+        0.092798,
+        0.092102,
+        0.116074,
+        0.109465,
+        0.092676
+      ],
+      "pr_times": [
+        0.115732,
+        0.105143,
+        0.092833,
+        0.114596,
+        0.112958,
+        0.092751
+      ]
+    }
+  ]
+}

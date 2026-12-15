@@ -1,0 +1,42 @@
+# Created by BioNetGen 2.9.3
+begin parameters
+    1 g0    4.0  # Constant
+    2 g1    18.0  # Constant
+    3 k     1.0  # Constant
+    4 ha    1e-05  # Constant
+    5 hr    0.1  # Constant
+    6 fa    1e-05  # Constant
+    7 fr    1.0  # Constant
+end parameters
+begin species
+    1 GeneA_00() 1
+    2 GeneA_01() 0
+    3 GeneA_10() 0
+    4 GeneB_00() 1
+    5 GeneB_01() 0
+    6 GeneB_10() 0
+    7 A() 4
+    8 B() 18
+end species
+begin reactions
+    1 1,7,7 3 0.5*ha #_R1
+    2 3 1,7,7 fa #_reverse__R1
+    3 1,8,8 2 0.5*hr #_R2
+    4 2 1,8,8 fr #_reverse__R2
+    5 1 1,7 g0 #_R3
+    6 2 2,7 g0 #_R4
+    7 3 3,7 g1 #_R5
+    8 4,7,7 5 0.5*hr #_R6
+    9 5 4,7,7 fr #_reverse__R6
+   10 4,8,8 6 0.5*ha #_R7
+   11 6 4,8,8 fa #_reverse__R7
+   12 4 4,8 g0 #_R8
+   13 5 5,8 g0 #_R9
+   14 6 6,8 g1 #_R10
+   15 7 0 k #_R11
+   16 8 0 k #_R12
+end reactions
+begin groups
+    1 Atot                 7
+    2 Btot                 8
+end groups

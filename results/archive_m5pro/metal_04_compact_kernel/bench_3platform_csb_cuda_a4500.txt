@@ -1,0 +1,25 @@
+=== pr92_v4 | device=cuda | walkers=64000 | events=3000.0 ===
+  exmisa/rows                    n=64000  main= 860.70 M/s  pr92_v4=1235.72 M/s  med=1.436x  best=1.421x  parity=EXACT
+  exmisa/u                       n=64000  main= 858.76 M/s  pr92_v4=1290.47 M/s  med=1.503x  best=1.510x  parity=EXACT
+  Motivating_example/rows        n=64000  main= 143.40 M/s  pr92_v4= 164.42 M/s  med=1.147x  best=1.145x  parity=EXACT
+  Motivating_example/u           n=64000  main= 138.66 M/s  pr92_v4= 151.34 M/s  med=1.091x  best=1.092x  parity=EXACT
+  Motivating_example/core+u      n=64000  main= 151.49 M/s  pr92_v4= 171.51 M/s  med=1.132x  best=1.131x  parity=EXACT
+  egfr_net/rows                  n=64000  main= 102.22 M/s  pr92_v4= 111.73 M/s  med=1.093x  best=1.092x  parity=EXACT
+  egfr_net/u                     n=64000  main=  99.33 M/s  pr92_v4= 100.46 M/s  med=1.011x  best=1.009x  parity=EXACT
+  egfr_net/core+u                n=64000  main= 174.50 M/s  pr92_v4= 190.53 M/s  med=1.092x  best=1.091x  parity=EXACT
+  fceri_ji/rows                  n=64000  main= 164.49 M/s  pr92_v4= 213.48 M/s  med=1.298x  best=1.300x  parity=EXACT
+  fceri_ji/u                     n=64000  main= 160.13 M/s  pr92_v4= 212.92 M/s  med=1.330x  best=1.330x  parity=EXACT
+  fceri_ji/core+u                n=64000  main= 283.46 M/s  pr92_v4= 374.90 M/s  med=1.323x  best=1.323x  parity=EXACT
+  metapop_sir_100/rows           n=64000  main= 235.11 M/s  pr92_v4= 266.61 M/s  med=1.134x  best=1.133x  parity=EXACT
+  metapop_sir_100/u              n=64000  main= 224.16 M/s  pr92_v4= 238.51 M/s  med=1.064x  best=1.060x  parity=EXACT
+  metapop_sir_100/scan+u         n=64000  main= 231.12 M/s  pr92_v4= 257.80 M/s  med=1.115x  best=1.122x  parity=EXACT
+  multisite_phos/rows            n=64000  main=  88.06 M/s  pr92_v4=  90.86 M/s  med=1.032x  best=1.034x  parity=EXACT
+  multisite_phos/u               n=64000  main=  82.88 M/s  pr92_v4=  84.72 M/s  med=1.022x  best=1.021x  parity=EXACT
+  multisite_phos/scan+u          n=64000  main=  85.24 M/s  pr92_v4=  85.10 M/s  med=0.998x  best=0.996x  parity=EXACT
+  rules:egfr:1/rows              n=64000  main=  95.22 M/s  pr92_v4= 102.40 M/s  med=1.075x  best=1.074x  parity=EXACT
+  rules:egfr:1/u                 n=64000  main=  90.73 M/s  pr92_v4=  90.41 M/s  med=0.996x  best=0.999x  parity=EXACT
+  fceri_ji_fn/rows               n=64000  main= 134.24 M/s  pr92_v4= 171.01 M/s  med=1.274x  best=1.272x  parity=EXACT
+  fceri_ji_fn/u                  n=64000  main= 130.82 M/s  pr92_v4= 171.62 M/s  med=1.312x  best=1.310x  parity=EXACT
+  fceri_gamma/rows               n=64000  main= 120.13 M/s  pr92_v4= 141.35 M/s  med=1.177x  best=1.176x  parity=EXACT
+  fceri_gamma/u                  n=64000  main= 118.24 M/s  pr92_v4= 134.29 M/s  med=1.136x  best=1.137x  parity=EXACT
+  GEOMEAN SPEEDUP = 1.157x

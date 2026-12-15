@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m06
+configfile: pyproject.toml
+collecting ... collected 30 items
+
+tests/test_metal_growth.py::test_seed_sequence_pcg64_batch_matches_numpy_exact PASSED [  3%]
+tests/test_metal_growth.py::test_metal_growth_fuse_modes_bit_exact[1] PASSED [  6%]
+tests/test_metal_growth.py::test_metal_growth_fuse_modes_bit_exact[noinline] PASSED [ 10%]
+tests/test_metal_growth.py::test_metal_growth_fuse_modes_bit_exact[0] PASSED [ 13%]
+tests/test_metal_growth.py::test_metal_growth_multi_network_and_large_table_const_device[erk_activation] PASSED [ 16%]
+tests/test_metal_growth.py::test_metal_growth_multi_network_and_large_table_const_device[fceri_ji] PASSED [ 20%]
+tests/test_metal_growth.py::test_metal_split_growth_and_lineage_we_bit_exact PASSED [ 23%]
+tests/test_growth.py::test_walk3_grow_is_walk3_plus_inserted_lines PASSED [ 26%]
+tests/test_growth.py::test_nothing_growing_is_the_species_centred_engine[birth_death] PASSED [ 30%]
+tests/test_growth.py::test_nothing_growing_is_the_species_centred_engine[exmisa] PASSED [ 33%]
+tests/test_growth.py::test_nothing_growing_is_the_species_centred_engine[erk_activation] PASSED [ 36%]
+tests/test_growth.py::test_growing_cell_matches_its_exact_cme PASSED     [ 40%]
+tests/test_growth.py::test_growth_reproducible_and_gpu_equals_cpu PASSED [ 43%]
+tests/test_growth.py::test_divide_at_must_be_positive_and_above_the_fixed_mass PASSED [ 46%]
+tests/test_growth_empty_cell.py::test_empty_cell_relevels_when_it_gains_mass PASSED [ 50%]
+tests/test_growth_empty_cell.py::test_split_engine_from_empty_cell PASSED [ 53%]
+tests/test_growth_we.py::test_segment_split_first_n_are_growth_engine_walkers PASSED [ 56%]
+tests/test_growth_we.py::test_custom_split_matches_growth_engine_through_follow_handler PASSED [ 60%]
+tests/test_growth_we.py::test_population_growth_rate_is_exact PASSED     [ 63%]
+tests/test_growth_we.py::test_stop_masses_are_inherited_by_both_daughters PASSED [ 66%]
+tests/test_growth_we.py::test_handler_without_pause_rx_is_refused PASSED [ 70%]
+tests/test_growth_we.py::test_lineage_measure_keeps_total_weight PASSED  [ 73%]
+tests/test_growth_we.py::test_options_are_checked PASSED                 [ 76%]
+tests/test_growth_we.py::test_gpu_equals_cpu[cell-pc0-edges0-6.0] PASSED [ 80%]
+tests/test_growth_we.py::test_gpu_equals_cpu[erlang-pc1-edges1-1.0] PASSED [ 83%]
+tests/test_growth_we.py::test_divide_guard_fixed_mass_at_or_above_stop_raises PASSED [ 86%]
+tests/test_growth_we.py::test_resample_per_bin_equals_resample_for_equal_targets PASSED [ 90%]
+tests/test_growth_we.py::test_lineage_we_m_array_of_one_value_is_the_int[westpa] PASSED [ 93%]
+tests/test_growth_we.py::test_lineage_we_m_array_of_one_value_is_the_int[systematic] PASSED [ 96%]
+tests/test_growth_we.py::test_lineage_we_unequal_m_per_bin PASSED        [100%]
+
+=============================== warnings summary ===============================
+tests/test_metal_growth.py::test_metal_growth_multi_network_and_large_table_const_device[erk_activation]
+  /private/tmp/wt-m06/tests/test_metal_growth.py:70: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 250)
+
+tests/test_growth.py::test_nothing_growing_is_the_species_centred_engine[erk_activation]
+  /private/tmp/wt-m06/tests/test_growth.py:45: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 300)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 30 passed, 2 warnings in 26.82s ========================

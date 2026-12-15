@@ -1,0 +1,2 @@
+{'model': 'exmisa', 'cpu': 'identical to the literal kernel for every parameter set: True (571.1 M ev/s)', 'gpu': 'identical to the literal kernel for every parameter set: True (12.3 M ev/s)', 'gpu=cpu': True}
+{'model': 'erk_activation', 'cpu': 'identical to the literal kernel for every parameter set: True (196.9 M ev/s)', 'gpu': 'identical to the literal kernel for every parameter set: True (4.1 M ev/s)', 'gpu=cpu': True}

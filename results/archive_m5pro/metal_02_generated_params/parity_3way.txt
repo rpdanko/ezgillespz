@@ -1,0 +1,26 @@
+3-Way Bit-Exact SHA-256 Parity Extract — Metal port step 2 (GpuEngineG + GpuEngineGP)
+Case                                                 Events     Status
+------------------------------------------------------------------------
+generated/Motivating_example                           7080      EXACT
+generated/erk_activation                              11772      EXACT
+generated/erk_activation_chained_reuse                11236      EXACT
+generated/exmisa                                      11458      EXACT
+generated/fn_test_oob_sb40                              339      EXACT
+generated/guard(counts=False)/erk_activation          11546      EXACT
+generated/guard(counts=False)/exmisa                   8735      EXACT
+generated/guard(counts=True)/exmisa                    8751      EXACT
+generated/guard(counts=True)/toggle2_fn                9768      EXACT
+generated/schlogl_fn                                   9709      EXACT
+generated/syn_100_fn_intable                           9678      EXACT
+generated/syn_100_fn_oob                               6465      EXACT
+generated/toggle2_fn                                   9725      EXACT
+gp/Motivating_example_unsorted                         8785      EXACT
+gp/erk_activation_chained_reuse                       13632      EXACT
+gp/erk_activation_sliced                              11041      EXACT
+gp/exmisa_gates                                        8215      EXACT
+gp/exmisa_sorted                                       8280      EXACT
+gp/exmisa_unsorted                                     8736      EXACT
+gp/syn_100_fn_block_incr                               4796      EXACT
+gp/toggle2_fn_functional                               9672      EXACT
+------------------------------------------------------------------------
+TOTAL: 21/21 3-way CPU == Metal == CUDA SHA-256 bit-exact

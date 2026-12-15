@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "time": "2026-11-29 09:08:19",
+ "numba": "0.68.0",
+ "numpy": "2.4.6",
+ "cpu_threads": 15,
+ "pre_segments": 20,
+ "models": {
+  "exmisa": {
+   "species": 8,
+   "reactions": 16,
+   "tau": 167.9470486491386,
+   "events_per_walker": 4975.59765625,
+   "species_present": 3.9697265625,
+   "scale_bits": 49,
+   "rate_rounding": 3.78578279836006e-11,
+   "cpu_generated_compile_s": 0.5276371660002042,
+   "cpu": {
+    "compact": 365893489.1859517,
+    "reaction-centred": 308518306.8215134,
+    "generated": 489848725.15745115
+   }
+  },
+  "erk_activation": {
+   "species": 34,
+   "reactions": 65,
+   "tau": 0.060977598122829366,
+   "events_per_walker": 4127.453125,
+   "species_present": 27.5244140625,
+   "scale_bits": 40,
+   "rate_rounding": 0.0004441719502210617,
+   "cpu_generated_compile_s": 1.9636132919986267,
+   "cpu": {
+    "compact": 240193773.047973,
+    "reaction-centred": 253193810.64864314,
+    "generated": 348650150.5706164
+   }
+  },
+  "sir_ring_20": {
+   "species": 60,
+   "reactions": 120,
+   "tau": 3.9651709071776677,
+   "events_per_walker": 4195.984375,
+   "species_present": 40.0,
+   "scale_bits": 46,
+   "rate_rounding": 5.115907697472721e-13,
+   "cpu_generated_compile_s": 4.369060666998848,
+   "cpu": {
+    "compact": 392683439.62469876,
+    "reaction-centred": 256639862.22667417,
+    "generated": 199530496.55331218
+   }
+  },
+  "sir_ring_40": {
+   "species": 120,
+   "reactions": 240,
+   "tau": 1.6474829195560903,
+   "events_per_walker": 4683.43359375,
+   "species_present": 80.0,
+   "scale_bits": 45,
+   "rate_rounding": 9.094947017729282e-13,
+   "cpu_generated_compile_s": 13.827807084016968,
+   "cpu": {
+    "compact": 335282825.89814043,
+    "reaction-centred": 236365334.54844323,
+    "generated": 104953583.39901781
+   }
+  },
+  "Motivating_example": {
+   "species": 78,
+   "reactions": 354,
+   "tau": 3.3897392691895223,
+   "events_per_walker": 4489.9921875,
+   "species_present": 45.62890625,
+   "scale_bits": 46,
+   "rate_rounding": 9.094947017729282e-13,
+   "cpu_generated_compile_s": 20.87538487499114,
+   "cpu": {
+    "compact": 159926669.1006959,
+    "reaction-centred": 120807231.48065832,
+    "generated": 69311063.4375528
+   }
+  },
+  "metapop_sir_100": {
+   "species": 300,
+   "reactions": 600,
+   "tau": 0.26432998746285513,
+   "events_per_walker": 5989.8984375,
+   "species_present": 184.8173828125,
+   "scale_bits": 39,
+   "rate_rounding": 2.1827872842550278e-11,
+   "cpu": {
+    "compact": 323589266.85102534,
+    "reaction-centred": 210418043.47618747
+   }
+  }
+ }
+}

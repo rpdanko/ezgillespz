@@ -1,0 +1,90 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "cc": [
+    7,
+    5
+  ],
+  "sms": 68,
+  "kernels": [
+    {
+      "case": "species/fceri_ji",
+      "kernel": "k_init",
+      "regs": 60,
+      "lmem": 0,
+      "smem": 0,
+      "s": 7.91
+    },
+    {
+      "case": "species/fceri_ji",
+      "kernel": "k_walk",
+      "regs": 102,
+      "lmem": 0,
+      "smem": 0,
+      "s": 7.91
+    },
+    {
+      "case": "species/egfr_net",
+      "kernel": "k_init",
+      "regs": 60,
+      "lmem": 0,
+      "smem": 0,
+      "s": 8.21
+    },
+    {
+      "case": "species/egfr_net",
+      "kernel": "k_walk",
+      "regs": 102,
+      "lmem": 0,
+      "smem": 0,
+      "s": 8.21
+    },
+    {
+      "case": "species/multisite_phos",
+      "kernel": "k_init",
+      "regs": 60,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.36
+    },
+    {
+      "case": "species/multisite_phos",
+      "kernel": "k_walk",
+      "regs": 102,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.36
+    },
+    {
+      "case": "species-guard/erk_activation",
+      "kernel": "k_init_g",
+      "regs": 61,
+      "lmem": 0,
+      "smem": 0,
+      "s": 6.93
+    },
+    {
+      "case": "species-guard/erk_activation",
+      "kernel": "k_walk_g",
+      "regs": 110,
+      "lmem": 0,
+      "smem": 0,
+      "s": 6.93
+    },
+    {
+      "case": "species-guard/fceri_gamma",
+      "kernel": "k_init_g",
+      "regs": 61,
+      "lmem": 0,
+      "smem": 0,
+      "s": 33.26
+    },
+    {
+      "case": "species-guard/fceri_gamma",
+      "kernel": "k_walk_g",
+      "regs": 110,
+      "lmem": 0,
+      "smem": 0,
+      "s": 33.26
+    }
+  ]
+}

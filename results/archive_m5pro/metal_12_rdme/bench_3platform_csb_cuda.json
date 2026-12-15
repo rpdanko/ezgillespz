@@ -1,0 +1,36 @@
+{
+  "pr": "pr102",
+  "device": "cuda",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "rdme/lat_16x16",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.00703,
+      "pr_med_s": 0.00727,
+      "speedup": 0.967,
+      "parity": true,
+      "main_sha": "ef79a800ab8343c8",
+      "pr_sha": "ef79a800ab8343c8",
+      "main_times": [
+        0.007552,
+        0.007091,
+        0.006638,
+        0.007738,
+        0.006974,
+        0.006649
+      ],
+      "pr_times": [
+        0.008187,
+        0.007255,
+        0.006844,
+        0.00785,
+        0.007289,
+        0.006824
+      ]
+    }
+  ]
+}

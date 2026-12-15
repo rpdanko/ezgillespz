@@ -1,0 +1,7 @@
+=== pr93 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  rc/exmisa                        main=  327.59 M/s  pr=  320.90 M/s  speedup=0.980x  parity=EXACT
+  rc/erk_activation                main=  326.63 M/s  pr=  389.92 M/s  speedup=1.194x  parity=EXACT
+  rc/egfr_net                      main=   62.30 M/s  pr=   61.25 M/s  speedup=0.983x  parity=EXACT
+  rc/fceri_ji                      main=   49.00 M/s  pr=   49.85 M/s  speedup=1.017x  parity=EXACT
+  rule/egfr                        main=  198.54 M/s  pr=  221.43 M/s  speedup=1.115x  parity=EXACT
+  rule/fceri                       main=  152.47 M/s  pr=  172.71 M/s  speedup=1.133x  parity=EXACT

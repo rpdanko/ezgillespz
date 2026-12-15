@@ -1,0 +1,289 @@
+{
+  "label": "pr92_v3",
+  "device": "cpu",
+  "walkers": 8000,
+  "events": 3000.0,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "cases": [
+    {
+      "case": "exmisa/u",
+      "walkers": 8000,
+      "cap": 16,
+      "events": 32578312,
+      "main_mevs": 467.07,
+      "pr_mevs": 553.04,
+      "main_best_mevs": 475.44,
+      "pr_best_mevs": 579.91,
+      "speedup": 1.184,
+      "speedup_best": 1.22,
+      "parity": true,
+      "main_sha": "03224900ddad84f4:34ecc9385ce5858a",
+      "pr_sha": "03224900ddad84f4:34ecc9385ce5858a",
+      "main_times": [
+        0.070994,
+        0.069595,
+        0.069703,
+        0.070463,
+        0.069798,
+        0.068522
+      ],
+      "pr_times": [
+        0.056178,
+        0.057694,
+        0.058338,
+        0.059477,
+        0.062004,
+        0.061122
+      ]
+    },
+    {
+      "case": "Motivating_example/u",
+      "walkers": 8000,
+      "cap": 80,
+      "events": 19468254,
+      "main_mevs": 186.69,
+      "pr_mevs": 211.87,
+      "main_best_mevs": 192.77,
+      "pr_best_mevs": 218.26,
+      "speedup": 1.135,
+      "speedup_best": 1.132,
+      "parity": true,
+      "main_sha": "ee571918edc088cd:ac85984c6613d916",
+      "pr_sha": "ee571918edc088cd:ac85984c6613d916",
+      "main_times": [
+        0.102704,
+        0.104987,
+        0.106012,
+        0.103577,
+        0.106521,
+        0.10099
+      ],
+      "pr_times": [
+        0.093702,
+        0.091604,
+        0.092169,
+        0.090893,
+        0.089196,
+        0.094434
+      ]
+    },
+    {
+      "case": "egfr_net/u",
+      "walkers": 8000,
+      "cap": 272,
+      "events": 31171005,
+      "main_mevs": 204.68,
+      "pr_mevs": 235.42,
+      "main_best_mevs": 214.61,
+      "pr_best_mevs": 238.83,
+      "speedup": 1.15,
+      "speedup_best": 1.113,
+      "parity": true,
+      "main_sha": "0300d34fea524f1c:c90081195beb2046",
+      "pr_sha": "0300d34fea524f1c:c90081195beb2046",
+      "main_times": [
+        0.157495,
+        0.161344,
+        0.157548,
+        0.145841,
+        0.145243,
+        0.147087
+      ],
+      "pr_times": [
+        0.130514,
+        0.133222,
+        0.131188,
+        0.131828,
+        0.133492,
+        0.132988
+      ]
+    },
+    {
+      "case": "fceri_ji/u",
+      "walkers": 8000,
+      "cap": 96,
+      "events": 70821895,
+      "main_mevs": 245.83,
+      "pr_mevs": 277.98,
+      "main_best_mevs": 249.02,
+      "pr_best_mevs": 279.87,
+      "speedup": 1.131,
+      "speedup_best": 1.124,
+      "parity": true,
+      "main_sha": "8bbda0b2c82054fb:952ff559bacb5d01",
+      "pr_sha": "8bbda0b2c82054fb:952ff559bacb5d01",
+      "main_times": [
+        0.285205,
+        0.284404,
+        0.286141,
+        0.296237,
+        0.295166,
+        0.290041
+      ],
+      "pr_times": [
+        0.253135,
+        0.253055,
+        0.255558,
+        0.254829,
+        0.254716,
+        0.256145
+      ]
+    },
+    {
+      "case": "metapop_sir_100/u",
+      "walkers": 8000,
+      "cap": 304,
+      "events": 27740145,
+      "main_mevs": 352.88,
+      "pr_mevs": 408.5,
+      "main_best_mevs": 358.61,
+      "pr_best_mevs": 412.5,
+      "speedup": 1.158,
+      "speedup_best": 1.15,
+      "parity": true,
+      "main_sha": "969ed212d943de13:1bebb73f0770b688",
+      "pr_sha": "969ed212d943de13:1bebb73f0770b688",
+      "main_times": [
+        0.078784,
+        0.078559,
+        0.079437,
+        0.077393,
+        0.077354,
+        0.078661
+      ],
+      "pr_times": [
+        0.067487,
+        0.07247,
+        0.067249,
+        0.067806,
+        0.068008,
+        0.068263
+      ]
+    },
+    {
+      "case": "multisite_phos/u",
+      "walkers": 8000,
+      "cap": 320,
+      "events": 21979071,
+      "main_mevs": 146.66,
+      "pr_mevs": 167.82,
+      "main_best_mevs": 149.92,
+      "pr_best_mevs": 169.84,
+      "speedup": 1.144,
+      "speedup_best": 1.133,
+      "parity": true,
+      "main_sha": "d90bb08c2438a3b9:9e467043d62e6d11",
+      "pr_sha": "d90bb08c2438a3b9:9e467043d62e6d11",
+      "main_times": [
+        0.148882,
+        0.159096,
+        0.147628,
+        0.146603,
+        0.152081,
+        0.150851
+      ],
+      "pr_times": [
+        0.132333,
+        0.133554,
+        0.131094,
+        0.129552,
+        0.12941,
+        0.130838
+      ]
+    },
+    {
+      "case": "rules:egfr:1/u",
+      "walkers": 8000,
+      "cap": 368,
+      "events": 13557298,
+      "main_mevs": 198.43,
+      "pr_mevs": 223.21,
+      "main_best_mevs": 205.5,
+      "pr_best_mevs": 232.08,
+      "speedup": 1.125,
+      "speedup_best": 1.129,
+      "parity": true,
+      "main_sha": "ff6685a5f385cee9:4fdda192aa1ea90f",
+      "pr_sha": "ff6685a5f385cee9:4fdda192aa1ea90f",
+      "main_times": [
+        0.067992,
+        0.069473,
+        0.065971,
+        0.068095,
+        0.072325,
+        0.068552
+      ],
+      "pr_times": [
+        0.062448,
+        0.058418,
+        0.060193,
+        0.062315,
+        0.061282,
+        0.060121
+      ]
+    },
+    {
+      "case": "fceri_ji_fn/u",
+      "walkers": 8000,
+      "cap": 96,
+      "events": 58184692,
+      "main_mevs": 140.97,
+      "pr_mevs": 152.56,
+      "main_best_mevs": 143.03,
+      "pr_best_mevs": 153.37,
+      "speedup": 1.082,
+      "speedup_best": 1.072,
+      "parity": true,
+      "main_sha": "05188e154ba29da6:7b397e10f6e332ff",
+      "pr_sha": "05188e154ba29da6:7b397e10f6e332ff",
+      "main_times": [
+        0.406791,
+        0.413038,
+        0.407177,
+        0.412436,
+        0.418291,
+        0.415793
+      ],
+      "pr_times": [
+        0.383276,
+        0.38416,
+        0.380689,
+        0.381907,
+        0.37938,
+        0.380872
+      ]
+    },
+    {
+      "case": "fceri_gamma/u",
+      "walkers": 8000,
+      "cap": 128,
+      "events": 169381982,
+      "main_mevs": 201.66,
+      "pr_mevs": 221.74,
+      "main_best_mevs": 204.51,
+      "pr_best_mevs": 223.1,
+      "speedup": 1.1,
+      "speedup_best": 1.091,
+      "parity": true,
+      "main_sha": "5602b0fedf2a7e77:19e5bd529a1a0661",
+      "pr_sha": "5602b0fedf2a7e77:19e5bd529a1a0661",
+      "main_times": [
+        0.82823,
+        0.83516,
+        0.83746,
+        0.84242,
+        0.858105,
+        0.86317
+      ],
+      "pr_times": [
+        0.787103,
+        0.772929,
+        0.75922,
+        0.765633,
+        0.761439,
+        0.762115
+      ]
+    }
+  ],
+  "geomean_speedup": 1.134
+}

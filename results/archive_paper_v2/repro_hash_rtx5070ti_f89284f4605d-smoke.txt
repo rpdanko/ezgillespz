@@ -1,0 +1,91 @@
+# suite: paper smoke | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) f89284f4605d6b839349d435f495b5ba7accfb23 | run rtx5070ti_f89284f4605d-smoke | step repro_hash
+repro_hash: 64 walkers, ~2000 events per segment, 3 segments; devices cpu,gpu; commit ?
+
+=== birth_death (1 species, 2 reactions): tau 50.379, scale 2^50
+  generated         cpu  04df995c89fb766b        385186 events     0.00 s  
+  generated         gpu  04df995c89fb766b        385186 events     0.31 s  = cpu
+  compact           cpu  e86f185b3f0b11da        385254 events     6.67 s  
+  compact           gpu  e86f185b3f0b11da        385254 events     3.84 s  = cpu
+  species-centred   cpu  51d470ac1a4b8eeb        384841 events     5.88 s  
+  species-centred   gpu  51d470ac1a4b8eeb        384841 events     2.47 s  = cpu
+  reaction-centred  cpu  04df995c89fb766b        385186 events     2.60 s  
+  reaction-centred  gpu  04df995c89fb766b        385186 events     0.72 s  = cpu
+
+=== exmisa (8 species, 16 reactions): tau 110.447, scale 2^50
+  generated         cpu  1f788e2517ec573f        377137 events     0.00 s  
+  generated         gpu  1f788e2517ec573f        377137 events     0.74 s  = cpu
+  compact           cpu  d988748b3083d300        398556 events     0.00 s  
+  compact           gpu  d988748b3083d300        398556 events     4.10 s  = cpu
+  species-centred   cpu  5a08346d4984c471        391295 events     0.00 s  
+  species-centred   gpu  5a08346d4984c471        391295 events     2.39 s  = cpu
+  reaction-centred  cpu  1f788e2517ec573f        377137 events     0.00 s  
+  reaction-centred  gpu  1f788e2517ec573f        377137 events     0.74 s  = cpu
+
+=== erk_activation (34 species, 65 reactions): tau 3.4116, scale 2^46
+  generated         cpu  67676f8d4df18858        414350 events     0.00 s  
+  generated         gpu  67676f8d4df18858        414350 events     2.03 s  = cpu
+  compact           cpu  d594b8d12bf07d52        413506 events     0.00 s  
+  compact           gpu  d594b8d12bf07d52        413506 events     3.90 s  = cpu
+  species-centred   cpu  acc3e548efff0e7a        413492 events     0.00 s  
+  species-centred   gpu  acc3e548efff0e7a        413492 events     2.87 s  = cpu
+  reaction-centred  cpu  67676f8d4df18858        414350 events     0.00 s  
+  reaction-centred  gpu  67676f8d4df18858        414350 events     0.77 s  = cpu
+
+=== Motivating_example (78 species, 354 reactions): tau 1.11228, scale 2^44
+  generated         cpu  5113ea530d2cece5        293107 events     0.00 s  
+  generated         gpu  5113ea530d2cece5        293107 events    16.92 s  = cpu
+  compact           cpu  c77a10bba1b6465b        293044 events     0.00 s  
+  compact           gpu  c77a10bba1b6465b        293044 events     3.93 s  = cpu
+  species-centred   cpu  caf484c21a039a64        292895 events     0.00 s  
+  species-centred   gpu  caf484c21a039a64        292895 events     2.37 s  = cpu
+  reaction-centred  cpu  5113ea530d2cece5        293107 events     0.00 s  
+  reaction-centred  gpu  5113ea530d2cece5        293107 events     0.82 s  = cpu
+
+=== metapop_sir_100 (300 species, 600 reactions): tau 0.10321, scale 2^38
+  compact           cpu  9a67f16f728c83de        384211 events     0.00 s  
+  compact           gpu  9a67f16f728c83de        384211 events     3.57 s  = cpu
+  species-centred   cpu  ba4bd85cb2e7f4bf        377178 events     0.00 s  
+  species-centred   gpu  ba4bd85cb2e7f4bf        377178 events     2.68 s  = cpu
+  reaction-centred  cpu  652f34d081983b50        386013 events     0.00 s  
+  reaction-centred  gpu  652f34d081983b50        386013 events     2.06 s  = cpu
+
+=== toggle2_fn (2 species, 4 reactions): tau 17.7602, scale 2^48
+  generated         cpu  51b82e9f69a71720        420431 events     0.00 s  
+  generated         gpu  51b82e9f69a71720        420431 events     0.39 s  = cpu
+  compact           cpu  7014c7db01c7398c        423084 events     7.37 s  
+  compact           gpu  7014c7db01c7398c        423084 events     5.02 s  = cpu
+
+=== fceri_ji_fn (354 species, 3680 reactions): tau 3.56737, scale 2^46
+  compact           cpu  6df72aaf34317a97        397702 events     0.00 s  
+  compact           gpu  6df72aaf34317a97        397702 events     6.34 s  = cpu
+
+=== fceri_ji (354 species, 3680 reactions): tau 3.56737, scale 2^46
+  compact           cpu  82a5180690ac7220        397869 events     0.00 s  
+  compact           gpu  82a5180690ac7220        397869 events     4.13 s  = cpu
+  species-centred   cpu  f43db288ab50af47        398277 events     0.01 s  
+  species-centred   gpu  f43db288ab50af47        398277 events     2.52 s  = cpu
+  reaction-centred  cpu  7cb2eebd05db60e1        400609 events     0.03 s  
+  reaction-centred  gpu  7cb2eebd05db60e1        400609 events     1.25 s  = cpu
+
+=== egfr_net (356 species, 3749 reactions): tau 0.846503, scale 2^44
+  compact           cpu  f4bbaec5386c9a25        335901 events     0.01 s  
+  compact           gpu  f4bbaec5386c9a25        335901 events     4.50 s  = cpu
+  species-centred   cpu  814324a42c58bcfa        336471 events     0.01 s  
+  species-centred   gpu  814324a42c58bcfa        336471 events     2.69 s  = cpu
+  reaction-centred  cpu  185c4e22976f4411        336047 events     0.01 s  
+  reaction-centred  gpu  185c4e22976f4411        336047 events     1.11 s  = cpu
+
+=== multisite_phos (1026 species, 7680 reactions): tau 0.210088, scale 2^34
+  compact           cpu  7894ed04c4b2afe9        352362 events     0.00 s  
+  compact           gpu  7894ed04c4b2afe9        352362 events     5.76 s  = cpu
+  species-centred   cpu  8d4dc37282a5177a        351526 events     0.01 s  
+  species-centred   gpu  8d4dc37282a5177a        351526 events     3.00 s  = cpu
+
+=== fceri_gamma (3744 species, 58276 reactions): tau 3.53122, scale 2^45
+  compact           cpu  5963d931bef504de        711484 events     0.01 s  
+  compact           gpu  5963d931bef504de        711484 events     3.94 s  = cpu
+  species-centred   cpu  4550efc14633770c        719242 events     0.03 s  
+  species-centred   gpu  4550efc14633770c        719242 events     2.80 s  = cpu
+
+Summary: 32 cases on more than one device here, 0 differ
+Wrote <project>\bench_suite\runs\rtx5070ti_f89284f4605d-smoke/repro_hash.json

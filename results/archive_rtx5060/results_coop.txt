@@ -1,0 +1,85 @@
+GPU 0: NVIDIA GeForce RTX 5060
+Million events per second, best of 3; 64000 walkers; evolved ensembles, about 5000 events per walker per segment.
+
+=== fceri_ji: 354 species, 3680 reactions; evolved 20 segments: up to 25 species present per walker, capacity 96 slots (1 s)
+  61 launches per segment; events per walker: mean 16245
+    base       434.6 M ev/s    1.00x   
+    GS 1       280.4 M ev/s    0.65x   identical to base: True
+    GS 2       156.8 M ev/s    0.36x   identical to base: True
+    GS 4       229.0 M ev/s    0.53x   identical to base: True
+    GS 8       152.4 M ev/s    0.35x   identical to base: True
+    GS 16      113.9 M ev/s    0.26x   identical to base: True
+    GS 32       52.3 M ev/s    0.12x   identical to base: True
+
+=== egfr_net: 356 species, 3749 reactions; evolved 20 segments: up to 61 species present per walker, capacity 208 slots (1 s)
+  29 launches per segment; events per walker: mean 7048
+    base       262.7 M ev/s    1.00x   
+    GS 1       126.8 M ev/s    0.48x   identical to base: True
+    GS 2        64.3 M ev/s    0.24x   identical to base: True
+    GS 4        64.5 M ev/s    0.25x   identical to base: True
+    GS 8        47.9 M ev/s    0.18x   identical to base: True
+    GS 16       51.4 M ev/s    0.20x   identical to base: True
+    GS 32       47.4 M ev/s    0.18x   identical to base: True
+
+=== fceri_gamma: 3744 species, 58276 reactions; evolved 20 segments: up to 34 species present per walker, capacity 128 slots (3 s)
+  89 launches per segment; events per walker: mean 21672
+    base       230.3 M ev/s    1.00x   
+    GS 1       172.9 M ev/s    0.75x   identical to base: True
+    GS 2        96.7 M ev/s    0.42x   identical to base: True
+    GS 4       196.9 M ev/s    0.85x   identical to base: True
+    GS 8       118.4 M ev/s    0.51x   identical to base: True
+    GS 16       94.6 M ev/s    0.41x   identical to base: True
+    GS 32       47.6 M ev/s    0.21x   identical to base: True
+
+=== multisite_phos: 1026 species, 7680 reactions; evolved 20 segments: up to 110 species present per walker, capacity 352 slots (1 s)
+  33 launches per segment; events per walker: mean 5514
+    base       104.9 M ev/s    1.00x   
+    GS 1        82.2 M ev/s    0.78x   identical to base: True
+    GS 2       112.3 M ev/s    1.07x   identical to base: True
+    GS 4        96.2 M ev/s    0.92x   identical to base: True
+    GS 8        61.3 M ev/s    0.58x   identical to base: True
+    GS 16       53.2 M ev/s    0.51x   identical to base: True
+    GS 32       32.0 M ev/s    0.31x   identical to base: True
+
+=== metapop_sir_100: 300 species, 600 reactions; evolved 20 segments: up to 200 species present per walker, capacity 304 slots (0 s)
+  32 launches per segment; events per walker: mean 6014
+    base       370.1 M ev/s    1.00x   
+    GS 1       280.0 M ev/s    0.76x   identical to base: True
+    GS 2       238.1 M ev/s    0.64x   identical to base: True
+    GS 4       174.1 M ev/s    0.47x   identical to base: True
+    GS 8        94.0 M ev/s    0.25x   identical to base: True
+    GS 16       74.9 M ev/s    0.20x   identical to base: True
+    GS 32       36.7 M ev/s    0.10x   identical to base: True
+
+=== egfr x1: 356 species, 3749 reactions; evolved 200 segments: up to 286 species present per walker, capacity 368 slots (17 s)
+  32 launches per segment; events per walker: mean 5560
+    base       108.3 M ev/s    1.00x   
+    GS 1        65.1 M ev/s    0.60x   identical to base: True
+    GS 2        43.6 M ev/s    0.40x   identical to base: True
+    GS 4        45.4 M ev/s    0.42x   identical to base: True
+    GS 8        33.4 M ev/s    0.31x   identical to base: True
+    GS 16       36.9 M ev/s    0.34x   identical to base: True
+    GS 32       37.3 M ev/s    0.34x   identical to base: True
+
+=== fceri x100: 3744 species, 58276 reactions; evolved 200 segments: up to 205 species present per walker, capacity 640 slots (58 s)
+  24 launches per segment; events per walker: mean 6122
+    base       197.4 M ev/s    1.00x   
+    GS 1       155.4 M ev/s    0.79x   identical to base: True
+    GS 2        97.6 M ev/s    0.49x   identical to base: True
+    GS 4       116.3 M ev/s    0.59x   identical to base: True
+    GS 8       129.3 M ev/s    0.66x   identical to base: True
+    GS 16      105.6 M ev/s    0.53x   identical to base: True
+    GS 32       50.7 M ev/s    0.26x   identical to base: True
+
+Speed-up against the kernel as it is (one thread per walker):
+  model               present |    GS 1 |    GS 2 |    GS 4 |    GS 8 |   GS 16 |   GS 32
+  fceri_ji                 25 |   0.65x |   0.36x |   0.53x |   0.35x |   0.26x |   0.12x
+  egfr_net                 61 |   0.48x |   0.24x |   0.25x |   0.18x |   0.20x |   0.18x
+  fceri_gamma              34 |   0.75x |   0.42x |   0.85x |   0.51x |   0.41x |   0.21x
+  multisite_phos          110 |   0.78x |   1.07x |   0.92x |   0.58x |   0.51x |   0.31x
+  metapop_sir_100         200 |   0.76x |   0.64x |   0.47x |   0.25x |   0.20x |   0.10x
+  egfr x1                 286 |   0.60x |   0.40x |   0.42x |   0.31x |   0.34x |   0.34x
+  fceri x100              205 |   0.79x |   0.49x |   0.59x |   0.66x |   0.53x |   0.26x
+
+Every cooperative run gave exactly the walkers of the kernel as it is.
+Wrote results_coop.txt

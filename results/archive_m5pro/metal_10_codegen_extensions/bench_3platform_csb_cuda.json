@@ -1,0 +1,63 @@
+{
+  "pr": "pr100",
+  "device": "cuda",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "tv/exmisa",
+      "main_mevs": 4059.05,
+      "pr_mevs": 4112.73,
+      "main_med_s": 0.00395,
+      "pr_med_s": 0.00389,
+      "speedup": 1.013,
+      "parity": true,
+      "main_sha": "ccd4b6a22e13f869",
+      "pr_sha": "ccd4b6a22e13f869",
+      "main_times": [
+        0.004084,
+        0.003954,
+        0.003943,
+        0.003949,
+        0.003891,
+        0.003859
+      ],
+      "pr_times": [
+        0.003983,
+        0.003893,
+        0.003873,
+        0.003958,
+        0.003896,
+        0.003862
+      ]
+    },
+    {
+      "case": "tv/erk_activation",
+      "main_mevs": 3221.35,
+      "pr_mevs": 3074.0,
+      "main_med_s": 0.00347,
+      "pr_med_s": 0.00364,
+      "speedup": 0.954,
+      "parity": true,
+      "main_sha": "ab8cd63998f181bd",
+      "pr_sha": "ab8cd63998f181bd",
+      "main_times": [
+        0.003549,
+        0.003481,
+        0.00346,
+        0.003526,
+        0.003466,
+        0.003462
+      ],
+      "pr_times": [
+        0.003533,
+        0.003449,
+        0.003453,
+        0.003873,
+        0.003747,
+        0.003751
+      ]
+    }
+  ]
+}

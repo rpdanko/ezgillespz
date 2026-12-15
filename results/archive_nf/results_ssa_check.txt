@@ -1,0 +1,260 @@
+SSA check 2026-10-06 11:23: 16000 walkers (GPU) against 4000 bngsim runs
+  combo_localfcn_multisite_784d2082            skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\combo_localfcn_multisite_784d2082\\combo_localfcn_multisite.bngl'
+  combo_multimol_unimol_d548ac5d               skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\combo_multimol_unimol_d548ac5d\\combo_multimol_unimol.bngl'
+  combo_shorthand_embed_74b23ffd               skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\combo_shorthand_embed_74b23ffd\\combo_shorthand_embed.bngl'
+  combo_strict_product_plus_c32e4a2c           skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\combo_strict_product_plus_c32e4a2c\\combo_strict_product_plus.bngl'
+  combo_synth_degrade_equilibrium_1b6e9b2c     skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\combo_synth_degrade_equilibrium_1b6e9b2c\\combo_synth_degrade_equilibrium.bngl'
+  edg_compound_op_swap_92401ba5                skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_compound_op_swap_92401ba5\\edg_compound_op_swap.bngl'
+  edg_double_state_change_be44277f             skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_double_state_change_be44277f\\edg_double_state_change.bngl'
+  edg_dynamic_rate_zero_obs_022a0382           skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_dynamic_rate_zero_obs_022a0382\\edg_dynamic_rate_zero_obs.bngl'
+  edg_fixed_competition_d0abdf2a               skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_fixed_competition_d0abdf2a\\edg_fixed_competition.bngl'
+  edg_homotrimer_binding_b665763d              skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_homotrimer_binding_b665763d\\edg_homotrimer_binding.bngl'
+  edg_multi_pattern_obs_0f1a35f9               skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_multi_pattern_obs_0f1a35f9\\edg_multi_pattern_obs.bngl'
+  edg_oscillator_e30d75f9                      skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_oscillator_e30d75f9\\edg_oscillator.bngl'
+  edg_ring_break_constraint_9630b32a           skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_ring_break_constraint_9630b32a\\edg_ring_break_constraint.bngl'
+  edg_seeded_ring_f5415a81                     skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_seeded_ring_f5415a81\\edg_seeded_ring.bngl'
+  edg_self_dimerize_7bb5a42a                   skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_self_dimerize_7bb5a42a\\edg_self_dimerize.bngl'
+  edg_state_increment_chain_f470508c           skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_state_increment_chain_f470508c\\edg_state_increment_chain.bngl'
+  edg_synth_bind_existing_dfea2121             skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_synth_bind_existing_dfea2121\\edg_synth_bind_existing.bngl'
+  edg_synth_bonded_complex_de2dabef            skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_synth_bonded_complex_de2dabef\\edg_synth_bonded_complex.bngl'
+  edg_three_mol_pattern_f646719e               skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_three_mol_pattern_f646719e\\edg_three_mol_pattern.bngl'
+  edg_zero_rate_rule_37bbd13e                  skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\edg_zero_rate_rule_37bbd13e\\edg_zero_rate_rule.bngl'
+  ft_bond_wildcards_cb8c50c1                   skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_bond_wildcards_cb8c50c1\\ft_bond_wildcards.bngl'
+  ft_catalytic_unbinding_2e20c4ec              skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_catalytic_unbinding_2e20c4ec\\ft_catalytic_unbinding.bngl'
+  ft_clamped_species_35a9fd20                  skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_clamped_species_35a9fd20\\ft_clamped_species.bngl'
+  ft_clamped_species_strict_6d151609           skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_clamped_species_strict_6d151609\\ft_clamped_species_strict.bngl'
+  ft_competitive_binding_aa76875b              skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_competitive_binding_aa76875b\\ft_competitive_binding.bngl'
+  ft_complex_seed_74e62589                     skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_complex_seed_74e62589\\ft_complex_seed.bngl'
+  ft_conditional_rate_0c9adcd6                 skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_conditional_rate_0c9adcd6\\ft_conditional_rate.bngl'
+  ft_continue_6c7ee9ff                         skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_continue_6c7ee9ff\\ft_continue.bngl'
+  ft_cooperative_binding_f6d7820a              skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_cooperative_binding_f6d7820a\\ft_cooperative_binding.bngl'
+  ft_delete_molecules_e72d260e                 skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_delete_molecules_e72d260e\\ft_delete_molecules.bngl'
+  ft_energy_patterns_d2f6f06a                  skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_energy_patterns_d2f6f06a\\ft_energy_patterns.bngl'
+  ft_functional_rate_0b1a2cb8                  skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_functional_rate_0b1a2cb8\\ft_functional_rate.bngl'
+  ft_local_functions_362f0c68                  skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_local_functions_362f0c68\\ft_local_functions.bngl'
+  ft_match_once_4d4a9733                       skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_match_once_4d4a9733\\ft_match_once.bngl'
+  ft_mm_ratelaw_d8bbe81a                       skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_mm_ratelaw_d8bbe81a\\ft_mm_ratelaw.bngl'
+  ft_multi_op_rule_f5bba061                    skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multi_op_rule_f5bba061\\ft_multi_op_rule.bngl'
+  ft_multi_product_a7915abe                    skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multi_product_a7915abe\\ft_multi_product.bngl'
+  ft_multi_site_binding_3e8e1a42               skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multi_site_binding_3e8e1a42\\ft_multi_site_binding.bngl'
+  ft_multimol_pattern_sym_nonreacting_8fb14c91 skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multimol_pattern_sym_nonreacting_8fb14c91\\ft_multimol_pattern_sym_nonreacting.bngl'
+  ft_multimol_sym_obs_34e02a9d                 skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multimol_sym_obs_34e02a9d\\ft_multimol_sym_obs.bngl'
+  ft_multimol_unimol_unbind_sym_c99ceff2       skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multimol_unimol_unbind_sym_c99ceff2\\ft_multimol_unimol_unbind_sym.bngl'
+  ft_multisite_phospho_9a0d5d42                skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multisite_phospho_9a0d5d42\\ft_multisite_phospho.bngl'
+  ft_multistate_39fec03f                       skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_multistate_39fec03f\\ft_multistate.bngl'
+  ft_perturbation_26edd2ee                     skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_perturbation_26edd2ee\\ft_perturbation.bngl'
+  ft_population_map_86c12105                   skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_population_map_86c12105\\ft_population_map.bngl'
+  ft_push_pull_28dfb417                        skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_push_pull_28dfb417\\ft_push_pull.bngl'
+  ft_receptor_dimerization_b76ff345            skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_receptor_dimerization_b76ff345\\ft_receptor_dimerization.bngl'
+  ft_receptor_heterogeneity_d12a4a22           skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_receptor_heterogeneity_d12a4a22\\ft_receptor_heterogeneity.bngl'
+  ft_ring_closure_be0294e3                     skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_ring_closure_be0294e3\\ft_ring_closure.bngl'
+  ft_signaling_cascade_6b1e7fae                skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_signaling_cascade_6b1e7fae\\ft_signaling_cascade.bngl'
+  ft_species_vs_molecules_990f3b38             skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_species_vs_molecules_990f3b38\\ft_species_vs_molecules.bngl'
+  ft_state_wildcards_fae6784d                  skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_state_wildcards_fae6784d\\ft_state_wildcards.bngl'
+  ft_stiff_system_0a5a6017                     skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_stiff_system_0a5a6017\\ft_stiff_system.bngl'
+  ft_synthesis_degradation_bb7c20e3            skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_synthesis_degradation_bb7c20e3\\ft_synthesis_degradation.bngl'
+  ft_total_rate_544b845f                       skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\ft_total_rate_544b845f\\ft_total_rate.bngl'
+  0 pass, 0 fail, 55 skipped
+SSA check 2026-10-06 11:23: 16000 walkers (GPU) against 4000 NFsim runs
+  tr_distinct_0                                skipped: FileNotFoundError: [Errno 2] No such file or directory: '<project>\\gpu\\feat\\xml\\tr_distinct_0\\tr_distinct.bngl'
+  0 pass, 0 fail, 1 skipped
+SSA check 2026-10-06 11:49: 16000 walkers (GPU) against 4000 bngsim runs
+  combo_localfcn_multisite_784d2082            pass   35 means, rms z 0.98, max |z| 1.99 (S_p1 at t1: 5.86 vs 5.784) | species 17, events/walker 1706 | ours 1.1 s, bngsim 0.4 s
+  combo_multimol_unimol_d548ac5d               pass   25 means, rms z 1.07, max |z| 2.45 (AB at t2: 17.4 vs 17.46) | species 9, events/walker 700 | ours 0.4 s, bngsim 0.2 s
+  combo_shorthand_embed_74b23ffd               pass   40 means, rms z 0.76, max |z| 1.47 (R_0bound at t2: 9.476 vs 9.654) | species 5, events/walker 700 | ours 0.5 s, bngsim 0.2 s
+  combo_strict_product_plus_c32e4a2c           pass   30 means, rms z 1.15, max |z| 2.50 (C_free at t3: 36.18 vs 35.99) | species 6, events/walker 5348 | ours 0.6 s, bngsim 0.3 s
+  combo_synth_degrade_equilibrium_1b6e9b2c     pass   20 means, rms z 1.27, max |z| 2.31 (A_free at t0: 5.05 vs 5.152) | species 5, events/walker 1997 | ours 0.5 s, bngsim 0.2 s
+  edg_compound_op_swap_92401ba5                pass   40 means, rms z 0.22, max |z| 0.33 (S_bound at t0: 0.002687 vs 0.003) | species 6, events/walker 41 | ours 0.4 s, bngsim 0.2 s
+  edg_double_state_change_be44277f             pass   25 means, rms z 1.30, max |z| 2.06 (A_pp_uu at t4: 17.06 vs 16.94) | species 2, events/walker 111 | ours 0.4 s, bngsim 0.2 s
+  edg_dynamic_rate_zero_obs_022a0382           pass   20 means, rms z 0.67, max |z| 1.24 (A_n at t3: 1.663 vs 1.692) | species 4, events/walker 56 | ours 0.4 s, bngsim 0.2 s
+  edg_fixed_competition_d0abdf2a               pass   30 means, rms z 0.84, max |z| 1.57 (S2_n at t2: 6.25e-05 vs 0.00075) | species 6, events/walker 90 | ours 0.4 s, bngsim 0.2 s
+  edg_homotrimer_binding_b665763d              pass   35 means, rms z 1.14, max |z| 2.13 (A_act at t4: 9.356 vs 9.274) | species 9, events/walker 203 | ours 0.5 s, bngsim 0.2 s
+  edg_multi_pattern_obs_0f1a35f9               pass   35 means, rms z 1.36, max |z| 3.20 (C_free at t4: 6.63 vs 6.532) | species 10, events/walker 306 | ours 0.5 s, bngsim 0.2 s
+  edg_oscillator_e30d75f9                      pass   15 means, rms z 1.47, max |z| 3.07 (C_n at t4: 8.984 vs 9.196) | species 5, events/walker 867 | ours 0.5 s, bngsim 0.2 s
+  edg_ring_break_constraint_9630b32a           pass   25 means, rms z 0.79, max |z| 1.29 (Dimers at t4: 0.06675 vs 0.07275) | species 3, events/walker 10 | ours 0.4 s, bngsim 0.2 s
+  edg_seeded_ring_f5415a81                     pass   30 means, rms z 0.72, max |z| 1.31 (A_up at t0: 8.361 vs 8.31) | species 6, events/walker 84 | ours 0.4 s, bngsim 0.2 s
+  edg_self_dimerize_7bb5a42a                   pass   25 means, rms z 1.43, max |z| 3.07 (A_free at t0: 14.35 vs 14.17) | species 5, events/walker 119 | ours 0.4 s, bngsim 0.2 s
+  edg_state_increment_chain_f470508c           pass   30 means, rms z 1.19, max |z| 2.42 (A_s4 at t4: 23.26 vs 23.42) | species 5, events/walker 429 | ours 0.4 s, bngsim 0.2 s
+  edg_synth_bind_existing_dfea2121             pass   25 means, rms z 1.11, max |z| 1.67 (A_free at t0: 7.932 vs 8.001) | species 4, events/walker 122 | ours 0.4 s, bngsim 0.2 s
+  edg_synth_bonded_complex_de2dabef            pass   25 means, rms z 1.23, max |z| 1.58 (A_total at t0: 13.77 vs 13.66) | species 5, events/walker 176 | ours 0.4 s, bngsim 0.2 s
+  edg_three_mol_pattern_f646719e               pass   40 means, rms z 0.81, max |z| 2.11 (AB at t0: 24.89 vs 24.95) | species 10, events/walker 226 | ours 0.5 s, bngsim 0.2 s
+  edg_zero_rate_rule_37bbd13e                  pass   20 means, rms z 1.15, max |z| 1.78 (A_bound at t2: 29.98 vs 29.99) | species 3, events/walker 30 | ours 0.4 s, bngsim 0.2 s
+  ft_bond_wildcards_cb8c50c1                   pass   30 means, rms z 0.56, max |z| 1.25 (A_modified at t0: 24.45 vs 24.38) | species 5, events/walker 811 | ours 0.5 s, bngsim 0.2 s
+  ft_catalytic_unbinding_2e20c4ec              pass   25 means, rms z 1.03, max |z| 2.60 (AB at t4: 26.45 vs 26.41) | species 6, events/walker 311 | ours 0.4 s, bngsim 0.2 s
+  ft_clamped_species_35a9fd20                  pass   15 means, rms z 0.00, max |z| 0.00 (E_free at t0: 10 vs 10) | species 3, events/walker 50 | ours 0.4 s, bngsim 0.2 s
+  ft_clamped_species_strict_6d151609           pass   10 means, rms z 0.49, max |z| 0.90 (B_tot at t0: 99.99 vs 100.2) | species 2, events/walker 500 | ours 0.4 s, bngsim 0.2 s
+  ft_competitive_binding_aa76875b              pass   25 means, rms z 0.82, max |z| 1.67 (RB at t2: 7.778 vs 7.839) | species 5, events/walker 544 | ours 0.5 s, bngsim 0.2 s
+  ft_complex_seed_74e62589                     pass   25 means, rms z 0.87, max |z| 1.35 (A_bound at t4: 40.06 vs 40.15) | species 3, events/walker 806 | ours 0.5 s, bngsim 0.2 s
+  ft_conditional_rate_0c9adcd6                 FAIL   10 means, rms z 1.68, max |z| 2.23 (A_total at t0: 27.89 vs 27.99) | species 3, events/walker 294 | ours 0.4 s, bngsim 0.2 s
+  ft_continue_6c7ee9ff                         pass   15 means, rms z 1.18, max |z| 2.28 (Afree at t2: 49.92 vs 49.75) | species 3, events/walker 5033 | ours 0.5 s, bngsim 0.2 s
+  ft_cooperative_binding_f6d7820a              pass   35 means, rms z 0.89, max |z| 1.47 (R_1 at t0: 38 vs 37.86) | species 4, events/walker 3887 | ours 0.6 s, bngsim 0.2 s
+  ft_delete_molecules_e72d260e                 FAIL   25 means, rms z 1.55, max |z| 2.43 (B_free at t3: 38.39 vs 38.33) | species 4, events/walker 116 | ours 0.4 s, bngsim 0.2 s
+  ft_energy_patterns_d2f6f06a                  skipped: ValueError: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  ft_functional_rate_0b1a2cb8                  pass   10 means, rms z 0.55, max |z| 1.06 (A_total at t3: 30.26 vs 30.34) | species 3, events/walker 179 | ours 0.4 s, bngsim 0.2 s
+  ft_local_functions_362f0c68                  skipped: bng_expr.ExprError: rule _R1: local function rate law: not supported yet
+  ft_match_once_4d4a9733                       pass   10 means, rms z 1.00, max |z| 1.54 (A_mol_embeds at t0: 100 vs 100) | species 4, events/walker 120 | ours 0.4 s, bngsim 0.2 s
+  ft_mm_ratelaw_d8bbe81a                       pass   20 means, rms z 0.74, max |z| 0.99 (P_n at t3: 90.83 vs 90.92) | species 3, events/walker 98 | ours 0.4 s, bngsim 0.2 s
+  ft_multi_op_rule_f5bba061                    FAIL   40 means, rms z 1.50, max |z| 1.98 (A_U at t1: 1.417 vs 1.444) | species 5, events/walker 162 | ours 0.5 s, bngsim 0.2 s
+  ft_multi_product_a7915abe                    pass   20 means, rms z 0.79, max |z| 1.49 (BC at t4: 16.67 vs 16.73) | species 5, events/walker 521 | ours 0.4 s, bngsim 0.2 s
+  ft_multi_site_binding_3e8e1a42               pass   30 means, rms z 1.41, max |z| 2.90 (R_free at t4: 22.45 vs 22.91) | species 5, events/walker 1032 | ours 0.5 s, bngsim 0.2 s
+  ft_multimol_pattern_sym_nonreacting_8fb14c91 pass   25 means, rms z 0.49, max |z| 0.83 (free at t0: 95.17 vs 95.3) | species 3, events/walker 394 | ours 0.4 s, bngsim 0.2 s
+  ft_multimol_sym_obs_34e02a9d                 pass   35 means, rms z 0.98, max |z| 2.04 (RB_bond at t2: 186.6 vs 186.5) | species 14, events/walker 11364 | ours 0.8 s, bngsim 1.1 s
+  ft_multimol_unimol_unbind_sym_c99ceff2       pass   25 means, rms z 1.10, max |z| 1.94 (X_y_free at t3: 199.9 vs 199.9) | species 3, events/walker 200 | ours 0.4 s, bngsim 0.2 s
+  ft_multisite_phospho_9a0d5d42                pass   30 means, rms z 0.93, max |z| 2.01 (Sp3 at t0: 95.09 vs 95.34) | species 258, events/walker 25272 | ours 2.2 s, bngsim 41.0 s
+  ft_multistate_39fec03f                       pass   25 means, rms z 0.99, max |z| 1.85 (A_S2 at t0: 11.62 vs 11.72) | species 5, events/walker 338 | ours 0.5 s, bngsim 0.2 s
+  ft_perturbation_26edd2ee                     pass   15 means, rms z 0.74, max |z| 1.30 (B_free at t4: 204.6 vs 204.6) | species 3, events/walker 1996 | ours 0.5 s, bngsim 0.2 s
+  ft_population_map_86c12105                   pass   30 means, rms z 0.91, max |z| 2.55 (M_a at t3: 0.2445 vs 0.2677) | species 7, events/walker 899 | ours 0.5 s, bngsim 0.2 s
+  ft_push_pull_28dfb417                        pass   20 means, rms z 1.02, max |z| 1.83 (Ffree at t0: 26.64 vs 26.69) | species 6, events/walker 21819 | ours 1.1 s, bngsim 0.7 s
+  ft_receptor_dimerization_b76ff345            pass   30 means, rms z 0.86, max |z| 1.81 (R_dimer at t4: 74.41 vs 74.22) | species 12, events/walker 10008 | ours 0.7 s, bngsim 0.8 s
+  ft_receptor_heterogeneity_d12a4a22           pass   30 means, rms z 1.22, max |z| 2.59 (LRlo at t4: 5.963 vs 6.051) | species 5, events/walker 506 | ours 0.5 s, bngsim 0.2 s
+  ft_ring_closure_be0294e3                     pass   35 means, rms z 0.58, max |z| 1.11 (A_free_r at t4: 25.97 vs 25.91) | species 3, events/walker 700 | ours 0.5 s, bngsim 0.2 s
+  ft_signaling_cascade_6b1e7fae                pass   35 means, rms z 1.29, max |z| 3.60 (R_free at t4: 9.182 vs 9.044) | species 11, events/walker 871 | ours 0.5 s, bngsim 0.2 s
+  ft_species_vs_molecules_990f3b38             pass   25 means, rms z 0.59, max |z| 0.92 (A_spec at t4: 55.69 vs 55.65) | species 2, events/walker 258 | ours 0.4 s, bngsim 0.2 s
+  ft_state_wildcards_fae6784d                  pass   25 means, rms z 1.21, max |z| 2.15 (A_mono at t1: 20.57 vs 20.71) | species 3, events/walker 236 | ours 0.4 s, bngsim 0.2 s
+  ft_stiff_system_0a5a6017                     pass   25 means, rms z 1.19, max |z| 2.31 (Ap at t0: 36.02 vs 35.8) | species 5, events/walker 40214 | ours 1.7 s, bngsim 1.2 s
+  ft_synthesis_degradation_bb7c20e3            pass   10 means, rms z 1.34, max |z| 1.94 (A_total at t0: 31.52 vs 31.71) | species 3, events/walker 450 | ours 0.4 s, bngsim 0.2 s
+  ft_total_rate_544b845f                       FAIL   15 means, rms z 1083.94, max |z| 1152.36 (B_free at t1: 49.9 vs 7.335) | species 4, events/walker 2 | ours 3.5 s, bngsim 0.2 s
+  49 pass, 4 fail, 2 skipped
+SSA check 2026-10-06 11:50: 16000 walkers (GPU) against 4000 NFsim runs
+  tr_distinct_0                                pass   15 means, rms z 0.85, max |z| 1.46 (AB at t2: 19.63 vs 19.65) | species 5, events/walker 82 | ours 1.0 s, bngsim 6.9 s
+  1 pass, 0 fail, 0 skipped
+SSA check 2026-10-06 12:17: 16000 walkers (GPU) against 4000 bngsim runs
+  combo_localfcn_multisite_784d2082            pass   35 means, rms z 0.98, max |z| 1.99 (S_p1 at t1: 5.86 vs 5.784) | species 17, events/walker 1706 | ours 1.1 s, bngsim 0.3 s
+  combo_multimol_unimol_d548ac5d               pass   25 means, rms z 1.07, max |z| 2.45 (AB at t2: 17.4 vs 17.46) | species 9, events/walker 700 | ours 0.4 s, bngsim 0.2 s
+  combo_shorthand_embed_74b23ffd               pass   40 means, rms z 0.76, max |z| 1.47 (R_0bound at t2: 9.476 vs 9.654) | species 5, events/walker 700 | ours 0.4 s, bngsim 0.2 s
+  combo_strict_product_plus_c32e4a2c           pass   30 means, rms z 1.15, max |z| 2.50 (C_free at t3: 36.18 vs 35.99) | species 6, events/walker 5348 | ours 0.6 s, bngsim 0.3 s
+  combo_synth_degrade_equilibrium_1b6e9b2c     pass   20 means, rms z 1.27, max |z| 2.31 (A_free at t0: 5.05 vs 5.152) | species 5, events/walker 1997 | ours 0.4 s, bngsim 0.2 s
+  edg_compound_op_swap_92401ba5                pass   40 means, rms z 0.22, max |z| 0.33 (S_bound at t0: 0.002687 vs 0.003) | species 6, events/walker 41 | ours 0.4 s, bngsim 0.2 s
+  edg_double_state_change_be44277f             pass   25 means, rms z 1.30, max |z| 2.06 (A_pp_uu at t4: 17.06 vs 16.94) | species 2, events/walker 111 | ours 0.4 s, bngsim 0.2 s
+  edg_dynamic_rate_zero_obs_022a0382           pass   20 means, rms z 0.67, max |z| 1.24 (A_n at t3: 1.663 vs 1.692) | species 4, events/walker 56 | ours 0.4 s, bngsim 0.2 s
+  edg_fixed_competition_d0abdf2a               pass   30 means, rms z 0.84, max |z| 1.57 (S2_n at t2: 6.25e-05 vs 0.00075) | species 6, events/walker 90 | ours 0.4 s, bngsim 0.2 s
+  edg_homotrimer_binding_b665763d              pass   35 means, rms z 1.14, max |z| 2.13 (A_act at t4: 9.356 vs 9.274) | species 9, events/walker 203 | ours 0.4 s, bngsim 0.2 s
+  edg_multi_pattern_obs_0f1a35f9               pass   35 means, rms z 1.36, max |z| 3.20 (C_free at t4: 6.63 vs 6.532) | species 10, events/walker 306 | ours 0.4 s, bngsim 0.2 s
+  edg_oscillator_e30d75f9                      pass   15 means, rms z 1.47, max |z| 3.07 (C_n at t4: 8.984 vs 9.196) | species 5, events/walker 867 | ours 0.5 s, bngsim 0.2 s
+  edg_ring_break_constraint_9630b32a           pass   25 means, rms z 0.79, max |z| 1.29 (Dimers at t4: 0.06675 vs 0.07275) | species 3, events/walker 10 | ours 0.4 s, bngsim 0.2 s
+  edg_seeded_ring_f5415a81                     pass   30 means, rms z 0.72, max |z| 1.31 (A_up at t0: 8.361 vs 8.31) | species 6, events/walker 84 | ours 0.4 s, bngsim 0.2 s
+  edg_self_dimerize_7bb5a42a                   pass   25 means, rms z 1.43, max |z| 3.07 (A_free at t0: 14.35 vs 14.17) | species 5, events/walker 119 | ours 0.4 s, bngsim 0.2 s
+  edg_state_increment_chain_f470508c           pass   30 means, rms z 1.19, max |z| 2.42 (A_s4 at t4: 23.26 vs 23.42) | species 5, events/walker 429 | ours 0.4 s, bngsim 0.2 s
+  edg_synth_bind_existing_dfea2121             pass   25 means, rms z 1.11, max |z| 1.67 (A_free at t0: 7.932 vs 8.001) | species 4, events/walker 122 | ours 0.4 s, bngsim 0.2 s
+  edg_synth_bonded_complex_de2dabef            pass   25 means, rms z 1.23, max |z| 1.58 (A_total at t0: 13.77 vs 13.66) | species 5, events/walker 176 | ours 0.4 s, bngsim 0.2 s
+  edg_three_mol_pattern_f646719e               pass   40 means, rms z 0.81, max |z| 2.11 (AB at t0: 24.89 vs 24.95) | species 10, events/walker 226 | ours 0.5 s, bngsim 0.2 s
+  edg_zero_rate_rule_37bbd13e                  pass   20 means, rms z 1.15, max |z| 1.78 (A_bound at t2: 29.98 vs 29.99) | species 3, events/walker 30 | ours 0.4 s, bngsim 0.2 s
+  ft_bond_wildcards_cb8c50c1                   pass   30 means, rms z 0.56, max |z| 1.25 (A_modified at t0: 24.45 vs 24.38) | species 5, events/walker 811 | ours 0.4 s, bngsim 0.2 s
+  ft_catalytic_unbinding_2e20c4ec              pass   25 means, rms z 1.03, max |z| 2.60 (AB at t4: 26.45 vs 26.41) | species 6, events/walker 311 | ours 0.4 s, bngsim 0.2 s
+  ft_clamped_species_35a9fd20                  pass   15 means, rms z 0.00, max |z| 0.00 (E_free at t0: 10 vs 10) | species 3, events/walker 50 | ours 0.4 s, bngsim 0.2 s
+  ft_clamped_species_strict_6d151609           pass   10 means, rms z 0.49, max |z| 0.90 (B_tot at t0: 99.99 vs 100.2) | species 2, events/walker 500 | ours 0.3 s, bngsim 0.2 s
+  ft_competitive_binding_aa76875b              pass   25 means, rms z 0.82, max |z| 1.67 (RB at t2: 7.778 vs 7.839) | species 5, events/walker 544 | ours 0.4 s, bngsim 0.2 s
+  ft_complex_seed_74e62589                     pass   25 means, rms z 0.87, max |z| 1.35 (A_bound at t4: 40.06 vs 40.15) | species 3, events/walker 806 | ours 0.4 s, bngsim 0.2 s
+  ft_conditional_rate_0c9adcd6                 pass   10 means, rms z 1.68, max |z| 2.23 (A_total at t0: 27.89 vs 27.99) | species 3, events/walker 294 | ours 0.4 s, bngsim 0.2 s
+  ft_continue_6c7ee9ff                         pass   15 means, rms z 1.18, max |z| 2.28 (Afree at t2: 49.92 vs 49.75) | species 3, events/walker 5033 | ours 0.5 s, bngsim 0.2 s
+  ft_cooperative_binding_f6d7820a              pass   35 means, rms z 0.89, max |z| 1.47 (R_1 at t0: 38 vs 37.86) | species 4, events/walker 3887 | ours 0.5 s, bngsim 0.2 s
+  ft_delete_molecules_e72d260e                 pass   25 means, rms z 1.55, max |z| 2.43 (B_free at t3: 38.39 vs 38.33) | species 4, events/walker 116 | ours 0.4 s, bngsim 0.2 s
+  ft_energy_patterns_d2f6f06a                  skipped: ValueError: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  ft_functional_rate_0b1a2cb8                  pass   10 means, rms z 0.55, max |z| 1.06 (A_total at t3: 30.26 vs 30.34) | species 3, events/walker 179 | ours 0.4 s, bngsim 0.2 s
+  ft_local_functions_362f0c68                  pass   25 means, rms z 1.17, max |z| 2.09 (S_dn at t4: 0.9851 vs 1.014) | species 3, events/walker 151 | ours 0.4 s, bngsim 0.2 s
+  ft_match_once_4d4a9733                       pass   10 means, rms z 1.00, max |z| 1.54 (A_mol_embeds at t0: 100 vs 100) | species 4, events/walker 120 | ours 0.3 s, bngsim 0.2 s
+  ft_mm_ratelaw_d8bbe81a                       pass   20 means, rms z 0.74, max |z| 0.99 (P_n at t3: 90.83 vs 90.92) | species 3, events/walker 98 | ours 0.4 s, bngsim 0.2 s
+  ft_multi_op_rule_f5bba061                    pass   40 means, rms z 1.50, max |z| 1.98 (A_U at t1: 1.417 vs 1.444) | species 5, events/walker 162 | ours 0.5 s, bngsim 0.2 s
+  ft_multi_product_a7915abe                    pass   20 means, rms z 0.79, max |z| 1.49 (BC at t4: 16.67 vs 16.73) | species 5, events/walker 521 | ours 0.4 s, bngsim 0.2 s
+  ft_multi_site_binding_3e8e1a42               pass   30 means, rms z 1.41, max |z| 2.90 (R_free at t4: 22.45 vs 22.91) | species 5, events/walker 1032 | ours 0.5 s, bngsim 0.2 s
+  ft_multimol_pattern_sym_nonreacting_8fb14c91 pass   25 means, rms z 0.49, max |z| 0.83 (free at t0: 95.17 vs 95.3) | species 3, events/walker 394 | ours 0.4 s, bngsim 0.2 s
+  ft_multimol_sym_obs_34e02a9d                 pass   35 means, rms z 0.98, max |z| 2.04 (RB_bond at t2: 186.6 vs 186.5) | species 14, events/walker 11364 | ours 0.8 s, bngsim 1.1 s
+  ft_multimol_unimol_unbind_sym_c99ceff2       pass   25 means, rms z 1.10, max |z| 1.94 (X_y_free at t3: 199.9 vs 199.9) | species 3, events/walker 200 | ours 0.4 s, bngsim 0.2 s
+  ft_multisite_phospho_9a0d5d42                pass   30 means, rms z 0.93, max |z| 2.01 (Sp3 at t0: 95.09 vs 95.34) | species 258, events/walker 25272 | ours 2.1 s, bngsim 40.0 s
+  ft_multistate_39fec03f                       pass   25 means, rms z 0.99, max |z| 1.85 (A_S2 at t0: 11.62 vs 11.72) | species 5, events/walker 338 | ours 0.5 s, bngsim 0.2 s
+  ft_perturbation_26edd2ee                     pass   15 means, rms z 0.74, max |z| 1.30 (B_free at t4: 204.6 vs 204.6) | species 3, events/walker 1996 | ours 0.5 s, bngsim 0.2 s
+  ft_population_map_86c12105                   pass   30 means, rms z 0.91, max |z| 2.55 (M_a at t3: 0.2445 vs 0.2677) | species 7, events/walker 899 | ours 0.5 s, bngsim 0.2 s
+  ft_push_pull_28dfb417                        pass   20 means, rms z 1.02, max |z| 1.83 (Ffree at t0: 26.64 vs 26.69) | species 6, events/walker 21819 | ours 1.0 s, bngsim 0.7 s
+  ft_receptor_dimerization_b76ff345            pass   30 means, rms z 0.86, max |z| 1.81 (R_dimer at t4: 74.41 vs 74.22) | species 12, events/walker 10008 | ours 0.7 s, bngsim 0.8 s
+  ft_receptor_heterogeneity_d12a4a22           pass   30 means, rms z 1.22, max |z| 2.59 (LRlo at t4: 5.963 vs 6.051) | species 5, events/walker 506 | ours 0.5 s, bngsim 0.2 s
+  ft_ring_closure_be0294e3                     pass   35 means, rms z 0.58, max |z| 1.11 (A_free_r at t4: 25.97 vs 25.91) | species 3, events/walker 700 | ours 0.5 s, bngsim 0.2 s
+  ft_signaling_cascade_6b1e7fae                pass   35 means, rms z 1.29, max |z| 3.60 (R_free at t4: 9.182 vs 9.044) | species 11, events/walker 871 | ours 0.5 s, bngsim 0.2 s
+  ft_species_vs_molecules_990f3b38             pass   25 means, rms z 0.59, max |z| 0.92 (A_spec at t4: 55.69 vs 55.65) | species 2, events/walker 258 | ours 0.4 s, bngsim 0.2 s
+  ft_state_wildcards_fae6784d                  pass   25 means, rms z 1.21, max |z| 2.15 (A_mono at t1: 20.57 vs 20.71) | species 3, events/walker 236 | ours 0.4 s, bngsim 0.2 s
+  ft_stiff_system_0a5a6017                     pass   25 means, rms z 1.19, max |z| 2.31 (Ap at t0: 36.02 vs 35.8) | species 5, events/walker 40214 | ours 1.6 s, bngsim 1.2 s
+  ft_synthesis_degradation_bb7c20e3            pass   10 means, rms z 1.34, max |z| 1.94 (A_total at t0: 31.52 vs 31.71) | species 3, events/walker 450 | ours 0.4 s, bngsim 0.2 s
+  ft_total_rate_544b845f                       n/a: TotalRate rules (the network ignores the keyword; checked against NFsim with --nfsim)
+  53 pass, 0 fail, 2 skipped
+SSA check 2026-10-06 12:18: 16000 walkers (GPU) against 4000 NFsim runs
+  tr_distinct_0                                pass   15 means, rms z 0.85, max |z| 1.46 (AB at t2: 19.63 vs 19.65) | species 5, events/walker 82 | ours 0.9 s, bngsim 6.3 s
+  1 pass, 0 fail, 0 skipped
+SSA check 2026-10-06 12:18: 16000 walkers (GPU) against 4000 bngsim runs
+  Steric_v1_c14b1496                           pass   40 means, rms z 1.04, max |z| 2.94 (R4 at t2: 5.988e+04 vs 5.989e+04) | species 7, events/walker 1572539 | ours 63.5 s, bngsim 76.9 s
+  gpcr-desensitization-arrestin_075458a6       skipped: ValueError: rule _R5 on species ["Arrestin(b!1).GPCR(l!2,b!1,s~P,loc~mem).Ligand(b!2)"]: the reactions' weights add up to 0, the kernel's count is 1
+  length_63db676a                              pass   25 means, rms z 1.18, max |z| 2.54 (DimerTest at t0: 0.3752 vs 0.3538) | species 8, events/walker 4 | ours 0.6 s, bngsim 0.2 s
+  localfunc_2_bfd8faa5                         pass   20 means, rms z 0.97, max |z| 1.79 (ppA at t3: 99.96 vs 99.96) | species 3, events/walker 200 | ours 0.6 s, bngsim 0.2 s
+  localfunc_3_922036fb                         pass   40 means, rms z 1.36, max |z| 2.24 (AB_motif at t3: 2.556 vs 2.533) | species 6, events/walker 61 | ours 0.7 s, bngsim 0.2 s
+  person_v1_877ac374                           skipped: ValueError: model uses features the engine does not support yet: ['local rate law: rule _R5: local function reads observable t globally (mixed scope)', 'local rate law: rule _R6: local function reads 
+  process_autophagy_flux_b2b64793              pass   25 means, rms z 1.00, max |z| 2.78 (Phagophores at t0: 0.012 vs 0.0075) | species 6, events/walker 19 | ours 0.6 s, bngsim 0.2 s
+  v17_97d11794                                 pass   20 means, rms z 1.37, max |z| 2.26 (FreeR at t3: 3.998 vs 3.999) | species 4, events/walker 2 | ours 0.6 s, bngsim 0.2 s
+  6 pass, 0 fail, 2 skipped
+SSA check 2026-10-06 13:34: 16000 walkers (GPU) against 4000 bngsim runs
+  combo_localfcn_multisite_784d2082            pass   35 means, rms z 0.98, max |z| 1.99 (S_p1 at t1: 5.86 vs 5.784) | species 17, events/walker 1706 | ours 1.1 s, bngsim 0.4 s
+  combo_multimol_unimol_d548ac5d               pass   25 means, rms z 1.07, max |z| 2.45 (AB at t2: 17.4 vs 17.46) | species 9, events/walker 700 | ours 0.4 s, bngsim 0.2 s
+  combo_shorthand_embed_74b23ffd               pass   40 means, rms z 0.76, max |z| 1.47 (R_0bound at t2: 9.476 vs 9.654) | species 5, events/walker 700 | ours 0.5 s, bngsim 0.2 s
+  combo_strict_product_plus_c32e4a2c           pass   30 means, rms z 1.15, max |z| 2.50 (C_free at t3: 36.18 vs 35.99) | species 6, events/walker 5348 | ours 0.5 s, bngsim 0.3 s
+  combo_synth_degrade_equilibrium_1b6e9b2c     pass   20 means, rms z 1.27, max |z| 2.31 (A_free at t0: 5.05 vs 5.152) | species 5, events/walker 1997 | ours 0.4 s, bngsim 0.2 s
+  edg_compound_op_swap_92401ba5                pass   40 means, rms z 0.22, max |z| 0.33 (S_bound at t0: 0.002687 vs 0.003) | species 6, events/walker 41 | ours 0.4 s, bngsim 0.2 s
+  edg_double_state_change_be44277f             pass   25 means, rms z 1.30, max |z| 2.06 (A_pp_uu at t4: 17.06 vs 16.94) | species 2, events/walker 111 | ours 0.4 s, bngsim 0.2 s
+  edg_dynamic_rate_zero_obs_022a0382           pass   20 means, rms z 0.67, max |z| 1.24 (A_n at t3: 1.663 vs 1.692) | species 4, events/walker 56 | ours 0.5 s, bngsim 0.2 s
+  edg_fixed_competition_d0abdf2a               pass   30 means, rms z 0.84, max |z| 1.57 (S2_n at t2: 6.25e-05 vs 0.00075) | species 6, events/walker 90 | ours 0.4 s, bngsim 0.2 s
+  edg_homotrimer_binding_b665763d              pass   35 means, rms z 1.14, max |z| 2.13 (A_act at t4: 9.356 vs 9.274) | species 9, events/walker 203 | ours 0.4 s, bngsim 0.2 s
+  edg_multi_pattern_obs_0f1a35f9               pass   35 means, rms z 1.36, max |z| 3.20 (C_free at t4: 6.63 vs 6.532) | species 10, events/walker 306 | ours 0.5 s, bngsim 0.2 s
+  edg_oscillator_e30d75f9                      pass   15 means, rms z 1.47, max |z| 3.07 (C_n at t4: 8.984 vs 9.196) | species 5, events/walker 867 | ours 0.5 s, bngsim 0.2 s
+  edg_ring_break_constraint_9630b32a           pass   25 means, rms z 0.79, max |z| 1.29 (Dimers at t4: 0.06675 vs 0.07275) | species 3, events/walker 10 | ours 0.4 s, bngsim 0.2 s
+  edg_seeded_ring_f5415a81                     pass   30 means, rms z 0.72, max |z| 1.31 (A_up at t0: 8.361 vs 8.31) | species 6, events/walker 84 | ours 0.4 s, bngsim 0.2 s
+  edg_self_dimerize_7bb5a42a                   pass   25 means, rms z 1.43, max |z| 3.07 (A_free at t0: 14.35 vs 14.17) | species 5, events/walker 119 | ours 0.4 s, bngsim 0.2 s
+  edg_state_increment_chain_f470508c           pass   30 means, rms z 1.19, max |z| 2.42 (A_s4 at t4: 23.26 vs 23.42) | species 5, events/walker 429 | ours 0.4 s, bngsim 0.2 s
+  edg_synth_bind_existing_dfea2121             pass   25 means, rms z 1.11, max |z| 1.67 (A_free at t0: 7.932 vs 8.001) | species 4, events/walker 122 | ours 0.4 s, bngsim 0.2 s
+  edg_synth_bonded_complex_de2dabef            pass   25 means, rms z 1.23, max |z| 1.58 (A_total at t0: 13.77 vs 13.66) | species 5, events/walker 176 | ours 0.4 s, bngsim 0.2 s
+  edg_three_mol_pattern_f646719e               pass   40 means, rms z 0.81, max |z| 2.11 (AB at t0: 24.89 vs 24.95) | species 10, events/walker 226 | ours 0.5 s, bngsim 0.2 s
+  edg_zero_rate_rule_37bbd13e                  pass   20 means, rms z 1.15, max |z| 1.78 (A_bound at t2: 29.98 vs 29.99) | species 3, events/walker 30 | ours 0.4 s, bngsim 0.2 s
+  ft_bond_wildcards_cb8c50c1                   pass   30 means, rms z 0.56, max |z| 1.25 (A_modified at t0: 24.45 vs 24.38) | species 5, events/walker 811 | ours 0.5 s, bngsim 0.2 s
+  ft_catalytic_unbinding_2e20c4ec              pass   25 means, rms z 1.03, max |z| 2.60 (AB at t4: 26.45 vs 26.41) | species 6, events/walker 311 | ours 0.4 s, bngsim 0.2 s
+  ft_clamped_species_35a9fd20                  pass   15 means, rms z 0.00, max |z| 0.00 (E_free at t0: 10 vs 10) | species 3, events/walker 50 | ours 0.4 s, bngsim 0.2 s
+  ft_clamped_species_strict_6d151609           pass   10 means, rms z 0.49, max |z| 0.90 (B_tot at t0: 99.99 vs 100.2) | species 2, events/walker 500 | ours 0.4 s, bngsim 0.2 s
+  ft_competitive_binding_aa76875b              pass   25 means, rms z 0.82, max |z| 1.67 (RB at t2: 7.778 vs 7.839) | species 5, events/walker 544 | ours 0.4 s, bngsim 0.2 s
+  ft_complex_seed_74e62589                     pass   25 means, rms z 0.87, max |z| 1.35 (A_bound at t4: 40.06 vs 40.15) | species 3, events/walker 806 | ours 0.5 s, bngsim 0.2 s
+  ft_conditional_rate_0c9adcd6                 pass   10 means, rms z 1.68, max |z| 2.23 (A_total at t0: 27.89 vs 27.99) | species 3, events/walker 294 | ours 0.4 s, bngsim 0.2 s
+  ft_continue_6c7ee9ff                         pass   15 means, rms z 1.18, max |z| 2.28 (Afree at t2: 49.92 vs 49.75) | species 3, events/walker 5033 | ours 0.5 s, bngsim 0.2 s
+  ft_cooperative_binding_f6d7820a              pass   35 means, rms z 0.89, max |z| 1.47 (R_1 at t0: 38 vs 37.86) | species 4, events/walker 3887 | ours 0.6 s, bngsim 0.2 s
+  ft_delete_molecules_e72d260e                 pass   25 means, rms z 1.55, max |z| 2.43 (B_free at t3: 38.39 vs 38.33) | species 4, events/walker 116 | ours 0.4 s, bngsim 0.2 s
+  ft_energy_patterns_d2f6f06a                  skipped: ValueError: model uses features the engine does not support yet: ['ListOfEnergyPatterns']
+  ft_functional_rate_0b1a2cb8                  pass   10 means, rms z 0.55, max |z| 1.06 (A_total at t3: 30.26 vs 30.34) | species 3, events/walker 179 | ours 0.4 s, bngsim 0.2 s
+  ft_local_functions_362f0c68                  pass   25 means, rms z 1.17, max |z| 2.09 (S_dn at t4: 0.9851 vs 1.014) | species 3, events/walker 151 | ours 0.5 s, bngsim 0.2 s
+  ft_match_once_4d4a9733                       pass   10 means, rms z 1.00, max |z| 1.54 (A_mol_embeds at t0: 100 vs 100) | species 4, events/walker 120 | ours 0.3 s, bngsim 0.2 s
+  ft_mm_ratelaw_d8bbe81a                       pass   20 means, rms z 0.74, max |z| 0.99 (P_n at t3: 90.83 vs 90.92) | species 3, events/walker 98 | ours 0.4 s, bngsim 0.2 s
+  ft_multi_op_rule_f5bba061                    pass   40 means, rms z 1.50, max |z| 1.98 (A_U at t1: 1.417 vs 1.444) | species 5, events/walker 162 | ours 0.5 s, bngsim 0.2 s
+  ft_multi_product_a7915abe                    pass   20 means, rms z 0.79, max |z| 1.49 (BC at t4: 16.67 vs 16.73) | species 5, events/walker 521 | ours 0.4 s, bngsim 0.2 s
+  ft_multi_site_binding_3e8e1a42               pass   30 means, rms z 1.41, max |z| 2.90 (R_free at t4: 22.45 vs 22.91) | species 5, events/walker 1032 | ours 0.5 s, bngsim 0.2 s
+  ft_multimol_pattern_sym_nonreacting_8fb14c91 pass   25 means, rms z 0.49, max |z| 0.83 (free at t0: 95.17 vs 95.3) | species 3, events/walker 394 | ours 0.5 s, bngsim 0.2 s
+  ft_multimol_sym_obs_34e02a9d                 pass   35 means, rms z 0.98, max |z| 2.04 (RB_bond at t2: 186.6 vs 186.5) | species 14, events/walker 11364 | ours 0.8 s, bngsim 1.1 s
+  ft_multimol_unimol_unbind_sym_c99ceff2       pass   25 means, rms z 1.10, max |z| 1.94 (X_y_free at t3: 199.9 vs 199.9) | species 3, events/walker 200 | ours 0.4 s, bngsim 0.2 s
+  ft_multisite_phospho_9a0d5d42                pass   30 means, rms z 0.93, max |z| 2.01 (Sp3 at t0: 95.09 vs 95.34) | species 258, events/walker 25272 | ours 2.1 s, bngsim 40.8 s
+  ft_multistate_39fec03f                       pass   25 means, rms z 0.99, max |z| 1.85 (A_S2 at t0: 11.62 vs 11.72) | species 5, events/walker 338 | ours 0.5 s, bngsim 0.2 s
+  ft_perturbation_26edd2ee                     pass   15 means, rms z 0.74, max |z| 1.30 (B_free at t4: 204.6 vs 204.6) | species 3, events/walker 1996 | ours 0.5 s, bngsim 0.2 s
+  ft_population_map_86c12105                   pass   30 means, rms z 0.91, max |z| 2.55 (M_a at t3: 0.2445 vs 0.2677) | species 7, events/walker 899 | ours 0.5 s, bngsim 0.2 s
+  ft_push_pull_28dfb417                        pass   20 means, rms z 1.02, max |z| 1.83 (Ffree at t0: 26.64 vs 26.69) | species 6, events/walker 21819 | ours 1.1 s, bngsim 0.7 s
+  ft_receptor_dimerization_b76ff345            pass   30 means, rms z 0.86, max |z| 1.81 (R_dimer at t4: 74.41 vs 74.22) | species 12, events/walker 10008 | ours 0.7 s, bngsim 0.8 s
+  ft_receptor_heterogeneity_d12a4a22           pass   30 means, rms z 1.22, max |z| 2.59 (LRlo at t4: 5.963 vs 6.051) | species 5, events/walker 506 | ours 0.5 s, bngsim 0.2 s
+  ft_ring_closure_be0294e3                     pass   35 means, rms z 0.58, max |z| 1.11 (A_free_r at t4: 25.97 vs 25.91) | species 3, events/walker 700 | ours 0.5 s, bngsim 0.2 s
+  ft_signaling_cascade_6b1e7fae                pass   35 means, rms z 1.29, max |z| 3.60 (R_free at t4: 9.182 vs 9.044) | species 11, events/walker 871 | ours 0.5 s, bngsim 0.2 s
+  ft_species_vs_molecules_990f3b38             pass   25 means, rms z 0.59, max |z| 0.92 (A_spec at t4: 55.69 vs 55.65) | species 2, events/walker 258 | ours 0.4 s, bngsim 0.2 s
+  ft_state_wildcards_fae6784d                  pass   25 means, rms z 1.21, max |z| 2.15 (A_mono at t1: 20.57 vs 20.71) | species 3, events/walker 236 | ours 0.5 s, bngsim 0.2 s
+  ft_stiff_system_0a5a6017                     pass   25 means, rms z 1.19, max |z| 2.31 (Ap at t0: 36.02 vs 35.8) | species 5, events/walker 40214 | ours 1.7 s, bngsim 1.2 s
+  ft_synthesis_degradation_bb7c20e3            pass   10 means, rms z 1.34, max |z| 1.94 (A_total at t0: 31.52 vs 31.71) | species 3, events/walker 450 | ours 0.4 s, bngsim 0.2 s
+  ft_total_rate_544b845f                       n/a: TotalRate rules (the network ignores the keyword; checked against NFsim with --nfsim)
+  53 pass, 0 fail, 2 skipped
+SSA check 2026-10-06 13:35: 16000 walkers (GPU) against 4000 NFsim runs
+  tr_distinct_0                                pass   15 means, rms z 0.85, max |z| 1.46 (AB at t2: 19.63 vs 19.65) | species 5, events/walker 82 | ours 1.0 s, bngsim 6.9 s
+  1 pass, 0 fail, 0 skipped
+SSA check 2026-10-06 13:35: 16000 walkers (GPU) against 4000 bngsim runs
+  Steric_v1_c14b1496                           pass   40 means, rms z 1.04, max |z| 2.94 (R4 at t2: 5.988e+04 vs 5.989e+04) | species 7, events/walker 1572539 | ours 65.6 s, bngsim 77.2 s
+  gpcr-desensitization-arrestin_075458a6       pass   30 means, rms z 1.08, max |z| 3.19 (Arrestin_Block at t4: 299.9 vs 299.9) | species 14, events/walker 3337 | ours 3.7 s, bngsim 0.3 s
+  length_63db676a                              pass   25 means, rms z 1.18, max |z| 2.54 (DimerTest at t0: 0.3752 vs 0.3538) | species 8, events/walker 4 | ours 0.6 s, bngsim 0.2 s
+  localfunc_2_bfd8faa5                         pass   20 means, rms z 0.97, max |z| 1.79 (ppA at t3: 99.96 vs 99.96) | species 3, events/walker 200 | ours 0.6 s, bngsim 0.2 s
+  localfunc_3_922036fb                         pass   40 means, rms z 1.36, max |z| 2.24 (AB_motif at t3: 2.556 vs 2.533) | species 6, events/walker 61 | ours 0.7 s, bngsim 0.2 s
+  person_v1_877ac374                           skipped: ValueError: model uses features the engine does not support yet: ['local rate law: rule _R5: local function reads observable t globally (mixed scope)', 'local rate law: rule _R6: local function reads 
+  process_autophagy_flux_b2b64793              pass   25 means, rms z 1.00, max |z| 2.78 (Phagophores at t0: 0.012 vs 0.0075) | species 6, events/walker 19 | ours 0.6 s, bngsim 0.2 s
+  v17_97d11794                                 pass   20 means, rms z 1.37, max |z| 2.26 (FreeR at t3: 3.998 vs 3.999) | species 4, events/walker 2 | ours 0.6 s, bngsim 0.2 s
+  7 pass, 0 fail, 1 skipped

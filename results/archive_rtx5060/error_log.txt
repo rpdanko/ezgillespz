@@ -1,0 +1,81 @@
+Traceback (most recent call last):
+  File "<project>\gpu\ssa_bench.py", line 562, in <module>
+    code = main() or 0
+           ~~~~^^
+  File "<project>\gpu\ssa_bench.py", line 432, in main
+    runs[v](np.tile(model.x0, (64, 1)), 1, 0.5, 1)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\gpu\ssa_bench.py", line 241, in __call__
+    self.kern[blocks, self.tpb](dX, dS, dEV, dPC, k, self.pc_cols[0], self.pc_cols[1], tau / chunks)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py", line 751, in __call__
+    return self.dispatcher.call(args, self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py", line 1846, in call
+    kernel = _dispatcher.Dispatcher._cuda_call(
+        self, *args, **{_LAUNCH_CONFIG_KW: launch_config}
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py", line 1863, in _compile_for_args
+    return self.compile(tuple(argtypes))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\core\compiler_lock.py", line 74, in _acquire_compile_lock
+    return func(*args, **kwargs)
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py", line 2146, in compile
+    kernel = _Kernel(self.py_func, argtypes, **self.targetoptions)
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\core\compiler_lock.py", line 74, in _acquire_compile_lock
+    return func(*args, **kwargs)
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py", line 159, in __init__
+    cres = compile_cuda(
+        self.py_func,
+    ...<9 lines>...
+        lto=lto,
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\core\compiler_lock.py", line 74, in _acquire_compile_lock
+    return func(*args, **kwargs)
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\compiler.py", line 801, in compile_cuda
+    cres = compile_extra(
+        typingctx=typingctx,
+    ...<8 lines>...
+        abi_info=abi_info,
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\compiler.py", line 600, in compile_extra
+    pipeline = pipeline_class(
+        typingctx,
+    ...<7 lines>...
+        abi_info,
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\core\compiler.py", line 100, in __init__
+    typingctx.refresh()
+    ~~~~~~~~~~~~~~~~~^^
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\typing\context.py", line 160, in refresh
+    self.load_additional_registries()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\target.py", line 42, in load_additional_registries
+    from . import (
+    ...<7 lines>...
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\fp16.py", line 6, in <module>
+    from numba.cuda._internal.cuda_fp16 import (
+    ...<130 lines>...
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\_internal\cuda_fp16.py", line 34, in <module>
+    from numba.cuda._internal.cuda_bf16 import _type___nv_bfloat16
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\_internal\cuda_bf16.py", line 31, in <module>
+    from numba.cuda.typing.builtins import (
+    ...<6 lines>...
+    )
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\typing\builtins.py", line 1206, in <module>
+    make_attribute_wrapper(IndexValueType, "index", "index")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\extending.py", line 55, in make_attribute_wrapper
+    from numba.cuda.cudaimpl import registry as cuda_impl_registry
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\cudaimpl.py", line 18, in <module>
+    from numba.cuda.np.npyimpl import register_ufuncs
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\np\npyimpl.py", line 16, in <module>
+    from numba.cuda.np import arrayobj
+  File "<project>\gpu\.venv\Lib\site-packages\numba_cuda\numba\cuda\np\arrayobj.py", line 6860, in <module>
+    overload(np.row_stack)(impl_np_vstack)
+             ^^^^^^^^^^^^
+  File "<project>\gpu\.venv\Lib\site-packages\numpy\__init__.py", line 782, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'row_stack'

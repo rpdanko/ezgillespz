@@ -1,0 +1,138 @@
+# biomodels compare.py {"date": "2026-12-04 00:12", "machine": "Windows-11-10.0.26200-SP0", "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD", "cpu_count": 16, "procs": 16, "python": "3.13.16", "ezgillespz": "<project>\\jim1203\\sbml\\ezgillespz\\__init__.py", "commit": "cf4d240", "dirty": false, "gpu": "NVIDIA GeForce RTX 5070 Ti"}
+
+=== vilar2002 (Vilar 2002 circadian oscillator, BIOMD0000000035): 9 species, 16 reactions in the network; t_end 200 h; observables A,R,C
+    conversion: split_count 0, falling_factorials_count 0, rounded 0; size native (molecule counts, no substance unit declared)
+    check reference: ezgillespz cpu generated kernel, 10000 trajectories, 16.3 s
+    check ezg-cpu-compact      PASS: largest |z| 2.28 over 60 means (threshold 4), sd ratio 0.838-1.516
+    check ezg-gpu-generated    PASS: largest |z| 2.55 over 60 means (threshold 4), sd ratio 0.901-1.127
+    check ezg-gpu-compact      PASS: largest |z| 2.28 over 60 means (threshold 4), sd ratio 0.838-1.516
+    check roadrunner           PASS: largest |z| 2.15 over 60 means (threshold 4), sd ratio 0.494-1.081
+    check copasi               PASS: largest |z| 2.93 over 60 means (threshold 4), sd ratio 0.792-1.075
+    check jump                 PASS: largest |z| 3.09 over 60 means (threshold 4), sd ratio 0.321-1.110
+    check jump-ma              PASS: largest |z| 2.49 over 60 means (threshold 4), sd ratio 0.705-1.195
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s cpu-generated / this   cpu-compact / this gpu-generated / this   gpu-compact / this
+    ezg-cpu-generated        20550     27.57    2.684e+06                       414.8                                                                                    
+    ezg-cpu-compact           7914     21.18    1.345e+06                       207.9                                                                                    
+    ezg-gpu-generated        65536      1.24     1.91e+08                   2.951e+04                                                                                    
+    ezg-gpu-compact          65536     14.87    1.587e+07                        2452                                                                                    
+    roadrunner                 512     24.94     7.39e+04      7.395e+04        11.42                 36.3                 18.2               2584.0                214.7
+    copasi                    2800     16.98    5.938e+05      6.054e+05        91.77                  4.5                  2.3                321.6                 26.7
+    jump                      7392     26.92    9.885e+05      9.885e+05        152.8                  2.7                  1.4                193.2                 16.1
+    jump-ma                   9072     32.32     1.01e+06       1.01e+06        156.2                  2.7                  1.3                189.0                 15.7
+    ezgillespz: 5.564e+05 events per trajectory to t_end; comparators' events/s estimated from it
+=== elowitz2000 (Elowitz 2000 repressilator, BIOMD0000000012): 6 species, 12 reactions in the network; t_end 1000 min; observables PX,PY,PZ,X,Y,Z
+    conversion: split_count 0, falling_factorials_count 0, rounded 0; size native (items)
+    check reference: ezgillespz cpu generated kernel, 10000 trajectories, 9.9 s
+    check ezg-cpu-compact      PASS: largest |z| 2.52 over 120 means (threshold 4), sd ratio 0.926-1.191
+    check ezg-gpu-generated    PASS: largest |z| 2.53 over 120 means (threshold 4), sd ratio 0.868-1.101
+    check ezg-gpu-compact      PASS: largest |z| 2.52 over 120 means (threshold 4), sd ratio 0.926-1.191
+    check roadrunner           PASS: largest |z| 1.70 over 120 means (threshold 4), sd ratio 0.714-1.141
+    check copasi               PASS: largest |z| 2.25 over 120 means (threshold 4), sd ratio 0.840-1.153
+    check jump                 PASS: largest |z| 2.08 over 120 means (threshold 4), sd ratio 0.830-1.098
+    check jump-ma              PASS: largest |z| 2.22 over 120 means (threshold 4), sd ratio 0.895-1.539
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s cpu-generated / this   cpu-compact / this gpu-generated / this   gpu-compact / this
+    ezg-cpu-generated        19620     16.62    4.251e+06                       461.5                                                                                    
+    ezg-cpu-compact           9620     25.18    1.375e+06                       148.8                                                                                    
+    ezg-gpu-generated        65536      1.14    2.065e+08                   2.239e+04                                                                                    
+    ezg-gpu-compact          65536      8.20    2.878e+07                        3118                                                                                    
+    roadrunner                 512     21.82    8.448e+04      8.454e+04        9.171                 50.3                 16.3               2444.3                340.7
+    copasi                    2880     13.59    7.627e+05      7.812e+05        82.79                  5.6                  1.8                270.8                 37.7
+    jump                      7632     27.78    9.891e+05      9.901e+05        107.4                  4.3                  1.4                208.8                 29.1
+    jump-ma                   8896     29.31    1.093e+06      1.094e+06        118.6                  3.9                  1.3                189.0                 26.3
+    ezgillespz: 3.908e+05 events per trajectory to t_end; comparators' events/s estimated from it
+=== gardner2000 (Gardner 2000 toggle switch, BIOMD0000000507): 3 species, 4 reactions in the network; t_end 50 dimensionless; observables species_1,species_2
+    conversion: split_count 0, falling_factorials_count 0, rounded 0; size dimensionless model read as molecule counts
+    check reference: ezgillespz cpu generated kernel, 10000 trajectories, 1.4 s
+    check ezg-cpu-compact      PASS: largest |z| 2.11 over 40 means (threshold 4), sd ratio 0.597-1.486
+    check ezg-gpu-generated    PASS: largest |z| 2.60 over 40 means (threshold 4), sd ratio 0.542-1.165
+    check ezg-gpu-compact      PASS: largest |z| 2.11 over 40 means (threshold 4), sd ratio 0.597-1.486
+    check roadrunner           PASS: largest |z| 2.09 over 40 means (threshold 4), sd ratio 0.508-1.602
+    check copasi               PASS: largest |z| 2.31 over 40 means (threshold 4), sd ratio 0.533-1.198
+    check jump                 PASS: largest |z| 1.93 over 40 means (threshold 4), sd ratio 0.394-1.003
+    check jump-ma              PASS: largest |z| 1.77 over 40 means (threshold 4), sd ratio 0.398-1.054
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s cpu-generated / this   cpu-compact / this gpu-generated / this   gpu-compact / this
+    ezg-cpu-generated       262144      6.30    1.498e+08                       604.5                                                                                    
+    ezg-cpu-compact         164668     16.35    3.627e+07                       146.3                                                                                    
+    ezg-gpu-generated        65536      0.02    9.868e+09                   3.983e+04                                                                                    
+    ezg-gpu-compact          65536      0.28    8.288e+08                        3344                                                                                    
+    roadrunner                6320      7.41    3.072e+06      3.129e+06         12.4                 48.8                 11.8               3212.3                269.8
+    copasi                   20512      2.38    3.107e+07      5.515e+07        125.4                  4.8                  1.2                317.6                 26.7
+    jump                    100000     20.34     1.77e+07      1.803e+07        71.43                  8.5                  2.0                557.5                 46.8
+    jump-ma                 100000     18.34    1.963e+07      2.004e+07        79.22                  7.6                  1.8                502.7                 42.2
+    ezgillespz: 1.453e+04 events per trajectory to t_end; comparators' events/s estimated from it
+=== kholodenko2000 (Kholodenko 2000 MAPK cascade with negative feedback, BIOMD0000000010): 8 species, 10 reactions in the network; t_end 3000 s; observables MKKK_P,MKK_PP,MAPK_PP
+    conversion: split_count 0, falling_factorials_count 0, rounded 8; size 0.1 pL (nM concentrations in a compartment of size 1, read as litres, scaled by 1e-13)
+    check reference: ezgillespz cpu generated kernel, 10000 trajectories, 28.1 s
+    check ezg-cpu-compact      PASS: largest |z| 1.99 over 90 means (threshold 4), sd ratio 0.902-1.079
+    check ezg-gpu-generated    PASS: largest |z| 2.16 over 90 means (threshold 4), sd ratio 0.909-1.076
+    check ezg-gpu-compact      PASS: largest |z| 1.99 over 90 means (threshold 4), sd ratio 0.902-1.079
+    check roadrunner           PASS: largest |z| 2.38 over 90 means (threshold 4), sd ratio 0.940-1.055
+    check copasi               PASS: largest |z| 2.47 over 90 means (threshold 4), sd ratio 0.915-1.062
+    check jump                 PASS: largest |z| 2.03 over 90 means (threshold 4), sd ratio 0.800-1.039
+    check jump-ma              PASS: largest |z| 3.05 over 90 means (threshold 4), sd ratio 0.907-1.067
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s cpu-generated / this   cpu-compact / this gpu-generated / this   gpu-compact / this
+    ezg-cpu-generated         6016     15.74    1.376e+06                       242.5                                                                                    
+    ezg-cpu-compact           1022     16.87    2.181e+05                       38.46                                                                                    
+    ezg-gpu-generated        22136     15.31    5.206e+06                       917.6                                                                                    
+    ezg-gpu-compact           1024     16.21    2.274e+05                       40.09                                                                                    
+    roadrunner                 480     26.34     6.56e+04      6.563e+04        11.56                 21.0                  3.3                 79.4                  3.5
+    copasi                    1888     12.66    5.367e+05      5.429e+05         94.6                  2.6                  0.4                  9.7                  0.4
+    jump                      4336     32.73    4.769e+05      4.773e+05        84.07                  2.9                  0.5                 10.9                  0.5
+    jump-ma                   3488     26.80    4.685e+05      4.686e+05        82.58                  2.9                  0.5                 11.1                  0.5
+    ezgillespz: 6.345e+05 events per trajectory to t_end; comparators' events/s estimated from it
+=== markevich2004 (Markevich 2004 MAPK, random elementary phosphorylation, BIOMD0000000028): 16 species, 27 reactions in the network; t_end 1000 s; observables M,MpY,MpT,Mpp
+    conversion: split_count 10, falling_factorials_count 0, rounded 3; size 0.01 pL (nM in a compartment of size 1 litre, scaled by 1e-14; at 0.1 pL a trajectory to t_end is ~2.6e7 events)
+    check reference: ezgillespz cpu generated kernel, 10000 trajectories, 83.9 s
+    check ezg-cpu-compact      PASS: largest |z| 3.20 over 80 means (threshold 4), sd ratio 0.947-1.051
+    check ezg-gpu-generated    PASS: largest |z| 2.14 over 80 means (threshold 4), sd ratio 0.956-1.067
+    check ezg-gpu-compact      PASS: largest |z| 3.20 over 80 means (threshold 4), sd ratio 0.947-1.051
+    check roadrunner           PASS: largest |z| 2.73 over 80 means (threshold 4), sd ratio 0.946-1.082
+    check copasi               PASS: largest |z| 2.44 over 80 means (threshold 4), sd ratio 0.957-1.062
+    check jump                 PASS: largest |z| 2.51 over 80 means (threshold 4), sd ratio 0.963-1.047
+    check jump-ma              PASS: largest |z| 2.36 over 80 means (threshold 4), sd ratio 0.946-1.078
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s cpu-generated / this   cpu-compact / this gpu-generated / this   gpu-compact / this
+    ezg-cpu-generated         2085     17.48    4.295e+05                       312.4                                                                                    
+    ezg-cpu-compact           1546     28.92    1.925e+05                         140                                                                                    
+    ezg-gpu-generated        65536      8.26    2.855e+07                   2.077e+04                                                                                    
+    ezg-gpu-compact           1024     18.92    1.949e+05                       141.7                                                                                    
+    roadrunner                 112     29.23    1.379e+04      1.379e+04        10.03                 31.1                 14.0               2070.0                 14.1
+    copasi                     560     23.40    8.614e+04      8.678e+04        62.65                  5.0                  2.2                331.4                  2.3
+    jump                      1584     35.93    1.587e+05      1.588e+05        115.4                  2.7                  1.2                179.9                  1.2
+    jump-ma                   1552     33.58    1.664e+05      1.664e+05          121                  2.6                  1.2                171.6                  1.2
+    ezgillespz: 2.618e+06 events per trajectory to t_end; comparators' events/s estimated from it
+=== schoeberl2002 (Schoeberl 2002 EGF receptor to MAPK, BIOMD0000000019): 93 species, 216 reactions in the network; t_end 10 min; observables x2,x3,x4,x51,x59,x83
+    conversion: split_count 91, falling_factorials_count 2, rounded 1; size molecules per cell x 0.001 (at x 0.01 the activated cascade fires ~1.2e7 events per minute)
+    check reference: ezgillespz cpu generated kernel, 10000 trajectories, 2371.4 s
+    check ezg-cpu-compact      PASS: largest |z| 2.51 over 60 means (threshold 4), sd ratio 0.472-1.363
+    check ezg-gpu-generated    PASS: largest |z| 2.60 over 60 means (threshold 4), sd ratio 0.425-1.613
+    check ezg-gpu-compact      PASS: largest |z| 2.51 over 60 means (threshold 4), sd ratio 0.472-1.363
+    check roadrunner           PASS: largest |z| 1.83 over 60 means (threshold 4), sd ratio 0.406-1.096
+    check copasi               PASS: largest |z| 1.91 over 60 means (threshold 4), sd ratio 0.722-1.313
+    check jump                 PASS: largest |z| 3.13 over 60 means (threshold 4), sd ratio 0.414-1.096
+    check jump-ma              PASS: largest |z| 2.40 over 60 means (threshold 4), sd ratio 0.786-2.305
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s cpu-generated / this   cpu-compact / this gpu-generated / this   gpu-compact / this
+    ezg-cpu-generated           64     15.91    1.448e+04                       46.87                                                                                    
+    ezg-cpu-compact            174     15.28      4.1e+04                         134                                                                                    
+    ezg-gpu-generated         1024     37.66    9.788e+04                         319                                                                                    
+    ezg-gpu-compact           1024    181.01    2.037e+04                       66.49                                                                                    
+    roadrunner                  16     50.51         1140           1140         3.69                 12.7                 36.0                 85.8                 17.9
+    copasi                     112     27.79    1.451e+04      1.489e+04        46.96                  1.0                  2.8                  6.7                  1.4
+    jump                       368     32.29    4.103e+04      4.103e+04        132.8                  0.4                  1.0                  2.4                  0.5
+    jump-ma                    384     34.29    4.032e+04      4.032e+04        130.5                  0.4                  1.0                  2.4                  0.5
+    ezgillespz: 1.165e+07 events per trajectory to t_end; comparators' events/s estimated from it
+=== chen2009 (Chen 2009 ErbB signalling, BIOMD0000000255): 500 species, 1327 reactions in the network; t_end 600 s; observables c2,c3,c47,c59,c83
+    conversion: split_count 827, falling_factorials_count 7, rounded 14; size molecules per cell x 0.001; DEVIATION: the model switches EGF and nine other rate constants on at t = 1800 s and k116 at 2660 s with step functions of time; here the constants are frozen at their values at t = 1800.5 s (EGF on, k116 off) and the run starts at t = 0 from the model's initial state
+    check reference: ezgillespz cpu compact kernel, 10000 trajectories, 42.9 s
+    check ezg-gpu-compact      PASS: largest |z| 2.10 over 60 means (threshold 4), sd ratio 0.242-1.325
+    check roadrunner           PASS: largest |z| 2.15 over 60 means (threshold 4), sd ratio 0.446-1.173
+    check copasi               PASS: largest |z| 2.11 over 60 means (threshold 4), sd ratio 0.508-1.939
+    check jump                 PASS: largest |z| 2.87 over 60 means (threshold 4), sd ratio 0.423-1.348
+    check jump-ma              PASS: largest |z| 3.31 over 60 means (threshold 4), sd ratio 0.259-1.334
+    time                      traj    wall s       traj/h traj/h no fixed   M events/s   cpu-compact / this   gpu-compact / this
+    ezg-cpu-compact           3737     16.25     8.28e+05                       131.3                                          
+    ezg-gpu-compact          32768     29.88    3.948e+06                       626.6                                          
+    roadrunner                  32     24.74         4657           4664       0.7383                177.8                847.7
+    copasi                      48     29.90         5779      1.847e+04       0.9162                143.3                683.1
+    jump                       928     17.57    1.901e+05       1.92e+05        30.15                  4.4                 20.8
+    jump-ma                   1136     20.47    1.998e+05      2.021e+05        31.67                  4.1                 19.8
+    ezgillespz: 5.708e+05 events per trajectory to t_end; comparators' events/s estimated from it

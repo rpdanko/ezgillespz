@@ -1,0 +1,148 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "generated": [
+    {
+      "model": "schlogl",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 25549574,
+      "main_mevs": 4765.081577464521,
+      "branch_mevs": 6679.336449784384,
+      "speedup": 1.401725519532119,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "toggle2_fn",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 26050301,
+      "main_mevs": 6023.858138797703,
+      "branch_mevs": 6154.674760481867,
+      "speedup": 1.0217164180613114,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "exmisa",
+      "walkers": 16384,
+      "target_events": 1500,
+      "events_sum": 24336087,
+      "main_mevs": 3236.8185975732713,
+      "branch_mevs": 4876.014695501225,
+      "speedup": 1.5064219845860076,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "erk_activation",
+      "walkers": 8192,
+      "target_events": 1500,
+      "events_sum": 11073046,
+      "main_mevs": 1211.8548304522787,
+      "branch_mevs": 2208.7284650518754,
+      "speedup": 1.8226015274680645,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "sir_ring_20",
+      "walkers": 8192,
+      "target_events": 1000,
+      "events_sum": 10400566,
+      "main_mevs": 167.41095430529555,
+      "branch_mevs": 1327.3187793391905,
+      "speedup": 7.928506141352333,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "sir_ring_40",
+      "walkers": 4096,
+      "target_events": 800,
+      "events_sum": 4867567,
+      "main_mevs": 34.04015015787853,
+      "branch_mevs": 719.7570167637825,
+      "speedup": 21.144354928681068,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "Motivating_example",
+      "walkers": 4096,
+      "target_events": 800,
+      "events_sum": 2927504,
+      "main_mevs": 53.55433164814865,
+      "branch_mevs": 513.8845180914341,
+      "speedup": 9.595573360296036,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "metapop_sir_100",
+      "walkers": 2048,
+      "target_events": 500,
+      "events_sum": 597973,
+      "main_mevs": 5.0341816798779835,
+      "branch_mevs": 121.27937668359012,
+      "speedup": 24.091179936622716,
+      "bit_exact_parity": true
+    }
+  ],
+  "generated_guard": [
+    {
+      "model": "exmisa",
+      "walkers": 16384,
+      "guard_metal_mevs": 3309.7749858807438,
+      "events_sum": 24336087,
+      "sha_x": "0c8ad325bb92cead9d31f07816afa473da4d75936c81314b43cc5e1e7526db8e"
+    },
+    {
+      "model": "toggle2_fn",
+      "walkers": 16384,
+      "guard_metal_mevs": 3733.9846849472224,
+      "events_sum": 26050301,
+      "sha_x": "af4be3cbd6493ad40abcace4b5d4a2ed75bbe2f76dea46967f5b02b5d4f013c5"
+    }
+  ],
+  "gp": [
+    {
+      "model": "toggle2_fn",
+      "walkers": 8192,
+      "param_sets": 16,
+      "target_events": 1000,
+      "events_sum": 8569466,
+      "pr88_mevs": 2362.1442365832163,
+      "branch_mevs": 1997.9420156449526,
+      "speedup": 0.8458171117166523,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "erk_activation",
+      "walkers": 4096,
+      "param_sets": 16,
+      "target_events": 1000,
+      "events_sum": 3852311,
+      "pr88_mevs": 346.49704468382606,
+      "branch_mevs": 706.3599638921406,
+      "speedup": 2.0385742814536405,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "sir_ring_20",
+      "walkers": 4096,
+      "param_sets": 16,
+      "target_events": 800,
+      "events_sum": 4625767,
+      "pr88_mevs": 80.31684979241105,
+      "branch_mevs": 655.5075963012002,
+      "speedup": 8.161520253787863,
+      "bit_exact_parity": true
+    },
+    {
+      "model": "Motivating_example",
+      "walkers": 2048,
+      "param_sets": 16,
+      "target_events": 500,
+      "events_sum": 815521,
+      "pr88_mevs": 12.403274724679049,
+      "branch_mevs": 181.88032399072546,
+      "speedup": 14.663895465351136,
+      "bit_exact_parity": true
+    }
+  ]
+}

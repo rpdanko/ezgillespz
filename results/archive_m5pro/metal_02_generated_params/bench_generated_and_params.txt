@@ -1,0 +1,26 @@
+Metal port step 2 Direct MSL GpuEngineG & GpuEngineGP Paired AB/BA Benchmark (Apple M5 Pro)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6
+
+=== GpuEngineG: main (d4dc306) vs Metal step 2 (cc933a1), reuse_workspace=True ===
+Model                     Wlk   main M/s    m02 M/s   Speedup   Parity
+----------------------------------------------------------------------
+schlogl                 16384     4765.1     6679.3     1.40x    EXACT
+toggle2_fn              16384     6023.9     6154.7     1.02x    EXACT
+exmisa                  16384     3236.8     4876.0     1.51x    EXACT
+erk_activation           8192     1211.9     2208.7     1.82x    EXACT
+sir_ring_20              8192      167.4     1327.3     7.93x    EXACT
+sir_ring_40              4096       34.0      719.8    21.14x    EXACT
+Motivating_example       4096       53.6      513.9     9.60x    EXACT
+metapop_sir_100          2048        5.0      121.3    24.09x    EXACT
+
+=== GpuEngineG native guard=True on Metal step 2 (n=16384) ===
+  exmisa               guard=True Metal:    3309.8 M/s (sha_x=0c8ad325bb92cead...)
+  toggle2_fn           guard=True Metal:    3734.0 M/s (sha_x=af4be3cbd6493ad4...)
+
+=== GpuEngineGP: the earlier parameter-set port vs Metal step 2 (cc933a1), 16 param sets ===
+Model                     Wlk    #88 M/s    m02 M/s   Speedup   Parity
+----------------------------------------------------------------------
+toggle2_fn               8192     2362.1     1997.9     0.85x    EXACT
+erk_activation           4096      346.5      706.4     2.04x    EXACT
+sir_ring_20              4096       80.3      655.5     8.16x    EXACT
+Motivating_example       2048       12.4      181.9    14.66x    EXACT

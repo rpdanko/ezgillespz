@@ -1,0 +1,113 @@
+# egfr_nfsim_slowdown 1  2026-12-05 17:04 | machine desktop, AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD | NFsim <project>\gillespie\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe (sha256 d7a4adea8421cd9f..., BioNetGen 0.8.7 bng-win; 1.14.3)
+# question: why NFsim's us/event on EGFR rises 1.25 -> 9.67 us from x0.01 to x1 (the manuscript's review); pre-registered in this script's docstring
+# window: events 1e+06..2.1e+06 per trajectory (pilot seed 101); seeds [101, 202]; one NFsim process at a time; hardware counters: none (no AMD uProf)
+# C: 16 two-pattern rules got k/100: _R1 _R2 _R9 _R10 _R11 _R12 _R13 _R14 _R15 _R16 _R17 _R18 _R19 _R20 _R22 _R23
+# B observables: all 15 removed
+
+== pilots (seed 101): t_pre / t_end = first sample with >= 1e+06 / 2.1e+06 events
+    pilot egfr_A_x0.01.xml: t 29520 -> 2148701 events (4.0 s)
+  A0.01    t_pre 13886  t_end 28930  (200 samples)
+    pilot egfr_A_x0.03.xml: t 4239.9 -> 4072068 events (13.3 s)
+  A0.03    t_pre 1080.3  t_end 2204.7  (200 samples)
+    pilot egfr_A_x0.1.xml: t 505.55 -> 5888941 events (33.7 s)
+  A0.1     t_pre 96.687  t_end 189.58  (200 samples)
+    pilot egfr_A_x0.3.xml: t 72.611 -> 4293078 events (38.5 s)
+  A0.3     t_pre 20.103  t_end 37.576  (200 samples)
+    pilot egfr_A_x1.xml: t 8.658 -> 2190384 events (28.1 s)
+  A1       t_pre 4.3864  t_end 8.355  (200 samples)
+    pilot egfr_A_x0.01.xml: t 29520 -> 2148701 events (4.0 s)
+  A0.01cb  t_pre 13886  t_end 28930  (200 samples)
+    pilot egfr_A_x1.xml: t 8.658 -> 2190384 events (31.3 s)
+  A1cb     t_pre 4.3864  t_end 8.355  (200 samples)
+    pilot egfr_B_x0.01.xml: t 29520 -> 2148701 events (3.0 s)
+  B0.01    t_pre 13886  t_end 28930  (200 samples)
+    pilot egfr_B_x1.xml: t 8.658 -> 2190384 events (25.7 s)
+  B1       t_pre 4.3864  t_end 8.355  (200 samples)
+    pilot egfr_Cpad_x0.01.xml: t 29520 -> 2148701 events (4.5 s)
+  Cpad     t_pre 13886  t_end 28930  (200 samples)
+
+== runs
+    A0.01      seed 101 t_end 28930: 2105123 events, 2.95 s CPU, 1.40 us/event, peak RSS 23 MB, species {'present': 13, 'complexes': 18110, 'mol_per_complex': 1.0276090557702926, 'eff_species': 3.2793995154555113}
+    A0.01@pre  seed 101 t_end 13886: 1007753 events, 1.43 s CPU, 1.42 us/event, peak RSS 23 MB, species {'present': 11, 'complexes': 18132, 'mol_per_complex': 1.026362232517097, 'eff_species': 3.2644515241001866}
+    A0.01@pre10 seed 101 t_end 1388.6: 100217 events, 0.18 s CPU, 1.81 us/event, peak RSS 23 MB, species {'present': 13, 'complexes': 18048, 'mol_per_complex': 1.0311391843971631, 'eff_species': 3.2904289880805773}
+    A0.01      seed 202 t_end 28930: 2093217 events, 3.03 s CPU, 1.45 us/event, peak RSS 23 MB, species {'present': 13, 'complexes': 18128, 'mol_per_complex': 1.0265887025595763, 'eff_species': 3.2752280206539472}
+    A0.01@pre  seed 202 t_end 13886: 1002304 events, 1.46 s CPU, 1.46 us/event, peak RSS 23 MB, species {'present': 10, 'complexes': 18121, 'mol_per_complex': 1.0269852657138128, 'eff_species': 3.272934886757447}
+    A0.01@pre10 seed 202 t_end 1388.6: 101554 events, 0.15 s CPU, 1.47 us/event, peak RSS 23 MB, species {'present': 11, 'complexes': 18059, 'mol_per_complex': 1.0305111024973697, 'eff_species': 3.2874756329805948}
+    A0.03      seed 101 t_end 2204.7: 2101603 events, 5.83 s CPU, 2.77 us/event, peak RSS 62 MB, species {'present': 28, 'complexes': 51606, 'mol_per_complex': 1.0818509475642366, 'eff_species': 3.655833287048028}
+    A0.03@pre  seed 101 t_end 1080.3: 1016626 events, 2.45 s CPU, 2.41 us/event, peak RSS 62 MB, species {'present': 29, 'complexes': 51683, 'mol_per_complex': 1.080239150204129, 'eff_species': 3.6409482064744787}
+    A0.03@pre10 seed 101 t_end 108.03: 86819 events, 0.19 s CPU, 2.19 us/event, peak RSS 60 MB, species {'present': 31, 'complexes': 51576, 'mol_per_complex': 1.0824802233597022, 'eff_species': 3.4473267379322126}
+    A0.03      seed 202 t_end 2204.7: 2104887 events, 5.82 s CPU, 2.76 us/event, peak RSS 62 MB, species {'present': 28, 'complexes': 51627, 'mol_per_complex': 1.0814108896507642, 'eff_species': 3.662918080281869}
+    A0.03@pre  seed 202 t_end 1080.3: 1021676 events, 2.43 s CPU, 2.38 us/event, peak RSS 62 MB, species {'present': 26, 'complexes': 51614, 'mol_per_complex': 1.081683264230635, 'eff_species': 3.647637227980829}
+    A0.03@pre10 seed 202 t_end 108.03: 90228 events, 0.21 s CPU, 2.38 us/event, peak RSS 60 MB, species {'present': 27, 'complexes': 51505, 'mol_per_complex': 1.0839724298611786, 'eff_species': 3.4570941101502726}
+    A0.1       seed 101 t_end 189.58: 2110198 events, 10.79 s CPU, 5.12 us/event, peak RSS 185 MB, species {'present': 70, 'complexes': 155715, 'mol_per_complex': 1.1951321324214108, 'eff_species': 3.86202814242324}
+    A0.1@pre   seed 101 t_end 96.687: 1013710 events, 4.77 s CPU, 4.71 us/event, peak RSS 185 MB, species {'present': 81, 'complexes': 158615, 'mol_per_complex': 1.173281215521861, 'eff_species': 3.944917668947753}
+    A0.1@pre10 seed 101 t_end 9.6687: 41151 events, 0.12 s CPU, 2.82 us/event, peak RSS 173 MB, species {'present': 55, 'complexes': 167138, 'mol_per_complex': 1.113451160119183, 'eff_species': 3.41439206915277}
+    A0.1       seed 202 t_end 189.58: 2103083 events, 10.36 s CPU, 4.92 us/event, peak RSS 185 MB, species {'present': 66, 'complexes': 155671, 'mol_per_complex': 1.195469933385152, 'eff_species': 3.857364903497832}
+    A0.1@pre   seed 202 t_end 96.687: 1011056 events, 5.08 s CPU, 5.02 us/event, peak RSS 185 MB, species {'present': 77, 'complexes': 158627, 'mol_per_complex': 1.1731924577783102, 'eff_species': 3.9402939492998383}
+    A0.1@pre10 seed 202 t_end 9.6687: 41123 events, 0.12 s CPU, 2.92 us/event, peak RSS 173 MB, species {'present': 59, 'complexes': 167125, 'mol_per_complex': 1.1135377711293941, 'eff_species': 3.411527249640621}
+    A0.3       seed 101 t_end 37.576: 2104940 events, 18.11 s CPU, 8.60 us/event, peak RSS 582 MB, species {'present': 161, 'complexes': 443197, 'mol_per_complex': 1.2597106929875428, 'eff_species': 3.832768431439774}
+    A0.3@pre   seed 101 t_end 20.103: 1011792 events, 8.07 s CPU, 7.98 us/event, peak RSS 568 MB, species {'present': 194, 'complexes': 453672, 'mol_per_complex': 1.2306247685552558, 'eff_species': 3.9455816930337164}
+    A0.3@pre10 seed 101 t_end 2.0103: 48270 events, 0.17 s CPU, 3.56 us/event, peak RSS 529 MB, species {'present': 54, 'complexes': 505692, 'mol_per_complex': 1.1040317030920006, 'eff_species': 3.3559433396482325}
+    A0.3       seed 202 t_end 37.576: 2097951 events, 17.87 s CPU, 8.52 us/event, peak RSS 582 MB, species {'present': 164, 'complexes': 443525, 'mol_per_complex': 1.2587790992615975, 'eff_species': 3.833068454040398}
+    A0.3@pre   seed 202 t_end 20.103: 1006681 events, 8.27 s CPU, 8.21 us/event, peak RSS 568 MB, species {'present': 206, 'complexes': 453938, 'mol_per_complex': 1.229903643228811, 'eff_species': 3.9410507123067102}
+    A0.3@pre10 seed 202 t_end 2.0103: 47692 events, 0.18 s CPU, 3.71 us/event, peak RSS 529 MB, species {'present': 54, 'complexes': 506005, 'mol_per_complex': 1.1033487811385263, 'eff_species': 3.352689351378359}
+    A1         seed 101 t_end 8.355: 2106084 events, 23.02 s CPU, 10.93 us/event, peak RSS 1801 MB, species {'present': 402, 'complexes': 1420006, 'mol_per_complex': 1.3105578427133406, 'eff_species': 3.7659941909950994}
+    A1@pre     seed 101 t_end 4.3864: 1004191 events, 9.43 s CPU, 9.39 us/event, peak RSS 1758 MB, species {'present': 342, 'complexes': 1494693, 'mol_per_complex': 1.245071730448995, 'eff_species': 3.6517079217836956}
+    A1@pre10   seed 101 t_end 0.43864: 110064 events, 0.40 s CPU, 3.60 us/event, peak RSS 1595 MB, species {'present': 37, 'complexes': 1706493, 'mol_per_complex': 1.0905406585318544, 'eff_species': 3.313169281738542}
+    A1         seed 202 t_end 8.355: 2108050 events, 23.22 s CPU, 11.02 us/event, peak RSS 1801 MB, species {'present': 405, 'complexes': 1419504, 'mol_per_complex': 1.311021314487314, 'eff_species': 3.7630368686370548}
+    A1@pre     seed 202 t_end 4.3864: 1005505 events, 9.50 s CPU, 9.44 us/event, peak RSS 1758 MB, species {'present': 332, 'complexes': 1494716, 'mol_per_complex': 1.245052571859805, 'eff_species': 3.648988160416016}
+    A1@pre10   seed 202 t_end 0.43864: 110467 events, 0.39 s CPU, 3.53 us/event, peak RSS 1595 MB, species {'present': 44, 'complexes': 1706289, 'mol_per_complex': 1.0906710410721747, 'eff_species': 3.313241135556023}
+    A0.01cb    seed 101 t_end 28930: 2105123 events, 3.46 s CPU, 1.64 us/event, peak RSS 25 MB, species None
+    A0.01cb    seed 202 t_end 28930: 2093217 events, 3.18 s CPU, 1.52 us/event, peak RSS 25 MB, species None
+    A1cb       seed 101 t_end 8.355: 2106084 events, 23.78 s CPU, 11.29 us/event, peak RSS 2009 MB, species None
+    A1cb       seed 202 t_end 8.355: 2108050 events, 23.80 s CPU, 11.29 us/event, peak RSS 2009 MB, species None
+    B0.01      seed 101 t_end 28930: 2105123 events, 2.71 s CPU, 1.29 us/event, peak RSS 21 MB, species None
+    B0.01      seed 202 t_end 28930: 2093217 events, 2.50 s CPU, 1.20 us/event, peak RSS 21 MB, species None
+    B1         seed 101 t_end 8.355: 2106084 events, 22.52 s CPU, 10.70 us/event, peak RSS 1679 MB, species None
+    B1         seed 202 t_end 8.355: 2108050 events, 22.75 s CPU, 10.79 us/event, peak RSS 1679 MB, species None
+    Cpad       seed 101 t_end 28930: 2105123 events, 3.03 s CPU, 1.44 us/event, peak RSS 545 MB, species {'present': 13, 'complexes': 18110, 'mol_per_complex': 1.0276090557702926, 'eff_species': 3.2793995154555113}
+    Cpad       seed 202 t_end 28930: 2093217 events, 2.98 s CPU, 1.42 us/event, peak RSS 545 MB, species {'present': 13, 'complexes': 18128, 'mol_per_complex': 1.0265887025595763, 'eff_species': 3.2752280206539472}
+    C          seed 101 t_end 14037: 101725213 events, 402.87 s CPU, 3.96 us/event, peak RSS 1663 MB, species {'present': 35, 'complexes': 1811796, 'mol_per_complex': 1.0271575828625297, 'eff_species': 3.277105986419368}
+    C          seed 202 t_end 14037: 101636014 events, 406.81 s CPU, 4.00 us/event, peak RSS 1662 MB, species {'present': 35, 'complexes': 1812258, 'mol_per_complex': 1.0268957289745722, 'eff_species': 3.2761424396442576}
+    Ccb        seed 101 t_end 14037: 101725213 events, 446.79 s CPU, 4.39 us/event, peak RSS 1982 MB, species {'present': 35, 'complexes': 1811796, 'mol_per_complex': 1.0271575828625297, 'eff_species': 3.277105986419368}
+
+== arm A: us per event in the window [t_pre, t_end]; time profile; species; RSS
+  factor      t_pre      t_end |     U us    seeds   rise |  present  pres@pre mol/cx eff |   peak RSS | profile us/event over 10 equal event slices 0..t_end (seed 1)
+  x0.01       13886      28930 |    1.404 1.41/1.40   1.04 |       13        11 1.027   3.3 |       23 MB | 1.34 1.35 1.51 1.41 1.35 1.45 1.38 1.40 1.43 1.41
+  x0.03      1080.3     2204.7 |    3.108 3.14/3.08   1.36 |       28        29 1.082   3.7 |       62 MB | 2.28 2.46 2.41 2.29 2.48 2.62 3.17 3.35 3.35 3.38
+  x0.1       96.687     189.58 |    5.431 5.55/5.31   1.63 |       70        81 1.195   3.9 |      185 MB | 3.89 4.47 4.42 5.27 5.31 5.39 5.22 5.79 5.77 5.69
+  x0.3       20.103     37.576 |    8.909 8.92/8.90   1.92 |      164       206 1.259   3.8 |      582 MB | 5.50 7.35 9.01 9.46 10.14 9.07 9.09 9.04 8.88 8.54
+  x1         4.3864      8.355 |   12.485 12.46/12.51   3.62 |      405       342 1.311   3.8 |     1801 MB | 4.46 8.57 10.66 11.35 12.18 12.26 12.37 12.47 12.91 12.31
+  R = U(x1) / U(x0.01) = 8.89   (results_tools.txt on rtx5060: 9.67 / 1.25 = 7.74)
+
+== rule mix in the window (fired(t_end) - fired(t_pre), seed 101): top rules' shares
+  x0.01  _R1 35.8%  _reverse__R1 35.8%  _R3 6.6%  _R5 6.6%  _R4 6.5%  _R6 6.5%
+  x0.03  _R5 15.4%  _R3 15.4%  _R1 15.1%  _reverse__R1 15.1%  _R6 14.9%  _R4 14.9%
+  x0.1   _R5 19.2%  _R3 19.2%  _R6 18.2%  _R4 18.2%  _R1 4.9%  _reverse__R1 4.9%
+  x0.3   _R3 20.2%  _R5 20.1%  _R6 17.3%  _R4 17.0%  _R12 3.0%  _R7 2.5%
+  x1     _R3 19.9%  _R5 19.5%  _R4 11.9%  _R6 10.0%  _R12 8.8%  _R7 7.2%
+
+== side arm A-cb (-cb -bscb)
+  x0.01  t_pre 13886 t_end 28930  U 1.640 us (seeds 1.73/1.55)
+  x1     t_pre 4.3864 t_end 8.355  U 12.742 us (seeds 12.72/12.77)
+  R_cb = 7.77
+
+== arm B: observables stripped (all 15 removed)
+  x0.01  t_pre 13886 t_end 28930  U 1.236 us (seeds 1.27/1.20)   with observables: 1.404 us
+  x1     t_pre 4.3864 t_end 8.355  U 11.962 us (seeds 12.37/11.56)   with observables: 12.485 us
+  R_B = 9.68
+
+== arm C: x1 molecules, bimolecular k / 100 (x0.01 in a 100x volume); window = x0.01's t_pre .. t_pre + (t_end - t_pre)/100
+  window 13886..14037: 1073079 events (seed 1); U 3.663 us (seeds 3.78/3.55); species present 35 (x0.01: 13), effective species exp(H) 3.28 (x0.01: 3.28), mol/complex 1.027 (x0.01: 1.027); peak RSS 1663 MB; valid: yes
+  C-cb (1 seed): U 4.053 us vs A-cb x0.01 1.640 -> s_mem_cb = 0.44   species {'present': 35, 'complexes': 1811796, 'mol_per_complex': 1.0271575828625297, 'eff_species': 3.277105986419368}
+
+== arm C-pad: x0.01 + 1793880 inert Pad() molecules
+  U 1.495 us (seeds 1.50/1.49) vs x0.01 1.404; peak RSS 545 MB (x0.01 23, x1 1801)
+
+== shares of ln R (R = 8.89)
+  s_mem = 0.44   s_var = 0.56   s_obs = -0.04   s_pad = 0.03   rise1 (x1, window / first 10% of t_pre's events) = 3.62
+  OBS: observable updates: none (s_obs -0.04)
+  PAD: an untouched heap of x1's molecule count does not matter (s_pad 0.03)
+  C-cb: s_mem_cb 0.44 (exact volume scaling, 1 seed; reported, not in the verdict)
+
+VERDICT: BOTH - size 44%, state composition 56% of the rise (s_mem 0.44)

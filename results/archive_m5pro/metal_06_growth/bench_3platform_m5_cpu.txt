@@ -1,0 +1,2 @@
+=== pr94 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  growth/growing_cell              main=   17.39 M/s  pr=   24.46 M/s  speedup=1.407x  parity=EXACT

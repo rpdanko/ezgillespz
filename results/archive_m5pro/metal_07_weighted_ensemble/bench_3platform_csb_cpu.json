@@ -1,0 +1,151 @@
+{
+  "pr": "pr95_full",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
+  "cases": [
+    {
+      "case": "schlogl/generated/rect",
+      "main_ms": 33.75,
+      "pr_ms": 28.29,
+      "speedup": 1.193,
+      "main_ev": 2752566,
+      "pr_ev": 2749470,
+      "main_times_ms": [
+        55.13,
+        33.56,
+        33.36,
+        56.06,
+        33.93,
+        32.9
+      ],
+      "pr_times_ms": [
+        47.36,
+        27.28,
+        27.26,
+        46.14,
+        28.27,
+        28.3
+      ]
+    },
+    {
+      "case": "erk_activation/compact/rect",
+      "main_ms": 16.46,
+      "pr_ms": 17.45,
+      "speedup": 0.943,
+      "main_ev": 155622,
+      "pr_ev": 155608,
+      "main_times_ms": [
+        22.29,
+        15.71,
+        12.97,
+        22.78,
+        17.22,
+        13.65
+      ],
+      "pr_times_ms": [
+        22.7,
+        17.87,
+        13.01,
+        23.7,
+        17.04,
+        13.13
+      ]
+    },
+    {
+      "case": "erk_activation/generated/voronoi",
+      "main_ms": 12.49,
+      "pr_ms": 14.38,
+      "speedup": 0.869,
+      "main_ev": 154429,
+      "pr_ev": 154318,
+      "main_times_ms": [
+        18.43,
+        12.89,
+        11.92,
+        11.67,
+        12.95,
+        12.1
+      ],
+      "pr_times_ms": [
+        15.41,
+        11.95,
+        13.99,
+        15.7,
+        12.49,
+        14.76
+      ]
+    },
+    {
+      "case": "fceri_ji/species-centred/rect",
+      "main_ms": 33.89,
+      "pr_ms": 33.12,
+      "speedup": 1.023,
+      "main_ev": 133416,
+      "pr_ev": 133264,
+      "main_times_ms": [
+        34.29,
+        33.48,
+        31.82,
+        35.5,
+        30.58,
+        35.52
+      ],
+      "pr_times_ms": [
+        32.21,
+        33.62,
+        32.85,
+        34.98,
+        31.48,
+        33.39
+      ]
+    },
+    {
+      "case": "fceri_ji/species-centred/voronoi",
+      "main_ms": 42.52,
+      "pr_ms": 43.65,
+      "speedup": 0.974,
+      "main_ev": 268660,
+      "pr_ev": 263390,
+      "main_times_ms": [
+        45.07,
+        46.46,
+        35.65,
+        45.96,
+        32.65,
+        39.96
+      ],
+      "pr_times_ms": [
+        44.42,
+        47.18,
+        42.87,
+        45.67,
+        31.56,
+        39.73
+      ]
+    },
+    {
+      "case": "fceri_ji/compact/voronoi",
+      "main_ms": 61.37,
+      "pr_ms": 53.2,
+      "speedup": 1.154,
+      "main_ev": 295954,
+      "pr_ev": 242879,
+      "main_times_ms": [
+        59.43,
+        61.49,
+        62.69,
+        64.62,
+        61.26,
+        59.11
+      ],
+      "pr_times_ms": [
+        54.38,
+        52.02,
+        56.32,
+        52.81,
+        52.42,
+        53.59
+      ]
+    }
+  ]
+}

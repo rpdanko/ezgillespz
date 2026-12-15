@@ -1,0 +1,13 @@
+Metal port step 3 Direct MSL GpuEngine3 (species-centred) Paired AB/BA Benchmark (Apple M5 Pro)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | main (d4dc306) vs Metal step 3 (233e1c4)
+Model                       Wlk Evol   main M/s    m03 M/s   Speedup   Parity
+----------------------------------------------------------------------------
+erk_activation            16384    0      840.1     1926.2     2.29x    EXACT
+fceri_ji                  16384    0      676.7     1483.8     2.19x    EXACT
+egfr_net                  16384    0      720.6     1426.5     1.98x    EXACT
+multisite_phos             8192    0      274.7      660.5     2.40x    EXACT
+fceri_gamma                8192    5      109.0      277.7     2.55x    EXACT
+
+=== GpuEngine3 native guard=True on Metal step 3 (reuse_workspace=False) ===
+  erk_activation       guard=True Metal:    1190.3 M/s (sha_x=4f324f6943ffd8b3...)
+  fceri_ji             guard=True Metal:     703.7 M/s (sha_x=c345336d64a4ef05...)

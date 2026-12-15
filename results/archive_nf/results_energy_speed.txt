@@ -1,0 +1,13 @@
+Energy speed 2026-10-06 23:56: our engine (GPU 16384 walkers, CPU 4096 walkers) against bngsim SSA on BioNetGen's network, all 16 cores
+traj/h = trajectories to t_end per hour on the whole machine. Ours includes no network generation; bngsim's network
+generation (BioNetGen 2) is not timed here either: chain_30 took 111 s, chain_60 did not finish in 150 s.
+model             spec   rxns   ev/traj |  GPU ev/s  GPU tr/h |  CPU ev/s  CPU tr/h | bngsim tr/h (propens.)  | GPU/bngs CPU/bngs
+chain_30            30    450      40.1 |     14.8M     1.33G |     59.3M     5.33G |       48.2M interpreted |    27.6x     111x
+ctx_plain_x100       8     20     13.4k |      440M      118M |      285M     76.4M |       21.6M interpreted |    5.45x    3.53x
+ctx_x1               8     20       195 |       64M     1.18G |      139M     2.56G |       64.6M interpreted |    18.2x    39.6x
+ctx_x10              8     20     1.37k |      234M      614M |      184M      481M |       59.4M interpreted |    10.3x    8.09x
+ctx_x100             8     20     13.2k |      370M      101M |      194M     53.1M |       22.1M interpreted |    4.58x     2.4x
+ctx_x1000            8     20      131k |      434M     11.9M |      187M     5.13M |       2.59M interpreted |    4.61x    1.98x
+
+Cost of energy on the GPU (ctx_x100 against its mass-action twin): 3.7e+08 against 4.4e+08 events/s (1.19x); kernel rules 20 against 6
+Finished 2026-10-07 00:03.

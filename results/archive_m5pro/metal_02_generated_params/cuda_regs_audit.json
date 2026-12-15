@@ -1,0 +1,58 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "cc": [
+    7,
+    5
+  ],
+  "sms": 68,
+  "kernels": [
+    {
+      "case": "generated/exmisa",
+      "kernel": "kern",
+      "regs": 56,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.35
+    },
+    {
+      "case": "generated/erk_activation",
+      "kernel": "kern",
+      "regs": 238,
+      "lmem": 0,
+      "smem": 0,
+      "s": 11.24
+    },
+    {
+      "case": "generated/Motivating_example",
+      "kernel": "kern",
+      "regs": 255,
+      "lmem": 2144,
+      "smem": 0,
+      "s": 61.36
+    },
+    {
+      "case": "generated/toggle2_fn",
+      "kernel": "kern",
+      "regs": 48,
+      "lmem": 0,
+      "smem": 0,
+      "s": 2.99
+    },
+    {
+      "case": "generated-guard/exmisa",
+      "kernel": "kern",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 1.38
+    },
+    {
+      "case": "codegen_params/erk_activation",
+      "kernel": "kern",
+      "regs": 255,
+      "lmem": 680,
+      "smem": 0,
+      "s": 3.98
+    }
+  ]
+}

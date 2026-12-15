@@ -1,0 +1,36 @@
+starting NFsim v1.14.3...
+
+Seeding random number generator with: 7
+reading xml file (tlbr_gel_L20.xml)  
+	[----
+Warning!! Creating a Species Observable!  NFsim does not keep track of Species
+by default, so this type of observable requires complex bookkeeping to be turned on
+which makes NFsim run slower.  Be sure that you need this observable!
+
+---]
+preparing simulation...
+
+
+
+Equilibrating for :0s.  Please wait.
+
+simulating system for: 2.000000e+03 second(s).
+
+Sim time: 0.000000e+00	CPU time (total): 8.000000e-06s	 events (step): 0
+Sim time: 2.000000e+02	CPU time (total): 6.023400e-02s	 events (step): 30951
+Sim time: 4.000000e+02	CPU time (total): 1.194560e-01s	 events (step): 30654
+Sim time: 6.000000e+02	CPU time (total): 1.794860e-01s	 events (step): 30962
+Sim time: 8.000000e+02	CPU time (total): 2.389190e-01s	 events (step): 30947
+Sim time: 1.000000e+03	CPU time (total): 2.975480e-01s	 events (step): 30533
+Sim time: 1.200000e+03	CPU time (total): 3.568110e-01s	 events (step): 30540
+Sim time: 1.400000e+03	CPU time (total): 4.167470e-01s	 events (step): 30628
+Sim time: 1.600000e+03	CPU time (total): 4.781850e-01s	 events (step): 31315
+Sim time: 1.800000e+03	CPU time (total): 5.387680e-01s	 events (step): 30549
+Sim time: 2.000000e+03	CPU time (total): 6.013040e-01s	 events (step): 30587
+
+   You just simulated 307667 reactions in 6.013170e-01s
+   ( 5.116553e+05 reactions/sec, 1.954441e-06 CPU seconds/event )
+   Null events: 120041   (3.204870e-06 CPU seconds/non-null event )
+
+done.  Total CPU time: 0.602674s
+

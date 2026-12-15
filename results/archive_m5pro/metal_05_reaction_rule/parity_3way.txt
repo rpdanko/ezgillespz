@@ -1,0 +1,22 @@
+3-Way Bit-Exact SHA-256 Parity Extract — Metal port step 5 (GpuEngine2 reaction-centred + GpuEngineR rule-level)
+Case                                                 Events     Status
+------------------------------------------------------------------------
+rc/egfr_net                                            6228      EXACT
+rc/egfr_net_chained_reuse                              5825      EXACT
+rc/erk_activation                                     11694      EXACT
+rc/exmisa                                             11630      EXACT
+rc/fceri_gamma                                         2558      EXACT
+rc/fceri_gamma_evolved                                31541      EXACT
+rc/fceri_ji                                            6254      EXACT
+rc/multisite_phos                                      5454      EXACT
+rule/egfr(generated+scan)                              2596      EXACT
+rule/egfr(incr+bitmap)                                 2566      EXACT
+rule/egfr(incr+scan)                                   2562      EXACT
+rule/egfr_segslots_c2_scan                             3101      EXACT
+rule/fceri(generated+scan)                             2575      EXACT
+rule/fceri(incr+bitmap)                                2534      EXACT
+rule/fceri(incr+scan)                                  2542      EXACT
+rule/fceri_segslots_c2_bitmap                          3219      EXACT
+rule/fceri_segslots_c2_scan                            3288      EXACT
+------------------------------------------------------------------------
+TOTAL: 17/17 3-way CPU == Metal == CUDA SHA-256 bit-exact

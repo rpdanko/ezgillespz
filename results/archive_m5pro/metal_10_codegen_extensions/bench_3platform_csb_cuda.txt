@@ -1,0 +1,3 @@
+=== pr100 | device=cuda | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  tv/exmisa                        main= 4059.05 M/s  pr= 4112.73 M/s  speedup=1.013x  parity=EXACT
+  tv/erk_activation                main= 3221.35 M/s  pr= 3074.00 M/s  speedup=0.954x  parity=EXACT

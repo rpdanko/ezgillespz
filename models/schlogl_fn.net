@@ -1,0 +1,23 @@
+# Schlogl model with functional rate laws: the same birth-death chain as schlogl.net
+# (birth rate k3 + k1 X (X-1), death rate X (k4 + k2 (X-1)(X-2))), so the same exact answers apply.
+begin parameters
+    1 k1 0.015
+    2 k2 1.6666666666666667e-05
+    3 k3 200.0
+    4 k4 3.5
+    5 X0 82
+end parameters
+begin functions
+    1 birth() k3+(k1*Xtot*(Xtot-1))
+    2 death() k4+(k2*(Xtot-1)*(Xtot-2))
+end functions
+begin species
+    1 X() X0
+end species
+begin reactions
+    1 0 1 birth
+    2 1 0 death
+end reactions
+begin groups
+    1 Xtot 1
+end groups

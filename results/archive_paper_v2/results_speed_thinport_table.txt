@@ -1,0 +1,89 @@
+speed_thinport table | per-model speed table for the release PR "make_engine(thin=, exact_choice=)" (ezgillespz.thinning) | 2026-10-20
+Assembled from two runs; no new measurement.
+  7 models without a badly rounded constant: results_speed_thinport.txt
+  erk_activation (18 constants thinned):      results_speed_thinport_v2.txt
+machine desktop, RTX 5070 Ti, 16 CPU threads | python 3.13.16 numba 0.68.0 numpy 2.4.6
+kernel copy: package <project>\ezgillespz at c5719a9, patched in memory by thinport.py (2773da1a55ca / 5b0460552dfe);
+  the PR's ezgillespz/thinning.py is thinport 2 + netexact 2 moved into the package (same inserted lines), on main c47fea4
+protocol: M events/s, best of 3, evolved ensembles (20 segments, ~5000 events per walker per segment), GPU 64,000 walkers, CPU 16,000
+identity: every variant GPU = CPU walker for walker; flag-on = the package's walkers (check_thinport v1 + v2: VERDICT PASS)
+
+Columns (x = variant / package kernel, same run):
+  package      the package kernel, M events/s (the default thin=False, exact_choice=False: unchanged code)
+  flag-on      the patched kernel forced on with nothing thinned (what thin=True would cost if it did not return the trunk
+               engine; the PR returns the trunk engine itself when nothing is thinned, so thin=True on these 7 models
+               is 1.00x by construction)
+  exact        exact_choice=True alone (same law, different trajectories for walkers that meet a redraw)
+  thinned      thin=True on a model with thinned constants (erk_activation only)
+  thin+exact   thin=True, exact_choice=True
+
+GPU species-centred         package  flag-on   exact  thinned  thin+exact
+  exmisa                     2751.1    0.99x   0.96x
+  erk_activation (v2)        1618.1    0.97x   0.87x    0.98x    0.86x
+  Motivating_example          546.5    1.00x   0.68x
+  metapop_sir_100             653.1    1.00x   0.83x
+  fceri_ji                    428.4    1.00x   0.91x
+  egfr_net                    439.6    1.00x   0.77x
+  multisite_phos              313.5    1.00x   0.90x
+  fceri_gamma                 226.3    1.00x   1.00x
+GPU compact
+  exmisa                     2104.0    1.01x   1.00x
+  erk_activation (v2)        1531.0    1.02x   1.03x    0.90x    0.90x
+  Motivating_example          635.3    1.00x   1.01x
+  metapop_sir_100             882.1    1.01x   1.00x
+  fceri_ji                    903.2    0.95x   0.97x
+  egfr_net                    507.0    1.00x   1.01x
+  multisite_phos              214.8    1.00x   1.00x
+  fceri_gamma                 426.3    1.00x   1.00x
+GPU reaction-centred
+  exmisa                     3342.1    1.01x   1.00x
+  erk_activation (v2)        1173.4    0.99x   1.00x    0.88x    0.89x
+  Motivating_example          190.5    1.00x   1.00x
+  metapop_sir_100             569.6    1.00x   1.00x
+  fceri_ji                    123.0    1.00x   1.00x
+  egfr_net                    147.9    1.00x   1.00x
+  multisite_phos               26.3    1.00x   1.00x
+CPU species-centred
+  exmisa                      141.1    1.02x   0.96x
+  erk_activation (v2)          99.7    1.01x   0.87x    0.97x    1.00x
+  Motivating_example           62.6    1.00x   0.96x
+  metapop_sir_100              98.7    0.99x   0.99x
+  fceri_ji                     78.9    0.94x   0.97x
+  egfr_net                     53.5    0.99x   0.98x
+  multisite_phos               65.9    0.99x   0.92x
+  fceri_gamma                  61.4    1.00x   1.00x
+CPU compact
+  exmisa                      317.3    1.01x   0.99x
+  erk_activation (v2)         223.3    0.99x   1.00x    0.99x    0.98x
+  Motivating_example          145.5    1.00x   1.01x
+  metapop_sir_100             250.4    1.03x   1.02x
+  fceri_ji                    161.2    0.98x   0.98x
+  egfr_net                    163.1    0.98x   1.02x
+  multisite_phos              116.7    1.00x   1.01x
+  fceri_gamma                 130.6    0.99x   1.01x
+CPU reaction-centred
+  exmisa                      268.1    0.98x   1.02x
+  erk_activation (v2)         169.2    1.00x   1.01x    1.00x    0.99x
+  Motivating_example           72.8    0.99x   1.00x
+  metapop_sir_100             142.7    0.99x   1.00x
+  fceri_ji                     43.8    1.00x   1.00x
+  egfr_net                     48.8    1.00x   1.02x
+  multisite_phos                4.4    1.00x   1.07x
+GPU generated (netexact 2), erk_activation       plain  thinned  thin+exact   (netexact 1, `continue`: thinned)
+  initial 2^46 (9 thinned)                       9735.3    0.98x    0.96x        0.82x
+  initial 2^40 (18 thinned)                      9946.1    0.98x    0.95x        0.06x
+  evolved 2^39 (18 thinned)                      8528.0    0.95x    0.92x        0.04x
+  evolved 2^40 (18 thinned)                      8425.3    0.93x    0.91x        0.04x
+(fceri_gamma has no reaction-centred row: too large for that kernel. The generated kernel has no row for the other 7
+models in these runs; its thin=True path is the trunk engine when nothing is thinned, and exact_choice on it was not
+measured outside erk_activation.)
+
+Reading (the owner decides "fast enough", RELEASE_POLICY 2b; nothing here is a verdict):
+  * Default (thin=False, exact_choice=False): unchanged code on every kernel: 1.00x.
+  * thin=True on the 7 models with no constant rounded above 1e-6: the trunk engine itself, 1.00x.
+  * thin=True where constants are thinned (erk_activation, 18 of 65): GPU 0.88-0.98x, CPU 0.97-1.00x, generated GPU
+    0.93-0.98x - the cost of exact constants where the plain kernel simulates them off by up to 4.4e-4. thinport 1
+    (`continue`) was 0.04-0.20x on the GPU; thinport 2 (`if`) fixed it, same walkers (check W, 40/40).
+  * exact_choice=True: 0.68-1.00x on the GPU species-centred kernel (Motivating_example 0.68x, egfr_net 0.77x,
+    metapop_sir_100 0.83x), 0.95-1.07x on every other kernel and on the CPU. Not settled for the species-centred GPU
+    kernel - the reason it is an option, default off.

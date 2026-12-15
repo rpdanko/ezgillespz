@@ -1,0 +1,2 @@
+=== pr94 | device=cpu | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  growth/growing_cell              main=    2.97 M/s  pr=    4.00 M/s  speedup=1.347x  parity=EXACT

@@ -1,0 +1,11 @@
+=== pr92_v3 | device=cpu | walkers=16000 | events=3000.0 ===
+  exmisa/u                       n=16000  main=  62.79 M/s  pr92_v3=  76.60 M/s  med=1.220x  best=1.222x  parity=EXACT
+  Motivating_example/u           n=16000  main=  37.62 M/s  pr92_v3=  47.36 M/s  med=1.259x  best=1.271x  parity=EXACT
+  egfr_net/u                     n=16000  main=  38.12 M/s  pr92_v3=  50.24 M/s  med=1.318x  best=1.323x  parity=EXACT
+  fceri_ji/u                     n=16000  main=  46.67 M/s  pr92_v3=  56.54 M/s  med=1.211x  best=1.249x  parity=EXACT
+  metapop_sir_100/u              n=16000  main=  65.52 M/s  pr92_v3=  66.47 M/s  med=1.014x  best=1.182x  parity=EXACT
+  multisite_phos/u               n=16000  main=  31.31 M/s  pr92_v3=  32.73 M/s  med=1.045x  best=1.176x  parity=EXACT
+  rules:egfr:1/u                 n=16000  main=  35.09 M/s  pr92_v3=  42.76 M/s  med=1.218x  best=1.365x  parity=EXACT
+  fceri_ji_fn/u                  n=16000  main=  20.48 M/s  pr92_v3=  22.20 M/s  med=1.084x  best=1.087x  parity=EXACT
+  fceri_gamma/u                  n=16000  main=  39.62 M/s  pr92_v3=  48.72 M/s  med=1.230x  best=1.236x  parity=EXACT
+  GEOMEAN SPEEDUP = 1.174x

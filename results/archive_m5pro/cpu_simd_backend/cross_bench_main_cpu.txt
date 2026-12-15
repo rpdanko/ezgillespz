@@ -1,0 +1,31 @@
+Rates are million events per second. 'generated' is the generated-code kernel; the general kernels are 'compact',
+'species-centred' and 'reaction-centred'.
+
+=== exmisa
+    8 species, 16 reactions; 4 species present per walker; segment length 167.9 -> about 4976 events per walker; fixed point 2^49, rate constants rounded by at most 3.8e-11
+    CPU, 15 threads: compact 365.9, reaction-centred 308.5, generated 489.8
+
+=== erk_activation
+    34 species, 65 reactions; 28 species present per walker; segment length 0.06098 -> about 4127 events per walker; fixed point 2^40, rate constants rounded by at most 4.4e-04
+    CPU, 15 threads: compact 240.2, reaction-centred 253.2, generated 348.7
+
+=== sir_ring_20
+    60 species, 120 reactions; 40 species present per walker; segment length 3.965 -> about 4196 events per walker; fixed point 2^46, rate constants rounded by at most 5.1e-13
+    CPU, 15 threads: compact 392.7, reaction-centred 256.6, generated 199.5
+
+=== sir_ring_40
+    120 species, 240 reactions; 80 species present per walker; segment length 1.647 -> about 4683 events per walker; fixed point 2^45, rate constants rounded by at most 9.1e-13
+    CPU, 15 threads: compact 335.3, reaction-centred 236.4, generated 105.0
+
+=== Motivating_example
+    78 species, 354 reactions; 46 species present per walker; segment length 3.39 -> about 4490 events per walker; fixed point 2^46, rate constants rounded by at most 9.1e-13
+    CPU, 15 threads: compact 159.9, reaction-centred 120.8, generated 69.3
+
+=== metapop_sir_100
+    300 species, 600 reactions; 185 species present per walker; segment length 0.2643 -> about 5990 events per walker; fixed point 2^39, rate constants rounded by at most 2.2e-11
+    CPU, 15 threads: compact 323.6, reaction-centred 210.4 (generated kernel not compiled for the CPU above 400 reactions)
+
+Summary, evolved ensembles, best over ensemble sizes (million events per second)
+    model                reactions |   generated  best general (which)                ratio |  best CPU, all
+
+Wrote /tmp/wt/results/archive_m5pro/cpu_simd_backend/cross_bench_main_cpu.json

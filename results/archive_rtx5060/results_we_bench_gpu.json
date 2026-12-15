@@ -1,0 +1,130 @@
+{
+ "time": "2026-10-02 23:31:26",
+ "bins": 300,
+ "per_bin": 100,
+ "models": {
+  "exmisa": {
+   "engine": "generated",
+   "device": "gpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 363393401.46666664,
+   "ms_per_iteration": 38.483860002209745,
+   "ms": {
+    "propagate": 25.263806704121333,
+    "kernel": 23.854059997635584,
+    "pcoord_bins": 0.37807995298256475,
+    "resample": 12.461116684911152,
+    "gather": 0.36443001590669155
+   },
+   "kernel_events_per_s": 15234027310.34827,
+   "loop_events_per_s": 9442748244.2198,
+   "probe": {
+    "generated": 14421285403.031862,
+    "compact": 1572404125.0022085,
+    "species-centred": 1485786239.159762
+   }
+  },
+  "erk_activation": {
+   "engine": "generated",
+   "device": "gpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 21932681502.733334,
+   "ms_per_iteration": 4209.232856666979,
+   "ms": {
+    "propagate": 4149.731536644201,
+    "kernel": 4146.966546665256,
+    "pcoord_bins": 1.352806684250633,
+    "resample": 5.286196650316318,
+    "gather": 1.091566658578813
+   },
+   "kernel_events_per_s": 5288849392.906314,
+   "loop_events_per_s": 5210612539.05074,
+   "probe": {
+    "generated": 4938977544.134503,
+    "compact": 764599406.9746993,
+    "species-centred": 955405430.8207648
+   }
+  },
+  "Motivating_example": {
+   "engine": "generated",
+   "device": "gpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 134702850.5,
+   "ms_per_iteration": 130.39416666918746,
+   "ms": {
+    "propagate": 119.86659000782917,
+    "kernel": 116.25441332968573,
+    "pcoord_bins": 2.834299967313806,
+    "resample": 5.018796663110455,
+    "gather": 2.370429993607104
+   },
+   "kernel_events_per_s": 1158690209.1879847,
+   "loop_events_per_s": 1033043532.0910004,
+   "probe": {
+    "generated": 1122716727.482646,
+    "compact": 399362998.001664,
+    "species-centred": 357512790.9490878
+   }
+  },
+  "fceri_ji": {
+   "engine": "compact",
+   "device": "gpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 494537675.43333334,
+   "ms_per_iteration": 1073.330536663222,
+   "ms": {
+    "propagate": 1048.8027766657372,
+    "kernel": 1026.8219866557047,
+    "pcoord_bins": 13.695579992296794,
+    "resample": 5.238596668156485,
+    "gather": 5.03673335382094
+   },
+   "kernel_events_per_s": 481619678.8345094,
+   "loop_events_per_s": 460750587.5783203,
+   "probe": {
+    "compact": 503435682.9637967,
+    "species-centred": 343718348.48279643
+   }
+  },
+  "egfr_net": {
+   "engine": "species-centred",
+   "device": "gpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 210888161.2,
+   "ms_per_iteration": 909.2741433375826,
+   "ms": {
+    "propagate": 882.5383800314739,
+    "kernel": 862.3888266893724,
+    "pcoord_bins": 13.47849330243965,
+    "resample": 5.088419994960229,
+    "gather": 6.794690038077533
+   },
+   "kernel_events_per_s": 244539533.29796642,
+   "loop_events_per_s": 231930230.00292706,
+   "probe": {
+    "compact": 14968756.341540098,
+    "species-centred": 121510512.56596556
+   }
+  },
+  "fceri_gamma": {
+   "engine": "compact",
+   "device": "gpu",
+   "walkers": 30000.0,
+   "events_per_iteration": 644861622.2666667,
+   "ms_per_iteration": 2639.343906667394,
+   "ms": {
+    "propagate": 2611.3213300084076,
+    "kernel": 2577.037029992789,
+    "pcoord_bins": 16.195256682112813,
+    "resample": 5.315203305023412,
+    "gather": 5.736063335401316
+   },
+   "kernel_events_per_s": 250233743.15598062,
+   "loop_events_per_s": 244326486.07771263,
+   "probe": {
+    "compact": 285594559.3858204,
+    "species-centred": 120778891.06346276
+   }
+  }
+ }
+}

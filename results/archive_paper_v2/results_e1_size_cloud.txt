@@ -1,0 +1,24 @@
+e1_size.py -- PLAN E1 step 3: the selection bias c 2^-64 / p_j on the package's models, next to rate rounding
+date 2026-10-14 08:53; machine vm (Linux-6.18.44-fc-v114-x86_64-with-glibc2.39); python 3.13.16; numba 0.68.0; numpy 2.5.3
+kernel copy: the package at ~/pkg (b444aeb); compact kernel on the CPU (c = 2 draws per choice); scale from gg.prepare(target_events=2000)
+question: for which models, if any, is the multiply-shift bias comparable with the rounding of rate constants?
+states: 512 walkers x 10 segments of ~2,000 events from x0, every segment end
+
+model                   ns    nr  bits log2 peak      p_min       bias   rounding     ratio
+birth_death              1     2    50     56.04   2.31e-01   4.70e-19   0.00e+00   rnd = 0   (30 s)
+schlogl                  1     4    45     55.81   3.26e-03   3.33e-17   8.19e-10   4.1e-08   (3 s)
+exmisa                   8    16    50     57.23   1.09e-07   9.95e-13   3.79e-11   2.6e-02   (3 s)
+Motivating_example      78   354    44     55.79   1.60e-05   6.78e-15   9.09e-13   7.5e-03   (1 s)
+erk_activation          34    65    46     56.88   1.25e-10   8.66e-10   5.84e-06   1.5e-04   (12 s)
+multisite_phos        1026  7680    34     55.59   3.74e-05   2.90e-15   1.66e-11   1.7e-04   (35 s)
+metapop_sir_100        300   600    38     55.31   6.94e-08   1.56e-12   1.60e-10   9.8e-03   (1 s)
+egfr_net               356  3749    44     55.81   3.00e-09   3.61e-11   3.45e-09   1.0e-02   (3 s)
+fceri_gamma           3744 58276    45     57.86   2.79e-06   3.89e-14   5.01e-09   7.8e-06   (37 s)
+fceri_ji               354  3680    46     57.36   1.92e-06   5.65e-14   7.28e-09   7.8e-06   (3 s)
+fceri_ji_fn            354  3680    46     56.91   2.54e-06   4.27e-14   7.28e-09   5.9e-06   (37 s)
+repressilator_fn         6    12    46     55.20   9.83e-04   1.10e-16   0.00e+00   rnd = 0   (40 s)
+toggle2_fn               2     4    48     55.27   5.76e-03   1.88e-17   0.00e+00   rnd = 0   (40 s)
+
+reading: bias is the bound c 2^-64 / p_min (Theorem 1), not a measurement; rounding = 0 means every constant
+         is exactly representable at the scale, and then the selection bias is the only deviation from the
+         intended rates. Per-draw bound in units: peak / 2^64 (e.g. log2 peak 56 -> 2^-8 of one unit).

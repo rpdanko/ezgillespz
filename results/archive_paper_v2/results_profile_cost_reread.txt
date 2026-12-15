@@ -1,0 +1,34 @@
+# suite: paper | machine desktop | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 | run rtx5070ti_c5719a99a88c | step profile_cost | re-read 2026-10-22 by profile_cost 4 (22 Oct 2026)
+Nsight Compute on the compact kernel, RE-READ of results_profile_cost.json (no new measurement) | profile_cost 4 (22 Oct 2026): per-step time fixed - ncu gives gpu__time_duration in 'ns', which was not converted, and the time was divided by the warps as if summed over them (suite c5719a9 printed 'time (us) 8.985e+07' for 5.75 us; writing); the plain timing (no profiler) printed beside it; --reread JSON re-renders a finished run without ncu; 3 (19 Oct 2026): the attribution line printed; 2: ncu search shared with wsl_tools; 1 profile_cost 1 (19 Oct 2026): ncu metrics of one compact-kernel launch, 1 vs 32 live walkers per warp
+
+per launch (one launch of the walk kernel, 64 warps):
+  metric                                                                 1 live          32 live   32 / 1
+  gpu__time_duration.sum                                              2.896e+07         1.41e+08     4.87
+  smsp__inst_executed.sum                                             6.783e+08        1.752e+09     2.58
+  smsp__thread_inst_executed_per_inst_executed.ratio                          1            12.18    12.18
+  smsp__sass_average_branch_targets_threads_uniform.pct                     100            77.45     0.77
+  smsp__sass_branch_targets.sum                                        3.35e+07        7.921e+07     2.36
+  smsp__sass_branch_targets_threads_divergent.sum                            64        1.786e+07 279072.58
+  dram__bytes_read.sum                                                      n/a              n/a
+  dram__bytes_write.sum                                                     n/a              n/a
+  lts__t_bytes.sum                                                    2.694e+08        1.965e+10    72.95
+  l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum                      3.229e+07        8.967e+08    27.77
+  l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum                     3.229e+07        8.004e+07     2.48
+  l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum                      6.213e+06        1.955e+08    31.47
+  l1tex__t_requests_pipe_lsu_mem_global_op_st.sum                     6.211e+06        2.256e+07     3.63
+  sm__warps_active.avg.pct_of_peak_sustained_active                        7.64             8.25     1.08
+  sm__throughput.avg.pct_of_peak_sustained_elapsed                         3.64             2.04     0.56
+  gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed             1.53             7.76     5.07
+
+per warp step (one event of every live walker in a warp):
+  time (us)            1 live         5.75   32 live        28.35   ratio   4.93
+  time (us), plain     1 live         5.36   32 live        26.63   ratio   4.97   (the same launch timed without the profiler)
+  warp instructions    1 live         2104   32 live         5507   ratio   2.62
+  DRAM bytes           1 live          nan   32 live          nan   ratio    nan
+  L2 bytes             1 live        835.7   32 live    6.175e+04   ratio  73.90
+  active threads per warp instruction: 1 live 1.00, 32 live 12.18 (of 32); branch efficiency with 32 live 77.5%
+  sectors per global load request: 1 live 1.00, 32 live 11.20; per store request: 1.00, 8.67
+
+attribution: a 32-live warp step takes 4.93x the 1-live step; it executes 2.62x the warp instructions with 12.2 of 32 threads active per instruction, and moves 73.90x the L2 bytes.
+  -> instructions grow less than time and bytes grow about as time: memory traffic sets the 32-live step
+VERDICT: PASS (measurement recorded)

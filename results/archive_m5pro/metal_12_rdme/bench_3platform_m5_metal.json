@@ -1,0 +1,28 @@
+{
+  "pr": "pr102",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 588, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 581, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 437, in _run_case_worker\n    eng.run(x0, 16, [0.02], seed=1)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/rdme/engine.py\", line 543, in run\n    out = self._run(x0, n, times, seed, chunks, cnt)\n  File \"~/scratch/wt_m5/main/ezgillespz/rdme/engine.py\", line 550, in _run\n    k = self._build(cnt)\n  File \"~/scratch/wt_m5/main/ezgillespz/rdme/engine.py\", line 507, in _build\n    raise RuntimeError(\"the lattice kernel's GPU path is CUDA-only in this prototype\")\nRuntimeError: the lattice kernel's GPU path is CUDA-only in this prototype\n"
+    },
+    {
+      "side": "main",
+      "error": "Traceback (most recent call last):\n  File \"~/scratch/paired_bench.py\", line 588, in <module>\n    main()\n    ~~~~^^\n  File \"~/scratch/paired_bench.py\", line 581, in main\n    res = _run_case_worker(args.pr, args.device, args.repo_dir, args.repeats)\n  File \"~/scratch/paired_bench.py\", line 437, in _run_case_worker\n    eng.run(x0, 16, [0.02], seed=1)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/rdme/engine.py\", line 543, in run\n    out = self._run(x0, n, times, seed, chunks, cnt)\n  File \"~/scratch/wt_m5/main/ezgillespz/rdme/engine.py\", line 550, in _run\n    k = self._build(cnt)\n  File \"~/scratch/wt_m5/main/ezgillespz/rdme/engine.py\", line 507, in _build\n    raise RuntimeError(\"the lattice kernel's GPU path is CUDA-only in this prototype\")\nRuntimeError: the lattice kernel's GPU path is CUDA-only in this prototype\n"
+    }
+  ],
+  "cases": [
+    {
+      "case": "rdme/lat_16x16",
+      "main_mevs": null,
+      "pr_mevs": 0.0,
+      "pr_med_s": 0.00502,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "ef79a800ab8343c8",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

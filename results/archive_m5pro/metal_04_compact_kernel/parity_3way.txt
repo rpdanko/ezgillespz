@@ -1,0 +1,20 @@
+3-Way Bit-Exact SHA-256 Parity Extract — Metal port step 4 (GpuEngine5 compact)
+Case                                                 Events     Status
+------------------------------------------------------------------------
+compact/Motivating_example(all)                        5931      EXACT
+compact/Motivating_example(core)                       5947      EXACT
+compact/Motivating_example(scan,sort,u)                5876      EXACT
+compact/egfr_net(rows)                                 6137      EXACT
+compact/erk_activation(rows)                          11677      EXACT
+compact/erk_activation(scan)                          11655      EXACT
+compact/exmisa(rows)                                  11893      EXACT
+compact/fceri_gamma(obmap)                             2528      EXACT
+compact/fceri_gamma_kinit_c1_reuse                     2539      EXACT
+compact/fceri_ji(rows)                                 6206      EXACT
+compact/fceri_ji_fn                                    3148      EXACT
+compact/fceri_ji_kinit_c1_reuse                        6271      EXACT
+compact/fn_test_oob_sb40                                351      EXACT
+compact/schlogl_fn                                     9780      EXACT
+compact/toggle2_fn                                     9953      EXACT
+------------------------------------------------------------------------
+TOTAL: 15/15 3-way CPU == Metal == CUDA SHA-256 bit-exact

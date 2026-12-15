@@ -1,0 +1,36 @@
+{
+  "pr": "pr102",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "rdme/lat_16x16",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.00435,
+      "pr_med_s": 0.00426,
+      "speedup": 1.019,
+      "parity": true,
+      "main_sha": "ef79a800ab8343c8",
+      "pr_sha": "ef79a800ab8343c8",
+      "main_times": [
+        0.003388,
+        0.004232,
+        0.004459,
+        0.004133,
+        0.004742,
+        0.004502
+      ],
+      "pr_times": [
+        0.003448,
+        0.004549,
+        0.004527,
+        0.002805,
+        0.004067,
+        0.004461
+      ]
+    }
+  ]
+}

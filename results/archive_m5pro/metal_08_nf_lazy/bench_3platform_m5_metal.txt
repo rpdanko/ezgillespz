@@ -1,0 +1,10 @@
+=== pr96 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  nf_lazy/fceri_x1                 main=N/A           pr=  277.72 M/s  (new port)
+  ERROR (main): 931e3243d7/scratch/paired_bench.py", line 328, in _run_case_worker
+    eng.segment(*S0, 1, 0.5, chunks=1, defer=True, budget=200)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/scratch/wt_m5/main/ez
+  ERROR (main): 931e3243d7/scratch/paired_bench.py", line 328, in _run_case_worker
+    eng.segment(*S0, 1, 0.5, chunks=1, defer=True, budget=200)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/scratch/wt_m5/main/ez

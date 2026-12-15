@@ -1,0 +1,107 @@
+Lanes per walker on the GPU: million events per second, whole segment (kernel alone in brackets). CPU threads: 16
+
+=== tcr: 150 rules, 183 patterns; evolved 2000 walkers on the CPU (5 s): 1348 species, 3668 entries; walkers hold up to 101 species (224 slots)
+  2500 walkers, about 994 events each:
+      CPU incr 145.2
+      1 lane generated: cold 0.2, warm 24.2 (58.2)
+      1 lane incr: cold 53.0, warm 52.5 (72.3)
+      4 lanes incr: cold 91.7, warm 92.3 (125.6)
+      8 lanes incr: cold 70.5, warm 99.5 (195.7)
+      16 lanes incr: cold 63.0, warm 87.9 (153.1)
+      32 lanes incr: cold 79.5, warm 90.2 (123.0)
+  16000 walkers, about 995 events each:
+      CPU incr 139.2
+      1 lane generated: cold 54.7, warm 92.8 (103.5)
+      1 lane incr: cold 217.6, warm 217.0 (271.5)
+      4 lanes incr: cold 194.5, warm 195.3 (243.6)
+      8 lanes incr: cold 210.2, warm 209.0 (265.8)
+      16 lanes incr: cold 179.2, warm 178.6 (219.6)
+      32 lanes incr: cold 129.6, warm 129.8 (148.7)
+  64000 walkers, about 498 events each:
+      CPU incr 145.0
+      1 lane generated: cold 97.3, warm 99.8 (123.0)
+      1 lane incr: cold 155.1, warm 154.3 (209.9)
+      4 lanes incr: cold 188.0, warm 185.6 (298.3)
+      8 lanes incr: cold 183.7, warm 184.7 (288.6)
+      16 lanes incr: cold 153.4, warm 155.6 (223.4)
+      32 lanes incr: cold 115.9, warm 115.8 (150.2)
+
+=== egfr_x1: 39 rules, 55 patterns; evolved 2000 walkers on the CPU (0 s): 21 species, 22 entries; walkers hold up to 11 species (48 slots)
+  2500 walkers, about 990 events each:
+      CPU incr 236.6
+      1 lane generated: cold 0.5, warm 152.0 (298.2)
+      1 lane incr: cold 230.8, warm 221.7 (330.7)
+      4 lanes incr: cold 157.9, warm 184.0 (247.3)
+      8 lanes incr: cold 118.1, warm 211.7 (309.4)
+      16 lanes incr: cold 96.6, warm 152.2 (188.5)
+      32 lanes incr: cold 68.6, warm 95.4 (108.4)
+  16000 walkers, about 991 events each:
+      CPU incr 226.7
+      1 lane generated: cold 651.8, warm 580.7 (1230.6)
+      1 lane incr: cold 817.0, warm 809.3 (2150.7)
+      4 lanes incr: cold 388.5, warm 388.6 (496.5)
+      8 lanes incr: cold 317.4, warm 374.3 (416.5)
+      16 lanes incr: cold 221.2, warm 220.8 (234.8)
+      32 lanes incr: cold 117.2, warm 116.7 (121.2)
+  64000 walkers, about 496 events each:
+      CPU incr 231.0
+      1 lane generated: cold 666.8, warm 643.9 (1646.3)
+      1 lane incr: cold 841.7, warm 785.9 (3135.8)
+      4 lanes incr: cold 484.8, warm 489.1 (600.1)
+      8 lanes incr: cold 371.6, warm 372.6 (433.8)
+      16 lanes incr: cold 219.6, warm 219.2 (237.3)
+      32 lanes incr: cold 116.7, warm 116.7 (122.1)
+
+=== fceri_x100: 22 rules, 27 patterns; evolved 2000 walkers on the CPU (0 s): 228 species, 437 entries; walkers hold up to 28 species (80 slots)
+  2500 walkers, about 994 events each:
+      CPU incr 213.1
+      1 lane generated: cold 0.5, warm 104.1 (167.4)
+      1 lane incr: cold 103.5, warm 171.5 (252.3)
+      4 lanes incr: cold 92.5, warm 174.8 (242.5)
+      8 lanes incr: cold 122.2, warm 154.3 (214.6)
+      16 lanes incr: cold 90.1, warm 154.1 (208.0)
+      32 lanes incr: cold 71.1, warm 103.6 (124.9)
+  16000 walkers, about 996 events each:
+      CPU incr 220.8
+      1 lane generated: cold 484.8, warm 425.2 (796.3)
+      1 lane incr: cold 500.2, warm 457.7 (781.4)
+      4 lanes incr: cold 326.2, warm 385.8 (459.4)
+      8 lanes incr: cold 319.8, warm 308.9 (379.3)
+      16 lanes incr: cold 218.0, warm 202.5 (245.1)
+      32 lanes incr: cold 136.3, warm 131.7 (143.3)
+  64000 walkers, about 498 events each:
+      CPU incr 219.3
+      1 lane generated: cold 373.1, warm 371.1 (1127.0)
+      1 lane incr: cold 484.4, warm 425.0 (1478.4)
+      4 lanes incr: cold 368.4, warm 411.9 (553.0)
+      8 lanes incr: cold 315.8, warm 311.3 (400.9)
+      16 lanes incr: cold 216.1, warm 217.7 (255.7)
+      32 lanes incr: cold 126.7, warm 128.9 (143.8)
+
+=== fceri_x1: 22 rules, 27 patterns; evolved 2000 walkers on the CPU (0 s): 2800 species, 11601 entries; walkers hold up to 28 species (80 slots)
+  2500 walkers, about 1026 events each:
+      CPU incr 131.9
+      1 lane generated: cold 0.5, warm 73.7 (99.0)
+      1 lane incr: cold 86.2, warm 90.1 (106.5)
+      4 lanes incr: cold 127.1, warm 128.5 (160.0)
+      8 lanes incr: cold 160.5, warm 159.2 (214.1)
+      16 lanes incr: cold 135.9, warm 135.4 (170.8)
+      32 lanes incr: cold 121.9, warm 128.5 (144.5)
+  16000 walkers, about 1027 events each:
+      CPU incr 162.8
+      1 lane generated: cold 314.6, warm 332.7 (476.5)
+      1 lane incr: cold 404.0, warm 391.1 (557.7)
+      4 lanes incr: cold 277.2, warm 291.2 (327.1)
+      8 lanes incr: cold 268.9, warm 264.9 (293.0)
+      16 lanes incr: cold 213.8, warm 213.4 (233.1)
+      32 lanes incr: cold 155.0, warm 153.8 (163.5)
+  64000 walkers, about 511 events each:
+      CPU incr 160.3
+      1 lane generated: cold 336.4, warm 340.7 (701.8)
+      1 lane incr: cold 289.4, warm 305.6 (526.3)
+      4 lanes incr: cold 316.5, warm 327.1 (401.1)
+      8 lanes incr: cold 271.5, warm 275.3 (322.3)
+      16 lanes incr: cold 212.6, warm 208.9 (238.6)
+      32 lanes incr: cold 151.0, warm 151.4 (164.4)
+
+Wrote <project>\gpu\results_coop_rule_bench.txt

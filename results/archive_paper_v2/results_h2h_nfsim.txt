@@ -1,0 +1,536 @@
+h2h_nfsim: gstore 6 vs NFsim 1.14.3 on ONE machine - per trajectory and ensemble, and the outputs side by side
+h2h_nfsim 3 (31 Oct 2026): the NFsim pilot is lengthened x4 until its CPU clock reads >= 0.2 s (2's smoke: 0 s on 45 events -> ZeroDivisionError); windows whose CPU delta reads 0 are dropped; started 2026-11-01 02:01
+pre-registration: this file's docstring (points, tools, time, estimators, agreement test, edg rule, verdict)
+machine: desktop, Windows-11-10.0.26200-SP0; cpu AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD; 16 logical CPUs; GPU NVIDIA GeForce RTX 5070 Ti; python 3.13.16, numpy 2.4.6, numba 0.68.0 (16 threads)
+gstore: gstore 7 (31 Oct 2026): Engine(variant=None) - base+coop on ; gstore.py md5 59b9cb9d7551; KSRC md5 908336b1364e (= the merged kernel 908336b1364e); KSRC_COOP md5 47a8ae0e29cd; BUD 64; package <project>\gstore\..\..\..\ezgillespz @ f7d3a54
+NFsim: <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe (md5 7eac04e188f9); version 1.14.3... ('starting NFsim v1.14.3...'); flags -cb (primary), -bscb (check); 16 processes at once for the whole-machine column
+protocol: BURN 5 / k_off (budget 900 s of NFsim), window min(2e+05 events, 120 s NFsim), best of 3 seeds; gstore ensembles: speed_gstore.one_point (~5000 events / walker / segment, launches <= 1 s)
+
+== tlbr sol_L20: 50 molecules, k_off 1, NFsim xml tlbr_sol_L20.xml (md5 ef34d148732e)
+  t0 5 (5 / k_off), window T 3293 (~200000 events at NFsim's pilot rate 60.7 / time, 1.90 us/event), t_obs 3298
+  tlbr sol_L20           S 50     kfx 1     cpu base n    256       8.68 M ev/s     141.72 ms/launch (1)      5302 B/walker  largest      10 ->      10 (1.4 %)  draws/ev 1.53  nulls 0
+  tlbr sol_L20           S 50     kfx 1     gpu base n  65536      54.87 M ev/s     817.71 ms/launch (7)      5302 B/walker  largest      10 ->      10 (0.4 %)  draws/ev 1.53  nulls 0
+  tlbr sol_L20           S 50     kfx 1     gpu base+coop n  65536      70.41 M ev/s     892.09 ms/launch (5)      5302 B/walker  largest      10 ->      10 (0.0 %)  draws/ev 1.53  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.78632  gstore      0.80859  z   -1.96
+    -cb    largest  NFsim       10.579  gstore       9.8555  z   +0.81
+    -cb    free     NFsim       10.684  gstore       9.5703  z   +1.96
+    -cb    bonds    NFsim       28.895  gstore       30.047  z   -1.58
+    -cb    largest q10/50/90  NFsim 7/9/16  gstore 6/9/15
+    -bscb  bound    NFsim         0.78  gstore      0.80859  z   -0.93  (not gated)
+    -bscb  largest  NFsim       10.667  gstore       9.8555  z   +0.89  (not gated)
+    -bscb  free     NFsim           11  gstore       9.5703  z   +0.93  (not gated)
+    -bscb  bonds    NFsim       29.667  gstore       30.047  z   -0.42  (not gated)
+    -bscb  largest q10/50/90  NFsim 9/11/12  gstore 6/9/15
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.665  (-bscb    0.667)  NFsim 16 at once    0.309  gstore 1 thread    0.994  gstore cpu base n 256 0.0339  gstore gpu base n 65536 0.0008  gstore gpu base+coop n 65536 0.0011
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.665  NFsim 16 at once     4.75 (sum 1/us     4.90)  gstore 1 thread    0.994  gstore cpu base 8.68  gstore gpu base 54.87  gstore gpu base+coop 70.41
+
+== tlbr sol_L40: 100 molecules, k_off 1, NFsim xml tlbr_sol_L40.xml (md5 083878cb888f)
+  t0 5 (5 / k_off), window T 1656 (~200000 events at NFsim's pilot rate 121 / time, 1.57 us/event), t_obs 1661
+  tlbr sol_L40           S 100    kfx 1     cpu base n    256       9.55 M ev/s     128.68 ms/launch (1)     10092 B/walker  largest      12 ->      12 (0.7 %)  draws/ev 1.52  nulls 0
+  tlbr sol_L40           S 100    kfx 1     gpu base n  65536      52.19 M ev/s     860.30 ms/launch (7)     10092 B/walker  largest      12 ->      12 (0.0 %)  draws/ev 1.52  nulls 0
+  tlbr sol_L40           S 100    kfx 1     gpu base+coop n  65536      60.15 M ev/s     870.95 ms/launch (6)     10092 B/walker  largest      12 ->      12 (0.1 %)  draws/ev 1.52  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.79474  gstore      0.79871  z   -0.44
+    -cb    largest  NFsim       11.368  gstore           12  z   -0.68
+    -cb    free     NFsim       20.526  gstore       20.129  z   +0.44
+    -cb    bonds    NFsim       58.684  gstore       59.473  z   -0.60
+    -cb    largest q10/50/90  NFsim 7/11/16  gstore 8/11/17
+    -bscb  bound    NFsim      0.78667  gstore      0.79871  z   -0.71  (not gated)
+    -bscb  largest  NFsim       12.333  gstore           12  z   +0.19  (not gated)
+    -bscb  free     NFsim       21.333  gstore       20.129  z   +0.71  (not gated)
+    -bscb  bonds    NFsim       60.333  gstore       59.473  z   +0.37  (not gated)
+    -bscb  largest q10/50/90  NFsim 10/13/15  gstore 8/11/17
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.660  (-bscb    0.660)  NFsim 16 at once    0.315  gstore 1 thread    0.995  gstore cpu base n 256 0.0373  gstore gpu base n 65536 0.0008  gstore gpu base+coop n 65536 0.0009
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.660  NFsim 16 at once     4.92 (sum 1/us     5.03)  gstore 1 thread    0.995  gstore cpu base 9.55  gstore gpu base 52.19  gstore gpu base+coop 60.15
+
+== tlbr sol_L80: 200 molecules, k_off 1, NFsim xml tlbr_sol_L80.xml (md5 502425daaf55)
+  t0 5 (5 / k_off), window T 829 (~200000 events at NFsim's pilot rate 241 / time, 1.57 us/event), t_obs 834
+  tlbr sol_L80           S 200    kfx 1     cpu base n    256       9.53 M ev/s     128.69 ms/launch (1)     19672 B/walker  largest      15 ->      15 (0.7 %)  draws/ev 1.51  nulls 0
+  tlbr sol_L80           S 200    kfx 1     gpu base n  65536      50.04 M ev/s     785.20 ms/launch (8)     19672 B/walker  largest      15 ->      15 (0.1 %)  draws/ev 1.51  nulls 0
+  tlbr sol_L80           S 200    kfx 1     gpu base+coop n  65536      54.52 M ev/s     823.50 ms/launch (7)     19672 B/walker  largest      15 ->      15 (0.1 %)  draws/ev 1.51  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.79579  gstore       0.8015  z   -1.07
+    -cb    largest  NFsim           15  gstore       14.762  z   +0.25
+    -cb    free     NFsim       40.842  gstore       39.699  z   +1.07
+    -cb    bonds    NFsim       120.05  gstore       119.89  z   +0.11
+    -cb    largest q10/50/90  NFsim 11/16/20  gstore 10/14/21
+    -bscb  bound    NFsim      0.79167  gstore       0.8015  z   -1.15  (not gated)
+    -bscb  largest  NFsim           13  gstore       14.762  z   -1.00  (not gated)
+    -bscb  free     NFsim       41.667  gstore       39.699  z   +1.15  (not gated)
+    -bscb  bonds    NFsim       118.67  gstore       119.89  z   -0.35  (not gated)
+    -bscb  largest q10/50/90  NFsim 11/13/15  gstore 10/14/21
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.634  (-bscb    0.638)  NFsim 16 at once    0.308  gstore 1 thread    0.987  gstore cpu base n 256 0.0372  gstore gpu base n 65536 0.0008  gstore gpu base+coop n 65536 0.0008
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.634  NFsim 16 at once     4.71 (sum 1/us     4.89)  gstore 1 thread    0.987  gstore cpu base 9.53  gstore gpu base 50.04  gstore gpu base+coop 54.52
+
+== tlbr sol_L160: 400 molecules, k_off 1, NFsim xml tlbr_sol_L160.xml (md5 e38ddbbb1017)
+  t0 5 (5 / k_off), window T 415.5 (~200000 events at NFsim's pilot rate 481 / time, 1.64 us/event), t_obs 420.5
+  tlbr sol_L160          S 400    kfx 1     cpu base n    256       9.03 M ev/s     135.74 ms/launch (1)     38832 B/walker  largest      18 ->      18 (2.1 %)  draws/ev 1.51  nulls 0
+  tlbr sol_L160          S 400    kfx 1     gpu base n  65536      48.14 M ev/s     816.19 ms/launch (8)     38832 B/walker  largest      18 ->      18 (0.2 %)  draws/ev 1.51  nulls 0
+  tlbr sol_L160          S 400    kfx 1     gpu base+coop n  65536      51.21 M ev/s     767.32 ms/launch (8)     38832 B/walker  largest      18 ->      18 (0.2 %)  draws/ev 1.51  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.79724  gstore      0.80011  z   -0.63
+    -cb    largest  NFsim       17.684  gstore       17.723  z   -0.03
+    -cb    free     NFsim       81.105  gstore       79.957  z   +0.63
+    -cb    bonds    NFsim       237.32  gstore        239.3  z   -0.95
+    -cb    largest q10/50/90  NFsim 12/17/25  gstore 12/17/24
+    -bscb  bound    NFsim       0.8025  gstore      0.80011  z   +0.24  (not gated)
+    -bscb  largest  NFsim       14.333  gstore       17.723  z   -1.40  (not gated)
+    -bscb  free     NFsim           79  gstore       79.957  z   -0.24  (not gated)
+    -bscb  bonds    NFsim          237  gstore        239.3  z   -1.11  (not gated)
+    -bscb  largest q10/50/90  NFsim 11/13/18  gstore 12/17/24
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.622  (-bscb    0.628)  NFsim 16 at once    0.297  gstore 1 thread    0.987  gstore cpu base n 256 0.0353  gstore gpu base n 65536 0.0007  gstore gpu base+coop n 65536 0.0008
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.622  NFsim 16 at once     4.66 (sum 1/us     4.75)  gstore 1 thread    0.987  gstore cpu base 9.03  gstore gpu base 48.14  gstore gpu base+coop 51.21
+
+== tlbr sol_x1: 750 molecules, k_off 1, NFsim xml tlbr_sol_x1.xml (md5 c19f6637b915)
+  t0 5 (5 / k_off), window T 221.2 (~200000 events at NFsim's pilot rate 904 / time, 1.83 us/event), t_obs 226.2
+  tlbr sol_x1            S 750    kfx 1     cpu base n    256       9.10 M ev/s     134.72 ms/launch (1)     72362 B/walker  largest      21 ->      20 (3.2 %)  draws/ev 1.51  nulls 0
+  tlbr sol_x1            S 750    kfx 1     gpu base n  65536      46.06 M ev/s     682.44 ms/launch (10)     72362 B/walker  largest      21 ->      21 (0.0 %)  draws/ev 1.51  nulls 0
+  tlbr sol_x1            S 750    kfx 1     gpu base+coop n  65536      49.27 M ev/s     708.90 ms/launch (9)     72362 B/walker  largest      21 ->      21 (0.2 %)  draws/ev 1.51  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.80161  gstore       0.7994  z   +0.59
+    -cb    largest  NFsim       19.684  gstore       20.543  z   -0.83
+    -cb    free     NFsim       148.79  gstore       150.45  z   -0.59
+    -cb    bonds    NFsim       451.11  gstore        449.9  z   +0.44
+    -cb    largest q10/50/90  NFsim 15/19/24  gstore 15/19/28
+    -bscb  bound    NFsim          0.8  gstore       0.7994  z   +0.05  (not gated)
+    -bscb  largest  NFsim           23  gstore       20.543  z   +0.59  (not gated)
+    -bscb  free     NFsim          150  gstore       150.45  z   -0.05  (not gated)
+    -bscb  bonds    NFsim          442  gstore        449.9  z   -0.92  (not gated)
+    -bscb  largest q10/50/90  NFsim 18/21/29  gstore 15/19/28
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.567  (-bscb    0.575)  NFsim 16 at once    0.283  gstore 1 thread    0.966  gstore cpu base n 256 0.0355  gstore gpu base n 65536 0.0007  gstore gpu base+coop n 65536 0.0008
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.567  NFsim 16 at once     4.30 (sum 1/us     4.49)  gstore 1 thread    0.966  gstore cpu base 9.10  gstore gpu base 46.06  gstore gpu base+coop 49.27
+
+== tlbr sol_x4: 3000 molecules, k_off 1, NFsim xml tlbr_sol_x4.xml (md5 05044bb3f671)
+  t0 5 (5 / k_off), window T 55 (~200000 events at NFsim's pilot rate 3.64e+03 / time, 1.99 us/event), t_obs 60
+  tlbr sol_x4            S 3000   kfx 1     cpu base n    256       8.59 M ev/s     142.80 ms/launch (1)    287912 B/walker  largest      28 ->      28 (1.4 %)  draws/ev 1.53  nulls 0
+  tlbr sol_x4            S 3000   kfx 1     gpu base n  32768      39.21 M ev/s     445.38 ms/launch (9)    287912 B/walker  largest      28 ->      28 (0.0 %)  draws/ev 1.53  nulls 0
+  tlbr sol_x4            S 3000   kfx 1     gpu base+coop n  32768      42.26 M ev/s     413.24 ms/launch (9)    287912 B/walker  largest      28 ->      28 (0.0 %)  draws/ev 1.53  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.80198  gstore      0.80061  z   +0.84
+    -cb    largest  NFsim       27.526  gstore       27.156  z   +0.23
+    -cb    free     NFsim       594.05  gstore       598.16  z   -0.84
+    -cb    bonds    NFsim       1805.9  gstore       1801.1  z   +0.94
+    -cb    largest q10/50/90  NFsim 22/25/34  gstore 20/25/36
+    -bscb  bound    NFsim      0.80567  gstore      0.80061  z   +1.22  (not gated)
+    -bscb  largest  NFsim       27.667  gstore       27.156  z   +0.18  (not gated)
+    -bscb  free     NFsim          583  gstore       598.16  z   -1.22  (not gated)
+    -bscb  bonds    NFsim         1810  gstore       1801.1  z   +0.83  (not gated)
+    -bscb  largest q10/50/90  NFsim 24/26/32  gstore 20/25/36
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.518  (-bscb    0.517)  NFsim 16 at once    0.159  gstore 1 thread    0.979  gstore cpu base n 256 0.0335  gstore gpu base n 32768 0.0012  gstore gpu base+coop n 32768 0.0013
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.518  NFsim 16 at once     2.46 (sum 1/us     2.55)  gstore 1 thread    0.979  gstore cpu base 8.59  gstore gpu base 39.21  gstore gpu base+coop 42.26
+
+== tlbr gel_L20: 50 molecules, k_off 1, NFsim xml tlbr_gel_L20.xml (md5 53d46e82bfc9)
+  t0 5 (5 / k_off), window T 1299 (~200000 events at NFsim's pilot rate 154 / time, 1.27 us/event), t_obs 1304
+  tlbr gel_L20           S 50     kfx 1     cpu base n    256       7.04 M ev/s     166.10 ms/launch (1)      5302 B/walker  largest      41 ->      41 (0.7 %)  draws/ev 2.56  nulls 0
+  tlbr gel_L20           S 50     kfx 1     gpu base n  65536      34.19 M ev/s     875.63 ms/launch (10)      5302 B/walker  largest      41 ->      41 (0.2 %)  draws/ev 2.55  nulls 0
+  tlbr gel_L20           S 50     kfx 1     gpu base+coop n  65536      53.90 M ev/s     793.43 ms/launch (7)      5302 B/walker  largest      41 ->      41 (0.2 %)  draws/ev 2.55  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim         0.98  gstore      0.98508  z   -1.14
+    -cb    largest  NFsim       43.421  gstore       41.641  z   +0.83
+    -cb    free     NFsim            1  gstore      0.74609  z   +1.14
+    -cb    bonds    NFsim       47.263  gstore       47.051  z   +0.62
+    -cb    largest q10/50/90  NFsim 27/48/50  gstore 27/45/50
+    -bscb  bound    NFsim         0.96  gstore      0.98508  z   -2.16  (not gated)
+    -bscb  largest  NFsim       31.667  gstore       41.641  z   -1.57  (not gated)
+    -bscb  free     NFsim            2  gstore      0.74609  z   +2.16  (not gated)
+    -bscb  bonds    NFsim       45.333  gstore       47.051  z   -4.98  (not gated)
+    -bscb  largest q10/50/90  NFsim 24/28/41  gstore 27/45/50
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.816  (-bscb    0.823)  NFsim 16 at once    0.395  gstore 1 thread    0.751  gstore cpu base n 256 0.0275  gstore gpu base n 65536 0.0005  gstore gpu base+coop n 65536 0.0008
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.816  NFsim 16 at once     6.12 (sum 1/us     6.30)  gstore 1 thread    0.751  gstore cpu base 7.04  gstore gpu base 34.19  gstore gpu base+coop 53.90
+
+== tlbr gel_L40: 100 molecules, k_off 1, NFsim xml tlbr_gel_L40.xml (md5 9536071075e4)
+  t0 5 (5 / k_off), window T 686.8 (~200000 events at NFsim's pilot rate 291 / time, 1.64 us/event), t_obs 691.8
+  tlbr gel_L40           S 100    kfx 1     cpu base n    256       6.61 M ev/s     176.59 ms/launch (1)     10092 B/walker  largest      81 ->      81 (0.4 %)  draws/ev 2.52  nulls 0
+  tlbr gel_L40           S 100    kfx 1     gpu base n  65536      27.55 M ev/s     836.15 ms/launch (13)     10092 B/walker  largest      79 ->      79 (0.1 %)  draws/ev 2.52  nulls 0
+  tlbr gel_L40           S 100    kfx 1     gpu base+coop n  65536      40.67 M ev/s     818.23 ms/launch (9)     10092 B/walker  largest      79 ->      79 (0.1 %)  draws/ev 2.52  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98105  gstore      0.98582  z   -1.52
+    -cb    largest  NFsim       78.737  gstore       77.969  z   +0.22
+    -cb    free     NFsim       1.8947  gstore        1.418  z   +1.52
+    -cb    bonds    NFsim       94.158  gstore       95.125  z   -2.12
+    -cb    largest q10/50/90  NFsim 59/83/91  gstore 48/84/97
+    -bscb  bound    NFsim      0.97667  gstore      0.98582  z   -0.76  (not gated)
+    -bscb  largest  NFsim       76.333  gstore       77.969  z   -0.21  (not gated)
+    -bscb  free     NFsim       2.3333  gstore        1.418  z   +0.76  (not gated)
+    -bscb  bonds    NFsim       92.667  gstore       95.125  z   -1.39  (not gated)
+    -bscb  largest q10/50/90  NFsim 65/81/86  gstore 48/84/97
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.627  (-bscb    0.625)  NFsim 16 at once    0.312  gstore 1 thread    0.696  gstore cpu base n 256 0.0258  gstore gpu base n 65536 0.0004  gstore gpu base+coop n 65536 0.0006
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.627  NFsim 16 at once     4.73 (sum 1/us     4.94)  gstore 1 thread    0.696  gstore cpu base 6.61  gstore gpu base 27.55  gstore gpu base+coop 40.67
+
+== tlbr gel_L80: 200 molecules, k_off 1, NFsim xml tlbr_gel_L80.xml (md5 1f0f239e0c7f)
+  t0 5 (5 / k_off), window T 355.3 (~200000 events at NFsim's pilot rate 563 / time, 2.18 us/event), t_obs 360.3
+  tlbr gel_L80           S 200    kfx 1     cpu base n    256       4.93 M ev/s     237.51 ms/launch (1)     19672 B/walker  largest     151 ->     157 (3.6 %)  draws/ev 2.43  nulls 0
+  tlbr gel_L80           S 200    kfx 1     gpu base n  65536      21.50 M ev/s     871.03 ms/launch (16)     19672 B/walker  largest     154 ->     154 (0.0 %)  draws/ev 2.43  nulls 0
+  tlbr gel_L80           S 200    kfx 1     gpu base+coop n  65536      30.40 M ev/s     821.05 ms/launch (12)     19672 B/walker  largest     154 ->     154 (0.0 %)  draws/ev 2.43  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98579  gstore      0.98385  z   +0.98
+    -cb    largest  NFsim       154.68  gstore       154.52  z   +0.02
+    -cb    free     NFsim       2.8421  gstore       3.2305  z   -0.98
+    -cb    bonds    NFsim       191.32  gstore       191.47  z   -0.22
+    -cb    largest q10/50/90  NFsim 103/165/192  gstore 98/162/188
+    -bscb  bound    NFsim      0.97833  gstore      0.98385  z   -1.24  (not gated)
+    -bscb  largest  NFsim       151.33  gstore       154.52  z   -0.23  (not gated)
+    -bscb  free     NFsim       4.3333  gstore       3.2305  z   +1.24  (not gated)
+    -bscb  bonds    NFsim          188  gstore       191.47  z   -1.99  (not gated)
+    -bscb  largest q10/50/90  NFsim 132/152/170  gstore 98/162/188
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.464  (-bscb    0.461)  NFsim 16 at once    0.238  gstore 1 thread    0.628  gstore cpu base n 256 0.0193  gstore gpu base n 65536 0.0003  gstore gpu base+coop n 65536 0.0005
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.464  NFsim 16 at once     3.71 (sum 1/us     3.79)  gstore 1 thread    0.628  gstore cpu base 4.93  gstore gpu base 21.50  gstore gpu base+coop 30.40
+
+== tlbr gel_L160: 400 molecules, k_off 1, NFsim xml tlbr_gel_L160.xml (md5 7c4a724ac2a4)
+  t0 5 (5 / k_off), window T 179.9 (~200000 events at NFsim's pilot rate 1.11e+03 / time, 3.23 us/event), t_obs 184.9
+  tlbr gel_L160          S 400    kfx 1     cpu base n    256       5.22 M ev/s     224.16 ms/launch (1)     38832 B/walker  largest     307 ->     308 (0.5 %)  draws/ev 2.36  nulls 0
+  tlbr gel_L160          S 400    kfx 1     gpu base n  65536      16.15 M ev/s     843.38 ms/launch (22)     38832 B/walker  largest     306 ->     306 (0.1 %)  draws/ev 2.36  nulls 0
+  tlbr gel_L160          S 400    kfx 1     gpu base+coop n  65536      24.51 M ev/s     814.84 ms/launch (15)     38832 B/walker  largest     306 ->     306 (0.0 %)  draws/ev 2.36  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98487  gstore      0.98481  z   +0.04
+    -cb    largest  NFsim       314.79  gstore       304.97  z   +0.70
+    -cb    free     NFsim       6.0526  gstore       6.0742  z   -0.04
+    -cb    bonds    NFsim       383.74  gstore       384.43  z   -0.62
+    -cb    largest q10/50/90  NFsim 254/329/376  gstore 218/324/362
+    -bscb  bound    NFsim       0.9875  gstore      0.98481  z   +0.70  (not gated)
+    -bscb  largest  NFsim       276.33  gstore       304.97  z   -0.52  (not gated)
+    -bscb  free     NFsim            5  gstore       6.0742  z   -0.70  (not gated)
+    -bscb  bonds    NFsim          384  gstore       384.43  z   -0.17  (not gated)
+    -bscb  largest q10/50/90  NFsim 199/329/333  gstore 218/324/362
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.311  (-bscb    0.313)  NFsim 16 at once    0.160  gstore 1 thread    0.544  gstore cpu base n 256 0.0204  gstore gpu base n 65536 0.0002  gstore gpu base+coop n 65536 0.0004
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.311  NFsim 16 at once     2.48 (sum 1/us     2.56)  gstore 1 thread    0.544  gstore cpu base 5.22  gstore gpu base 16.15  gstore gpu base+coop 24.51
+
+== tlbr gel_x1: 750 molecules, k_off 1, NFsim xml tlbr_gel_x1.xml (md5 b8bd3e872b00)
+  t0 5 (5 / k_off), window T 96.47 (~200000 events at NFsim's pilot rate 2.07e+03 / time, 5.02 us/event), t_obs 101.5
+  tlbr gel_x1            S 750    kfx 1     cpu base n    256       4.52 M ev/s     259.36 ms/launch (1)     72362 B/walker  largest     562 ->     575 (2.4 %)  draws/ev 2.33  nulls 0
+  tlbr gel_x1            S 750    kfx 1     gpu base n  65536      12.02 M ev/s     859.57 ms/launch (29)     72362 B/walker  largest     572 ->     572 (0.1 %)  draws/ev 2.33  nulls 0
+  tlbr gel_x1            S 750    kfx 1     gpu base+coop n  65536      20.62 M ev/s     807.25 ms/launch (18)     72362 B/walker  largest     572 ->     573 (0.1 %)  draws/ev 2.33  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98561  gstore       0.9844  z   +1.14
+    -cb    largest  NFsim       564.32  gstore       580.76  z   -0.67
+    -cb    free     NFsim       10.789  gstore       11.699  z   -1.14
+    -cb    bonds    NFsim       721.16  gstore       721.75  z   -0.45
+    -cb    largest q10/50/90  NFsim 442/576/670  gstore 449/609/670
+    -bscb  bound    NFsim      0.98889  gstore       0.9844  z   +4.81  (not gated)
+    -bscb  largest  NFsim       586.33  gstore       580.76  z   +0.08  (not gated)
+    -bscb  free     NFsim       8.3333  gstore       11.699  z   -4.81  (not gated)
+    -bscb  bonds    NFsim       724.33  gstore       721.75  z   +1.44  (not gated)
+    -bscb  largest q10/50/90  NFsim 492/630/664  gstore 449/609/670
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.193  (-bscb    0.193)  NFsim 16 at once    0.102  gstore 1 thread    0.477  gstore cpu base n 256 0.0176  gstore gpu base n 65536 0.0002  gstore gpu base+coop n 65536 0.0003
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.193  NFsim 16 at once     1.61 (sum 1/us     1.62)  gstore 1 thread    0.477  gstore cpu base 4.52  gstore gpu base 12.02  gstore gpu base+coop 20.62
+
+== tlbr gel_x4: 3000 molecules, k_off 1, NFsim xml tlbr_gel_x4.xml (md5 e2eb6454ec0d)
+  t0 5 (5 / k_off), window T 21.23 (~200000 events at NFsim's pilot rate 9.42e+03 / time, 15.66 us/event), t_obs 26.23
+  tlbr gel_x4            S 3000   kfx 1     cpu base n    256       2.89 M ev/s     405.60 ms/launch (1)    287912 B/walker  largest    2284 ->    2284 (0.0 %)  draws/ev 2.29  nulls 0
+  tlbr gel_x4            S 3000   kfx 1     gpu base n  32768       5.48 M ev/s     828.66 ms/launch (33)    287912 B/walker  largest    2299 ->    2296 (0.2 %)  draws/ev 2.29  nulls 0
+  tlbr gel_x4            S 3000   kfx 1     gpu base+coop n  32768      13.06 M ev/s     674.66 ms/launch (17)    287912 B/walker  largest    2299 ->    2296 (0.1 %)  draws/ev 2.29  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98458  gstore      0.98438  z   +0.38
+    -cb    largest  NFsim       2377.2  gstore       2309.1  z   +2.01
+    -cb    free     NFsim       46.263  gstore       46.848  z   -0.38
+    -cb    bonds    NFsim       2892.8  gstore       2892.2  z   +0.29
+    -cb    largest q10/50/90  NFsim 2275/2394/2503  gstore 1907/2394/2570
+    -bscb  bound    NFsim        0.985  gstore      0.98438  z   +0.31  (not gated)
+    -bscb  largest  NFsim         2320  gstore       2309.1  z   +0.56  (not gated)
+    -bscb  free     NFsim           45  gstore       46.848  z   -0.31  (not gated)
+    -bscb  bonds    NFsim       2890.7  gstore       2892.2  z   -0.25  (not gated)
+    -bscb  largest q10/50/90  NFsim 2309/2318/2332  gstore 1907/2394/2570
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.057  (-bscb    0.057)  NFsim 16 at once    0.026  gstore 1 thread    0.313  gstore cpu base n 256 0.0113  gstore gpu base n 32768 0.0002  gstore gpu base+coop n 32768 0.0004
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.057  NFsim 16 at once     0.40 (sum 1/us     0.41)  gstore 1 thread    0.313  gstore cpu base 2.89  gstore gpu base 5.48  gstore gpu base+coop 13.06
+
+== ft_tlbr S 1 kfx 1: 80 molecules, k_off 0.1, NFsim xml ft_tlbr.xml (md5 0e53571f3df7)
+  t0 50 (5 / k_off), window T 1.634e+04 (~200000 events at NFsim's pilot rate 12.2 / time, 1.77 us/event), t_obs 1.639e+04
+  ft_tlbr S 1 kfx 1      S 80     kfx 1     cpu base n    256       8.51 M ev/s     141.10 ms/launch (1)      8112 B/walker  largest      20 ->      22 (6.6 %)  draws/ev 1.56  nulls 0  <-- largest still moving: the start was not evolved
+  ft_tlbr S 1 kfx 1      S 80     kfx 1     gpu base n  65536      43.52 M ev/s     882.72 ms/launch (8)      8112 B/walker  largest      21 ->      21 (0.0 %)  draws/ev 1.56  nulls 0
+  ft_tlbr S 1 kfx 1      S 80     kfx 1     gpu base+coop n  65536      58.95 M ev/s     868.76 ms/launch (6)      8112 B/walker  largest      21 ->      21 (0.3 %)  draws/ev 1.56  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.90197  gstore      0.88608  z   +2.05
+    -cb    largest  NFsim       21.421  gstore       21.902  z   -0.24
+    -cb    free     NFsim       7.8421  gstore       9.1133  z   -2.05
+    -cb    bonds    NFsim       61.316  gstore       59.785  z   +1.96
+    -cb    largest q10/50/90  NFsim 13/19/34  gstore 12/20/34
+    -bscb  bound    NFsim      0.89583  gstore      0.88608  z   +1.14  (not gated)
+    -bscb  largest  NFsim           25  gstore       21.902  z   +0.47  (not gated)
+    -bscb  free     NFsim       8.3333  gstore       9.1133  z   -1.14  (not gated)
+    -bscb  bonds    NFsim       60.333  gstore       59.785  z   +0.45  (not gated)
+    -bscb  largest q10/50/90  NFsim 18/20/34  gstore 12/20/34
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.570  (-bscb    0.571)  NFsim 16 at once    0.275  gstore 1 thread    0.883  gstore cpu base n 256 0.0332  gstore gpu base n 65536 0.0007  gstore gpu base+coop n 65536 0.0009
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.570  NFsim 16 at once     4.30 (sum 1/us     4.41)  gstore 1 thread    0.883  gstore cpu base 8.51  gstore gpu base 43.52  gstore gpu base+coop 58.95
+
+== ft_tlbr S 1 kfx 10: 80 molecules, k_off 0.1, NFsim xml ft_tlbr_S1_k10.xml (md5 189137c0f70c)
+  t0 50 (5 / k_off), window T 8105 (~200000 events at NFsim's pilot rate 24.7 / time, 1.51 us/event), t_obs 8155
+  ft_tlbr S 1 kfx 10     S 80     kfx 1     cpu base n    256       6.80 M ev/s     171.29 ms/launch (1)      8112 B/walker  largest      66 ->      65 (0.5 %)  draws/ev 2.69  nulls 0
+  ft_tlbr S 1 kfx 10     S 80     kfx 1     gpu base n  65536      29.81 M ev/s     836.34 ms/launch (12)      8112 B/walker  largest      65 ->      65 (0.0 %)  draws/ev 2.69  nulls 0
+  ft_tlbr S 1 kfx 10     S 80     kfx 1     gpu base+coop n  65536      45.23 M ev/s     827.02 ms/launch (8)      8112 B/walker  largest      65 ->      65 (0.0 %)  draws/ev 2.69  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98158  gstore      0.98198  z   -0.10
+    -cb    largest  NFsim       60.526  gstore       66.219  z   -1.88
+    -cb    free     NFsim       1.4737  gstore       1.4414  z   +0.10
+    -cb    bonds    NFsim       75.158  gstore       75.988  z   -1.98
+    -cb    largest q10/50/90  NFsim 41/65/75  gstore 46/70/78
+    -bscb  bound    NFsim        0.975  gstore      0.98198  z   -0.96  (not gated)
+    -bscb  largest  NFsim       63.667  gstore       66.219  z   -0.33  (not gated)
+    -bscb  free     NFsim            2  gstore       1.4414  z   +0.96  (not gated)
+    -bscb  bonds    NFsim       74.333  gstore       75.988  z   -4.75  (not gated)
+    -bscb  largest q10/50/90  NFsim 53/67/73  gstore 46/70/78
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.663  (-bscb    0.665)  NFsim 16 at once    0.331  gstore 1 thread    0.714  gstore cpu base n 256 0.0266  gstore gpu base n 65536 0.0005  gstore gpu base+coop n 65536 0.0007
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.663  NFsim 16 at once     5.16 (sum 1/us     5.28)  gstore 1 thread    0.714  gstore cpu base 6.80  gstore gpu base 29.81  gstore gpu base+coop 45.23
+
+== ft_tlbr S 10 kfx 1: 800 molecules, k_off 0.1, NFsim xml ft_tlbr_S10_k1.xml (md5 09491db310aa)
+  t0 50 (5 / k_off), window T 1656 (~200000 events at NFsim's pilot rate 121 / time, 2.10 us/event), t_obs 1706
+  ft_tlbr S 10 kfx 1     S 800    kfx 1     cpu base n    256       8.14 M ev/s     147.31 ms/launch (1)     76512 B/walker  largest      57 ->      55 (3.6 %)  draws/ev 1.52  nulls 0
+  ft_tlbr S 10 kfx 1     S 800    kfx 1     gpu base n  65536      36.29 M ev/s     705.85 ms/launch (12)     76512 B/walker  largest      56 ->      56 (0.1 %)  draws/ev 1.52  nulls 0
+  ft_tlbr S 10 kfx 1     S 800    kfx 1     gpu base+coop n  65536      43.67 M ev/s     703.88 ms/launch (10)     76512 B/walker  largest      56 ->      56 (0.0 %)  draws/ev 1.52  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.88783  gstore      0.88734  z   +0.18
+    -cb    largest  NFsim       55.947  gstore       55.656  z   +0.08
+    -cb    free     NFsim       89.737  gstore       90.129  z   -0.18
+    -cb    bonds    NFsim       600.68  gstore       600.14  z   +0.23
+    -cb    largest q10/50/90  NFsim 36/63/69  gstore 34/51/82
+    -bscb  bound    NFsim      0.89208  gstore      0.88734  z   +0.40  (not gated)
+    -bscb  largest  NFsim           60  gstore       55.656  z   +0.37  (not gated)
+    -bscb  free     NFsim       86.333  gstore       90.129  z   -0.40  (not gated)
+    -bscb  bonds    NFsim          605  gstore       600.14  z   +0.66  (not gated)
+    -bscb  largest q10/50/90  NFsim 43/67/74  gstore 34/51/82
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.485  (-bscb    0.484)  NFsim 16 at once    0.225  gstore 1 thread    0.852  gstore cpu base n 256 0.0318  gstore gpu base n 65536 0.0006  gstore gpu base+coop n 65536 0.0007
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.485  NFsim 16 at once     3.44 (sum 1/us     3.62)  gstore 1 thread    0.852  gstore cpu base 8.14  gstore gpu base 36.29  gstore gpu base+coop 43.67
+
+== ft_tlbr S 10 kfx 10: 800 molecules, k_off 0.1, NFsim xml ft_tlbr_S10_k10.xml (md5 c5476beb8002)
+  t0 50 (5 / k_off), window T 871.2 (~200000 events at NFsim's pilot rate 230 / time, 5.62 us/event), t_obs 921.2
+  ft_tlbr S 10 kfx 10    S 800    kfx 1     cpu base n    256       4.41 M ev/s     264.18 ms/launch (1)     76512 B/walker  largest     622 ->     623 (0.1 %)  draws/ev 2.44  nulls 0
+  ft_tlbr S 10 kfx 10    S 800    kfx 1     gpu base n  65536      11.72 M ev/s     851.76 ms/launch (30)     76512 B/walker  largest     626 ->     626 (0.1 %)  draws/ev 2.44  nulls 0
+  ft_tlbr S 10 kfx 10    S 800    kfx 1     gpu base+coop n  65536      20.61 M ev/s     806.64 ms/launch (18)     76512 B/walker  largest     626 ->     626 (0.1 %)  draws/ev 2.44  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.97961  gstore      0.98048  z   -0.66
+    -cb    largest  NFsim       641.84  gstore       627.67  z   +0.64
+    -cb    free     NFsim       16.316  gstore       15.617  z   +0.66
+    -cb    bonds    NFsim       769.74  gstore       769.05  z   +0.65
+    -cb    largest q10/50/90  NFsim 560/670/715  gstore 490/657/714
+    -bscb  bound    NFsim      0.98208  gstore      0.98048  z   +0.76  (not gated)
+    -bscb  largest  NFsim       574.67  gstore       627.67  z   -0.55  (not gated)
+    -bscb  free     NFsim       14.333  gstore       15.617  z   -0.76  (not gated)
+    -bscb  bonds    NFsim          772  gstore       769.05  z   +1.17  (not gated)
+    -bscb  largest q10/50/90  NFsim 437/641/686  gstore 490/657/714
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.183  (-bscb    0.181)  NFsim 16 at once    0.094  gstore 1 thread    0.457  gstore cpu base n 256 0.0172  gstore gpu base n 65536 0.0002  gstore gpu base+coop n 65536 0.0003
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.183  NFsim 16 at once     1.47 (sum 1/us     1.50)  gstore 1 thread    0.457  gstore cpu base 4.41  gstore gpu base 11.72  gstore gpu base+coop 20.61
+
+== ft_tlbr S 100 kfx 1: 8000 molecules, k_off 0.1, NFsim xml ft_tlbr_S100_k1.xml (md5 6a7dcb27c969)
+  t0 50 (5 / k_off), window T 159.9 (~200000 events at NFsim's pilot rate 1.25e+03 / time, 2.72 us/event), t_obs 209.9
+  ft_tlbr S 100 kfx 1    S 8000   kfx 1     cpu base n    256       6.24 M ev/s     192.36 ms/launch (1)    760512 B/walker  largest     116 ->     111 (4.5 %)  draws/ev 1.54  nulls 0
+  ft_tlbr S 100 kfx 1    S 8000   kfx 1     gpu base n  16384      16.89 M ev/s     413.61 ms/launch (11)    760512 B/walker  largest     114 ->     113 (0.2 %)  draws/ev 1.54  nulls 0
+  ft_tlbr S 100 kfx 1    S 8000   kfx 1     gpu base+coop n  16384      23.50 M ev/s     363.38 ms/launch (9)    760512 B/walker  largest     114 ->     114 (0.1 %)  draws/ev 1.54  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.88569  gstore       0.8859  z   -0.28
+    -cb    largest  NFsim       110.21  gstore        112.3  z   -0.18
+    -cb    free     NFsim       914.47  gstore       912.82  z   +0.28
+    -cb    bonds    NFsim       5998.4  gstore       5998.4  z   +0.00
+    -cb    largest q10/50/90  NFsim 70/96/165  gstore 74/108/156
+    -bscb  bound    NFsim      0.88433  gstore       0.8859  z   -2.28  (not gated)
+    -bscb  largest  NFsim           82  gstore        112.3  z  -11.15  (not gated)
+    -bscb  free     NFsim       925.33  gstore       912.82  z   +2.28  (not gated)
+    -bscb  bonds    NFsim       5983.7  gstore       5998.4  z   -1.52  (not gated)
+    -bscb  largest q10/50/90  NFsim 80/81/84  gstore 74/108/156
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.378  (-bscb    0.381)  NFsim 16 at once    0.094  gstore 1 thread    0.824  gstore cpu base n 256 0.0244  gstore gpu base n 16384 0.0010  gstore gpu base+coop n 16384 0.0014
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.378  NFsim 16 at once     1.46 (sum 1/us     1.50)  gstore 1 thread    0.824  gstore cpu base 6.24  gstore gpu base 16.89  gstore gpu base+coop 23.50
+
+== ft_tlbr S 100 kfx 10: 8000 molecules, k_off 0.1, NFsim xml ft_tlbr_S100_k10.xml (md5 d0217a5f337b)
+  t0 50 (5 / k_off), window T 55.07 (~200000 events at NFsim's pilot rate 3.63e+03 / time, 31.50 us/event), t_obs 105.1
+  ft_tlbr S 100 kfx 10   S 8000   kfx 1     cpu base n    256       2.08 M ev/s     561.90 ms/launch (1)    760512 B/walker  largest    6329 ->    6350 (0.3 %)  draws/ev 2.39  nulls 0
+  ft_tlbr S 100 kfx 10   S 8000   kfx 1     gpu base n  16384       1.66 M ev/s     885.52 ms/launch (51)    760512 B/walker  largest    6305 ->    6311 (0.1 %)  draws/ev 2.39  nulls 0
+  ft_tlbr S 100 kfx 10   S 8000   kfx 1     gpu base+coop n  16384       6.24 M ev/s     631.47 ms/launch (19)    760512 B/walker  largest    6305 ->    6305 (0.0 %)  draws/ev 2.39  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98055  gstore      0.98043  z   +0.37
+    -cb    largest  NFsim       6425.3  gstore       6299.7  z   +1.43
+    -cb    free     NFsim       155.58  gstore       156.54  z   -0.37
+    -cb    bonds    NFsim       7705.1  gstore       7706.5  z   -0.49
+    -cb    largest q10/50/90  NFsim 6055/6447/6807  gstore 5743/6486/6832
+    -bscb  bound    NFsim       0.9805  gstore      0.98043  z   +0.08  (not gated)
+    -bscb  largest  NFsim         6582  gstore       6299.7  z   +4.42  (not gated)
+    -bscb  free     NFsim          156  gstore       156.54  z   -0.08  (not gated)
+    -bscb  bonds    NFsim         7709  gstore       7706.5  z   +0.41  (not gated)
+    -bscb  largest q10/50/90  NFsim 6518/6569/6651  gstore 5743/6486/6832
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.017  (-bscb    0.017)  NFsim 16 at once    0.008  gstore 1 thread    0.230  gstore cpu base n 256 0.0081  gstore gpu base n 16384 0.0001  gstore gpu base+coop n 16384 0.0004
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.017  NFsim 16 at once     0.13 (sum 1/us     0.14)  gstore 1 thread    0.230  gstore cpu base 2.08  gstore gpu base 1.66  gstore gpu base+coop 6.24
+
+== edg_branched_polymer S 1 kfx 1: 10 molecules, k_off 0.2, NFsim xml edg_branched_polymer.xml (md5 d71b3e0b9a94)
+  t0 25 (5 / k_off), window T 1.638e+04 (~200000 events at NFsim's pilot rate 12.2 / time, 4.97 us/event), t_obs 1.641e+04
+  edg_branched_polymer S 1 kfx 1 S 10     kfx 1     cpu base n    256       5.27 M ev/s     222.03 ms/launch (1)      1804 B/walker  largest       9 ->       9 (0.9 %)  draws/ev 3.00  nulls 0
+  edg_branched_polymer S 1 kfx 1 S 10     kfx 1     gpu base n  65536      37.08 M ev/s     901.83 ms/launch (9)      1804 B/walker  largest       9 ->       9 (0.0 %)  draws/ev 3.00  nulls 0
+  edg_branched_polymer S 1 kfx 1 S 10     kfx 1     gpu base+coop n  65536      63.57 M ev/s     788.97 ms/launch (6)      1804 B/walker  largest       9 ->       9 (0.1 %)  draws/ev 3.00  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.97368  gstore      0.97734  z   -0.34
+    -cb    largest  NFsim       9.2632  gstore       9.2812  z   -0.07
+    -cb    free     NFsim      0.26316  gstore      0.22656  z   +0.34
+    -cb    bonds    NFsim       8.5263  gstore       8.5859  z   -0.41
+    -cb    largest q10/50/90  NFsim 8/10/10  gstore 8/10/10
+    -bscb  bound    NFsim      0.96667  gstore      0.97734  z   -0.32  (not gated)
+    -bscb  largest  NFsim            9  gstore       9.2812  z   -0.28  (not gated)
+    -bscb  free     NFsim      0.33333  gstore      0.22656  z   +0.32  (not gated)
+    -bscb  bonds    NFsim       8.3333  gstore       8.5859  z   -0.38  (not gated)
+    -bscb  largest q10/50/90  NFsim 8/10/10  gstore 8/10/10
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.203  (-bscb    0.204)  NFsim 16 at once    0.097  gstore 1 thread    0.520  gstore cpu base n 256 0.0206  gstore gpu base n 65536 0.0006  gstore gpu base+coop n 65536 0.0010
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.203  NFsim 16 at once     1.52 (sum 1/us     1.55)  gstore 1 thread    0.520  gstore cpu base 5.27  gstore gpu base 37.08  gstore gpu base+coop 63.57
+
+== edg_branched_polymer S 10 kfx 1: 100 molecules, k_off 0.2, NFsim xml edg_branched_polymer_S10_k1.xml (md5 5a3b2e0e37ba)
+  t0 25 (5 / k_off), window T 1888 (~200000 events at NFsim's pilot rate 106 / time, 36.87 us/event), t_obs 1913
+  edg_branched_polymer S 10 kfx 1 S 100    kfx 1     cpu base n    256       4.07 M ev/s     288.29 ms/launch (1)     13324 B/walker  largest      90 ->      90 (0.3 %)  draws/ev 4.89  nulls 0
+  edg_branched_polymer S 10 kfx 1 S 100    kfx 1     gpu base n  65536      20.15 M ev/s     878.34 ms/launch (17)     13324 B/walker  largest      90 ->      90 (0.1 %)  draws/ev 4.89  nulls 0
+  edg_branched_polymer S 10 kfx 1 S 100    kfx 1     gpu base+coop n  65536      30.20 M ev/s     830.18 ms/launch (12)     13324 B/walker  largest      90 ->      90 (0.1 %)  draws/ev 4.89  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98211  gstore      0.98098  z   +0.34
+    -cb    largest  NFsim       86.632  gstore       90.297  z   -0.94
+    -cb    free     NFsim       1.7895  gstore       1.9023  z   -0.34
+    -cb    bonds    NFsim       95.789  gstore       95.648  z   +0.34
+    -cb    largest q10/50/90  NFsim 54/96/98  gstore 78/93/98
+    -bscb  bound    NFsim      0.98333  gstore      0.98098  z   +0.27  (not gated)
+    -bscb  largest  NFsim           79  gstore       90.297  z   -0.75  (not gated)
+    -bscb  free     NFsim       1.6667  gstore       1.9023  z   -0.27  (not gated)
+    -bscb  bonds    NFsim       95.667  gstore       95.648  z   +0.03  (not gated)
+    -bscb  largest q10/50/90  NFsim 58/92/95  gstore 78/93/98
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.028  (-bscb    0.028)  NFsim 16 at once    0.013  gstore 1 thread    0.402  gstore cpu base n 256 0.0159  gstore gpu base n 65536 0.0003  gstore gpu base+coop n 65536 0.0005
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.028  NFsim 16 at once     0.20 (sum 1/us     0.20)  gstore 1 thread    0.402  gstore cpu base 4.07  gstore gpu base 20.15  gstore gpu base+coop 30.20
+
+== edg_branched_polymer S 100 kfx 1: 1000 molecules, k_off 0.2, NFsim xml edg_branched_polymer_S100_k1.xml (md5 0576f5bf168d)
+  t0 25 (5 / k_off), window T 163.3 (~200000 events at NFsim's pilot rate 1.22e+03 / time, 270.08 us/event), t_obs 188.3
+  edg_branched_polymer S 100 kfx 1 S 1000   kfx 1     cpu base n    256       2.70 M ev/s     435.04 ms/launch (1)    128524 B/walker  largest     902 ->     899 (0.3 %)  draws/ev 4.77  nulls 0
+  edg_branched_polymer S 100 kfx 1 S 1000   kfx 1     gpu base n  65536       8.83 M ev/s     851.64 ms/launch (40)    128524 B/walker  largest     902 ->     902 (0.0 %)  draws/ev 4.78  nulls 0
+  edg_branched_polymer S 100 kfx 1 S 1000   kfx 1     gpu base+coop n  65536      16.99 M ev/s     769.75 ms/launch (23)    128524 B/walker  largest     902 ->     902 (0.0 %)  draws/ev 4.78  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98142  gstore      0.98129  z   +0.16
+    -cb    largest  NFsim       892.89  gstore       899.22  z   -0.37
+    -cb    free     NFsim       18.579  gstore       18.711  z   -0.16
+    -cb    bonds    NFsim       967.26  gstore       967.15  z   +0.10
+    -cb    largest q10/50/90  NFsim 868/907/944  gstore 846/918/948
+    -bscb  bound    NFsim        0.982  gstore      0.98129  z   +0.69  (not gated)
+    -bscb  largest  NFsim       809.67  gstore       899.22  z   -0.92  (not gated)
+    -bscb  free     NFsim           18  gstore       18.711  z   -0.69  (not gated)
+    -bscb  bonds    NFsim          967  gstore       967.15  z   -0.05  (not gated)
+    -bscb  largest q10/50/90  NFsim 670/866/927  gstore 846/918/948
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.003  (-bscb    0.003)  NFsim 16 at once    0.001  gstore 1 thread    0.278  gstore cpu base n 256 0.0105  gstore gpu base n 65536 0.0001  gstore gpu base+coop n 65536 0.0003
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.003  NFsim 16 at once     0.02 (sum 1/us     0.02)  gstore 1 thread    0.278  gstore cpu base 2.70  gstore gpu base 8.83  gstore gpu base+coop 16.99
+
+== edg_branched_polymer S 1000 kfx 1: 10000 molecules, k_off 0.2, NFsim xml edg_branched_polymer_S1000_k1.xml (md5 40332952e552)
+  t0 24.78 (short burn-in: 4.96 / k_off), window T 3.304 (~41087 events at NFsim's pilot rate 1.24e+04 / time, 2920.65 us/event), t_obs 28.08
+  edg_branched_polymer S 1000 kfx 1 S 10000  kfx 1     cpu base n    256       1.17 M ev/s     502.40 ms/launch (2)   1280524 B/walker  largest    9037 ->    9065 (0.3 %)  draws/ev 4.62  nulls 0
+  edg_branched_polymer S 1000 kfx 1 S 10000  kfx 1     gpu base n   8192       0.73 M ev/s     949.81 ms/launch (54)   1280524 B/walker  largest    9049 ->    9043 (0.1 %)  draws/ev 4.63  nulls 0
+  edg_branched_polymer S 1000 kfx 1 S 10000  kfx 1     gpu base+coop n   8192       3.66 M ev/s     642.52 ms/launch (16)   1280524 B/walker  largest    9049 ->    9051 (0.0 %)  draws/ev 4.63  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98165  gstore      0.98146  z   +0.71
+    -cb    largest  NFsim       9051.2  gstore       9041.9  z   +0.12
+    -cb    free     NFsim       183.53  gstore       185.38  z   -0.71
+    -cb    bonds    NFsim       9690.1  gstore       9687.2  z   +0.84
+    -cb    largest q10/50/90  NFsim 8803/9117/9269  gstore 8832/9132/9284
+    -bscb  bound    NFsim      0.98093  gstore      0.98146  z   -0.95  (not gated)
+    -bscb  largest  NFsim         9023  gstore       9041.9  z   -0.25  (not gated)
+    -bscb  free     NFsim       190.67  gstore       185.38  z   +0.95  (not gated)
+    -bscb  bonds    NFsim         9685  gstore       9687.2  z   -0.28  (not gated)
+    -bscb  largest q10/50/90  NFsim 8924/9057/9108  gstore 8832/9132/9284
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.000  (-bscb    0.000)  NFsim 16 at once    0.000  gstore 1 thread    0.144  gstore cpu base n 256 0.0046  gstore gpu base n 8192 0.0001  gstore gpu base+coop n 8192 0.0004
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.000  NFsim 16 at once     0.00 (sum 1/us     0.00)  gstore 1 thread    0.144  gstore cpu base 1.17  gstore gpu base 0.73  gstore gpu base+coop 3.66
+
+== ss_tlbr_rings S 1 kfx 1: 200 molecules, k_off 0.05, NFsim xml ss_tlbr_rings.xml (md5 260c75d67ad1)
+  t0 100 (5 / k_off), window T 6290 (~200000 events at NFsim's pilot rate 31.8 / time, 2.13 us/event), t_obs 6390
+  ss_tlbr_rings S 1 kfx 1 S 200    kfx 1     cpu base n    256       5.91 M ev/s     197.99 ms/launch (1)     19672 B/walker  largest     168 ->     165 (1.8 %)  draws/ev 2.77  nulls 0
+  ss_tlbr_rings S 1 kfx 1 S 200    kfx 1     gpu base n  65536      20.78 M ev/s     847.30 ms/launch (17)     19672 B/walker  largest     164 ->     164 (0.0 %)  draws/ev 2.77  nulls 0
+  ss_tlbr_rings S 1 kfx 1 S 200    kfx 1     gpu base+coop n  65536      29.41 M ev/s     847.87 ms/launch (12)     19672 B/walker  largest     164 ->     164 (0.1 %)  draws/ev 2.77  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.98816  gstore      0.98719  z   +0.45
+    -cb    largest  NFsim          165  gstore       167.18  z   -0.28
+    -cb    free     NFsim       2.3684  gstore       2.5625  z   -0.45
+    -cb    bonds    NFsim       193.63  gstore       193.15  z   +0.63
+    -cb    largest q10/50/90  NFsim 136/168/195  gstore 122/176/194
+    -bscb  bound    NFsim      0.99333  gstore      0.98719  z   +1.39  (not gated)
+    -bscb  largest  NFsim       145.33  gstore       167.18  z   -0.59  (not gated)
+    -bscb  free     NFsim       1.3333  gstore       2.5625  z   -1.39  (not gated)
+    -bscb  bonds    NFsim       193.67  gstore       193.15  z   +0.28  (not gated)
+    -bscb  largest q10/50/90  NFsim 93/180/184  gstore 122/176/194
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.477  (-bscb    0.477)  NFsim 16 at once    0.245  gstore 1 thread    0.651  gstore cpu base n 256 0.0231  gstore gpu base n 65536 0.0003  gstore gpu base+coop n 65536 0.0004
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.477  NFsim 16 at once     3.80 (sum 1/us     3.89)  gstore 1 thread    0.651  gstore cpu base 5.91  gstore gpu base 20.78  gstore gpu base+coop 29.41
+
+== combo_symmetric_rings S 1 kfx 1: 70 molecules, k_off 0.1, NFsim xml combo_symmetric_rings.xml (md5 3a482d92042f)
+  t0 50 (5 / k_off), window T 2.14e+04 (~200000 events at NFsim's pilot rate 9.35 / time, 1.14 us/event), t_obs 2.145e+04
+  combo_symmetric_rings S 1 kfx 1 S 70     kfx 1     cpu base n    256      11.98 M ev/s      99.36 ms/launch (1)      6436 B/walker  largest      10 ->      10 (2.4 %)  draws/ev 1.52  nulls 0
+  combo_symmetric_rings S 1 kfx 1 S 70     kfx 1     gpu base n  65536      69.90 M ev/s     872.78 ms/launch (5)      6436 B/walker  largest      10 ->      10 (0.0 %)  draws/ev 1.52  nulls 0
+  combo_symmetric_rings S 1 kfx 1 S 70     kfx 1     gpu base+coop n  65536      81.48 M ev/s     748.84 ms/launch (5)      6436 B/walker  largest      10 ->      10 (0.0 %)  draws/ev 1.52  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.88571  gstore      0.87712  z   +0.95
+    -cb    largest  NFsim       10.211  gstore       9.8477  z   +0.58
+    -cb    free     NFsim            8  gstore       8.6016  z   -0.95
+    -cb    bonds    NFsim       47.211  gstore       46.137  z   +1.36
+    -cb    largest q10/50/90  NFsim 8/9/14  gstore 7/9/13
+    -bscb  bound    NFsim      0.88095  gstore      0.87712  z   +0.39  (not gated)
+    -bscb  largest  NFsim       11.333  gstore       9.8477  z   +0.84  (not gated)
+    -bscb  free     NFsim       8.3333  gstore       8.6016  z   -0.39  (not gated)
+    -bscb  bonds    NFsim       46.333  gstore       46.137  z   +0.16  (not gated)
+    -bscb  largest q10/50/90  NFsim 9/12/14  gstore 7/9/13
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.867  (-bscb    0.902)  NFsim 16 at once    0.421  gstore 1 thread    1.281  gstore cpu base n 256 0.0468  gstore gpu base n 65536 0.0011  gstore gpu base+coop n 65536 0.0012
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.867  NFsim 16 at once     6.55 (sum 1/us     6.71)  gstore 1 thread    1.281  gstore cpu base 11.98  gstore gpu base 69.90  gstore gpu base+coop 81.48
+
+== ss_symmetric_homopoly S 1 kfx 1: 200 molecules, k_off 0.2, NFsim xml ss_symmetric_homopoly.xml (md5 72797258eabc)
+  t0 25 (5 / k_off), window T 3392 (~200000 events at NFsim's pilot rate 59 / time, 1.86 us/event), t_obs 3417
+  ss_symmetric_homopoly S 1 kfx 1 S 200    kfx 1     cpu base n    256      10.59 M ev/s     111.86 ms/launch (1)     17692 B/walker  largest      15 ->      15 (2.8 %)  draws/ev 1.52  nulls 0
+  ss_symmetric_homopoly S 1 kfx 1 S 200    kfx 1     gpu base n  65536      57.05 M ev/s     760.23 ms/launch (7)     17692 B/walker  largest      15 ->      15 (0.0 %)  draws/ev 1.52  nulls 0
+  ss_symmetric_homopoly S 1 kfx 1 S 200    kfx 1     gpu base+coop n  65536      58.01 M ev/s     747.68 ms/launch (7)     17692 B/walker  largest      15 ->      15 (0.0 %)  draws/ev 1.52  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim        0.925  gstore      0.92807  z   -0.68
+    -cb    largest  NFsim       14.316  gstore       14.676  z   -0.36
+    -cb    free     NFsim           15  gstore       14.387  z   +0.68
+    -cb    bonds    NFsim       144.68  gstore        145.7  z   -1.07
+    -cb    largest q10/50/90  NFsim 10/13/20  gstore 11/14/19
+    -bscb  bound    NFsim        0.925  gstore      0.92807  z   -0.26  (not gated)
+    -bscb  largest  NFsim       11.667  gstore       14.676  z   -2.46  (not gated)
+    -bscb  free     NFsim           15  gstore       14.387  z   +0.26  (not gated)
+    -bscb  bonds    NFsim       143.33  gstore        145.7  z   -0.74  (not gated)
+    -bscb  largest q10/50/90  NFsim 10/11/13  gstore 11/14/19
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    0.546  (-bscb    0.549)  NFsim 16 at once    0.256  gstore 1 thread    1.167  gstore cpu base n 256 0.0414  gstore gpu base n 65536 0.0009  gstore gpu base+coop n 65536 0.0009
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    0.546  NFsim 16 at once     3.94 (sum 1/us     4.05)  gstore 1 thread    1.167  gstore cpu base 10.59  gstore gpu base 57.05  gstore gpu base+coop 58.01
+
+== nf_linear_polymer S 1 kfx 1: 50 molecules, k_off 0.05, NFsim xml nf_linear_polymer.xml (md5 94b6b3ef167e)
+  t0 100 (5 / k_off), window T 5.309e+04 (~200000 events at NFsim's pilot rate 3.77 / time, 0.80 us/event), t_obs 5.319e+04
+  nf_linear_polymer S 1 kfx 1 S 50     kfx 1     cpu base n    256      11.38 M ev/s     104.53 ms/launch (1)      4796 B/walker  largest      11 ->      11 (2.7 %)  draws/ev 1.58  nulls 0
+  nf_linear_polymer S 1 kfx 1 S 50     kfx 1     gpu base n  65536      81.84 M ev/s     742.35 ms/launch (5)      4796 B/walker  largest      11 ->      11 (0.3 %)  draws/ev 1.58  nulls 0
+  nf_linear_polymer S 1 kfx 1 S 50     kfx 1     gpu base+coop n  65536      85.06 M ev/s     714.25 ms/launch (5)      4796 B/walker  largest      11 ->      11 (0.3 %)  draws/ev 1.58  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.91368  gstore      0.92609  z   -1.13
+    -cb    largest  NFsim       10.316  gstore       10.605  z   -0.29
+    -cb    free     NFsim       4.3158  gstore       3.6953  z   +1.13
+    -cb    bonds    NFsim           36  gstore       36.062  z   -0.10
+    -cb    largest q10/50/90  NFsim 8/9/13  gstore 7/10/15
+    -bscb  bound    NFsim      0.92667  gstore      0.92609  z   +0.02  (not gated)
+    -bscb  largest  NFsim       8.3333  gstore       10.605  z   -5.90  (not gated)
+    -bscb  free     NFsim       3.6667  gstore       3.6953  z   -0.02  (not gated)
+    -bscb  bonds    NFsim           35  gstore       36.062  z   -1.79  (not gated)
+    -bscb  largest q10/50/90  NFsim 8/8/9  gstore 7/10/15
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    1.255  (-bscb    1.240)  NFsim 16 at once    0.587  gstore 1 thread    1.253  gstore cpu base n 256 0.0445  gstore gpu base n 65536 0.0012  gstore gpu base+coop n 65536 0.0013
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    1.255  NFsim 16 at once     8.70 (sum 1/us     9.29)  gstore 1 thread    1.253  gstore cpu base 11.38  gstore gpu base 81.84  gstore gpu base+coop 85.06
+
+== ss_long_polymer S 1 kfx 1: 300 molecules, k_off 0.2, NFsim xml ss_long_polymer.xml (md5 2cc813ba81ec)
+  t0 25 (5 / k_off), window T 2138 (~200000 events at NFsim's pilot rate 93.5 / time, 0.91 us/event), t_obs 2163
+  ss_long_polymer S 1 kfx 1 S 300    kfx 1     cpu base n    256      10.81 M ev/s     109.04 ms/launch (1)     26296 B/walker  largest      19 ->      19 (1.0 %)  draws/ev 1.52  nulls 0
+  ss_long_polymer S 1 kfx 1 S 300    kfx 1     gpu base n  65536      57.00 M ev/s     757.37 ms/launch (7)     26296 B/walker  largest      19 ->      19 (0.0 %)  draws/ev 1.52  nulls 0
+  ss_long_polymer S 1 kfx 1 S 300    kfx 1     gpu base+coop n  65536      56.48 M ev/s     764.27 ms/launch (7)     26296 B/walker  largest      19 ->      19 (0.0 %)  draws/ev 1.52  nulls 0
+  observables at t_obs (NFsim -cb 19 trajectories, -bscb 3; gstore CPU base 256 walkers, seed 4242):
+    -cb    bound    NFsim      0.94842  gstore      0.94978  z   -0.39
+    -cb    largest  NFsim       20.368  gstore        18.73  z   +1.25
+    -cb    free     NFsim       15.474  gstore       15.066  z   +0.39
+    -cb    bonds    NFsim       231.63  gstore       232.16  z   -0.49
+    -cb    largest q10/50/90  NFsim 16/19/26  gstore 13/18/25
+    -bscb  bound    NFsim      0.94333  gstore      0.94978  z   -0.83  (not gated)
+    -bscb  largest  NFsim           21  gstore        18.73  z   +0.97  (not gated)
+    -bscb  free     NFsim           17  gstore       15.066  z   +0.83  (not gated)
+    -bscb  bonds    NFsim          233  gstore       232.16  z   +0.79  (not gated)
+    -bscb  largest q10/50/90  NFsim 18/21/24  gstore 13/18/25
+  per trajectory (M events / wall-s of one realisation):  NFsim -cb 1 proc    1.143  (-bscb    1.129)  NFsim 16 at once    0.518  gstore 1 thread    1.204  gstore cpu base n 256 0.0422  gstore gpu base n 65536 0.0009  gstore gpu base+coop n 65536 0.0009
+  ensemble (M events / wall-s, whole machine):  NFsim 1 proc    1.143  NFsim 16 at once     7.79 (sum 1/us     8.21)  gstore 1 thread    1.204  gstore cpu base 10.81  gstore gpu base 57.00  gstore gpu base+coop 56.48
+
+AGREEMENT (gated): 108 tests, bar |z| <= 3.91 (family-wise 1 %): PASS
+
+edg fairness (request item 6):
+  edg_branched_polymer S 1 kfx 1           10 molecules  NFsim -cb      4.92 us/event  -bscb      4.91
+  edg_branched_polymer S 10 kfx 1         100 molecules  NFsim -cb     35.81 us/event  -bscb     36.07
+  edg_branched_polymer S 100 kfx 1       1000 molecules  NFsim -cb    353.16 us/event  -bscb    351.45
+  edg_branched_polymer S 1000 kfx 1     10000 molecules  NFsim -cb   3550.76 us/event  -bscb   3585.96
+  log-log slope of NFsim -cb us/event vs molecules: 0.96 (1 = linear in N)
+  edg agreement passed -> edg ratios QUOTABLE; quoted against NFsim's faster exact flag per point (rows above)
+
+short burn-in points (timing in the transient, marked): edg_branched_polymer S 1000 kfx 1
+refused by gstore: none
+tool failures: none
+finished 2026-11-01 08:20 (378 min)
+VERDICT: PASS

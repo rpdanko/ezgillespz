@@ -1,0 +1,6 @@
+colony_fixed_N64_dR1_32.net: 8192 runs, 395 s wall; m0 33 q0 357 m_u 23
+  t_half 21.83 +- 0.40
+  P_high: t0 1.000 t5 0.865 t10 0.716 t15 0.612 t20 0.524 t25 0.454 t30 0.388 t35 0.335 t40 0.288 t45 0.245 t50 0.215 t55 0.186 t60 0.162 t65 0.140 t70 0.123 t75 0.107 t80 0.093
+  E On at t 80.5: 5.291
+  P_high at every output time saved to colony_fixed_N64_dR1_32_ph_8192.npz
+  E n: t0 64.00 t10 64.00 t20 64.00 t30 64.00 t40 64.00 t50 64.00 t60 64.00 t70 64.00 t80 64.00

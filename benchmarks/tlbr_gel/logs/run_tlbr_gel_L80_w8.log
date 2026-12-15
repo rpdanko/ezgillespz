@@ -1,0 +1,2 @@
+t=0.200 events=2029 wall=26.36s ev/s=77 new_species=42147 total=42149 engine_s=26.25 kernel_s=0.02 largest=185 slots_max=10
+t=0.400 events=664 wall=68.22s ev/s=9.73 new_species=81876 total=124025 engine_s=68.19 kernel_s=0.01 largest=190 slots_max=9

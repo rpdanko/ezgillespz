@@ -1,0 +1,21 @@
+CPU SIMD backend CPU Crossover Benchmark (benchmarks/cross_bench.py --no-gpu)
+Main (d4dc306) vs the SIMD backend branch (c7dd4b5) | Apple M5 Pro | 15 CPU threads | numba 0.68.0 | numpy 2.4.6
+Model                   Rxns Kernel              main (M/s)  branch (M/s)   Speedup
+------------------------------------------------------------------------------------
+exmisa                    16 generated                489.8         691.6     1.41x
+exmisa                    16 compact                  365.9         362.8     0.99x
+exmisa                    16 reaction-centred         308.5         375.2     1.22x
+erk_activation            65 generated                348.7         463.2     1.33x
+erk_activation            65 compact                  240.2         429.0     1.79x
+erk_activation            65 reaction-centred         253.2         358.9     1.42x
+sir_ring_20              120 generated                199.5         317.1     1.59x
+sir_ring_20              120 compact                  392.7         424.4     1.08x
+sir_ring_20              120 reaction-centred         256.6         354.0     1.38x
+sir_ring_40              240 generated                105.0         196.4     1.87x
+sir_ring_40              240 compact                  335.3         310.3     0.93x
+sir_ring_40              240 reaction-centred         236.4         279.0     1.18x
+Motivating_example       354 generated                 69.3         140.0     2.02x
+Motivating_example       354 compact                  159.9         283.3     1.77x
+Motivating_example       354 reaction-centred         120.8         142.2     1.18x
+metapop_sir_100          600 compact                  323.6         296.4     0.92x
+metapop_sir_100          600 reaction-centred         210.4         205.4     0.98x

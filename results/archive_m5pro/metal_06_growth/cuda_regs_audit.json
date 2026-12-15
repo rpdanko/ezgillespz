@@ -1,0 +1,26 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "cc": [
+    7,
+    5
+  ],
+  "sms": 68,
+  "kernels": [
+    {
+      "case": "growth/growing_cell",
+      "kernel": "k_init",
+      "regs": 64,
+      "lmem": 0,
+      "smem": 0,
+      "s": 11.78
+    },
+    {
+      "case": "growth/growing_cell",
+      "kernel": "k_walk",
+      "regs": 135,
+      "lmem": 0,
+      "smem": 0,
+      "s": 11.78
+    }
+  ]
+}

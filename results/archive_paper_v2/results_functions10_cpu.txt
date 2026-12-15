@@ -1,0 +1,12 @@
+# suite: paper  | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 | run rtx5070ti_c5719a99a88c | step fn_validate_10
+Functional rate laws: checks on the CPU
+bngsim 0.16.0
+
+=== 10. fceri_ji_fn against bngsim, large sample (24000 bngsim runs in batches with separate seeds; 96000 walkers of ours, compact kernel, CPU)
+    firings of the functional reactions  ours 980.987 | bngsim 979.441 | difference +0.16% +- 0.34% (z +0.47)
+    RecSykPS at the end                  ours 4.583 | bngsim 4.564 | difference +0.41% +- 0.33% (z +1.24)
+    events (bngsim: sum of its counts)   ours 18389.062 | bngsim 18385.414 | difference +0.02% +- 0.06% (z +0.33)
+    ours 16 s, bngsim 422 s  ok
+
+All checks passed.
+Wrote <project>\bench_suite\runs\rtx5070ti_c5719a99a88c/results_functions10_cpu.txt

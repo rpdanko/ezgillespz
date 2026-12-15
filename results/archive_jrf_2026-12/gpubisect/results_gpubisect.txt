@@ -1,0 +1,115 @@
+# results_gpubisect.txt - GPU kernels, evolved ensembles (net_bench's protocol); written 2026-12-05 03:33 by gpubisect.py --collate
+# rounds read: 12 files; c5719a9: NVIDIA GeForce RTX 5070 Ti, 14.7 GB free, numba 0.68.0; cf4d240: NVIDIA GeForce RTX 5070 Ti, 14.7 GB free, numba 0.68.0; afb31c4-rows: NVIDIA GeForce RTX 5070 Ti, 14.7 GB free, numba 0.68.0; afb31c4: NVIDIA GeForce RTX 5070 Ti, 14.7 GB free, numba 0.68.0
+# M events/s, best over rounds x reps; launches as in the SI table's run; afb31c4-rows = afb31c4 with layout 'rows', signed indices (c5719a9's defaults)
+# SI = bench_suite\runs\rtx5070ti_c5719a99a88c\results_net5.txt (c5719a9); stim = results_net_stim.txt (afb31c4)
+
+model              row                      c5719a9   cf4d240 afb31c4-rows   afb31c4  afb/c57 rows/c57 afb/rows         SI     stim
+exmisa             compact 1000                97.4      97.1     101.7     111.1     1.14    1.04    1.09       94.0    109.7
+exmisa             compact 4000               379.0     383.2     406.5     447.4     1.18    1.07    1.10      373.7    438.0
+exmisa             compact 16000             1303.9    1306.7    1386.8    1619.7     1.24    1.06    1.17     1273.2   1547.5
+exmisa             compact 64000             2220.7    2231.5    2425.2    2869.9     1.29    1.09    1.18     2087.2   2814.7
+exmisa             compact 256000            2472.7    2470.2    3047.2    3951.7     1.60    1.23    1.30     2326.5   3941.1
+exmisa             species-centred 1000       121.8     121.1     133.9     132.9     1.09    1.10    0.99      119.4    131.4
+exmisa             species-centred 4000       480.1     475.4     531.6     528.4     1.10    1.11    0.99      446.7    512.3
+exmisa             species-centred 16000     1641.9    1718.6    1864.4    1859.3     1.13    1.14    1.00     1604.1   1779.6
+exmisa             species-centred 64000     2826.2    2923.0    3400.5    3389.6     1.20    1.20    1.00     2751.9   3395.7
+exmisa             species-centred 256000    3222.1    3381.8    4326.5    4342.5     1.35    1.34    1.00     3087.8   4327.8
+
+erk_activation     compact 1000                86.3      87.4     128.0     155.0     1.80    1.48    1.21       82.0    147.5
+erk_activation     compact 4000               332.2     339.5     482.4     548.1     1.65    1.45    1.14      323.9    553.1
+erk_activation     compact 16000             1013.7    1000.1    1396.2    1696.2     1.67    1.38    1.21      970.8   1640.1
+erk_activation     compact 64000             1622.7    1613.6    1889.1    3001.7     1.85    1.16    1.59     1536.6   2841.4
+erk_activation     compact 256000            1673.9    1673.4    2190.9    4171.8     2.49    1.31    1.90     1568.7   4145.2
+erk_activation     species-centred 1000        92.5     100.6     118.3     118.4     1.28    1.28    1.00       86.7    104.4
+erk_activation     species-centred 4000       361.7     371.5     460.2     460.6     1.27    1.27    1.00      343.3    436.8
+erk_activation     species-centred 16000     1056.2    1158.9    1317.3    1318.9     1.25    1.25    1.00     1006.7   1296.2
+erk_activation     species-centred 64000     1661.9    1826.7    1721.0    1723.8     1.04    1.04    1.00     1579.8   1690.8
+erk_activation     species-centred 256000    1666.7    1868.3    2051.8    2056.0     1.23    1.23    1.00     1564.1   2016.3
+
+Motivating_example compact 1000                35.8      36.7      50.1      44.8     1.25    1.40    0.89       34.8     44.5
+Motivating_example compact 4000               142.4     143.6     192.0     173.4     1.22    1.35    0.90      137.4    173.2
+Motivating_example compact 16000              493.5     490.1     695.3     649.9     1.32    1.41    0.93      471.5    650.8
+Motivating_example compact 64000              664.7     661.8     561.0     340.2     0.51    0.84    0.61      651.7    336.7
+Motivating_example compact 256000             627.5     628.3     551.3     357.8     0.57    0.88    0.65      617.7    354.5
+Motivating_example species-centred 1000        33.7      34.8      37.2      37.3     1.11    1.11    1.00       32.7     37.3
+Motivating_example species-centred 4000       131.3     135.5     144.7     145.0     1.10    1.10    1.00      127.0    144.5
+Motivating_example species-centred 16000      484.3     493.3     531.1     530.8     1.10    1.10    1.00      466.9    528.4
+Motivating_example species-centred 64000      565.3     847.9     586.9     585.9     1.04    1.04    1.00      559.9    584.4
+Motivating_example species-centred 256000     508.1     863.8     634.9     634.9     1.25    1.25    1.00      502.9    625.3
+
+metapop_sir_100    compact 1000                63.8      64.0      67.9      67.9     1.06    1.06    1.00       62.4     68.2
+metapop_sir_100    compact 4000               248.5     250.2     265.2     268.5     1.08    1.07    1.01      240.5    263.6
+metapop_sir_100    compact 16000              802.7     804.4     872.7     878.8     1.09    1.09    1.01      765.0    838.6
+metapop_sir_100    compact 64000             1133.6    1144.6     946.5     685.9     0.61    0.83    0.72     1088.4    679.7
+metapop_sir_100    compact 256000            1157.7    1165.6    1078.8     861.8     0.74    0.93    0.80     1124.2    903.4
+metapop_sir_100    species-centred 1000        44.6      43.5      47.9      48.0     1.08    1.08    1.00       43.7     47.5
+metapop_sir_100    species-centred 4000       174.3     171.3     182.8     182.7     1.05    1.05    1.00      163.1    179.7
+metapop_sir_100    species-centred 16000      566.4     616.9     668.2     665.2     1.17    1.18    1.00      551.9    663.3
+metapop_sir_100    species-centred 64000      669.9     826.7     647.9     649.6     0.97    0.97    1.00      660.5    643.7
+metapop_sir_100    species-centred 256000     742.0     872.7     847.7     843.4     1.14    1.14    0.99      730.2    836.4
+
+fceri_ji           compact 1000                45.7      45.9      54.8      52.9     1.16    1.20    0.97       43.5     52.6
+fceri_ji           compact 4000               179.6     180.6     213.8     208.2     1.16    1.19    0.97      166.8    203.2
+fceri_ji           compact 16000              621.7     619.9     756.1     749.5     1.21    1.22    0.99      595.6    741.0
+fceri_ji           compact 64000              927.2     901.8     766.6    1078.7     1.16    0.83    1.41      880.5   1055.7
+fceri_ji           compact 256000             906.8     902.8     808.4    1205.2     1.33    0.89    1.49      877.9   1175.3
+fceri_ji           species-centred 1000        42.8      44.6      46.8      46.9     1.10    1.09    1.00       41.0     46.3
+fceri_ji           species-centred 4000       165.9     172.5     181.9     182.0     1.10    1.10    1.00      160.5    181.7
+fceri_ji           species-centred 16000      471.7     543.8     569.5     568.5     1.21    1.21    1.00      463.9    554.9
+fceri_ji           species-centred 64000      431.6     562.6     485.3     485.9     1.13    1.12    1.00      430.0    484.9
+fceri_ji           species-centred 256000     410.2     528.9     469.9     469.7     1.15    1.15    1.00      409.0    469.0
+
+egfr_net           compact 1000                29.6      29.6      45.4      43.3     1.46    1.53    0.95       28.4     43.0
+egfr_net           compact 4000               115.9     115.8     176.1     168.6     1.45    1.52    0.96      110.4    168.4
+egfr_net           compact 16000              407.7     410.4     633.7     616.4     1.51    1.55    0.97      395.8    617.1
+egfr_net           compact 64000              554.9     553.2     507.4     446.9     0.81    0.91    0.88      541.8    445.2
+egfr_net           compact 256000             533.1     535.3     495.6     489.2     0.92    0.93    0.99      528.1    490.5
+egfr_net           species-centred 1000        29.8      29.6      31.4      31.5     1.06    1.06    1.00       28.9     31.7
+egfr_net           species-centred 4000       115.8     115.3     123.0     122.9     1.06    1.06    1.00      112.6    123.7
+egfr_net           species-centred 16000      416.1     421.8     451.4     450.3     1.08    1.08    1.00      403.7    456.3
+egfr_net           species-centred 64000      445.4     576.4     440.7     442.0     0.99    0.99    1.00      440.7    440.3
+egfr_net           species-centred 256000     403.9     558.7     448.7     448.3     1.11    1.11    1.00      400.9    449.1
+
+multisite_phos     compact 1000                16.3      16.3      18.8      15.6     0.96    1.15    0.83       16.1     15.5
+multisite_phos     compact 4000                64.1      63.9      73.3      61.5     0.96    1.14    0.84       62.5     61.0
+multisite_phos     compact 16000              195.0     194.0     217.1     222.9     1.14    1.11    1.03      191.2    221.3
+multisite_phos     compact 64000              240.8     240.6     241.5     190.9     0.79    1.00    0.79      238.4    191.4
+multisite_phos     compact 256000             236.8     236.9     249.6     216.1     0.91    1.05    0.87      235.5    214.4
+multisite_phos     species-centred 1000        20.0      20.4      22.3      22.3     1.11    1.11    1.00       19.8     22.1
+multisite_phos     species-centred 4000        77.9      79.9      86.7      86.9     1.12    1.11    1.00       77.2     86.3
+multisite_phos     species-centred 16000      235.8     264.8     292.7     292.6     1.24    1.24    1.00      233.2    291.6
+multisite_phos     species-centred 64000      317.7     369.5     363.5     363.7     1.14    1.14    1.00      315.3    361.9
+multisite_phos     species-centred 256000     316.9     377.4     390.4     390.1     1.23    1.23    1.00      315.6    388.9
+
+fceri_gamma        compact 1000                39.7      39.7      51.4      48.2     1.21    1.29    0.94       38.5     47.7
+fceri_gamma        compact 4000               153.8     154.2     198.0     187.7     1.22    1.29    0.95      149.6    186.9
+fceri_gamma        compact 16000              537.7     539.5     690.6     700.5     1.30    1.28    1.01      525.9    694.6
+fceri_gamma        compact 64000              441.6     439.5     461.8     414.1     0.94    1.05    0.90      437.9    414.6
+fceri_gamma        compact 256000             402.9     403.7     428.8     440.8     1.09    1.06    1.03      401.1    439.6
+fceri_gamma        species-centred 1000        26.7      27.4      29.1      29.1     1.09    1.09    1.00       26.4     29.0
+fceri_gamma        species-centred 4000        87.6      94.3      99.2      99.2     1.13    1.13    1.00       86.4     98.3
+fceri_gamma        species-centred 16000      243.8     269.2     278.5     279.0     1.14    1.14    1.00      241.9    275.2
+fceri_gamma        species-centred 64000      228.5     248.7     243.0     242.8     1.06    1.06    1.00      227.1    242.5
+
+Per network, faster of compact and species-centred, best over sizes (the SI table's quantity):
+model                c5719a9   cf4d240 afb31c4-rows   afb31c4  afb/c57         SI     stim  compact layout at afb31c4
+exmisa                3222.1    3381.8    4326.5    4342.5     1.35     3087.8   4327.8  core
+erk_activation        1673.9    1868.3    2190.9    4171.8     2.49     1579.8   4145.2  core
+Motivating_example     664.7     863.8     695.3     649.9     0.98      651.7    650.8  core
+metapop_sir_100       1157.7    1165.6    1078.8     878.8     0.76     1124.2    903.4  scan
+fceri_ji               927.2     902.8     808.4    1205.2     1.30      880.5   1175.3  core
+egfr_net               554.9     576.4     633.7     616.4     1.11      541.8    617.1  core
+multisite_phos         317.7     377.4     390.4     390.1     1.23      315.6    388.9  core
+fceri_gamma            537.7     539.5     690.6     700.5     1.30      525.9    694.6  core
+
+I1 exmisa             compact end state at 1,000 walkers: c5719a9 adefd05acee179c2; cf4d240 adefd05acee179c2; afb31c4-rows adefd05acee179c2; afb31c4 adefd05acee179c2
+I1 erk_activation     compact end state at 1,000 walkers: c5719a9 987a9f680620e563; cf4d240 987a9f680620e563; afb31c4-rows 987a9f680620e563; afb31c4 987a9f680620e563
+I1 Motivating_example compact end state at 1,000 walkers: c5719a9 b2d4485c08473172; cf4d240 b2d4485c08473172; afb31c4-rows b2d4485c08473172; afb31c4 b2d4485c08473172
+I1 metapop_sir_100    compact end state at 1,000 walkers: c5719a9 843397194034b86d; cf4d240 843397194034b86d; afb31c4-rows 843397194034b86d; afb31c4 843397194034b86d
+I1 fceri_ji           compact end state at 1,000 walkers: c5719a9 fe560e18ed5ba83d; cf4d240 fe560e18ed5ba83d; afb31c4-rows fe560e18ed5ba83d; afb31c4 fe560e18ed5ba83d
+I1 egfr_net           compact end state at 1,000 walkers: c5719a9 3ac0be26e4d66465; cf4d240 3ac0be26e4d66465; afb31c4-rows 3ac0be26e4d66465; afb31c4 3ac0be26e4d66465
+I1 multisite_phos     compact end state at 1,000 walkers: c5719a9 42854b0f8a9c711b; cf4d240 42854b0f8a9c711b; afb31c4-rows 42854b0f8a9c711b; afb31c4 42854b0f8a9c711b
+I1 fceri_gamma        compact end state at 1,000 walkers: c5719a9 c80f74a997f73242; cf4d240 c80f74a997f73242; afb31c4-rows c80f74a997f73242; afb31c4 c80f74a997f73242
+
+sanity: c5719a9 reproduces the SI file on 8 of 8 networks; afb31c4 reproduces net_stim on 8 of 8 (0.8-1.25x)
+VERDICT: H-REAL - afb31c4 / c5719a9 >= 1.10 on 6 of 8 networks

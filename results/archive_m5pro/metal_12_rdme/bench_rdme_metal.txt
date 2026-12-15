@@ -1,0 +1,20 @@
+Metal RDME Benchmark — Apple M5 Pro Metal vs 15-Core CPU (Metal step 12)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | NumPy 2.4.6 | Numba 0.68.0
+Case                             V   Wlk   CPU ms  Metal ms  Speedup  CPU M/s  Met M/s   Parity
+------------------------------------------------------------------------------------------------
+2d_16x16/lat_cols              256  8192    82.95     68.83    1.21x    326.8    393.8   EXACT
+2d_16x16/warp_G4               256  8192    83.40     65.84    1.27x    325.0    411.7   EXACT
+2d_16x16/warp_G8               256  8192    80.02     84.64    0.95x    338.7    320.2   EXACT
+2d_32x32/lat_cols             1024  4096    32.44     39.63    0.82x    284.1    232.6   EXACT
+2d_32x32/warp_G4              1024  4096    31.79     26.48    1.20x    289.9    348.0   EXACT
+2d_32x32/warp_G8              1024  4096    32.31     30.33    1.07x    285.2    303.9   EXACT
+2d_64x64/lat_cols             4096  4096    44.72     93.23    0.48x    239.9    115.1   EXACT
+2d_64x64/warp_G4              4096  4096    45.28     49.37    0.92x    237.0    217.3   EXACT
+2d_64x64/warp_G8              4096  4096    44.15     51.58    0.86x    243.0    208.0   EXACT
+3d_8x8x8/lat_cols              512  4096    28.70     22.16    1.30x    286.8    371.5   EXACT
+3d_8x8x8/warp_G4               512  4096    27.24     23.79    1.14x    302.2    346.0   EXACT
+3d_8x8x8/warp_G8               512  4096    26.90     27.45    0.98x    306.0    299.9   EXACT
+1d_schlogl_shift/lat_cols       32  4096    71.55     24.41    2.93x    432.8   1268.4   EXACT
+1d_schlogl_shift/warp_G8        32  4096    72.19     68.01    1.06x    428.9    455.3   EXACT
+2d_16x16_masked/lat_cols       256  4096    38.03     24.69    1.54x    326.7    503.3   EXACT
+2d_16x16_masked/warp_G8        256  4096    38.61     39.76    0.97x    321.8    312.5   EXACT

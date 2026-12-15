@@ -1,0 +1,67 @@
+fceri_x1_generated_scan    saved (events 792875, species 1600, entries 4626)
+fceri_x1_incr_bitmap       saved (events 792875, species 1600, entries 4626)
+egfr_x1_incr_scan          saved (events 247809, species 9, entries 6)
+tcr_incr_scan              saved (events 73518, species 92, entries 127)
+tcr_generated_bitmap       saved (events 73518, species 92, entries 127)
+bcr_x0.1_generated_scan    saved (events 502456, species 14, entries 17)
+bcr_x0.1_incr_bitmap       saved (events 502456, species 14, entries 17)
+ 
+== New kernels, shift off, against the previous kernels (must be identical) 
+fceri_x1_generated_scan    identical (events 792875, species 1600, entries 4626)
+fceri_x1_incr_bitmap       identical (events 792875, species 1600, entries 4626)
+egfr_x1_incr_scan          identical (events 247809, species 9, entries 6)
+tcr_incr_scan              identical (events 73518, species 92, entries 127)
+tcr_generated_bitmap       identical (events 73518, species 92, entries 127)
+bcr_x0.1_generated_scan    identical (events 502456, species 14, entries 17)
+bcr_x0.1_incr_bitmap       identical (events 502456, species 14, entries 17)
+ALL IDENTICAL
+ 
+== krate against exact integer arithmetic 
+krate on the CPU: 200007 cases (random counts, constants and shifts 0-63, and edge cases), 0 differ from exact integer arithmetic
+krate on the GPU: 200007 cases, 0 differ
+UNIT CHECKS PASSED
+ 
+== GPU against CPU, shift on 
+fceri_x1 incr      scan   lanes  1 layout soa  (1 rules with their own shift): GPU identical to the CPU
+fceri_x1 generated bitmap lanes  1 layout sums (1 rules with their own shift): GPU identical to the CPU
+egfr_x1  incr      scan   lanes  4 layout aos  (16 rules with their own shift): GPU DIFFERENT from the CPU
+bcr_x0.1 generated scan   lanes  1 layout soa  (20 rules with their own shift): GPU identical to the CPU
+bcr_x0.1 incr      bitmap lanes  1 layout sums (20 rules with their own shift): GPU identical to the CPU
+bcr_x0.1 incr      scan   lanes  8 layout aos  (20 rules with their own shift): GPU identical to the CPU
+tcr      incr      scan   lanes  8 layout aos  (8 rules with their own shift): GPU identical to the CPU
+tcr      incr      bitmap lanes  1 layout soa  (8 rules with their own shift): GPU identical to the CPU
+1 CASES DIFFER
+ 
+Rounding of rate constants, plain (one common scale) against per-rule shift (RK_RATE_TOL 1e-06, 40 significant bits for shifted rules)
+  BCR x0.1  headroom 14 (scale 2^33): plain 1.6e-01 | per-rule 1.5e-07 (20 of 59 rules shifted, by 23,24,26,29,31,41 bits)
+  BCR x0.1  headroom  5 (scale 2^42): plain 4.4e-04 | per-rule 3.5e-08 (8 of 59 rules shifted, by 22,32 bits)
+  BCR x1    headroom 14 (scale 2^27): plain cannot hold the smallest constant | per-rule 1.5e-08 (23 of 59 rules shifted, by 22,25,29,30,32,35,37,47 bits)
+  BCR x1    headroom  5 (scale 2^36): plain 1.9e-02 | per-rule 3.4e-07 (12 of 59 rules shifted, by 23,26,28,38 bits)
+  T-cell receptor,   2% of a cell (67042 molecules), headroom 8 (scale 2^36): plain 2.1e-06 | per-rule 3.3e-07 (1 of 150 rules shifted)
+  T-cell receptor,  10% of a cell (335213 molecules), headroom 8 (scale 2^34): plain 6.2e-06 | per-rule 1.8e-07 (8 of 150 rules shifted)
+  T-cell receptor,  50% of a cell (1676062 molecules), headroom 8 (scale 2^32): plain 5.0e-04 | per-rule 7.7e-07 (24 of 150 rules shifted)
+  T-cell receptor, 100% of a cell (3352121 molecules), headroom 8 (scale 2^31): plain 1.5e-03 | per-rule 3.8e-07 (31 of 150 rules shifted)
+ 
+BCR x0.1: rule _R15 (rate constant 1e-10, 1 network reactions) at the start 4.85e-06 of the total rate; segments of about 5,000 events, 4000 walkers x 300 segments per configuration
+  A plain rounding, headroom 14    scale 2^33, _R15 rounded by 1.6e-01: 33071 firings in 1.176e+10 events (108 s)
+  B per-rule shift, headroom 14    scale 2^33, _R15 rounded by 7.5e-14: 28708 firings in 1.176e+10 events (129 s)
+  C reference: plain, headroom 5   scale 2^42, _R15 rounded by 4.4e-04: 28415 firings in 1.176e+10 events (108 s)
+  D reference again, fresh seeds   scale 2^42, _R15 rounded by 4.4e-04: 28622 firings in 1.176e+10 events (101 s)
+  A against the reference C: firings per event +16.39% +- 0.86% (z +19.0, error from the spread over walkers)
+  B against the reference C: firings per event +1.03% +- 0.84% (z +1.2, error from the spread over walkers)
+  D against the reference C: firings per event +0.73% +- 0.83% (z +0.9, error from the spread over walkers)
+STATISTICAL CHECK PASSED (per-rule shift agrees with the reference)
+ 
+Speed with the per-rule shift on and off (M events/s, best of 3; 16000 walkers on the CPU, 64000 on the GPU)
+  bcr    x0.1  CPU generated: off   132.3 | on   107.4 (20 rules shifted): 0.81x
+  bcr    x0.1  CPU incr     : off   138.7 | on   114.6 (20 rules shifted): 0.83x
+  bcr    x0.1  GPU generated: off   759.9 | on   782.1 (20 rules shifted): 1.03x
+  bcr    x0.1  GPU incr     : off   610.3 | on   610.1 (20 rules shifted): 1.00x
+  fceri  x1    CPU generated: off   201.0 | on   199.0 (1 rules shifted): 0.99x
+  fceri  x1    CPU incr     : off   209.6 | on   209.6 (1 rules shifted): 1.00x
+  fceri  x1    GPU generated: off  1237.5 | on  1252.1 (1 rules shifted): 1.01x
+  fceri  x1    GPU incr     : off   971.9 | on   976.7 (1 rules shifted): 1.00x
+  egfr   x1    CPU generated: off   182.8 | on   149.0 (16 rules shifted): 0.81x
+  egfr   x1    CPU incr     : off   232.6 | on   204.4 (16 rules shifted): 0.88x
+  egfr   x1    GPU generated: off  1718.3 | on  1645.9 (16 rules shifted): 0.96x
+  egfr   x1    GPU incr     : off  3551.9 | on  3248.8 (16 rules shifted): 0.91x

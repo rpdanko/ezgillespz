@@ -1,0 +1,12 @@
+Metal port step 4 Direct MSL GpuEngine5 (compact) Paired AB/BA Benchmark (Apple M5 Pro)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | main (d4dc306) vs Metal step 4 (bab7d8f)
+Model                     Wlk Evol   main M/s    m04 M/s   Speedup   Parity
+--------------------------------------------------------------------------
+exmisa                  16384    0      601.1     1145.6     1.91x    EXACT
+toggle2_fn              16384    0     1094.6     1869.0     1.71x    EXACT
+erk_activation          16384    0      486.0     1571.0     3.23x    EXACT
+fceri_ji                16384    0      260.2     1059.8     4.07x    EXACT
+fceri_ji_fn             16384    0      252.0      900.3     3.57x    EXACT
+egfr_net                16384    0      221.0     1014.8     4.59x    EXACT
+multisite_phos           8192    5       54.1      345.6     6.39x    EXACT
+fceri_gamma              8192    5       49.3      284.8     5.78x    EXACT

@@ -1,0 +1,92 @@
+pssalib_bench.py   2026-10-12 22:16
+Question: pSSAlib (spdm) against our compact kernel, million exact SSA events/s, evolved ensembles, CPU 1 core / all cores / GPU
+Machine: desktop, Windows-11-10.0.26200-SP0, 16 hardware threads; Python 3.13.16, numba 0.68.0, numpy 2.4.6
+kernel copy: trunk snapshot gpu\frozen\kernels_v2_2026-10-10 (pinned, MANIFEST.sha256 verified) - not the package; package git hash not applicable
+pSSAlib: ~/pssalib-2.0.0/pssalib-2.0.0/pssa_cli/simulator; pSSAlib command line interface (under WSL); annotation template \\wsl.localhost\Ubuntu\home\robin\pssalib-2.0.0\pssalib-2.0.0\examples\tutorial\Proctor2005_annotated_Fig2.xml; homo-dimer factor 1
+Protocol: as measure-and-record section 1; deviations: pSSAlib timed by whole-program runs with the fixed cost cancelled (two lengths), one evolved state per SBML file; timing runs write their output to WSL's own disk (pSSAlib writes a status file per realisation; through the Windows drive that was 120x slower); events counted by our kernel
+GPU 0: NVIDIA GeForce RTX 5070 Ti
+Evolved ensembles (20 segments), about 5000 events per walker per segment. All-core figures use 16 processes/threads.
+
+=== exmisa
+    skipped: pSSAlib cannot take this network (a reaction with 3 reactant molecules)
+
+=== erk_activation
+    34 species, 65 reactions; 28 species present per walker; 4129 events per walker per segment
+    ours, CPU: 0.053 us per event on one thread; 168.3 million events/s on 16 threads
+    ours, GPU 64,000 walkers (1 launches per segment): 1559.2 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 0.070 us per event (n=10000 per call, fixed cost 0.16 s, set-up per realisation (time-independent part) 0.1 ms, event work 74% of the call)
+                 16 processes: 110.41 million events/s (n=10000 per call, fixed cost 1.67 s, set-up per realisation (time-independent part) 0.1 ms, event work 70% of the call)
+                 including each realisation's set-up: 0.090 us per event on one core, 95.32 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 28 species in most runs (rank test) and 4 in few runs (exact test of runs containing it), smallest p 9.0e-02 against the threshold 3.1e-04 (score 0.30, FAILED above 1)]
+    ours / pSSAlib spdm: 1.3x on one core, 1.5x on all cores, GPU 14x its all-core figure  (including its per-realisation set-up: 1.7x, 1.8x)
+
+=== Motivating_example
+    78 species, 354 reactions; 45 species present per walker; 4483 events per walker per segment
+    ours, CPU: 0.076 us per event on one thread; 115.1 million events/s on 16 threads
+    ours, GPU 64,000 walkers (3 launches per segment): 664.1 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 0.086 us per event (n=5013 per call, fixed cost 0.18 s, set-up per realisation (time-independent part) 0.1 ms, event work 75% of the call)
+                 16 processes: 96.06 million events/s (n=10000 per call, fixed cost 1.66 s, set-up per realisation (time-independent part) 0.1 ms, event work 72% of the call)
+                 including each realisation's set-up: 0.107 us per event on one core, 82.03 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 55 species in most runs (rank test) and 22 in few runs (exact test of runs containing it), smallest p 6.4e-03 against the threshold 1.3e-04 (score 0.56, FAILED above 1); homo-dimer factor tried: 1 -> score 0.56, 2 -> score 66.12 (using 1)]
+    ours / pSSAlib spdm: 1.1x on one core, 1.2x on all cores, GPU 7x its all-core figure  (including its per-realisation set-up: 1.4x, 1.4x)
+
+=== metapop_sir_100
+    300 species, 600 reactions; 182 species present per walker; 6021 events per walker per segment
+    ours, CPU: 0.048 us per event on one thread; 187.1 million events/s on 16 threads
+    ours, GPU 64,000 walkers (3 launches per segment): 1036.0 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 0.091 us per event (n=4962 per call, fixed cost 0.19 s, set-up per realisation (time-independent part) 0.1 ms, event work 80% of the call)
+                 16 processes: 98.11 million events/s (n=2952 per call, fixed cost 1.47 s, set-up per realisation (time-independent part) 0.2 ms, event work 60% of the call)
+                 including each realisation's set-up: 0.108 us per event on one core, 84.29 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 195 species in most runs (rank test) and 20 in few runs (exact test of runs containing it), smallest p 5.3e-03 against the threshold 4.7e-05 (score 0.52, FAILED above 1)]
+    ours / pSSAlib spdm: 1.9x on one core, 1.9x on all cores, GPU 11x its all-core figure  (including its per-realisation set-up: 2.2x, 2.2x)
+
+=== fceri_ji
+    354 species, 3680 reactions; 18 species present per walker; 5010 events per walker per segment
+    ours, CPU: 0.064 us per event on one thread; 142.5 million events/s on 16 threads
+    ours, GPU 64,000 walkers (2 launches per segment): 874.1 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 0.201 us per event (n=2284 per call, fixed cost 0.34 s, set-up per realisation (time-independent part) 0.2 ms, event work 75% of the call)
+                 16 processes: 37.15 million events/s (n=1366 per call, fixed cost 1.61 s, set-up per realisation (time-independent part) 0.4 ms, event work 58% of the call)
+                 including each realisation's set-up: 0.238 us per event on one core, 31.51 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 22 species in most runs (rank test) and 200 in few runs (exact test of runs containing it), smallest p 3.5e-03 against the threshold 4.5e-05 (score 0.56, FAILED above 1)]
+    ours / pSSAlib spdm: 3.1x on one core, 3.8x on all cores, GPU 24x its all-core figure  (including its per-realisation set-up: 3.7x, 4.5x)
+
+=== egfr_net
+    356 species, 3749 reactions; 50 species present per walker; 5000 events per walker per segment
+    ours, CPU: 0.066 us per event on one thread; 124.7 million events/s on 16 threads
+    ours, GPU 64,000 walkers (3 launches per segment): 520.6 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 0.181 us per event (n=4304 per call, fixed cost 0.32 s, set-up per realisation (time-independent part) 0.1 ms, event work 80% of the call)
+                 16 processes: 41.93 million events/s (n=2327 per call, fixed cost 1.59 s, set-up per realisation (time-independent part) 0.3 ms, event work 66% of the call)
+                 including each realisation's set-up: 0.211 us per event on one core, 36.21 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 58 species in most runs (rank test) and 242 in few runs (exact test of runs containing it), smallest p 3.1e-03 against the threshold 3.3e-05 (score 0.56, FAILED above 1); homo-dimer factor tried: 1 -> score 0.56, 2 -> score 57.40 (using 1)]
+    ours / pSSAlib spdm: 2.7x on one core, 3.0x on all cores, GPU 12x its all-core figure  (including its per-realisation set-up: 3.2x, 3.4x)
+
+=== multisite_phos
+    1026 species, 7680 reactions; 87 species present per walker; 5523 events per walker per segment
+    ours, CPU: 0.108 us per event on one thread; 87.6 million events/s on 16 threads
+    ours, GPU 64,000 walkers (2 launches per segment): 220.7 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 3.058 us per event (n=151 per call, fixed cost 0.55 s, set-up per realisation (time-independent part) 0.0 ms, event work 82% of the call)
+                 16 processes: 2.37 million events/s (n=73 per call, fixed cost 2.03 s, set-up per realisation (time-independent part) 0.0 ms, event work 57% of the call)
+                 including each realisation's set-up: 3.049 us per event on one core, 2.38 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 107 species in most runs (rank test) and 732 in few runs (exact test of runs containing it), smallest p 1.3e-02 against the threshold 1.2e-05 (score 0.38, FAILED above 1)]
+    ours / pSSAlib spdm: 28.3x on one core, 36.9x on all cores, GPU 93x its all-core figure  (including its per-realisation set-up: 28.2x, 36.8x)
+
+=== fceri_gamma
+    3744 species, 58276 reactions; 27 species present per walker; 5003 events per walker per segment
+    ours, CPU: 0.078 us per event on one thread; 117.5 million events/s on 16 threads
+    ours, GPU 64,000 walkers (4 launches per segment): 422.0 million events/s; GPU = CPU on 256 walkers, same seeds and chunks: IDENTICAL
+    pSSAlib spdm  one core: 1.747 us per event (n=761 per call, fixed cost 2.80 s, set-up per realisation (time-independent part) 1.7 ms, event work 62% of the call)
+                 16 processes: 10.07 million events/s (n=232 per call, fixed cost 7.11 s, set-up per realisation (time-independent part) 13.9 ms, event work 15% of the call)
+                 including each realisation's set-up: 2.080 us per event on one core, 3.66 million events/s on 16 processes
+                 [conversion check, 400 runs vs 20000 of ours: 27 species in most runs (rank test) and 1115 in few runs (exact test of runs containing it), smallest p 7.3e-05 against the threshold 8.8e-06 (score 0.82, FAILED above 1); molecule totals (closed network: must not change) Lig: ours always 6000, pSSAlib 6000 to 6000 (mean 6000.000); Lyn: ours always 28, pSSAlib 28 to 28 (mean 28.000); Rec: ours always 400, pSSAlib 400 to 400 (mean 400.000); Syk: ours always 400, pSSAlib 400 to 400 (mean 400.000); distribution of the worst species Lig(l!1,l!2).Lyn(SH2,U!3).Rec(a!2,b~Y!3,g~pY!4,g~pY!5).Rec(a!1,b~Y,g~pY!6,g~pY!7).Syk(a~Y,l~Y,tSH2!4).Syk(a~pY,l~Y,tSH2!5).Syk(a~pY,l~pY,tSH2!6).Syk(a~pY,l~pY,tSH2!7): counts 0/1/2/3+  pSSAlib 0.993/0.007/0.000/0.000  ours 1.000/0.000/0.000/0.000; worst: Lig(l!1,l!2).Lyn(SH2,U!3).Rec(a!2,b~Y!3,g~pY!4,g~pY!5).Rec(a!1,b~Y,g~pY!6,g~pY!7).Syk(a~Y,l~Y,tSH2!4).Syk(a~pY,l~Y,tSH2!5).Syk(a~pY,l~pY,tSH2!6).Syk(a~pY,l~pY,tSH2!7) pSSAlib 0.0075 vs ours 0.0001 (exact: in 3 of 400 runs vs 2 of 20000, p 7.3e-05), Lig(l!1,l!2).Lyn(SH2!3,U).Lyn(SH2!4,U).Rec(a!1,b~pY!4,g~pY!5,g~pY!6).Rec(a!2,b~pY!3,g~pY!7,g~pY).Syk(a~pY,l~Y,tSH2!7).Syk(a~pY,l~Y,tSH2!5).Syk(a~pY,l~Y,tSH2!6) pSSAlib 0.005 vs ours 0.0001 (exact: in 2 of 400 runs vs 2 of 20000, p 2.2e-03), Lig(l!1,l!2).Lyn(SH2!3,U).Rec(a!2,b~pY!3,g~Y,g~Y).Rec(a!1,b~pY,g~pY!4,g~pY!5).Syk(a~Y,l~Y,tSH2!4).Syk(a~Y,l~Y,tSH2!5) pSSAlib 0.005 vs ours 0.0264 (exact: in 2 of 400 runs vs 521 of 20000, p 4.0e-03), Lig(l!1,l!2).Lyn(SH2!3,U).Rec(a!2,b~Y,g~pY!4,g~pY!5).Rec(a!1,b~pY!3,g~pY!6,g~pY!7).Syk(a~Y,l~pY,tSH2!5).Syk(a~pY,l~pY,tSH2!4).Syk(a~pY,l~pY,tSH2!6).Syk(a~pY,l~pY,tSH2!7) pSSAlib 0.005 vs ours 0.0002 (exact: in 2 of 400 runs vs 4 of 20000, p 5.5e-03), Syk(a~pY,l~pY,tSH2) pSSAlib 0.045 vs ours 0.08595 (exact: in 18 of 400 runs vs 1640 of 20000, p 7.6e-03), Lig(l!1,l!2).Lyn(SH2,U!3).Rec(a!1,b~Y!3,g~pY!4,g~pY!5).Rec(a!2,b~pY,g~Y,g~pY!6).Syk(a~Y,l~Y,tSH2!4).Syk(a~pY,l~Y,tSH2!6).Syk(a~pY,l~Y,tSH2!5) pSSAlib 0.0075 vs ours 0.00095 (exact: in 3 of 400 runs vs 19 of 20000, p 8.8e-03)]
+    ours / pSSAlib spdm: 22.5x on one core, 11.7x on all cores, GPU 42x its all-core figure  (including its per-realisation set-up: 26.8x, 32.1x)
+
+Summary, million events/s. pSSAlib: marginal (set-up of each realisation cancelled) / including it. Columns 'x' are ours / pSSAlib, all cores, marginal.
+  erk_activation       ours 1c 18.99, all 168.3, GPU 1559.2 | spdm 1c 14.33/11.09, all 110.41/95.32, ours all 1.5x, GPU 14.1x
+  Motivating_example   ours 1c 13.21, all 115.1, GPU 664.1 | spdm 1c 11.62/9.31, all 96.06/82.03, ours all 1.2x, GPU 6.9x
+  metapop_sir_100      ours 1c 20.62, all 187.1, GPU 1036.0 | spdm 1c 10.96/9.24, all 98.11/84.29, ours all 1.9x, GPU 10.6x
+  fceri_ji             ours 1c 15.65, all 142.5, GPU 874.1 | spdm 1c 4.97/4.21, all 37.15/31.51, ours all 3.8x, GPU 23.5x
+  egfr_net             ours 1c 15.10, all 124.7, GPU 520.6 | spdm 1c 5.52/4.74, all 41.93/36.21, ours all 3.0x, GPU 12.4x
+  multisite_phos       ours 1c 9.26, all 87.6, GPU 220.7 | spdm 1c 0.33/0.33, all 2.37/2.38, ours all 36.9x, GPU 93.0x
+  fceri_gamma          ours 1c 12.87, all 117.5, GPU 422.0 | spdm 1c 0.57/0.48, all 10.07/3.66, ours all 11.7x, GPU 41.9x
+
+Wrote results_pssalib_pinned_full.txt

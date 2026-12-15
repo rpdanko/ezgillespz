@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ezgillespz"
+version = "0.1.0"
+description = "Exact Gillespie SSA of BioNetGen networks for large walker ensembles on NVIDIA GPUs (Numba CUDA), with a weighted-ensemble driver"
+readme = "README.md"
+license = { file = "LICENSE" }   # University of Pittsburgh academic-use EULA
+classifiers = ["License :: Other/Proprietary License"]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy>=2.0,<2.5",          # numba-cuda 0.30 calls np.row_stack, which numpy 2.5 removed (docs/KNOWN_ISSUES.md)
+    "numba>=0.61",
+]
+
+[project.optional-dependencies]
+gpu = ["numba-cuda[cu12]>=0.30"]                   # CUDA 12 runtime and compiler from pip; no system toolkit needed
+reference = ["bngsim>=0.16"]                       # the CPU reference simulator used by the benchmarks (no Python 3.14 build yet)
+test = ["pytest", "scipy>=1.11"]                   # scipy: tests/test_lawfuzz_gate.py (skipped without it)
+testing = ["scipy>=1.11"]                          # ezgillespz.testing (the lawfuzz law gate)
+# the network-free engine (ezgillespz.nf) also needs the Rust rule engine rbe, built from nfengine/rust (nfengine/README.md)
+nf = ["antlr4-python3-runtime==4.13.2"]               # BNGL input: the parser generated from BNG3's grammar
+sbml = ["python-libsbml>=5.20"]                       # SBML input with events (ezgillespz.sbml)
+
+[tool.setuptools]
+packages = ["ezgillespz", "ezgillespz.models", "ezgillespz.legacy", "ezgillespz.nf", "ezgillespz.nf.bngl_antlr", "ezgillespz.rdme", "ezgillespz.sbml", "ezgillespz.testing"]
+# the example models (load_net("exmisa"), gg.simulate("schlogl", ...)) ship as ezgillespz/models: the top-level
+# .net / .xml files of the repository's models folder (not its sub-folders or archives)
+package-dir = { "ezgillespz.models" = "models" }
+# the licence, the third-party notices and the model licences ship in the wheel's .dist-info/licenses
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "models/LICENSES.md"]
+# the Metal backend compiles this Objective-C shim on first use
+package-data = { "ezgillespz.models" = ["*.net", "*.xml", "LICENSES.md"], "ezgillespz" = ["_metal_rt.m"], "ezgillespz.nf" = ["bng3_verified.json"], "ezgillespz.testing" = ["lawfuzz_pack/*.json"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::RuntimeWarning", "ignore::DeprecationWarning"]

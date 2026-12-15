@@ -1,0 +1,7 @@
+=== pr93 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  rc/exmisa                        main= 1179.99 M/s  pr= 1296.25 M/s  speedup=1.099x  parity=EXACT
+  rc/erk_activation                main= 1541.54 M/s  pr= 2129.88 M/s  speedup=1.382x  parity=EXACT
+  rc/egfr_net                      main=   40.54 M/s  pr=   41.48 M/s  speedup=1.023x  parity=EXACT
+  rc/fceri_ji                      main=   54.71 M/s  pr=   59.88 M/s  speedup=1.094x  parity=EXACT
+  rule/egfr                        main=  316.83 M/s  pr=  631.01 M/s  speedup=1.992x  parity=EXACT
+  rule/fceri                       main=  296.55 M/s  pr=  577.66 M/s  speedup=1.948x  parity=EXACT

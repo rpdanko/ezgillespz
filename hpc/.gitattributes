@@ -1,0 +1,4 @@
+# Shell scripts must keep LF line endings even when committed from Windows: bash on the clusters fails on CRLF.
+*.sh     text eol=lf
+*.sbatch text eol=lf
+*.env    text eol=lf

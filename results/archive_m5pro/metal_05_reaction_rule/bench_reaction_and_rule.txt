@@ -1,0 +1,19 @@
+Metal port step 5 Direct MSL GpuEngine2 (reaction-centred) & GpuEngineR (rule-level) Paired AB/BA Benchmark (Apple M5 Pro)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | main (d4dc306) vs Metal step 5 (e665e6d)
+
+=== GpuEngine2 (reaction-centred): main vs Metal step 5 ===
+Model                     Wlk   main M/s    m05 M/s   Speedup   Parity
+----------------------------------------------------------------------
+exmisa                  16384      801.5     1088.7     1.36x    EXACT
+erk_activation          16384     1096.1     1888.8     1.72x    EXACT
+egfr_net                16384      310.9     1155.0     3.72x    EXACT
+fceri_ji                16384       88.2      953.0    10.81x    EXACT
+fceri_gamma              4096        4.6       94.3    20.53x    EXACT
+
+=== GpuEngineR (rule-level): main vs Metal step 5 ===
+Model (mode)                    Wlk   main M/s    m05 M/s   Speedup   Parity
+----------------------------------------------------------------------------
+fceri (incr/bitmap)            4096       52.3      264.6     5.06x    EXACT
+egfr (incr/bitmap)             4096      566.3     1182.0     2.09x    EXACT
+bcr (incr/bitmap)              4096      233.5      392.0     1.68x    EXACT
+fceri (generated/scan)         4096       50.9      273.3     5.36x    EXACT

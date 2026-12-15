@@ -1,0 +1,14 @@
+Metal port step 8 Network-Free LazyGpuEngine & LazyWeightedEnsemble Benchmark (Apple M5 Pro Metal vs 15-Core CPU)
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | NumPy 2.4.6 | Metal step 8 (bc67a6c)
+Model (mode)                           Wlk  CPU M/s  Wall M/s  Wall x   Parity
+-------------------------------------------------------------------------------
+ft_local_functions (inc/sca L1)       8192    517.5    1458.0   2.82x    EXACT
+egfr_x1 (gen/sca L1)                  8192    274.3     395.4   1.44x    EXACT
+energy_allostery_mwc (inc/sca L1)     8192    287.3     591.7   2.06x    EXACT
+tcr (inc/bit L2)                      4096    261.0     169.9   0.65x    EXACT
+fceri_x1 (inc/sca L1)                 8192    244.4     175.3   0.72x    EXACT
+bcr_x0.1 (inc/sca L1)                 8192    198.8     316.3   1.59x    EXACT
+ft_mm_ratelaw (inc/sca L1)            8192    330.0     284.7   0.86x    EXACT
+
+=== LazyWeightedEnsemble (fceri_x1, L4, 64/bin, tau=0.5, 6 iters, sort=False) ===
+  CPU: 66.8 ms | Metal: 70.4 ms | Speedup: 0.95x | Parity: EXACT

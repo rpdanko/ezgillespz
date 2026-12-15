@@ -1,0 +1,20 @@
+# Schlogl model, one species, bistable (Gillespie / Cao parameters with A = 1e5, B = 2e5 folded into the constants)
+begin parameters
+    1 k1 0.015
+    2 k2 1.6666666666666667e-05
+    3 k3 200.0
+    4 k4 3.5
+    5 X0 82
+end parameters
+begin species
+    1 X() X0
+end species
+begin reactions
+    1 1,1 1,1,1 k1
+    2 1,1,1 1,1 k2
+    3 0 1 k3
+    4 1 0 k4
+end reactions
+begin groups
+    1 Xtot 1
+end groups

@@ -1,0 +1,54 @@
+# rulemonkey_bench.py 2026-12-09 10:06 (rerun 4) | machine desktop | RuleMonkey 3.x via bngsim 0.19.0 (<project>\external_bench\_rm019_venv\Lib\site-packages\bngsim), block same-complex binding on, (RuleMonkey's strict-BNGL default)
+# agreement arm: NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe (sha256 d7a4adea8421cd9f..., -cb -bscb), seed counts rounded as RuleMonkey does, on models with recorded NFsim CPU s/traj <= 120 and on every ring-closure model
+# RuleMonkey limit per model: max(3600, 8 x NFsim measured wall s/traj + 600) s; skipped: fixedabundance_a2a478e0
+# reference: <project>\bench_suite\runs\rtx5070ti_c5719a99a88c+fnlayout\speed_bench.json (package c5719a9 + fn-auto-layout). Our tr/h are the reference file's; NFsim tr/h measured = results_nfsim_throughput.json (28 Nov 2026) where present, else published ('pub').
+# subset rule: --max-s 1500, --n-ext 21, --n-full 10; not measured (recorded NFsim CPU s/traj > max-s): Rab_endosome_dynamics_3a451d82 (17372 s), Model_V600E_BRAF_v4_fe020cd5 (76640 s), Model_V600E_BRAF_v5_326ab954 (64410 s), V600E_BRAF_v1_ab62e8f8 (37039 s), atg_model_v2_be236665 (4610 s), rab_rab7_ox_6643e7bc (7103 s)
+model                                    ext   P |   init s    sim s   RM ev/s   RM tr/h     RM-su |   NF tr/h  src  GPU tr/h  CPU tr/h |   RM/NF  GPU/RM  CPU/RM | agreement
+sensitivity_23ef3293                     yes  16 |    0.655      436  4.55e+04       132       132 |       598 meas   7.1e+04  2.04e+04 |    0.22     537     154 | ok 8 obs, worst |z| 1.7 (pS3_sensitive) < 3.2
+Lin_TCR_2019_5b3012f5                    yes  16 |     5.36 1.52e+03   6.8e+04      37.7      37.8 |      73.1 meas  1.62e+04  7.39e+03 |   0.516     429     195 | -
+RAS_module_5724dd9d                      yes  16 |     1.89      758  5.96e+04      75.8        76 |       132 meas  2.27e+04  4.39e+03 |   0.572     299    57.8 | -
+IgE_v3_restructOnly_f70bf101             yes  16 |     6.55      347   3.5e+04       163       166 |       392 meas   9.7e+04  2.64e+04 |   0.417     584     159 | -
+Kocieniewski_2012_348bc8a2               yes  16 |     4.02 1.19e+03  4.44e+04      48.3      48.5 |       116 meas  4.98e+04  1.36e+04 |   0.416 1.03e+03     280 | -
+MAPK_v1_b08228e3                         yes  16 |       13  5.7e+03  1.85e+04      10.1      10.1 |      62.9 meas  2.73e+04  6.54e+03 |    0.16 2.7e+03     647 | -
+simple_Syk_tuning_phos_70f61c98          yes  16 |     13.7 8.35e+03   1.6e+04      6.88      6.89 |      31.6 meas   1.5e+04  4.62e+03 |   0.218 2.18e+03     671 | -
+synaptic-plasticity-ltp_68a31b8a         yes  16 |   0.0221     82.2  2.44e+05       701       701 |   2.8e+03 meas  1.04e+06  5.77e+04 |    0.25 1.49e+03    82.3 | ok 4 obs, worst |z| 1 (Surface_AMPAR) < 3
+MTORC1_assembly_v3_08f7823e              yes  16  RuleMonkey: 16 of 16 runs failed: limit 10742 s
+Rag_Ragulator_assembly_v4_2c172470       yes  14 |     6.79 4.63e+03  1.35e+04      10.9      10.9 |      93.4 meas  3.43e+04  5.53e+03 |   0.116 3.15e+03     509 | -
+
+# --- scraped 9 Dec 2026 20:06 (rerun 4) while it was still running,
+# for J. Faeder; the owner is killing the job to run it later. Rows above = the job's own table at 20:00 (10 of 31 models done;
+# model 11, Blinov_2006, was in progress and is not in the table; the other 20 were not reached). Raw runs:
+# results_rulemonkey_bench_rerun4_partial.json. Setup: RuleMonkey 3.13.0 via bngsim 0.19.0, 16 processes per model on
+# desktop, block same-complex binding on (RuleMonkey's strict-BNGL default); RM tr/h includes start-up, RM-su excludes it.
+# Our GPU/CPU tr/h are the reference file's (package c5719a9, RTX 5070 Ti), not re-measured in this run.
+#
+# Summary over the 9 measured models (all have measured NFsim throughput):
+#   RuleMonkey / NFsim tr/h   geo 0.282   median 0.25    range 0.116 - 0.572   (RuleMonkey slower than NFsim on all 9)
+#   our GPU / RuleMonkey tr/h geo 1.02e3  median 1.03e3  range 299 - 3.15e3
+#   our CPU / RuleMonkey tr/h geo 224     median 195     range 57.8 - 671
+#
+# Agreement with NFsim (seeds rounded as RuleMonkey does; 16 RM runs vs NFsim ensemble):
+#   sensitivity_23ef3293 (20 ring-closure rules): ok, 8 observables, worst |z| 1.7 < 3.2 - RuleMonkey 3.13.0 now fires the
+#     ring closures that 3.10.1 (rerun 3) blocked, so this model is valid and measured this time
+#   synaptic-plasticity-ltp: ok, 4 observables, worst |z| 1.0 < 3 - rerun 3's FLAG was NFsim truncating seeds; gone with rounding
+#   the other 7 measured models were outside the agreement arm (recorded NFsim CPU > 120 s/traj, no ring closures)
+#
+# Not measured:
+#   MTORC1_assembly_v3 (6 ring-closure rules): all 16 RuleMonkey runs hit the 10742 s limit (8 x NFsim wall + 600 s);
+#     also failed in rerun 3 (limit 4687 s). Speed, not a crash, as far as we can see.
+#   fixedabundance_a2a478e0: skipped by design (~180 ev/s in rerun 3, ~16 h projected)
+#
+# Run-to-run note (same 7 models measured in rerun 3 with bngsim 0.16.0): RM tr/h within 2% on RAS, IgE, Kocieniewski;
+#   lower in rerun 4 on Lin_TCR (44.8 -> 37.7), synaptic (819 -> 701), Rag_Ragulator (12.2 -> 10.9), Syk (10.1 -> 6.88).
+#   Not diagnosed: RuleMonkey version change or machine load. Treat per-model RM speeds as +-30%.
+#
+# RuleMonkey's own test set (RuleMonkey 6bf764a, tests/reference/nfsim, 10 reps, same setup; results_rm_testset_0.19.0*.txt):
+#   70 models: 53 PASS, 17 FAIL. 16 FAILs have |z| = inf: the reference ensemble is exactly 0 (sd 0) where RuleMonkey sees
+#   a rare event in 1-2 of 10 runs (e.g. Size_7 RM 0.2 vs ref 0), or a t = 0 seed count differs by 1 (egfr_nf_iter5p12h10
+#   903 vs 902: rounding vs the references' truncation; PASSES with truncated seeds). The one finite FAIL is gene_expr_func
+#   (mRNA_Total at t 770: RM 0.4 vs ref 0.02, |z| 8.1 > floor 4.9), not diagnosed. Rerun of the 17 with truncated seeds:
+#   5 PASS, 12 FAIL (all but gene_expr_func again |z| = inf on a zero reference).
+#
+VERDICT: PARTIAL (killed at 10 of 31) - 9 timing rows usable; RuleMonkey 3.13.0 runs 0.12-0.57x NFsim's throughput on
+#   these models (geo 0.28x), and our GPU path is ~1000x RuleMonkey (CPU ~200x); ring-closure agreement now holds on
+#   sensitivity. Full 31-model run to be requeued.

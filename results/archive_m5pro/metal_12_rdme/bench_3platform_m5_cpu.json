@@ -1,0 +1,36 @@
+{
+  "pr": "pr102",
+  "device": "cpu",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "rdme/lat_16x16",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.00079,
+      "pr_med_s": 0.00071,
+      "speedup": 1.11,
+      "parity": true,
+      "main_sha": "ef79a800ab8343c8",
+      "pr_sha": "ef79a800ab8343c8",
+      "main_times": [
+        0.000814,
+        0.001027,
+        0.000652,
+        0.000821,
+        0.000689,
+        0.000766
+      ],
+      "pr_times": [
+        0.000787,
+        0.000647,
+        0.00069,
+        0.00076,
+        0.000733,
+        0.000616
+      ]
+    }
+  ]
+}

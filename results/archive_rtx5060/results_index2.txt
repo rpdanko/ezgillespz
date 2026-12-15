@@ -1,0 +1,17 @@
+GPU 0: NVIDIA GeForce RTX 5060
+CPU threads: 16. Million events per second, best of 3; evolved ensembles, about 5000 events per walker.
+
+=== exmisa: 8 species, 16 reactions
+    CPU   16000 walkers: as is    255.4 | unsigned indices    335.2 (+31%) | identical results: True
+    GPU   64000 walkers: as is   1007.9 | unsigned indices   1115.7 (+11%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== Motivating_example: 78 species, 354 reactions
+    CPU   16000 walkers: as is    117.5 | unsigned indices    149.2 (+27%) | identical results: True
+    GPU   64000 walkers: as is    341.3 | unsigned indices    354.6 (+4%) | identical results: True; GPU = CPU with the new kernel: True
+
+=== metapop_sir_100: 300 species, 600 reactions
+    CPU   16000 walkers: as is    202.6 | unsigned indices    262.8 (+30%) | identical results: True
+    GPU   64000 walkers: as is    518.9 | unsigned indices    540.2 (+4%) | identical results: True; GPU = CPU with the new kernel: True
+
+Every comparison gave identical results.
+Wrote results_index2.txt

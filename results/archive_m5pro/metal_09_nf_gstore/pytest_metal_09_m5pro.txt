@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m09
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[1-base] PASSED [  2%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[1-base+uf] PASSED [  5%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[1-base+delta+coop] PASSED [  7%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[1-base+uf+coop] PASSED [ 10%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[1-leaf+delta+uf+coop] PASSED [ 12%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[0-base] PASSED [ 15%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[0-base+uf] PASSED [ 17%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[0-base+delta+coop] PASSED [ 20%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[0-base+uf+coop] PASSED [ 23%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_all_variants_multirun_and_poisoned_pool[0-leaf+delta+uf+coop] PASSED [ 25%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_extreme_bits_and_poisoned_pool[-35] PASSED [ 28%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_extreme_bits_and_poisoned_pool[-31] PASSED [ 30%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_extreme_bits_and_poisoned_pool[-30] PASSED [ 33%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_extreme_bits_and_poisoned_pool[0] PASSED [ 35%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_extreme_bits_and_poisoned_pool[120] PASSED [ 38%]
+tests/test_metal_nf_gstore.py::test_gstore_metal_extreme_bits_and_poisoned_pool[121] PASSED [ 41%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ft_tlbr] PASSED     [ 43%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_tlbr_rings] PASSED [ 46%]
+tests/test_gstore.py::test_corpus_gel_models_compile[combo_symmetric_rings] PASSED [ 48%]
+tests/test_gstore.py::test_corpus_gel_models_compile[edg_branched_polymer] PASSED [ 51%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_symmetric_homopoly] PASSED [ 53%]
+tests/test_gstore.py::test_corpus_gel_models_compile[nf_linear_polymer] PASSED [ 56%]
+tests/test_gstore.py::test_corpus_gel_models_compile[ss_long_polymer] PASSED [ 58%]
+tests/test_gstore.py::test_outside_the_class_is_refused_by_name PASSED   [ 61%]
+tests/test_gstore.py::test_same_seed_same_walkers_other_seed_not PASSED  [ 64%]
+tests/test_gstore.py::test_pair_counts_are_record_26[ft_tlbr] PASSED     [ 66%]
+tests/test_gstore.py::test_pair_counts_are_record_26[ss_symmetric_homopoly] PASSED [ 69%]
+tests/test_gstore.py::test_coop_is_base_walker_for_walker PASSED         [ 71%]
+tests/test_gstore.py::test_exact_fallback_past_the_cap PASSED            [ 74%]
+tests/test_gstore.py::test_default_variant_by_device PASSED              [ 76%]
+tests/test_gstore.py::test_gpu_equals_cpu[base] PASSED                   [ 79%]
+tests/test_gstore.py::test_gpu_equals_cpu[base+coop] PASSED              [ 82%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base] PASSED               [ 84%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base+coop] PASSED          [ 87%]
+tests/test_gstore.py::test_gpu_gel_equals_cpu[base+uf+coop] PASSED       [ 89%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[edg_branched_polymer] PASSED [ 92%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[ss_tlbr_rings] PASSED [ 94%]
+tests/test_gstore.py::test_gpu_corpus_models_equal_cpu[nf_linear_polymer] PASSED [ 97%]
+tests/test_gstore.py::test_gpu_exact_fallback_past_the_cap PASSED        [100%]
+
+======================== 39 passed in 87.14s (0:01:27) =========================

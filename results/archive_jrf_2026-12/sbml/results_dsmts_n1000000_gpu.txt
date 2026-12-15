@@ -1,0 +1,49 @@
+# SBML Test Suite stochastic cases on ezgillespz.sbml
+# {"package": "<project>\\jim1203\\sbml\\ezgillespz\\__init__.py", "commit": "cf4d240", "package_dirty": false, "suite": "<project>\\jim1203\\sbml_env\\suite\\cases\\stochastic", "suite_commit": "bbcbc80", "n": 1000000, "device": "gpu", "seed": 1, "machine": "Windows-11-10.0.26200-SP0", "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD", "python": "3.13.16", "date": "2026-12-03 21:10"}
+
+case   status    tests Zfail Yfail  max|Z|  max|Y|  mean Z     events   wall s  synopsis / reason
+00001  run          51     0     0    1.51    2.11  -0.473   8.26e+08     4.06  Basic two-reaction system
+00002  run          51     0     0    1.18    2.40  -0.461   8.26e+08     1.74  Basic two-reaction system with local parameters.
+00003  run          51     0    10    1.74    7.84  -0.006   2.09e+09     2.55  Basic two-reaction system.
+00004  run          51     1     0    3.57    2.40  -1.681   8.25e+07     2.39  Basic two-reaction system.
+00005  run          51     2     0    3.14    1.47  +1.160   8.26e+10     3.63  Basic two-reaction system.
+00006  run         102     0     0    0.87    2.25  -0.057   8.26e+08     3.08  Basic two-reaction system with boundary species
+00007  run         102     0     0    1.87    1.50  -0.172   8.26e+08     3.21  Basic two-reaction system with two species
+00008  run          51     0     0    2.02    1.46  -1.111   8.26e+08     2.03  Basic two-reaction system
+00009  run          51     0     0    2.65    1.60  -1.690   8.26e+08     2.04  Basic two-reaction system
+00010  run          51     0     0    1.80    2.43  +0.921   8.26e+08     2.27  Basic two-reaction system
+00011  run          51     0     0    2.02    2.11  +0.575   4.65e+08     2.38  Basic two-reaction system
+00012  run          51     0     0    2.32    1.84  -1.444   8.26e+08     4.12  Basic two-reaction system
+00013  run          51     0     0    1.31    2.06  +0.580   8.26e+08     3.32  Basic two-reaction system
+00014  run          51     0     0    1.43    1.30  -0.820   8.26e+08     2.41  Basic two-reaction system
+00015  run          51     0     0    1.33    1.95  -0.045   8.26e+08     1.92  Basic two-reaction system
+00016  run          51     0     0    1.67    1.98  -0.468   8.26e+08     2.07  Basic two-reaction system
+00017  run          51     0     0    1.79    1.58  +1.284   8.27e+08     2.17  Basic two-reaction system
+00018  run          51     0     0    0.92    2.79  +0.060   4.65e+08     1.90  Basic two-reaction system
+00019  run         102     0     0    1.06    2.88  -0.214   8.26e+08     2.77  Basic two-reaction system plus an assignment rule
+00020  run          51     0     0    1.61    2.15  +0.050   9.01e+07     3.49  Basic two-reaction system.
+00021  run          51     0     0    2.62    2.16  +0.689   9.01e+08     2.39  Basic two-reaction system.
+00022  run          51     0     0    2.04    1.93  +0.078    4.5e+08     2.34  Basic two-reaction system.
+00023  run          51     0     0    1.56    1.49  -0.185   9.01e+10     3.68  Basic two-reaction system.
+00024  run         153     0     0    1.94    1.65  +0.240   9.01e+08     3.10  Basic two-reaction system.
+00025  run         153     0     0    2.34    2.41  -0.730   9.01e+08     4.39  Basic two-reaction system.
+00026  run         153     0     0    1.63    2.54  +0.356   9.01e+08     3.21  Basic two-reaction system.
+00027  run          51     0     0    2.06    2.65  -0.743   9.01e+07     1.97  Basic two-reaction system.
+00028  run          51     0     0    2.69    1.90  -0.349   1.28e+08     2.11  Basic two-reaction system with event.
+00029  run          51     0     0    2.24    2.95  -0.662      1e+08     2.07  Basic two-reaction system with event.
+00030  run         102     0     0    2.23    2.10  +0.000   6.48e+07     3.23  Basic two-reaction system.
+00031  run         102     0     0    1.93    2.80  -0.000   5.74e+08     4.30  Basic two-reaction system.
+00032  run         102     0     0    2.25    2.77  +0.000   8.86e+07     3.23  Basic two-reaction system with event.
+00033  run         102     0     0    2.38    2.40  -0.000   1.07e+08     6.57  Basic two-reaction system with event.
+00034  run          51     0     0    1.20    1.93  -0.148   6.48e+07     2.62  Basic two-reaction system.
+00035  run          51     0     0    1.92    2.43  +0.559   6.48e+07     2.72  Basic two-reaction system.
+00036  run          51     0     0    1.72    3.64  +0.202   6.48e+07     1.91  Basic two-reaction system.
+00037  run          51     0     0    2.04    2.94  +0.284   2.75e+08     2.30  Basic two-reaction system.
+00038  run          51     0     0    2.21    2.19  +0.602   5.25e+08     2.48  Basic two-reaction system.
+00039  run          51     0     0    2.57    4.88  +0.021   5.02e+09     2.56  Basic two-reaction system.
+
+# summary
+cases run 39, refused 0; by (testType, status): StochasticTimeCourse/run 39
+tests 2652: Z outside range 3 (0.11 %; ~0.27 % expected at (-3,3)), Y outside range 10 (0.38 %)
+largest |Z| 3.57, largest |Y| 7.84; total events 1.99e+11, wall 110.7 s
+cases with any Z or Y failure: 00003(0/10), 00004(1/0), 00005(2/0)

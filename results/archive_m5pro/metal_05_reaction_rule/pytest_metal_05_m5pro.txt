@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m05
+configfile: pyproject.toml
+collecting ... collected 40 items
+
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[exmisa] PASSED [  2%]
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[erk_activation] PASSED [  5%]
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[fceri_ji] PASSED [  7%]
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[egfr_net] PASSED [ 10%]
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[multisite_phos] PASSED [ 12%]
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[fceri_gamma] PASSED [ 15%]
+tests/test_metal_reaction_rule.py::test_rc2_reg32_nwords2_no_p1_shadowing PASSED [ 17%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[False-generated-scan-egfr-64-0.01] PASSED [ 20%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[False-generated-scan-fceri-128-0.05] PASSED [ 22%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[False-incr-bitmap-egfr-64-0.01] PASSED [ 25%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[False-incr-bitmap-fceri-128-0.05] PASSED [ 27%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[True-generated-scan-egfr-64-0.01] PASSED [ 30%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[True-generated-scan-fceri-128-0.05] PASSED [ 32%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[True-incr-bitmap-egfr-64-0.01] PASSED [ 35%]
+tests/test_metal_reaction_rule.py::test_gpu_engine_r_metal_aosoa_nhi_and_chained_slots[True-incr-bitmap-fceri-128-0.05] PASSED [ 37%]
+tests/test_reaction_workspace.py::test_exact_shape_reuse_resets_accumulators_and_counted_call_preserves_cache PASSED [ 40%]
+tests/test_reaction_workspace.py::test_shape_replacement_failure_preserves_old_workspace_and_release_drops_it PASSED [ 42%]
+tests/test_reaction_workspace.py::test_reaction_cpu_rejects_gpu_workspace_option PASSED [ 45%]
+tests/test_gpu_reaction_workspace.py::test_reaction_workspace_reuse_resets_state_and_returns_snapshots PASSED [ 47%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[reaction-centred-1,2,3,4] PASSED [ 50%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[reaction-centred-1,2,3] PASSED [ 52%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[species-centred-1,2,3,4] PASSED [ 55%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[species-centred-1,2,3] PASSED [ 57%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[compact-1,2,3,4] PASSED [ 60%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[compact-1,2,3] PASSED [ 62%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[generated-1,2,3,4] PASSED [ 65%]
+tests/test_rc_zero_registers.py::test_no_negative_counts_after_multi_empty[generated-1,2,3] PASSED [ 67%]
+tests/test_rule_kernel.py::test_krate_is_the_exactly_rounded_shifted_product PASSED [ 70%]
+tests/test_rule_kernel.py::test_small_rate_constants_are_kept_precise PASSED [ 72%]
+tests/test_rule_kernel.py::test_rate_tolerance_off_restores_the_plain_constants PASSED [ 75%]
+tests/test_rule_kernel.py::test_incremental_rates_equal_recomputed_rates[scan] PASSED [ 77%]
+tests/test_rule_kernel.py::test_incremental_rates_equal_recomputed_rates[bitmap] PASSED [ 80%]
+tests/test_rule_kernel.py::test_the_two_rule_kernels_agree[generated-scan] PASSED [ 82%]
+tests/test_rule_kernel.py::test_the_two_rule_kernels_agree[incr-bitmap] PASSED [ 85%]
+tests/test_rule_kernel.py::test_the_two_rule_kernels_agree_on_the_gpu SKIPPED [ 87%]
+tests/test_rule_kernel.py::test_incremental_rates_memory PASSED          [ 90%]
+tests/test_metal_rule_qualification.py::test_root_rule_metal_matches_cpu_across_chained_slot_segments[1-bcr-generated-scan] SKIPPED [ 92%]
+tests/test_metal_rule_qualification.py::test_root_rule_metal_matches_cpu_across_chained_slot_segments[1-egfr-incr-bitmap] SKIPPED [ 95%]
+tests/test_metal_rule_qualification.py::test_root_rule_metal_matches_cpu_across_chained_slot_segments[4-bcr-generated-scan] SKIPPED [ 97%]
+tests/test_metal_rule_qualification.py::test_root_rule_metal_matches_cpu_across_chained_slot_segments[4-egfr-incr-bitmap] SKIPPED [100%]
+
+=============================== warnings summary ===============================
+tests/test_metal_reaction_rule.py::test_reaction_centred_metal_direct_bm2l_exact[erk_activation]
+  /private/tmp/wt-m05/tests/test_metal_reaction_rule.py:38: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 200)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_rule_kernel.py:120: no CUDA GPU
+SKIPPED [4] tests/test_metal_rule_qualification.py:40: set EZGILLESPZ_RUN_METAL_RULE_QUAL=1 for explicit real-device qualification
+============= 35 passed, 5 skipped, 1 warning in 91.34s (0:01:31) ==============

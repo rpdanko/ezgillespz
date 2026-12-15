@@ -1,0 +1,7 @@
+=== pr93 | device=cuda | Linux-5.15.0-203-generic-x86_64-with-glibc2.35 ===
+  rc/exmisa                        main=  801.06 M/s  pr=  810.76 M/s  speedup=1.012x  parity=EXACT
+  rc/erk_activation                main=  425.14 M/s  pr=  416.53 M/s  speedup=0.980x  parity=EXACT
+  rc/egfr_net                      main=   41.05 M/s  pr=   40.67 M/s  speedup=0.991x  parity=EXACT
+  rc/fceri_ji                      main=   57.46 M/s  pr=   57.51 M/s  speedup=1.001x  parity=EXACT
+  rule/egfr                        main=  744.19 M/s  pr=  754.22 M/s  speedup=1.013x  parity=EXACT
+  rule/fceri                       main=  234.44 M/s  pr=  224.92 M/s  speedup=0.959x  parity=EXACT

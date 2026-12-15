@@ -1,0 +1,42 @@
+# rm_testset.py 2026-12-09 09:49 | machine desktop | bngsim 0.19.0 (<project>\external_bench\_rm019_venv\Lib\site-packages\bngsim) | RuleMonkey test set 6bf764a Tue Dec 8 18:37:33 2026 -0700 (<project>\external_bench\_upstream\RuleMonkey\tests\reference\nfsim) | 17 models x 10 reps, 16 procs
+# setup: RuleMonkeySession(molecule_limit=None, block_same_complex_binding=True) - rulemonkey_bench.py's; z = (RM mean - ref mean)/(ref sd sqrt(1/N + 1/100)); PASS if max |z| <= max(5, noise floor tz_max_n10)
+# seeds: TRUNCATED toward zero (XML copies in <project>\external_bench\_trunc_xml\0.19.0_trunc); the reference ensembles' convention
+# CaMKII_holo: 2 seed counts differ from the rounded ones
+# basicTLBR: 1 seed counts differ from the rounded ones
+# bench_blbr_cooperativity_posner2004: 1 seed counts differ from the rounded ones
+# bench_blbr_cooperativity_posner2004_rings: 1 seed counts differ from the rounded ones
+# bench_tlbr_solution_macken1982: 0 seed counts differ from the rounded ones
+# egfr_nf_iter5p12h10: 1 seed counts differ from the rounded ones
+# example2_fit: 1 seed counts differ from the rounded ones
+# gene_expr_func: 0 seed counts differ from the rounded ones
+# mlnr: 0 seed counts differ from the rounded ones
+# nfsim_aggregation_gelation: 0 seed counts differ from the rounded ones
+# nfsim_hybrid_particle_field: 0 seed counts differ from the rounded ones
+# nfsim_ring_closure_polymer: 0 seed counts differ from the rounded ones
+# pltr: 0 seed counts differ from the rounded ones
+# rm_blbr: 0 seed counts differ from the rounded ones
+# rm_tlbr: 0 seed counts differ from the rounded ones
+# rm_tlbr_rings: 0 seed counts differ from the rounded ones
+# testcase2a: 0 seed counts differ from the rounded ones
+# wall 80 s
+model                               reps   max|z|    floor  result  worst (observable @ t) / message
+CaMKII_holo                           10      inf      7.4    FAIL  CaM2N @ t=9.3: RM 0.1 vs ref 0
+basicTLBR                             10     1.21     4.14    PASS  Lfree @ t=1: RM 418.2 vs ref 417.5
+bench_blbr_cooperativity_posner200    10     3.09      4.4    PASS  Obs_R_free @ t=4: RM 461.2 vs ref 475.6
+bench_blbr_cooperativity_posner200    10     2.28     5.71    PASS  Obs_R_l1_bound @ t=5: RM 219.2 vs ref 209.5
+bench_tlbr_solution_macken1982        10      inf      3.9    FAIL  Obs_Agg_3R_1L @ t=476: RM 0.1 vs ref 0
+egfr_nf_iter5p12h10                   10     3.44     5.88    PASS  pentamer @ t=36: RM 0.3 vs ref 0.05
+example2_fit                          10     2.93     4.69    PASS  pEGFR @ t=107.1: RM 414 vs ref 399.4
+gene_expr_func                        10     8.14      4.9    FAIL  mRNA_Total @ t=770: RM 0.4 vs ref 0.02
+mlnr                                  10      inf     9.09    FAIL  Size_8 @ t=387: RM 0.2 vs ref 0
+nfsim_aggregation_gelation            10      inf     6.11    FAIL  Monomers @ t=7.75: RM 0.1 vs ref 0
+nfsim_hybrid_particle_field           10      inf     5.86    FAIL  P_at_0 @ t=4: RM 0.1 vs ref 0
+nfsim_ring_closure_polymer            10      inf     5.97    FAIL  Monomers @ t=2.5: RM 0.2 vs ref 0
+pltr                                  10      inf     9.09    FAIL  Size_8 @ t=387: RM 0.2 vs ref 0
+rm_blbr                               10      inf     4.33    FAIL  Size7_1 @ t=0.3: RM 0.1 vs ref 0
+rm_tlbr                               10      inf     9.11    FAIL  Size_7 @ t=452: RM 0.2 vs ref 0
+rm_tlbr_rings                         10      inf     7.96    FAIL  Size_17 @ t=350: RM 0.1 vs ref 0
+testcase2a                            10      inf     8.91    FAIL  Size_7 @ t=452: RM 0.2 vs ref 0
+
+totals: FAIL 12, PASS 5
+VERDICT: JUDGE

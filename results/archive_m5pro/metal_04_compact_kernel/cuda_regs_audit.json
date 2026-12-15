@@ -1,0 +1,122 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "cc": [
+    7,
+    5
+  ],
+  "sms": 68,
+  "kernels": [
+    {
+      "case": "compact/Motivating_example(rows)",
+      "kernel": "k_walk",
+      "regs": 96,
+      "lmem": 0,
+      "smem": 0,
+      "s": 9.95
+    },
+    {
+      "case": "compact/Motivating_example(rows)",
+      "kernel": "k_init",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 9.95
+    },
+    {
+      "case": "compact/Motivating_example(core,u)",
+      "kernel": "k_init",
+      "regs": 51,
+      "lmem": 0,
+      "smem": 0,
+      "s": 11.0
+    },
+    {
+      "case": "compact/Motivating_example(core,u)",
+      "kernel": "k_walk",
+      "regs": 70,
+      "lmem": 0,
+      "smem": 0,
+      "s": 11.0
+    },
+    {
+      "case": "compact/Motivating_example(scan,s,u)",
+      "kernel": "k_init",
+      "regs": 56,
+      "lmem": 0,
+      "smem": 0,
+      "s": 13.81
+    },
+    {
+      "case": "compact/Motivating_example(scan,s,u)",
+      "kernel": "k_walk",
+      "regs": 70,
+      "lmem": 0,
+      "smem": 0,
+      "s": 13.81
+    },
+    {
+      "case": "compact/fceri_ji",
+      "kernel": "k_walk",
+      "regs": 96,
+      "lmem": 0,
+      "smem": 0,
+      "s": 38.36
+    },
+    {
+      "case": "compact/fceri_ji",
+      "kernel": "k_init",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 38.36
+    },
+    {
+      "case": "compact/egfr_net",
+      "kernel": "k_init",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.66
+    },
+    {
+      "case": "compact/egfr_net",
+      "kernel": "k_walk",
+      "regs": 96,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.66
+    },
+    {
+      "case": "compact/fceri_gamma",
+      "kernel": "k_init",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 27.61
+    },
+    {
+      "case": "compact/fceri_gamma",
+      "kernel": "k_walk",
+      "regs": 96,
+      "lmem": 0,
+      "smem": 0,
+      "s": 27.61
+    },
+    {
+      "case": "compact/toggle2_fn",
+      "kernel": "k_walk",
+      "regs": 106,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.18
+    },
+    {
+      "case": "compact/toggle2_fn",
+      "kernel": "k_init",
+      "regs": 72,
+      "lmem": 0,
+      "smem": 0,
+      "s": 10.18
+    }
+  ]
+}

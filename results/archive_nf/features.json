@@ -1,0 +1,4647 @@
+{
+"akt-signaling_12c23873": [
+"rate:Ele"
+],
+"allosteric-activation_7058063f": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"ampk-signaling_0aef0045": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"apoptosis-cascade_677307d5": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"auto-activation-loop_6106969c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"autophagy-regulation_4d60658a": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"bcr-signaling_2bda0bd0": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"beta-adrenergic-response_53e2dfe7": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"bistable-toggle-switch_8e4ab994": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"blood-coagulation-thrombin_13327713": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"bmp-signaling_c12e10b0": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"brusselator-oscillator_8e0ab4ed": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0",
+"reactants=3"
+],
+"calcineurin-nfat-pathway_1a72a02b": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"caspase-activation-loop_ee73bd20": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"cd40-signaling_74bcf8c2": [
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"cell-cycle-checkpoint_d58e2b2f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"checkpoint-kinase-signaling_1b35347b": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"chemotaxis-signal-transduction_e0905245": [
+"functions",
+"rate:Ele",
+"rate:Function",
+"rate:Function+TotalRate"
+],
+"circadian-oscillator_ff5fea82": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"clock-bmal1-gene-circuit_effa1b4f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"competitive-enzyme-inhibition_e17ec14f": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"complement-activation-cascade_299dd18c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"contact-inhibition-hippo-yap_fba5146c": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"cooperative-binding_c74d9908": [
+"rate:Ele"
+],
+"dna-damage-repair_1b5a66e0": [
+"rate:Ele"
+],
+"dna-methylation-dynamics_5b55a449": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"dr5-apoptosis-signaling_2f2b8f3f": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"dual-site-phosphorylation_b2431d8b": [
+"Add",
+"Delete(DM=0,molecule)",
+"rate:Ele"
+],
+"e2f-rb-cell-cycle-switch_2f02cc84": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"egfr-signaling-pathway_07f35a28": [
+"rate:Ele"
+],
+"eif2a-stress-response_f0e853ab": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"endosomal-sorting-rab_50ba910d": [
+"functions",
+"rate:Ele",
+"rate:Function",
+"rate:Function+TotalRate"
+],
+"erk-nuclear-translocation_478653d0": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"er-stress-response_60325c49": [
+"rate:Ele"
+],
+"gene-expression-toggle_8c7a64ff": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"glioblastoma-egfrviii-signaling_d0c7ee2b": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"glycolysis-branch-point_13405dde": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"gpcr-desensitization-arrestin_075458a6": [
+"Add",
+"Delete(DM=0,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"hedgehog-signaling-pathway_baebfeb6": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"hematopoietic-growth-factor_4457b232": [
+"rate:Ele"
+],
+"hif1a_degradation_loop_f622f190": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"hypoxia-response-signaling_cd2f3cdc": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"il1b-signaling_9aa1ef42": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"il6-jak-stat-pathway_d179f813": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"immune-synapse-formation_20ad7a2f": [
+"rate:Ele"
+],
+"inflammasome-activation_2bd9bec6": [
+"rate:Ele"
+],
+"inositol-phosphate-metabolism_bd3930f3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"rate:Function+TotalRate",
+"reactants=0"
+],
+"insulin-glucose-homeostasis_1eb16380": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"interferon-signaling_92e4aaaa": [
+"rate:Ele"
+],
+"ire1a-xbp1-er-stress_f74c5a87": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0",
+"reactants=3"
+],
+"jak-stat-cytokine-signaling_75a13e8b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"jnk-mapk-signaling_d79f7a84": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"kir-channel-regulation_ca58040e": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"lac-operon-regulation_9cb70005": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"lipid-mediated-pip3-signaling_735bf88d": [
+"Add",
+"rate:Ele"
+],
+"mapk-signaling-cascade_b4d4c006": [
+"rate:Ele"
+],
+"michaelis-menten-kinetics_8cb53fe8": [
+"Add",
+"Delete(DM=0,molecule)",
+"rate:Ele"
+],
+"mtorc2-signaling_534cc088": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"mtor-signaling_b174faa3": [
+"rate:Ele"
+],
+"myogenic-differentiation_5c47188d": [
+"rate:Ele"
+],
+"negative-feedback-loop_4b3fbedc": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"neurotransmitter-release_ee0270b8": [
+"rate:Ele"
+],
+"nfkb-feedback_3f32b675": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"no-cgmp-signaling_09603934": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"rate:Function+TotalRate",
+"reactants=0"
+],
+"notch-delta-lateral-inhibition_d31b455a": [
+"rate:Ele"
+],
+"p38-mapk-signaling_45c3b86d": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"p53-mdm2-oscillator_92c71c93": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"parp1-mediated-dna-repair_4207d577": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"phosphorelay-chain_1c2ab516": [
+"rate:Ele"
+],
+"platelet-activation_973556c3": [
+"rate:Ele"
+],
+"predator-prey-dynamics_14d9671b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"quorum-sensing-circuit_c587abf5": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"rab-gtpase-cycle_258a3cce": [
+"rate:Ele"
+],
+"rankl-rank-signaling_65c96562": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"ras-gef-gap-cycle_942ef8e8": [
+"functions",
+"rate:Ele"
+],
+"repressilator-oscillator_d8c8d671": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"retinoic-acid-signaling_64e985b2": [
+"rate:Ele"
+],
+"rho-gtpase-actin-cytoskeleton_f0270716": [
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"shp2-phosphatase-regulation_06eca4bc": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"signal-amplification-cascade_a004b63d": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"simple-dimerization_07be2462": [
+"rate:Ele"
+],
+"sir-epidemic-model_49eea5de": [
+"rate:Ele"
+],
+"smad-tgf-beta-signaling_0445e31d": [
+"rate:Ele"
+],
+"sonic-hedgehog-gradient_3a92801d": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"stat3-mediated-transcription_1391b516": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"stress-response-adaptation_1b0acd66": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"tnf-induced-apoptosis_26476848": [
+"rate:Ele"
+],
+"two-component-system_0859df9b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"vegf-angiogenesis_7ee44d29": [
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"viral-sensing-innate-immunity_7cdb0c50": [
+"rate:Ele"
+],
+"wnt-beta-catenin-signaling_6b09f44f": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"wound-healing-pdgf-signaling_49baacaf": [
+"rate:Ele"
+],
+"compartment_endocytosis_77197f13": [
+"Delete(DM=0,molecule)",
+"rate:Ele"
+],
+"compartment_membrane_bound_4ac6c3a5": [
+"rate:Ele"
+],
+"compartment_nested_transport_09bd0be6": [
+"rate:Ele"
+],
+"compartment_nuclear_transport_c4aba9c7": [
+"rate:Ele"
+],
+"compartment_organelle_exchange_9ce720bc": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"cs_diffie_hellman_4ee203c3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"cs_hash_function_f2076400": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"cs_huffman_a88f552d": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"cs_monte_carlo_pi_7913d340": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"cs_pagerank_6abf5de1": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"cs_pid_controller_7dd35b55": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0",
+"time()"
+],
+"eco_coevolution_host_parasite_533c7e11": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"eco_lotka_volterra_grid_4fca7e17": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"eco_rock_paper_scissors_spatial_bd62700b": [
+"rate:Ele"
+],
+"energy_allostery_mwc_d53c7ea7": [
+"ListOfEnergyPatterns",
+"rate:Arrhenius"
+],
+"energy_catalysis_mm_d2fa62c6": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"ListOfEnergyPatterns",
+"rate:Arrhenius"
+],
+"energy_cooperativity_adh_ddad7d5e": [
+"ListOfEnergyPatterns",
+"rate:Arrhenius"
+],
+"energy_linear_chain_03fa8287": [
+"ListOfEnergyPatterns",
+"rate:Arrhenius"
+],
+"energy_transport_pump_019ab95f": [
+"Add",
+"Delete(DM=0,species)",
+"ListOfEnergyPatterns",
+"rate:Arrhenius",
+"reactants=3",
+"reactants=4"
+],
+"feature_functional_rates_volume_bc9a80ea": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"feature_global_functions_scan_1ac8a3a2": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"feature_symmetry_factors_cyclic_138c85ae": [
+"rate:Ele"
+],
+"feature_synthesis_degradation_ss_bd20c789": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"gm_ray_marcher_6c33fe7d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"genetic_bistability_energy_d093caca": [
+"Add",
+"Delete(DM=0,species)",
+"ListOfEnergyPatterns",
+"rate:Arrhenius",
+"rate:Ele"
+],
+"genetic_dna_replication_stochastic_d0dec447": [
+"rate:Ele"
+],
+"genetic_goodwin_oscillator_83671c5f": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"genetic_translation_kinetics_881c8afb": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"genetic_turing_pattern_1d_aeb557ea": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"meta_formal_game_theory_1c761226": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"meta_formal_molecular_clock_d3a86c3b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"meta_formal_petri_net_b2ed73b3": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"mt_arithmetic_compiler_c92ff53e": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"mt_bngl_interpreter_b6355463": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"mt_music_sequencer_6c7ead03": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"mt_pascal_triangle_21ec7770": [
+"Add",
+"rate:Ele"
+],
+"mt_quine_2f392a8e": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"ml_gradient_descent_e262f8e3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ml_hopfield_574f88be": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"ml_kmeans_3d7df9dc": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"ml_q_learning_9fb2c5dd": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ml_svm_196e2d96": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"nn_xor_99632c51": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ph_lorenz_attractor_4a65379c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"ph_nbody_gravity_ecdd16be": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"ph_schrodinger_401dd96a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"ph_wave_equation__PATCHED_41905b9d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"process_autophagy_flux_b2b64793": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"process_cell_adhesion_strength_73957255": [
+"rate:Ele"
+],
+"process_kinetic_proofreading_tcr_190f43d4": [
+"rate:Ele"
+],
+"process_quorum_sensing_switch_85572ebb": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"sp_fourier_synthesizer_6418aa41": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"sp_image_convolution_c8ee5ead": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"sp_kalman_filter_82a7447a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"synbio_band_pass_filter_0d7c58a9": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"synbio_counter_molecular_bed8ab38": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"synbio_edge_detector_22cff502": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"synbio_logic_gates_enzymatic_0f16724b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"synbio_oscillator_synchronization_a9cc6082": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"wacky_alchemy_stone_d1d25da6": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"wacky_black_hole_56c69265": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function"
+],
+"wacky_bouncing_ball_406c25f4": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"wacky_traffic_jam_asep_40c3a0de": [
+"rate:Ele"
+],
+"wacky_zombie_infection_d64fd648": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"An_2009_80419166": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Barua_2009__PATCHED_55e4a3eb": [
+"rate:Ele"
+],
+"Cheemalavagu_JAK_STAT_4714ecfe": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Hat_2016_d9b3989a": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"steric_effects_hlavacek1999_001600a3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"kinetic_proofreading_hlavacek2001_0685e57e": [
+"functions",
+"rate:Ele"
+],
+"egg_7cb262fb": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"elephant_EFA_9d22fc0f": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"elephant_fit_1ebe57df": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"after_scaling_4f84c182": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"Lang_2024_ec1686d0": [
+"Add",
+"Delete(DM=1,molecule)",
+"ListOfExcludeReactants",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"Lin_ERK_2019_495969ff": [
+"functions",
+"rate:Ele"
+],
+"m1_ground_4da6fa69": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"egg_gen99ind7_e86ea98d": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"egg_iter94p25_edb325a0": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"RAFi_gen1ind9_62462b2d": [
+"functions",
+"rate:Ele"
+],
+"RAFi_gen3ind25_49314280": [
+"functions",
+"rate:Ele"
+],
+"RAFi_iter1p15_dd84196f": [
+"functions",
+"rate:Ele"
+],
+"RAFi_iter2p5h1_322c6c68": [
+"functions",
+"rate:Ele"
+],
+"RAFi_gen7ind22_f9274cc0": [
+"functions",
+"rate:Ele"
+],
+"RAFi_iter4p27_09608532": [
+"functions",
+"rate:Ele"
+],
+"RAFi_iter2p0h1_f90bb74e": [
+"functions",
+"rate:Ele"
+],
+"JNKmodel_180724_bnf_iter29p0h4_337feb1f": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"elephant_simplex_iter29_pt43-2_5a536746": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"elephant_simplex_iter2_pt53-2_79e27c8d": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"elephant_simplex_init0_f4cd48b1": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"elephant_simplex_init0_68e83ee0": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"model_ground_3a19ea96": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele"
+],
+"rab_rab7_ox_6643e7bc": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Pekalski_2013_004b1f8d": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"parabola_ground_a2fc7870": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"polynomial_ground_26bbf785": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"ErrNoFrees_46583be5": [
+"rate:Ele"
+],
+"Simple_AddActions_83c91182": [
+"rate:Ele"
+],
+"Simple_Answer_71b32cb7": [
+"rate:Ele"
+],
+"no_frees_11a49dea": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"quasi_equilibrium_73cdf66e": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"AB_a991f999": [
+"rate:Ele"
+],
+"ABC_159f968b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"ABp_1f7a9137": [
+"rate:Ele"
+],
+"ABp_approx_a4e39f36": [
+"functions",
+"rate:Function"
+],
+"BAB_ecf51e26": [
+"rate:Ele"
+],
+"BAB_coop_d85f714e": [
+"rate:Ele"
+],
+"GK_3f625db1": [
+"functions",
+"rate:Function"
+],
+"LR_250f53e2": [
+"rate:Ele"
+],
+"LRR_f3edaef9": [
+"rate:Ele"
+],
+"LRR_comp_88819477": [
+"rate:Ele"
+],
+"LR_comp_79b21750": [
+"rate:Ele"
+],
+"LV_9a801d83": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"LV_comp_495ae8b2": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Lisman_47d0a5db": [
+"functions",
+"rate:Ele"
+],
+"SIR_96ec9355": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"birth-death_682e39c9": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"egfr_simple_4b7eb1d1": [
+"Delete(DM=1,molecule)",
+"rate:Ele"
+],
+"organelle_transport_38e3db6e": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"organelle_transport_struct_8952423e": [
+"rate:Ele"
+],
+"egfr_net_red_4ce5f1b3": [
+"Add",
+"Delete(DM=0,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"energy_example1_55498952": [
+"ListOfEnergyPatterns",
+"rate:Arrhenius"
+],
+"example1_7cd765e3": [
+"rate:Ele"
+],
+"localfunc_4daee215": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"mwc_dc81ab66": [
+"ListOfEnergyPatterns",
+"functions",
+"rate:Arrhenius"
+],
+"nfkb_8f271f4a": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"simple_system_721fe0c0": [
+"rate:Ele"
+],
+"test_ANG_synthesis_simple_0169b1dc": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele",
+"reactants=0"
+],
+"test_mratio_dfe5e029": [
+"functions",
+"rate:Ele"
+],
+"test_sat_f24c1d70": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Sat"
+],
+"test_synthesis_cBNGL_simple_ddfd63cd": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele",
+"reactants=0"
+],
+"test_synthesis_complex_source_cBNGL_d0e49e51": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"univ_synth_29cc4e39": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"Creamer_2012_f6e2958d": [
+"Add",
+"rate:Ele"
+],
+"blbr_heterogeneity_goldstein1980_97f14d18": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele"
+],
+"ERK_model_f5d13158": [
+"functions",
+"rate:Ele"
+],
+"prion_model_0bb303c1": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0",
+"rule matchOnce"
+],
+"receptor_nf_iter91p28_43533d67": [
+"obs quantifier",
+"rate:Ele"
+],
+"jobs_tofit_gen48ind13_2c33f25c": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"jobs_tofit_gen34ind26_167c0a9d": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"jobs_tofit_iter44p17_3352cd9f": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Rule_based_egfr_tutorial_78e79f7e": [
+"rate:Ele"
+],
+"example6_ground_truth_edc6e4a0": [
+"obs quantifier",
+"rate:Ele"
+],
+"tlbr_yang2008_7a5c94d0": [
+"rate:Ele"
+],
+"BLBR_a03aa7cc": [
+"obs quantifier",
+"rate:Ele"
+],
+"example3_fit__PATCHED_848e4d99": [
+"functions",
+"rate:Ele"
+],
+"tcr_gen20ind9_11b06d9c": [
+"rate:Ele"
+],
+"tcr_iter28p4h2_69122c9d": [
+"rate:Ele"
+],
+"tcr_iter9p44_c5abf7bf": [
+"rate:Ele"
+],
+"PushPull_5bb11cc1": [
+"rate:Ele"
+],
+"bench_blbr_dembo1978_monovalent_inhibitor_9b10bb81": [
+"rate:Ele"
+],
+"bench_blbr_rings_posner1995_238eb471": [
+"rate:Ele"
+],
+"e1_835d97a8": [
+"rate:Ele"
+],
+"e2_8c9e4266": [
+"rate:Ele"
+],
+"e3_a0f2c79f": [
+"rate:Ele"
+],
+"e4_5fd24ab8": [
+"rate:Ele"
+],
+"e5_c7aad551": [
+"rate:Ele"
+],
+"e6_2789216b": [
+"rate:Ele"
+],
+"egfr_net_1eaf8bed": [
+"rate:Ele"
+],
+"egfr_nf_iter5p12h10_bb6d4ce1": [
+"functions",
+"obs quantifier",
+"rate:Ele"
+],
+"example2_fit_e41e53fb": [
+"functions",
+"obs quantifier",
+"rate:Ele"
+],
+"example3_fit_53146538": [
+"functions",
+"rate:Ele"
+],
+"fceri_ji_aa6551ef": [
+"rate:Ele"
+],
+"tcr_gen20ind9_e9a44955": [
+"rate:Ele"
+],
+"v21_f5782174": [
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"BA_MMA_v1_f5e2042a": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"BLBR_immobilization_simple_a5f82573": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"BSA_v10_2d64ea59": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"BSA_v9_c285d662": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"EGFR_oligo_v2_ce91d084": [
+"obs quantifier",
+"rate:Ele"
+],
+"IL7_Carmen_03a5567f": [
+"rate:Ele"
+],
+"Rab_01_47669b34": [
+"rate:Ele"
+],
+"Rag_Ragulator_assembly_3cb248ed": [
+"rate:Ele"
+],
+"actin_branch_forFitToData_d021fc71": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"bug_states_break_RB_plotting_bbe67e89": [
+"rate:Ele"
+],
+"checkring_2f523e9b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"cleavage_mechanism_v1_e265cc3b": [
+"rate:Ele"
+],
+"demo_6dcd1605": [
+"rate:Ele"
+],
+"e1_1_362e4e48": [
+"rate:Ele"
+],
+"e2_1_bcde4b04": [
+"rate:Ele"
+],
+"e3_1_0e354e72": [
+"rate:Ele"
+],
+"e4_1_57632d27": [
+"rate:Ele"
+],
+"e5_1_4559a41d": [
+"rate:Ele"
+],
+"e6_1_f19868b5": [
+"rate:Ele"
+],
+"fcr_9545f089": [
+"functions",
+"rate:Ele"
+],
+"gene_expr_func_2_996e89c0": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"immob_equiv_lig_sites_4c37bbd6": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"local_func_bug_6e66633c": [
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"mm_approx_9628b4fe": [
+"functions",
+"rate:Function"
+],
+"nLbR_v2_90adef17": [
+"functions",
+"rate:Ele"
+],
+"oscillator_19cf93bc": [
+"Add",
+"Delete(DM=1,molecule)",
+"rate:Ele"
+],
+"prion2_YTLedits_d0255b5a": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"probsp_e0bf786c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"rings_c6124d13": [
+"functions",
+"rate:Ele"
+],
+"rings_v2_bnf_min_e450f8b5": [
+"functions",
+"rate:Ele"
+],
+"simple_model_1_3b85bf75": [
+"functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function"
+],
+"testTLBR_v2_dc6a6108": [
+"functions",
+"rate:Ele"
+],
+"test_8_860a6160": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"test_tfun_2_9eaecf1d": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"tlbr_8_38cb1134": [
+"rate:Ele"
+],
+"xlink_v4_1_31a0dd9b": [
+"obs quantifier",
+"rate:Ele"
+],
+"zeroOrderRxn_3f60eb2d": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"4var_model_0a257e1b": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"4var_model_with_FDC_4e41aa6a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"AD 3 State FREE Expanding nfs_dd0bb863": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0",
+"time()"
+],
+"AMPK_MTORC1_ULK1_v2_ff18cdae": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"AMPK_assembly_v1_ce5c581e": [
+"rate:Ele"
+],
+"ATG_Model_v7_6e0b36aa": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ATG_activation_v1_a2db8119": [
+"rate:Ele"
+],
+"ATG_activation_v2_9ca1098d": [
+"rate:Ele"
+],
+"ATG_model_v12_ae913750": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ATG_model_v14_becbe8cf": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ATG_model_v16_4a9a0611": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ATG_update_mTORC1_assembly_more_complete_scheme_8e8cb427": [
+"rate:Ele"
+],
+"ATG_update_mTORC1_assembly_v1_6d4b5e89": [
+"rate:Ele"
+],
+"AVdyn_192fccfd": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"AVdyn2_ok_b689495f": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"AVdyn4_ac22e338": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"AVdyn6_2676a118": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"AZD8055_bc3942da": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"A_plus_B_2_25710f6c": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"BNGL_book_testing_7e317445": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"BP_92893821": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"BP_DCT_8b11fc0c": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"BP_theory_DCT_ae8eb7df": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"BSA_v4_fbba1c79": [
+"functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function"
+],
+"BSA_v6_0927fa3a": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"BergPurcell_v2_fbf6802b": [
+"functions",
+"rate:Function"
+],
+"BergPurcell_v3_a638798a": [
+"functions",
+"rate:Function"
+],
+"BergPurcell_v4_d6a8f3ba": [
+"functions",
+"rate:Function"
+],
+"Boris_Model2_CHECK_v1_88554093": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"Boris_Model3_CHECK_v1_4133bc16": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"CD3_CD28_bispecificAb_v1_b15e5adb": [
+"functions",
+"obs quantifier",
+"rate:Ele"
+],
+"CaM_Ca_interaction_v1_1_9fa31684": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"CaM_KRas4B_PI3K_v1_25a1c8ce": [
+"rate:Ele"
+],
+"CaM_KRas4B_PI3K_v5_7b2bcb6e": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"CaOscillate_Sat_2_1eca26e5": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Compressed_model_Hela_659fbeee": [
+"rate:Ele"
+],
+"DF3 assembly surface_0bddb1c8": [
+"rate:Ele"
+],
+"DF3_dissociation_164b5983": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"EID_v2_current_code_params_b0b4ddf5": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"EID_vs_RBM_18Feb2022_7093c9eb": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ErrNoFrees_e722bf24": [
+"rate:Ele"
+],
+"ExampleModel3_9de7d627": [
+"rate:Ele"
+],
+"ExampleModel4_v6_b27d2495": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"FDC_aCD21_v1_18e6ebe9": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"GW80_2_8bb69bc4": [
+"functions",
+"rate:Ele"
+],
+"HIV_v1_482c108c": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"HIV_v1_1_525069a1": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"HIV_v2_ae83aed9": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"HarmonicOscillator_redo_v1__PATCHED_41ffab90": [
+"rate:Ele"
+],
+"Haugh2b_d24ba461": [
+"ListOfExcludeReactants",
+"ListOfIncludeReactants",
+"rate:Ele"
+],
+"Haugh2b_1_1eb9f385": [
+"ListOfExcludeReactants",
+"ListOfIncludeReactants",
+"rate:Ele"
+],
+"Homodimerization_0d92d97e": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"IGF1R_model_v1_7acba73c": [
+"rate:Ele"
+],
+"IgE_5f9bd70f": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"IgE_v3_it_works_fbe6a2e0": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"time()"
+],
+"IgE_v3_naturalOnly_72b91e1f": [
+"rate:Ele"
+],
+"IgE_v3_restructOnly_f70bf101": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"time()"
+],
+"ItalyModel_v7_b3095e6f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Kholodenko_2000_180a5da8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function"
+],
+"Kholodenko_2000_wsh_4aef1113": [
+"functions",
+"rate:Function"
+],
+"LR_binding_141d2bba": [
+"rate:Ele"
+],
+"LV_1_6974b4ce": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"L_plus_R_v2_139bb249": [
+"functions",
+"rate:Ele"
+],
+"L_plus_R_v3b_1af5284a": [
+"functions",
+"rate:Ele"
+],
+"MAPK_v1_b08228e3": [
+"rate:Ele"
+],
+"MAPK_v3_58600eb6": [
+"rate:Ele"
+],
+"MI_2nd_demo_v1_75fef66a": [
+"functions",
+"rate:Ele"
+],
+"MI_2nd_demo_v2b_b9675186": [
+"functions",
+"rate:Ele"
+],
+"MI_demo_v2_569320ee": [
+"functions",
+"rate:Ele"
+],
+"MTORC1_assembly_v1_08c08d73": [
+"rate:Ele"
+],
+"MTORC1_assembly_v2_00c442a9": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"MTORC1_assembly_v3_08f7823e": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"MTORC1_assembly_v3b_f1c4aa3b": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"MWC_v1_ca75c1d3": [
+"functions",
+"rate:Ele"
+],
+"MacdonaldPike_29Sep2010_2ec550eb": [
+"rate:Ele"
+],
+"McMillen_2002_5892007c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Meyer_ef6e1808": [
+"fixed species",
+"rate:Ele"
+],
+"Model_V600E_BRAF_v4_fe020cd5": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Model_V600E_BRAF_v5_326ab954": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Models_b_1c449b61": [
+"rate:Ele"
+],
+"Models_c_45411bba": [
+"rate:Ele"
+],
+"Models_c_smallest_2ecfeefc": [
+"rate:Ele"
+],
+"Models_f_159667c8": [
+"rate:Ele"
+],
+"Models_n_43c3c3ed": [
+"rate:Ele"
+],
+"Models_n_smallest_d0503920": [
+"rate:Ele"
+],
+"Motivating_example_2_ec495ff0": [
+"Add",
+"Delete(DM=1,molecule)",
+"ListOfExcludeReactants",
+"ListOfIncludeReactants",
+"fixed species",
+"rate:Ele"
+],
+"Motivating_example_cBNGL_2_5f36d60a": [
+"Add",
+"Delete(DM=1,molecule)",
+"fixed species",
+"rate:Ele"
+],
+"NsrR_NO_60437e6b": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"ODE_model_f3a13794": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"PBPK_v1_8c6fc141": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"PBPK_v2_c1c3eb53": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"Post_28f19b9c": [
+"rate:Ele"
+],
+"RAF_dimerization_only_v1_00d3e6c7": [
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"RAF_v1_da5ed063": [
+"rate:Ele"
+],
+"RAF_v2_37369ddd": [
+"rate:Ele"
+],
+"RAFi_ground_1_f42baeab": [
+"functions",
+"rate:Ele"
+],
+"RAS_effectors_v1b_4a830a69": [
+"functions",
+"rate:Ele"
+],
+"RAS_effectors_v2_90e14515": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"RAS_module_5724dd9d": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"RBM_covid_v2_08e8b1e9": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"RBM_covid_v3_e4ba297f": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Rab_endosome_dynamics_3a451d82": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Rab_v15.mlrules_1c34724a": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Rab_v3_af2240c4": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Rab_v5_4_18416e24": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Rag_Ragulator_assembly_v2_7703981b": [
+"rate:Ele"
+],
+"Rag_Ragulator_assembly_v4_2c172470": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"RasRaf_cBNGL_eBNGL_v3_2e8d8090": [
+"ListOfEnergyPatterns",
+"rate:Arrhenius",
+"rate:Ele"
+],
+"RasRaf_stdBNGL_v3_022e850c": [
+"rate:Ele"
+],
+"RasSosGDP_v2_557d290a": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"RasSosGDP_v3_copy_fit11_3a0d0f51": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Ras_WT_in_vitro_3718f96f": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Ras_bistability_v2_ea9bd011": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Reduced_IGF1R_hela_cell_specific_model_1727f84c": [
+"rate:Ele"
+],
+"Repressilator_3_9fed0c27": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"SAVE_human_IgE_FceRI_binding_621c0ce5": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"SEIAR_model_22Jun2022_3028b9ed": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"SEIR_ex_v21Jun2022_015e72b5": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"SHP2_base_model_2_e7207760": [
+"ListOfExcludeReactants",
+"rate:Ele"
+],
+"SIR_3_960f9e05": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"SIR_v4_fcec11b9": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0",
+"time()"
+],
+"SIR_v5_76fc7283": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0",
+"time()"
+],
+"SOS_with_4_PRS_sites_eff09ac7": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function"
+],
+"Sayak_87a0d8f6": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Scaff_22_ground_1_9364c339": [
+"rate:Ele"
+],
+"Simple_muliLigand_Model_SS_1_fb6a6cf4": [
+"rate:Ele"
+],
+"Steric_v1_c14b1496": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function"
+],
+"Susan_55fdaf0f": [
+"rate:Ele"
+],
+"TACE_module_ea3f16cd": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"TC_e907cf2a": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"THEM_6c1aae3d": [
+"rate:Ele"
+],
+"THEM_and_NM_6773c834": [
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"THEM_v1_a7cef07c": [
+"functions",
+"rate:Ele"
+],
+"TRIAD_with_drugs_c63e8d28": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"V600E_BRAF_v1_ab62e8f8": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"Vdyn_8bb1a389": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"actCells_v11b_2ceb19b8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"after_bunching_7e4a9b2c": [
+"rate:Ele"
+],
+"after_decoupling_416fa8c8": [
+"functions",
+"rate:Ele"
+],
+"after_scaling_test_2e2daf6d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"air_travel_model_3d299c73": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"all_data_v3_scatter_search_3cbd3ee3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"asymp_59b5f0fe": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"atg_model_v2_be236665": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"basal_EGFR_signaling_HeLa_S3_3093c491": [
+"rate:Ele"
+],
+"basal_receptor_signaling_e41ba248": [
+"rate:Ele"
+],
+"before_bunching_0d95470a": [
+"rate:Ele"
+],
+"before_decoupling_83a7d2d0": [
+"rate:Ele"
+],
+"before_scaling_f0a0d12d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"bertalanffy_28b02493": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"binding_DNP_BSA_24c0d499": [
+"rate:Ele"
+],
+"blbr_with_immobilization_2ndtest_6fc2072f": [
+"functions",
+"local functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function",
+"rate:FunctionProduct"
+],
+"bogdan_1_ca81fe1f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"calcium2_10051214": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function"
+],
+"catalysis_93ebae89": [
+"Add",
+"Delete(DM=0,species)",
+"ListOfEnergyPatterns",
+"fixed species",
+"rate:Arrhenius"
+],
+"check_scaling_a8831455": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"compartments_ad1c0ec0": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"compression_v1_eecf2e6f": [
+"rate:Ele"
+],
+"continue_5ffb7073": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"corrected_MAPK_8b56ac4e": [
+"rate:Ele"
+],
+"db_3rd_order_EnergyBNGL_v1_0a3c6ee1": [
+"Add",
+"Delete(DM=0,species)",
+"ListOfEnergyPatterns",
+"rate:Arrhenius",
+"rate:Ele",
+"reactants=3"
+],
+"debug_708f44b2": [
+"rate:Ele"
+],
+"debug_v3_e4b44414": [
+"rate:Ele"
+],
+"decay_0b2ef512": [
+"rate:Ele"
+],
+"degradation_test_2_873a2fc1": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"detailed_balance_2009b0d4": [
+"functions",
+"rate:Ele"
+],
+"dimer_phos2_44b05443": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"diversity_a373bdb2": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"double_exp_0bb971cd": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"eff_val_62dfa2ad": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"eff_val_v4_55a43cb8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"egfr_net_6_4ac85c98": [
+"rate:Ele"
+],
+"egfr_net_red_1_f2b29bf5": [
+"Add",
+"Delete(DM=0,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"egfr_path_cc8b4ed1": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"egfr_path_1_252d73cf": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"elephant_9_4d7302c4": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"erlang_ea8733e4": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"error_63b60788": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"error_with_too-much-nesting_5_00bf6ce1": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"example_6ed1aeb5": [
+"functions",
+"rate:Ele"
+],
+"exclude_test_951aa553": [
+"ListOfExcludeReactants",
+"rate:Ele"
+],
+"fceri_ji_0a89f087": [
+"rate:Ele"
+],
+"fceri_ji_4_3c57a090": [
+"rate:Ele"
+],
+"fceri_ji_red_3_34b6ff7a": [
+"rate:Ele"
+],
+"filamentation_blue_v1_66a74482": [
+"functions",
+"obs quantifier",
+"rate:Ele"
+],
+"file_16ea21b3": [
+"rate:Ele"
+],
+"fixedabundance_a2a478e0": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele",
+"reactants=0"
+],
+"flu_dynamics_v1_3248066b": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"forward_sens_anal_4d6cea9c": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"fqual_v1_51b01fde": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"full_model_v1_a946de71": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"gardner2000_toggle_swtich_4c2973da": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"geneModel_be7746e2": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"harmonicOscillator_1d921b51": [
+"rate:Ele"
+],
+"heise_4242914b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"immob_compart_v1_dff20873": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"immob_unavailR_v2_5fe04e7f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"immob_unavailR_v4_ff02d37e": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"immob_unavailR_v6_74a2a188": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"inhibitors_532a4eba": [
+"functions",
+"rate:Ele"
+],
+"inhibitors_1_bf35ab72": [
+"functions",
+"rate:Ele"
+],
+"inhibitors_v2_557aada6": [
+"functions",
+"rate:Ele"
+],
+"issue_198_short_11782004": [
+"rate:Ele"
+],
+"junk_babef7f3": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"junk_2_61afc54e": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"kinetics_mb1n_64b00965": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function"
+],
+"kp_407f301e": [
+"functions",
+"rate:Ele"
+],
+"length_63db676a": [
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"lengthDist_0e762753": [
+"Add",
+"functions",
+"obs quantifier",
+"rate:Ele",
+"reactants=0"
+],
+"lifetime_6089052a": [
+"rate:Ele"
+],
+"line_continuation_158097be": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"linear_2934a0ae": [
+"Add",
+"rate:Ele",
+"reactants=0"
+],
+"localfunc_2_bfd8faa5": [
+"functions",
+"local functions",
+"rate:Function"
+],
+"localfunc_3_922036fb": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"m15_96c4a429": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m_vs_p_v1_ddd4c358": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"michment_1f19288b": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"model_e685a6af": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"model1_987a7ef2": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"model_1_e9b4779d": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"model_NAC_phase1_v6_fe015ca6": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"model_for_phase2_v12_a54a8b9f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"model_for_phase2_v2_38e1bcf5": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"model_phase1_SVD_v1_fc0eb959": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"model_step1_v1_e49b1272": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"model_step2_v1_5b059b15": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"model_with_ActivatedCells_PyBNF_v8_eeddec72": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"modified_THEM_v1_1_fb88807d": [
+"functions",
+"rate:Ele"
+],
+"monoBE_plusInh_9c55250a": [
+"Add",
+"rate:Ele",
+"reactants=0"
+],
+"motor_1_ad6d0f17": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"multi_bonds_dc65042b": [
+"functions",
+"obs quantifier",
+"rate:Ele"
+],
+"multiple_bonds_per_site_2861795e": [
+"rate:Ele"
+],
+"mwc_54e6947a": [
+"ListOfEnergyPatterns",
+"functions",
+"rate:Arrhenius"
+],
+"normal_81f9313a": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ode_vs_nf_discrepancy_ce276585": [
+"rate:Ele"
+],
+"oscillator_1_15b2277c": [
+"Add",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"overlap_rules2_bda9bc7f": [
+"rate:Ele"
+],
+"overlapping_rules_8122f58e": [
+"rate:Ele"
+],
+"pattern_counting_5ae6ac0f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"pattern_test_bd58be19": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"person_v1_877ac374": [
+"Add",
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"poly_6b9cf215": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=4"
+],
+"poly_net_truncated_7ca4d20c": [
+"obs quantifier",
+"rate:Ele"
+],
+"population_scaling_1dddade1": [
+"functions",
+"rate:Ele"
+],
+"primary_infection_v4_fef3bb1d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"primary_infection_withFDCs_7915c82a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"proliferation_9015ba03": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"pt20485_d9dabd57": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"pulses_demo_fixed_2c1a2544": [
+"Add",
+"Delete(DM=0,molecule)",
+"rate:Ele"
+],
+"race_ef68d811": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"random_synthesis_727e2643": [
+"Add",
+"rate:Ele",
+"reactants=0"
+],
+"rapamycin_v1_9c0d91ce": [
+"functions",
+"rate:Ele"
+],
+"residence_time_968090c5": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"scaffold_8db74912": [
+"rate:Ele"
+],
+"scaling_example_535c1170": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"secant_cd6e2e77": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"secant2_b2f1566a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"sensitivity_23ef3293": [
+"rate:Ele"
+],
+"sensitivity_1_9074c5f3": [
+"functions",
+"rate:Ele"
+],
+"sensitivity_2ndtry_v0_12aab2f8": [
+"rate:Ele"
+],
+"simple1_4ac7bc8c": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"simple_1_31161c80": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"simple_Syk_tuning_phos_70f61c98": [
+"rate:Ele"
+],
+"simple_cBNGL_8044c2f8": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"simplifications_v1_ea997578": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"sir_2_ef1921e5": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"specialconstants_e2062c7d": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"state_change_86810576": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"study_849fbac1": [
+"rate:Ele"
+],
+"synthesis_efafe973": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"synthesis_v3_2e87c372": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"temp_2cfab919": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=3"
+],
+"test_933b1a88": [
+"rate:Ele"
+],
+"test2_5cd7e6a9": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"test_07Feb2018_832d543b": [
+"rate:Ele"
+],
+"test_2_13f55303": [
+"rate:Ele"
+],
+"test_5_af117733": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"test_6_3b03f67e": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"test_7_b9f095a2": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"test_ANG_synthesis_simple_21ccc805": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele",
+"reactants=0"
+],
+"test_BW_reset_b82f3d24": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"test_MM_ae23e9bd": [
+"Add",
+"Delete(DM=0,species)",
+"rate:MM"
+],
+"test_Mratio_1_99823cf7": [
+"functions",
+"rate:Ele"
+],
+"test_continue_1_2458c997": [
+"rate:Ele"
+],
+"test_fixed_3e6e0cf5": [
+"fixed species",
+"rate:Ele"
+],
+"test_fixed_1_8de18d44": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"test_func_fde6a3ad": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"test_network_gen_37ae23eb": [
+"rate:Ele"
+],
+"test_paramname_c582bec4": [
+"rate:Ele"
+],
+"test_synthesis_complex_676eefe2": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele",
+"reactants=0"
+],
+"test_synthesis_complex_0_cBNGL_3a9c9555": [
+"Add",
+"rate:Ele",
+"reactants=0"
+],
+"test_whitespace_1cce8336": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"testrings_wsh_6f63e7b9": [
+"rate:Ele"
+],
+"time_var_demo_e99590cb": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"tlmr_3de416b7": [
+"rate:Ele"
+],
+"toy-jim_77b54e44": [
+"rate:Ele"
+],
+"toy-jim_1_e23072dc": [
+"rate:Ele"
+],
+"toy-jim_2_e2b32ec9": [
+"rate:Ele"
+],
+"trafficking_v2_72db02d8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"transport_v2_2548bca8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"transport_v3_8f5e6968": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"v18_3ffdaf62": [
+"rate:Ele"
+],
+"v19_86cbf9fb": [
+"functions",
+"local functions",
+"rate:Function"
+],
+"vaccine_v01_0dbcdc51": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"voodoo_8f936052": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"waiting_time_e7c9e97a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"wofsy_goldstein_d74172cf": [
+"ListOfEnergyPatterns",
+"functions",
+"rate:Arrhenius"
+],
+"x3_2_eab34cbd": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"ExampleModel5_v2_cda06a0a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Hawse_full_03aae680": [
+"functions",
+"rate:Function"
+],
+"Hawse_reduced_91fb7f4b": [
+"functions",
+"rate:Function"
+],
+"PushPull_5c157d38": [
+"rate:Ele"
+],
+"PushPull_1_55b8f8dc": [
+"rate:Ele"
+],
+"agentCellSystem_9458cd08": [
+"rate:Ele"
+],
+"cover_6e50757b": [
+"rate:Ele"
+],
+"gk_simple_f25ed3f6": [
+"rate:Ele"
+],
+"isomerization_b5853e59": [
+"rate:Ele"
+],
+"model2_1_b7252b38": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"oscillatory_system_a7d057f3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"simple_system_5_adae14d2": [
+"rate:Ele"
+],
+"special_constants_20383c4d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"tcr_signaling_2e51c2a0": [
+"rate:Ele"
+],
+"v01_c8adbdcf": [
+"rate:Ele"
+],
+"v02_a63c2651": [
+"rate:Ele"
+],
+"v03_c3a9b675": [
+"rate:Ele"
+],
+"v04_98346c8d": [
+"rate:Ele"
+],
+"v05_eed66273": [
+"rate:Ele"
+],
+"v06_a5216312": [
+"rate:Ele"
+],
+"v07_0046be3c": [
+"rate:Ele"
+],
+"v08_4b5f1f41": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"v09_eaa2153b": [
+"rate:Ele"
+],
+"v10_81f968d5": [
+"rate:Ele"
+],
+"v11_4d60d8d1": [
+"rate:Ele"
+],
+"v12_6e9ad324": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"v13_6a81f89d": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"v14_2eac85fb": [
+"rate:Ele"
+],
+"v15_5c73683e": [
+"rate:Ele"
+],
+"v16_52368d48": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"volterra_8d4bc21f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele"
+],
+"Bergman1989_0db59d99": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"DN2015b_michaelis_menten_818d38a1": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Function"
+],
+"Dreisigmeyer2008_97171e45": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Gardner2000_a694eb1a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Goldbeter1996_403e375a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"HBF1998_semiconductor_exciton_feab38f5": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"I1988_metabolic_pathway_edf23c29": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Kholodenko2000_1d925c3b": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Krishna2006_990eb8f8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Lander2009_d708d581": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"MS2007_MM_to_GMA_4384e978": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"MS2007_tryptophan_operon_cf18bf0b": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Mangan2003_CoherentFFL_AND_02e38153": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Mueller2006_RepLeaky_n3_26e1cd02": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Ozbudak2004_LacOperon_Simplified_118cf7f5": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"P2011_branched_SC_c64b9290": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"P2011_linear_pathway_MM_83a4d60d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Rosenfeld2002_NegativeAutoregulation_2D_4c5e4803": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"S1987_A1_exponential_2da8ab3e": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"S1987_A4_logistic_f6afcffc": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"S1987_B1_lotka_volterra_de667196": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"S1987_B2_linear_chain_b9c09539": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"S1987_B3_nonlinear_chain_90eaa458": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"S1987_C1_decay_chain_f53a037f": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"S1987_C2_decay_chain2_7c02cf3b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"S1987_C3_parabolic_pde_0306c9d0": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"S1988_Monod_chemostat_2da0f00c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Selkov1968_GlycolyticOscillator_8d1471a8": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"V1988b_gma_to_ssystem_73cfaa31": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"V2005_bistable_gene_8eb5f31a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Xiong2018_ContactKilling_Inhibitor_39a56822": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m01_exp_decay_11f9f218": [
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"m02_logistic_a3766c2f": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m03_Lotka_Volterra_fd7566e9": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m04_mass_action_branch_9a687a50": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"m06_feedback_44ecbc7d": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m07_SIR_a901540c": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m08_Bertalanffy_d2578c25": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m09_A_plus_B_to_C_2af20097": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"m11_Monod_chemostat_01bcb946": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m12_toy_mass_action_bdf208b4": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m14_Michaelis_Menten_prod_deg_20c7b427": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m15_tryptophan_operon_f3f65822": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"m18_Goodwin_3ccd5c61": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m19_RM_predator_prey_beabd921": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m20_Briggs_Haldane_0ca9ae18": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"m21_Haldane_chemostat_ca0fd48b": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m22_Brusselator_e30b46e2": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"m23_MWC_d3fad1b8": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"fgf-signaling-pathway_27d2d903": [
+"Add",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"rate:Ele"
+],
+"gas6-axl-signaling_8cbdf6ba": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"rate:Function+TotalRate",
+"reactants=0"
+],
+"oxidative-stress-response_21a22005": [
+"rate:Ele"
+],
+"synaptic-plasticity-ltp_68a31b8a": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"t-cell-activation_79f62b00": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"tlr3-dsrna-sensing_1c8c8a11": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"cs_regex_nfa_c64b2cc1": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"eco_food_web_chaos_3sp_d78ce2dd": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"eco_mutualism_obligate_41c3890c": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"feature_local_functions_explicit_57ec3330": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function"
+],
+"gm_game_of_life_e04cc2a9": [
+"functions",
+"rate:Function"
+],
+"process_actin_treadmilling_19ac9177": [
+"rate:Ele"
+],
+"Barua_2007_2af65723": [
+"ListOfExcludeReactants",
+"rate:Ele"
+],
+"Barua_2013__PATCHED_e80f4da8": [
+"Add",
+"rate:Ele"
+],
+"BaruaBCR_2012_35da7408": [
+"rate:Ele"
+],
+"Blinov_2006_80d5ca99": [
+"rate:Ele"
+],
+"Chattaraj_2021_6101c3cd": [
+"rate:Ele"
+],
+"ChylekFceRI_2014_08dd0c2f": [
+"Add",
+"Delete(DM=1,molecule)",
+"rate:Ele"
+],
+"ChylekTCR_2014_8e9dc1ff": [
+"rate:Ele"
+],
+"lac_operon_dreisigmeyer2008_a18cd671": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"genetic_switch_gardner2000_f1a9a271": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"antigen_pulses_harmon2017_6b8fcb88": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"Jaruszewicz-Blonska_2023_ef0ba579": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Kocieniewski_2012_348bc8a2": [
+"rate:Ele"
+],
+"Korwek_2023_545c895e": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"TCR_model_6eccdd4e": [
+"functions",
+"rate:Ele"
+],
+"Lin_TCR_2019_5b3012f5": [
+"functions",
+"rate:Ele"
+],
+"tlbr_solution_macken1982_85f983ac": [
+"rate:Ele"
+],
+"Massole_2023_327bd46c": [
+"rate:Ele"
+],
+"egfr_ground_70570e4a": [
+"rate:Ele"
+],
+"m1_gen95ind15_3f9b1c40": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"m1_gen97ind4_382d063b": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"m1_iter95p18_94b7cacd": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"m1_iter74p0h2_adafff19": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"model_tofit_gen157ind72_a93048fc": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"model_tofit_gen212ind104_a6c4c15c": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"model_tofit_iter137p1h5_794d67e2": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"model_tofit_iter120596run2_026ced8f": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"model_tofit_iter176262run23_8ae57987": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"egg_gen99ind23_8f9f30f6": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"egg_iter99p7h0_086235e6": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"example5_starting_point_9c1af57d": [
+"functions",
+"obs quantifier",
+"rate:Ele",
+"rate:Function"
+],
+"IGF1R_fit_all_gen20ind12_01454b9c": [
+"rate:Ele"
+],
+"IGF1R_fit_all_gen19ind47_21013702": [
+"rate:Ele"
+],
+"IGF1R_fit_all_iter16p0_49bb3835": [
+"rate:Ele"
+],
+"IGF1R_fit_all_iter6p1h4_3c05a950": [
+"rate:Ele"
+],
+"Scaff-22_ground_5a2e34db": [
+"rate:Ele"
+],
+"Scaff-22_tofit_gen25ind40_9b25a4f4": [
+"rate:Ele"
+],
+"Scaff-22_tofit_gen11ind20_8edf4e4d": [
+"rate:Ele"
+],
+"Scaff-22_tofit_iter17p14_08d5516b": [
+"rate:Ele"
+],
+"Scaff-22_tofit_iter28p2h5_20ce9b94": [
+"rate:Ele"
+],
+"RAFi_gen0ind36_0beab730": [
+"functions",
+"rate:Ele"
+],
+"JNKmodel_180724_bnf_gen22ind34_921d54ec": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"JNKmodel_180724_bnf_gen43ind6_de21d360": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"JNKmodel_180724_bnf_iter127p71_1a4cd665": [
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"fit_edited_ae730360": [
+"rate:Ele"
+],
+"jobs_ground_7243f386": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"rab_mon1ccz1_ox_62b1914b": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"rab_rab5_ox_30d3848a": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"rab_wt_c29f448b": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Model_ZAP_83153043": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"Mukhopadhyay_2013_8eadd278": [
+"rate:Ele"
+],
+"mCaMKII_Ca_Spike_2b9434cc": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"rate:MM",
+"reactants=0"
+],
+"blbr_rings_posner1995_b9c1f13f": [
+"rate:Ele"
+],
+"blbr_cooperativity_posner2004_e6e83326": [
+"functions",
+"rate:Ele"
+],
+"RAFi_ground_2c73deab": [
+"functions",
+"rate:Ele"
+],
+"model_0214108b": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"Simple_GenOnly_692ba3bb": [
+"rate:Ele"
+],
+"parabola_f3119e83": [
+"Add",
+"functions",
+"rate:Ele",
+"reactants=0"
+],
+"190127_CHO_EGFR_Epigen_f374ddc6": [
+"functions",
+"rate:Ele"
+],
+"190127_CHO_EGFR_best-fit_467d4272": [
+"functions",
+"rate:Ele"
+],
+"190127_CHO_EGFR_sensitivity_4e92334b": [
+"functions",
+"rate:Ele"
+],
+"190127_CHO_HA_EGFR_L858R_9f718466": [
+"functions",
+"rate:Ele"
+],
+"190127_HMEC_8e707742": [
+"functions",
+"rate:Ele"
+],
+"190127_HeLa_0d8d1131": [
+"functions",
+"rate:Ele"
+],
+"190127_MCF10A_8e12878b": [
+"functions",
+"rate:Ele"
+],
+"Zhang_2021_61311426": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"fceri_fyn_0213265a": [
+"rate:Ele"
+],
+"vilar_2002b_f2357821": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"vilar_2002c_c7cec272": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"CaOscillate_Func_a676cc42": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"CaOscillate_Sat_4780d064": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"rate:Sat"
+],
+"Motivating_example_b9f87cbb": [
+"Add",
+"Delete(DM=1,molecule)",
+"ListOfExcludeReactants",
+"ListOfIncludeReactants",
+"fixed species",
+"rate:Ele"
+],
+"Motivating_example_cBNGL_15fcef9f": [
+"Add",
+"Delete(DM=1,molecule)",
+"fixed species",
+"rate:Ele"
+],
+"ABC_scan_74bdd70a": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"ABC_ssa_98cb13e8": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"BAB_scan_d51ce017": [
+"rate:Ele"
+],
+"Chylek_library_0c49df4e": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"CircadianOscillator_50d21094": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"ComplexDegradation_458f26a5": [
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"Delete(DM=1,molecule)",
+"rate:Ele"
+],
+"FceRI_ji_be59a3f3": [
+"rate:Ele"
+],
+"FceRI_viz_fd06a2a5": [
+"functions",
+"rate:Ele"
+],
+"Lisman_bifurcate_60ce9f85": [
+"rate:Ele"
+],
+"Suderman_2013_086398c0": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"toggle_466db4af": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"visualize_079137be": [
+"rate:Ele"
+],
+"egfr_net_bc7b8c38": [
+"rate:Ele"
+],
+"nfkb_illustrating_protocols_52459124": [
+"Add",
+"Delete(DM=0,molecule)",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"HBF1998_brusselator_d5903f66": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"Lipniacki2006_423b9b4a": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Function",
+"reactants=0"
+],
+"Samoilov2005_FutileCycle_062b466e": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"negative_rate_clamp_model_1726eff3": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function",
+"reactants=0"
+],
+"ANx_noActivity_49f16e13": [
+"rate:Ele"
+],
+"A_plus_A_9a3a31db": [
+"rate:Ele"
+],
+"A_plus_A_mixed_1_57ced674": [
+"rate:Ele"
+],
+"A_plus_A_mixed_2_e39df908": [
+"rate:Ele"
+],
+"A_plus_B_rings_f961a8cf": [
+"rate:Ele"
+],
+"BLBR_40ef1034": [
+"obs quantifier",
+"rate:Ele"
+],
+"Tutorial_Example_76ec1368": [
+"rate:Ele"
+],
+"basicTLBR_aacb306b": [
+"functions",
+"rate:Ele"
+],
+"bench_blbr_cooperativity_posner2004_3db5689c": [
+"functions",
+"rate:Ele"
+],
+"bench_blbr_cooperativity_posner2004_rings_996864ab": [
+"functions",
+"rate:Ele"
+],
+"bench_blbr_heterogeneity_goldstein1980_d6af0c46": [
+"Add",
+"Delete(DM=1,molecule)",
+"functions",
+"rate:Ele"
+],
+"e7_ad53d283": [
+"rate:Ele"
+],
+"e8_95b789cf": [
+"rate:Ele"
+],
+"e9_b765636a": [
+"rate:Ele"
+],
+"gene_expr_func_b7938b7f": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"isingspin_localfcn_a6f40785": [
+"ListOfEnergyPatterns",
+"functions",
+"local functions",
+"rate:Function"
+],
+"mlnr_a8c731d1": [
+"obs quantifier",
+"rate:Ele"
+],
+"nfsim_aggregation_gelation_a67c87bd": [
+"rate:Ele"
+],
+"nfsim_coarse_graining_3ef67a3d": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"nfsim_dynamic_compartments_0f84b4ee": [
+"Add",
+"rate:Ele"
+],
+"nfsim_hybrid_particle_field_d58088ca": [
+"rate:Ele"
+],
+"nfsim_ring_closure_polymer_ee24b78b": [
+"rate:Ele"
+],
+"oscSystem_f765aef6": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"poly_55f8fa25": [
+"rate:Ele"
+],
+"receptor_nf_iter36p0h3_d85fd2dc": [
+"obs quantifier",
+"rate:Ele"
+],
+"rm_tlbr_4520baec": [
+"obs quantifier",
+"rate:Ele"
+],
+"simple_nfsim_93bcaf28": [
+"rate:Ele"
+],
+"st_493f94ad": [
+"rate:Ele"
+],
+"st_multi_1_667060b1": [
+"rate:Ele"
+],
+"st_multi_2_8c9db61c": [
+"rate:Ele"
+],
+"stiff_76e2c69c": [
+"rate:Ele"
+],
+"t3_6bdae4a2": [
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"tcr_72e8c7bc": [
+"rate:Ele"
+],
+"tcr_gen27ind33_2b451797": [
+"rate:Ele"
+],
+"toy_jim_c61aa409": [
+"rate:Ele"
+],
+"combo_addbond_connected_09ad4448": [
+"rate:Ele"
+],
+"combo_localfcn_multisite_784d2082": [
+"rate:Ele"
+],
+"combo_multimol_unimol_d548ac5d": [
+"rate:Ele"
+],
+"combo_shorthand_embed_74b23ffd": [
+"rate:Ele"
+],
+"combo_strict_product_plus_c32e4a2c": [
+"rate:Ele"
+],
+"combo_symmetric_rings_ca2c8cd0": [
+"rate:Ele"
+],
+"combo_synth_degrade_equilibrium_1b6e9b2c": [
+"Add",
+"Delete(DM=1,molecule)",
+"fixed species",
+"rate:Ele"
+],
+"edg_branched_polymer_94267b14": [
+"rate:Ele"
+],
+"edg_compound_op_swap_92401ba5": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele"
+],
+"edg_double_state_change_be44277f": [
+"rate:Ele"
+],
+"edg_dynamic_rate_zero_obs_022a0382": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"edg_fixed_competition_d0abdf2a": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"edg_homotrimer_binding_b665763d": [
+"rate:Ele"
+],
+"edg_multi_pattern_obs_0f1a35f9": [
+"rate:Ele"
+],
+"edg_oscillator_e30d75f9": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"edg_pattern_local_fcn_35c96476": [
+"functions",
+"local functions",
+"rate:Ele",
+"rate:Function"
+],
+"edg_ring_break_constraint_9630b32a": [
+"rate:Ele"
+],
+"edg_seeded_ring_f5415a81": [
+"rate:Ele"
+],
+"edg_self_dimerize_7bb5a42a": [
+"rate:Ele"
+],
+"edg_state_increment_chain_f470508c": [
+"rate:Ele"
+],
+"edg_synth_bind_existing_dfea2121": [
+"Add",
+"Delete(DM=1,molecule)",
+"fixed species",
+"rate:Ele"
+],
+"edg_synth_bonded_complex_de2dabef": [
+"Add",
+"Delete(DM=1,molecule)",
+"fixed species",
+"rate:Ele",
+"reactants=0"
+],
+"edg_three_mol_pattern_f646719e": [
+"rate:Ele"
+],
+"edg_zero_rate_rule_37bbd13e": [
+"rate:Ele"
+],
+"ft_blbr_06db2b38": [
+"rate:Ele"
+],
+"ft_bond_wildcards_cb8c50c1": [
+"rate:Ele"
+],
+"ft_catalytic_unbinding_2e20c4ec": [
+"rate:Ele"
+],
+"ft_clamped_species_35a9fd20": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"ft_clamped_species_strict_6d151609": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"ft_competitive_binding_aa76875b": [
+"rate:Ele"
+],
+"ft_complex_seed_74e62589": [
+"rate:Ele"
+],
+"ft_conditional_rate_0c9adcd6": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"ft_continue_6c7ee9ff": [
+"rate:Ele"
+],
+"ft_cooperative_binding_f6d7820a": [
+"rate:Ele"
+],
+"ft_delete_molecules_e72d260e": [
+"Add",
+"Delete(DM=1,molecule)",
+"fixed species",
+"rate:Ele"
+],
+"ft_energy_patterns_d2f6f06a": [
+"ListOfEnergyPatterns",
+"functions",
+"local functions",
+"rate:Function"
+],
+"ft_functional_rate_0b1a2cb8": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"functions",
+"rate:Ele",
+"rate:Function"
+],
+"ft_local_functions_362f0c68": [
+"functions",
+"local functions",
+"rate:Function"
+],
+"ft_match_once_4d4a9733": [
+"rate:Ele"
+],
+"ft_mm_ratelaw_d8bbe81a": [
+"Add",
+"Delete(DM=0,species)",
+"rate:MM"
+],
+"ft_multi_op_rule_f5bba061": [
+"rate:Ele"
+],
+"ft_multi_product_a7915abe": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"ft_multi_site_binding_3e8e1a42": [
+"rate:Ele"
+],
+"ft_multimol_pattern_sym_nonreacting_8fb14c91": [
+"rate:Ele"
+],
+"ft_multimol_sym_obs_34e02a9d": [
+"rate:Ele"
+],
+"ft_multimol_unimol_unbind_sym_c99ceff2": [
+"rate:Ele"
+],
+"ft_multisite_phospho_9a0d5d42": [
+"rate:Ele"
+],
+"ft_multistate_39fec03f": [
+"rate:Ele"
+],
+"ft_perturbation_26edd2ee": [
+"rate:Ele"
+],
+"ft_population_map_86c12105": [
+"rate:Ele"
+],
+"ft_push_pull_28dfb417": [
+"rate:Ele"
+],
+"ft_receptor_dimerization_b76ff345": [
+"rate:Ele"
+],
+"ft_receptor_heterogeneity_d12a4a22": [
+"rate:Ele"
+],
+"ft_ring_closure_be0294e3": [
+"rate:Ele"
+],
+"ft_signaling_cascade_6b1e7fae": [
+"rate:Ele"
+],
+"ft_species_vs_molecules_990f3b38": [
+"rate:Ele"
+],
+"ft_state_wildcards_fae6784d": [
+"rate:Ele"
+],
+"ft_stiff_system_0a5a6017": [
+"rate:Ele"
+],
+"ft_synthesis_degradation_bb7c20e3": [
+"Add",
+"Delete(DM=0,species)",
+"fixed species",
+"rate:Ele"
+],
+"ft_tlbr_9f65f387": [
+"rate:Ele"
+],
+"ft_total_rate_544b845f": [
+"functions",
+"rate:Function+TotalRate"
+],
+"nf_branching_aggregate_eadcd433": [
+"rate:Ele"
+],
+"nf_large_multivalent_8899fc42": [
+"rate:Ele"
+],
+"nf_linear_polymer_cd92f1d9": [
+"rate:Ele"
+],
+"ss_branching_aggregate_4c18967a": [
+"rate:Ele"
+],
+"ss_long_polymer_a7b20038": [
+"rate:Ele"
+],
+"ss_symmetric_homopoly_e31a2866": [
+"rate:Ele"
+],
+"ss_tlbr_rings_57761271": [
+"rate:Ele"
+],
+"v17_97d11794": [
+"functions",
+"local functions",
+"rate:Function"
+],
+"v22_b27bcec3": [
+"Add",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate",
+"reactants=0"
+],
+"v23_e490e088": [
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate"
+],
+"v24_13726bdf": [
+"Add",
+"Delete(DM=0,species)",
+"functions",
+"rate:Ele",
+"rate:Function+TotalRate",
+"reactants=0"
+],
+"v29_f8364065": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"v30_29e2069f": [
+"Add",
+"Delete(DM=0,species)",
+"rate:Ele",
+"reactants=0"
+],
+"v32_d84ce335": [
+"rate:Ele"
+]
+}

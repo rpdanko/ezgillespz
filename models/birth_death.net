@@ -1,0 +1,15 @@
+# Birth-death process: 0 -> A at rate kb, A -> 0 at rate kd per molecule. From A = 0 the count is Poisson at every time.
+begin parameters
+    1 kb 20.0
+    2 kd 1.0
+end parameters
+begin species
+    1 A() 0
+end species
+begin reactions
+    1 0 1 kb
+    2 1 0 kd
+end reactions
+begin groups
+    1 Atot 1
+end groups

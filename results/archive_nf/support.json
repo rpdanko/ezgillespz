@@ -1,0 +1,11399 @@
+{
+"190127_CHO_EGFR_Epigen_f374ddc6": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"190127_CHO_EGFR_best-fit_467d4272": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"190127_CHO_EGFR_sensitivity_4e92334b": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"190127_CHO_HA_EGFR_L858R_9f718466": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"190127_HMEC_8e707742": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"190127_HeLa_0d8d1131": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"190127_MCF10A_8e12878b": {
+"net": true,
+"species": 75,
+"reactions": 618,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"4var_model_0a257e1b": {
+"net": true,
+"species": 4,
+"reactions": 9,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"4var_model_with_FDC_4e41aa6a": {
+"net": true,
+"species": 6,
+"reactions": 11,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ABC_159f968b": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ABC_scan_74bdd70a": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ABC_ssa_98cb13e8": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"AB_a991f999": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ABp_1f7a9137": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ABp_approx_a4e39f36": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"AD 3 State FREE Expanding nfs_dd0bb863": {
+"net": true,
+"species": 42,
+"reactions": 91,
+"ok": true,
+"fn": 20,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"AMPK_MTORC1_ULK1_v2_ff18cdae": {
+"net": false,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"AMPK_assembly_v1_ce5c581e": {
+"net": true,
+"species": 47,
+"reactions": 124,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ANx_noActivity_49f16e13": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ATG_Model_v7_6e0b36aa": {
+"net": true,
+"species": 4,
+"reactions": 7,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ATG_activation_v1_a2db8119": {
+"net": true,
+"species": 9,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ATG_activation_v2_9ca1098d": {
+"net": true,
+"species": 14,
+"reactions": 40,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ATG_model_v12_ae913750": {
+"net": true,
+"species": 9,
+"reactions": 11,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ATG_model_v14_becbe8cf": {
+"net": true,
+"species": 9,
+"reactions": 11,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ATG_model_v16_4a9a0611": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ATG_update_mTORC1_assembly_more_complete_scheme_8e8cb427": {
+"net": true,
+"species": 10,
+"reactions": 24,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ATG_update_mTORC1_assembly_v1_6d4b5e89": {
+"net": true,
+"species": 14,
+"reactions": 40,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"AVdyn2_ok_b689495f": {
+"net": true,
+"species": 5,
+"reactions": 7,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"AVdyn4_ac22e338": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"AVdyn6_2676a118": {
+"net": true,
+"species": 3,
+"reactions": 5,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"AVdyn_192fccfd": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"AZD8055_bc3942da": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"A_plus_A_9a3a31db": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"A_plus_A_mixed_1_57ced674": {
+"net": true,
+"species": 5,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"A_plus_A_mixed_2_e39df908": {
+"net": true,
+"species": 5,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"A_plus_B_2_25710f6c": {
+"net": true,
+"species": 9,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"A_plus_B_rings_f961a8cf": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"An_2009_80419166": {
+"net": true,
+"species": 76,
+"reactions": 202,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"BAB_coop_d85f714e": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BAB_ecf51e26": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BAB_scan_d51ce017": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BA_MMA_v1_f5e2042a": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"BLBR_40ef1034": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BLBR_a03aa7cc": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BLBR_immobilization_simple_a5f82573": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BNGL_book_testing_7e317445": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"BP_92893821": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BP_DCT_8b11fc0c": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BP_theory_DCT_ae8eb7df": {
+"net": true,
+"species": 10,
+"reactions": 8,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BSA_v10_2d64ea59": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BSA_v4_fbba1c79": {
+"net": false,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BSA_v6_0927fa3a": {
+"net": false,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BSA_v9_c285d662": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BaruaBCR_2012_35da7408": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Barua_2007_2af65723": {
+"net": true,
+"species": 149,
+"reactions": 1032,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Barua_2009__PATCHED_55e4a3eb": {
+"net": true,
+"species": 11,
+"reactions": 30,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Barua_2013__PATCHED_e80f4da8": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"BergPurcell_v2_fbf6802b": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BergPurcell_v3_a638798a": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"BergPurcell_v4_d6a8f3ba": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Bergman1989_0db59d99": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Blinov_2006_80d5ca99": {
+"net": true,
+"species": 356,
+"reactions": 3749,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Boris_Model2_CHECK_v1_88554093": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"Boris_Model3_CHECK_v1_4133bc16": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [],
+"synth": true,
+"del": false,
+"tr": false
+},
+"CD3_CD28_bispecificAb_v1_b15e5adb": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"CaM_Ca_interaction_v1_1_9fa31684": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"CaM_KRas4B_PI3K_v1_25a1c8ce": {
+"net": true,
+"species": 10,
+"reactions": 22,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"CaM_KRas4B_PI3K_v5_7b2bcb6e": {
+"net": true,
+"species": 45,
+"reactions": 207,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"CaOscillate_Func_a676cc42": {
+"net": true,
+"species": 4,
+"reactions": 8,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"CaOscillate_Sat_2_1eca26e5": {
+"net": true,
+"species": 4,
+"reactions": 8,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"CaOscillate_Sat_4780d064": {
+"net": true,
+"species": 4,
+"reactions": 8,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Sat"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Chattaraj_2021_6101c3cd": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Cheemalavagu_JAK_STAT_4714ecfe": {
+"net": true,
+"species": 53,
+"reactions": 122,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ChylekFceRI_2014_08dd0c2f": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ChylekTCR_2014_8e9dc1ff": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Chylek_library_0c49df4e": {
+"net": false,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"CircadianOscillator_50d21094": {
+"net": true,
+"species": 9,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ComplexDegradation_458f26a5": {
+"net": true,
+"species": 6,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"Compressed_model_Hela_659fbeee": {
+"net": true,
+"species": 577,
+"reactions": 2948,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Creamer_2012_f6e2958d": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"DF3 assembly surface_0bddb1c8": {
+"net": true,
+"species": 13,
+"reactions": 26,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"DF3_dissociation_164b5983": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"DN2015b_michaelis_menten_818d38a1": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"Dreisigmeyer2008_97171e45": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 6,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"EGFR_oligo_v2_ce91d084": {
+"net": true,
+"species": 8,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"EID_v2_current_code_params_b0b4ddf5": {
+"net": true,
+"species": 26,
+"reactions": 61,
+"ok": true,
+"fn": 22,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"EID_vs_RBM_18Feb2022_7093c9eb": {
+"net": true,
+"species": 53,
+"reactions": 131,
+"ok": true,
+"fn": 52,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ERK_model_f5d13158": {
+"net": true,
+"species": 34,
+"reactions": 65,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ErrNoFrees_46583be5": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ErrNoFrees_e722bf24": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ExampleModel3_9de7d627": {
+"net": true,
+"species": 156,
+"reactions": 1218,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ExampleModel4_v6_b27d2495": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ExampleModel5_v2_cda06a0a": {
+"net": true,
+"species": 10,
+"reactions": 14,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"FDC_aCD21_v1_18e6ebe9": {
+"net": true,
+"species": 19,
+"reactions": 34,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"FceRI_ji_be59a3f3": {
+"net": true,
+"species": 354,
+"reactions": 3680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"FceRI_viz_fd06a2a5": {
+"net": true,
+"species": 257,
+"reactions": 2484,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"GK_3f625db1": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"GW80_2_8bb69bc4": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Gardner2000_a694eb1a": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Goldbeter1996_403e375a": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 6,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"HBF1998_brusselator_d5903f66": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"HBF1998_semiconductor_exciton_feab38f5": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"HIV_v1_1_525069a1": {
+"net": true,
+"species": 130,
+"reactions": 906,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"HIV_v1_482c108c": {
+"net": true,
+"species": 11,
+"reactions": 17,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"HIV_v2_ae83aed9": {
+"net": true,
+"species": 22,
+"reactions": 39,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"HarmonicOscillator_redo_v1__PATCHED_41ffab90": {
+"net": true,
+"species": 27,
+"reactions": 96,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Hat_2016_d9b3989a": {
+"net": true,
+"species": 53,
+"reactions": 104,
+"ok": true,
+"fn": 47,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Haugh2b_1_1eb9f385": {
+"net": true,
+"species": 12,
+"reactions": 29,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Haugh2b_d24ba461": {
+"net": true,
+"species": 12,
+"reactions": 29,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Hawse_full_03aae680": {
+"net": true,
+"species": 103,
+"reactions": 88,
+"ok": true,
+"fn": 88,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Hawse_reduced_91fb7f4b": {
+"net": true,
+"species": 22,
+"reactions": 20,
+"ok": true,
+"fn": 20,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Homodimerization_0d92d97e": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"I1988_metabolic_pathway_edf23c29": {
+"net": true,
+"species": 9,
+"reactions": 18,
+"ok": true,
+"fn": 18,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"IGF1R_fit_all_gen19ind47_21013702": {
+"net": true,
+"species": 27,
+"reactions": 96,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IGF1R_fit_all_gen20ind12_01454b9c": {
+"net": true,
+"species": 27,
+"reactions": 96,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IGF1R_fit_all_iter16p0_49bb3835": {
+"net": true,
+"species": 27,
+"reactions": 96,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IGF1R_fit_all_iter6p1h4_3c05a950": {
+"net": true,
+"species": 27,
+"reactions": 96,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IGF1R_model_v1_7acba73c": {
+"net": true,
+"species": 589,
+"reactions": 4198,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IL7_Carmen_03a5567f": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IgE_5f9bd70f": {
+"net": true,
+"species": 9,
+"reactions": 18,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"IgE_v3_it_works_fbe6a2e0": {
+"net": true,
+"species": 63,
+"reactions": 320,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"IgE_v3_naturalOnly_72b91e1f": {
+"net": true,
+"species": 36,
+"reactions": 186,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"IgE_v3_restructOnly_f70bf101": {
+"net": true,
+"species": 27,
+"reactions": 134,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ItalyModel_v7_b3095e6f": {
+"net": true,
+"species": 29,
+"reactions": 65,
+"ok": true,
+"fn": 15,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"JNKmodel_180724_bnf_gen22ind34_921d54ec": {
+"net": true,
+"species": 66,
+"reactions": 330,
+"ok": true,
+"fn": 26,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"JNKmodel_180724_bnf_gen43ind6_de21d360": {
+"net": true,
+"species": 66,
+"reactions": 330,
+"ok": true,
+"fn": 26,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"JNKmodel_180724_bnf_iter127p71_1a4cd665": {
+"net": true,
+"species": 66,
+"reactions": 330,
+"ok": true,
+"fn": 26,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"JNKmodel_180724_bnf_iter29p0h4_337feb1f": {
+"net": true,
+"species": 66,
+"reactions": 330,
+"ok": true,
+"fn": 26,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Jaruszewicz-Blonska_2023_ef0ba579": {
+"net": true,
+"species": 6,
+"reactions": 14,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Kholodenko2000_1d925c3b": {
+"net": true,
+"species": 8,
+"reactions": 16,
+"ok": true,
+"fn": 16,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Kholodenko_2000_180a5da8": {
+"net": true,
+"species": 8,
+"reactions": 10,
+"ok": true,
+"fn": 10,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Kholodenko_2000_wsh_4aef1113": {
+"net": true,
+"species": 8,
+"reactions": 10,
+"ok": true,
+"fn": 10,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Kocieniewski_2012_348bc8a2": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Korwek_2023_545c895e": {
+"net": true,
+"species": 53,
+"reactions": 96,
+"ok": true,
+"fn": 25,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Krishna2006_990eb8f8": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 6,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"LRR_comp_88819477": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"LRR_f3edaef9": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"LR_250f53e2": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"LR_binding_141d2bba": {
+"net": true,
+"species": 10,
+"reactions": 28,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"LR_comp_79b21750": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"LV_1_6974b4ce": {
+"net": true,
+"species": 2,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"LV_9a801d83": {
+"net": true,
+"species": 2,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"LV_comp_495ae8b2": {
+"net": true,
+"species": 2,
+"reactions": 3,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"L_plus_R_v2_139bb249": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"L_plus_R_v3b_1af5284a": {
+"net": true,
+"species": 96,
+"reactions": 384,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Lander2009_d708d581": {
+"net": true,
+"species": 3,
+"reactions": 5,
+"ok": true,
+"fn": 5,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Lang_2024_ec1686d0": {
+"net": true,
+"species": 73,
+"reactions": 332,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"Lin_ERK_2019_495969ff": {
+"net": true,
+"species": 34,
+"reactions": 65,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Lin_TCR_2019_5b3012f5": {
+"net": true,
+"species": 37,
+"reactions": 97,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Lipniacki2006_423b9b4a": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 4,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Lisman_47d0a5db": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Lisman_bifurcate_60ce9f85": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MAPK_v1_b08228e3": {
+"net": true,
+"species": 298,
+"reactions": 1562,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MAPK_v3_58600eb6": {
+"net": true,
+"species": 298,
+"reactions": 1562,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MI_2nd_demo_v1_75fef66a": {
+"net": true,
+"species": 19,
+"reactions": 68,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MI_2nd_demo_v2b_b9675186": {
+"net": true,
+"species": 21,
+"reactions": 68,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MI_demo_v2_569320ee": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MS2007_MM_to_GMA_4384e978": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"MS2007_tryptophan_operon_cf18bf0b": {
+"net": true,
+"species": 3,
+"reactions": 8,
+"ok": true,
+"fn": 8,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"MTORC1_assembly_v1_08c08d73": {
+"net": true,
+"species": 9,
+"reactions": 22,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MTORC1_assembly_v2_00c442a9": {
+"net": true,
+"species": 9,
+"reactions": 19,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"MTORC1_assembly_v3_08f7823e": {
+"net": true,
+"species": 330,
+"reactions": 2519,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"MTORC1_assembly_v3b_f1c4aa3b": {
+"net": true,
+"species": 330,
+"reactions": 2519,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"MWC_v1_ca75c1d3": {
+"net": true,
+"species": 11,
+"reactions": 26,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"MacdonaldPike_29Sep2010_2ec550eb": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Mangan2003_CoherentFFL_AND_02e38153": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Massole_2023_327bd46c": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"McMillen_2002_5892007c": {
+"net": true,
+"species": 4,
+"reactions": 10,
+"ok": true,
+"fn": 6,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Meyer_ef6e1808": {
+"net": true,
+"species": 39,
+"reactions": 102,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Model_V600E_BRAF_v4_fe020cd5": {
+"net": true,
+"species": 29,
+"reactions": 55,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Model_V600E_BRAF_v5_326ab954": {
+"net": true,
+"species": 55,
+"reactions": 181,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Model_ZAP_83153043": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Models_b_1c449b61": {
+"net": true,
+"species": 94,
+"reactions": 438,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Models_c_45411bba": {
+"net": true,
+"species": 543,
+"reactions": 3852,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Models_c_smallest_2ecfeefc": {
+"net": true,
+"species": 16,
+"reactions": 56,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Models_f_159667c8": {
+"net": true,
+"species": 148,
+"reactions": 810,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Models_n_43c3c3ed": {
+"net": true,
+"species": 624,
+"reactions": 5022,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Models_n_smallest_d0503920": {
+"net": true,
+"species": 10,
+"reactions": 28,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Motivating_example_2_ec495ff0": {
+"net": true,
+"species": 78,
+"reactions": 354,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Motivating_example_b9f87cbb": {
+"net": true,
+"species": 78,
+"reactions": 354,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Motivating_example_cBNGL_15fcef9f": {
+"net": true,
+"species": 78,
+"reactions": 354,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule Rule3)"
+},
+"Motivating_example_cBNGL_2_5f36d60a": {
+"net": true,
+"species": 78,
+"reactions": 354,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule Rule3)"
+},
+"Mueller2006_RepLeaky_n3_26e1cd02": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 9,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Mukhopadhyay_2013_8eadd278": {
+"net": true,
+"species": 53,
+"reactions": 120,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"NsrR_NO_60437e6b": {
+"net": true,
+"species": 21,
+"reactions": 39,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"ODE_model_f3a13794": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Ozbudak2004_LacOperon_Simplified_118cf7f5": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"P2011_branched_SC_c64b9290": {
+"net": true,
+"species": 4,
+"reactions": 9,
+"ok": true,
+"fn": 9,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"P2011_linear_pathway_MM_83a4d60d": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 4,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"PBPK_v1_8c6fc141": {
+"net": true,
+"species": 4,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"PBPK_v2_c1c3eb53": {
+"net": true,
+"species": 7,
+"reactions": 11,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Pekalski_2013_004b1f8d": {
+"net": true,
+"species": 30,
+"reactions": 40,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Post_28f19b9c": {
+"net": true,
+"species": 8,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"PushPull_1_55b8f8dc": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"PushPull_5bb11cc1": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"PushPull_5c157d38": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAF_dimerization_only_v1_00d3e6c7": {
+"net": true,
+"species": 12,
+"reactions": 14,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAF_v1_da5ed063": {
+"net": true,
+"species": 7,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAF_v2_37369ddd": {
+"net": true,
+"species": 16,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_gen0ind36_0beab730": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_gen1ind9_62462b2d": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_gen3ind25_49314280": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_gen7ind22_f9274cc0": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_ground_1_f42baeab": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_ground_2c73deab": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_iter1p15_dd84196f": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_iter2p0h1_f90bb74e": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_iter2p5h1_322c6c68": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAFi_iter4p27_09608532": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAS_effectors_v1b_4a830a69": {
+"net": true,
+"species": 21,
+"reactions": 20,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RAS_effectors_v2_90e14515": {
+"net": true,
+"species": 181,
+"reactions": 535,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"RAS_module_5724dd9d": {
+"net": true,
+"species": 12,
+"reactions": 17,
+"ok": true,
+"fn": 6,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RBM_covid_v2_08e8b1e9": {
+"net": true,
+"species": 114,
+"reactions": 202,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RBM_covid_v3_e4ba297f": {
+"net": true,
+"species": 182,
+"reactions": 307,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"Rab_01_47669b34": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Rab_endosome_dynamics_3a451d82": {
+"net": true,
+"species": 15,
+"reactions": 30,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"Rab_v15.mlrules_1c34724a": {
+"net": true,
+"species": 12,
+"reactions": 15,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Rab_v3_af2240c4": {
+"net": true,
+"species": 11,
+"reactions": 16,
+"ok": true,
+"fn": 6,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Rab_v5_4_18416e24": {
+"net": true,
+"species": 36,
+"reactions": 71,
+"ok": true,
+"fn": 13,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"Rag_Ragulator_assembly_3cb248ed": {
+"net": true,
+"species": 15,
+"reactions": 18,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Rag_Ragulator_assembly_v2_7703981b": {
+"net": true,
+"species": 15,
+"reactions": 18,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Rag_Ragulator_assembly_v4_2c172470": {
+"net": true,
+"species": 15,
+"reactions": 19,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"RasRaf_cBNGL_eBNGL_v3_2e8d8090": {
+"net": true,
+"species": 12,
+"reactions": 24,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule _R7)', 'rate law Arrhenius (ru"
+},
+"RasRaf_stdBNGL_v3_022e850c": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"RasSosGDP_v2_557d290a": {
+"net": true,
+"species": 27,
+"reactions": 80,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"RasSosGDP_v3_copy_fit11_3a0d0f51": {
+"net": true,
+"species": 27,
+"reactions": 80,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Ras_WT_in_vitro_3718f96f": {
+"net": true,
+"species": 13,
+"reactions": 21,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Ras_bistability_v2_ea9bd011": {
+"net": true,
+"species": 31,
+"reactions": 110,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Reduced_IGF1R_hela_cell_specific_model_1727f84c": {
+"net": true,
+"species": 577,
+"reactions": 2948,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Repressilator_3_9fed0c27": {
+"net": true,
+"species": 15,
+"reactions": 30,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Rosenfeld2002_NegativeAutoregulation_2D_4c5e4803": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Rule_based_egfr_tutorial_78e79f7e": {
+"net": true,
+"species": 106,
+"reactions": 684,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"S1987_A1_exponential_2da8ab3e": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"S1987_A4_logistic_f6afcffc": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1987_B1_lotka_volterra_de667196": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1987_B2_linear_chain_b9c09539": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1987_B3_nonlinear_chain_90eaa458": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1987_C1_decay_chain_f53a037f": {
+"net": true,
+"species": 10,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1987_C2_decay_chain2_7c02cf3b": {
+"net": true,
+"species": 10,
+"reactions": 17,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1987_C3_parabolic_pde_0306c9d0": {
+"net": true,
+"species": 10,
+"reactions": 18,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"S1988_Monod_chemostat_2da0f00c": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"SAVE_human_IgE_FceRI_binding_621c0ce5": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"SEIAR_model_22Jun2022_3028b9ed": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"SEIR_ex_v21Jun2022_015e72b5": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"SHP2_base_model_2_e7207760": {
+"net": true,
+"species": 149,
+"reactions": 1032,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"SIR_3_960f9e05": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"SIR_96ec9355": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"SIR_v4_fcec11b9": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"SIR_v5_76fc7283": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"SOS_with_4_PRS_sites_eff09ac7": {
+"net": true,
+"species": 90,
+"reactions": 658,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Samoilov2005_FutileCycle_062b466e": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Sayak_87a0d8f6": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Scaff-22_ground_5a2e34db": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Scaff-22_tofit_gen11ind20_8edf4e4d": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Scaff-22_tofit_gen25ind40_9b25a4f4": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Scaff-22_tofit_iter17p14_08d5516b": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Scaff-22_tofit_iter28p2h5_20ce9b94": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Scaff_22_ground_1_9364c339": {
+"net": true,
+"species": 85,
+"reactions": 487,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Selkov1968_GlycolyticOscillator_8d1471a8": {
+"net": true,
+"species": 2,
+"reactions": 6,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Simple_AddActions_83c91182": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Simple_Answer_71b32cb7": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Simple_GenOnly_692ba3bb": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Simple_muliLigand_Model_SS_1_fb6a6cf4": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Steric_v1_c14b1496": {
+"net": true,
+"species": 7,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Suderman_2013_086398c0": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Susan_55fdaf0f": {
+"net": true,
+"species": 195,
+"reactions": 1490,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"TACE_module_ea3f16cd": {
+"net": true,
+"species": 14,
+"reactions": 27,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"TCR_model_6eccdd4e": {
+"net": true,
+"species": 37,
+"reactions": 97,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"TC_e907cf2a": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"THEM_6c1aae3d": {
+"net": true,
+"species": 9,
+"reactions": 14,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"THEM_and_NM_6773c834": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"THEM_v1_a7cef07c": {
+"net": true,
+"species": 9,
+"reactions": 14,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"TRIAD_with_drugs_c63e8d28": {
+"net": true,
+"species": 12,
+"reactions": 8,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Tutorial_Example_76ec1368": {
+"net": true,
+"species": 21,
+"reactions": 71,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"V1988b_gma_to_ssystem_73cfaa31": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"V2005_bistable_gene_8eb5f31a": {
+"net": true,
+"species": 4,
+"reactions": 8,
+"ok": true,
+"fn": 7,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"V600E_BRAF_v1_ab62e8f8": {
+"net": true,
+"species": 11,
+"reactions": 17,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"Vdyn_8bb1a389": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"Xiong2018_ContactKilling_Inhibitor_39a56822": {
+"net": true,
+"species": 3,
+"reactions": 7,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"Zhang_2021_61311426": {
+"net": true,
+"species": 150,
+"reactions": 496,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"actCells_v11b_2ceb19b8": {
+"net": true,
+"species": 11,
+"reactions": 22,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"actin_branch_forFitToData_d021fc71": {
+"net": false,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"after_bunching_7e4a9b2c": {
+"net": true,
+"species": 97,
+"reactions": 944,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"after_decoupling_416fa8c8": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"after_scaling_4f84c182": {
+"net": true,
+"species": 21,
+"reactions": 78,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"after_scaling_test_2e2daf6d": {
+"net": true,
+"species": 21,
+"reactions": 78,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"agentCellSystem_9458cd08": {
+"net": true,
+"species": 57,
+"reactions": 176,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"air_travel_model_3d299c73": {
+"net": true,
+"species": 6,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"akt-signaling_12c23873": {
+"net": true,
+"species": 20,
+"reactions": 35,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"all_data_v3_scatter_search_3cbd3ee3": {
+"net": true,
+"species": 9,
+"reactions": 15,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"allosteric-activation_7058063f": {
+"net": true,
+"species": 19,
+"reactions": 39,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ampk-signaling_0aef0045": {
+"net": true,
+"species": 11,
+"reactions": 16,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"antigen_pulses_harmon2017_6b8fcb88": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"apoptosis-cascade_677307d5": {
+"net": true,
+"species": 20,
+"reactions": 27,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"asymp_59b5f0fe": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"atg_model_v2_be236665": {
+"net": true,
+"species": 185,
+"reactions": 6914,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"auto-activation-loop_6106969c": {
+"net": true,
+"species": 6,
+"reactions": 11,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"autophagy-regulation_4d60658a": {
+"net": true,
+"species": 11,
+"reactions": 13,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"basal_EGFR_signaling_HeLa_S3_3093c491": {
+"net": true,
+"species": 355,
+"reactions": 4022,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"basal_receptor_signaling_e41ba248": {
+"net": true,
+"species": 355,
+"reactions": 4022,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"basicTLBR_aacb306b": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"bcr-signaling_2bda0bd0": {
+"net": true,
+"species": 14,
+"reactions": 19,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"before_bunching_0d95470a": {
+"net": true,
+"species": 593,
+"reactions": 6400,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"before_decoupling_83a7d2d0": {
+"net": true,
+"species": 8,
+"reactions": 24,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"before_scaling_f0a0d12d": {
+"net": true,
+"species": 31,
+"reactions": 124,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"bench_blbr_cooperativity_posner2004_3db5689c": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"bench_blbr_cooperativity_posner2004_rings_996864ab": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"bench_blbr_dembo1978_monovalent_inhibitor_9b10bb81": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"bench_blbr_heterogeneity_goldstein1980_d6af0c46": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"bench_blbr_rings_posner1995_238eb471": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"bertalanffy_28b02493": {
+"net": true,
+"species": 2,
+"reactions": 3,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"beta-adrenergic-response_53e2dfe7": {
+"net": true,
+"species": 19,
+"reactions": 42,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"binding_DNP_BSA_24c0d499": {
+"net": true,
+"species": 17,
+"reactions": 64,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"birth-death_682e39c9": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"bistable-toggle-switch_8e4ab994": {
+"net": true,
+"species": 12,
+"reactions": 26,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"blbr_cooperativity_posner2004_e6e83326": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"blbr_heterogeneity_goldstein1980_97f14d18": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"blbr_rings_posner1995_b9c1f13f": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"blbr_with_immobilization_2ndtest_6fc2072f": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele",
+"Function",
+"FunctionProduct"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"blood-coagulation-thrombin_13327713": {
+"net": true,
+"species": 15,
+"reactions": 30,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"bmp-signaling_c12e10b0": {
+"net": true,
+"species": 19,
+"reactions": 32,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"bogdan_1_ca81fe1f": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"brusselator-oscillator_8e0ab4ed": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['rule _R3 has 3 reactant patterns']"
+},
+"bug_states_break_RB_plotting_bbe67e89": {
+"net": true,
+"species": 6,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"calcineurin-nfat-pathway_1a72a02b": {
+"net": true,
+"species": 11,
+"reactions": 15,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"calcium2_10051214": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"caspase-activation-loop_ee73bd20": {
+"net": true,
+"species": 11,
+"reactions": 17,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"catalysis_93ebae89": {
+"net": true,
+"species": 10,
+"reactions": 12,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule _R1)', 'rate law Arrhenius (ru"
+},
+"cd40-signaling_74bcf8c2": {
+"net": true,
+"species": 14,
+"reactions": 18,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": true
+},
+"cell-cycle-checkpoint_d58e2b2f": {
+"net": true,
+"species": 20,
+"reactions": 75,
+"ok": false,
+"why": "species CDK(act~off,b!1,s~U).Cyclin(b!1!2).p21(b!2): a component with more than one bond (not supported)"
+},
+"check_scaling_a8831455": {
+"net": true,
+"species": 10,
+"reactions": 28,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"checkpoint-kinase-signaling_1b35347b": {
+"net": true,
+"species": 15,
+"reactions": 18,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"checkring_2f523e9b": {
+"net": true,
+"species": 5,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"chemotaxis-signal-transduction_e0905245": {
+"net": true,
+"species": 13,
+"reactions": 13,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": true
+},
+"circadian-oscillator_ff5fea82": {
+"net": true,
+"species": 9,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cleavage_mechanism_v1_e265cc3b": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"clock-bmal1-gene-circuit_effa1b4f": {
+"net": true,
+"species": 9,
+"reactions": 25,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"combo_addbond_connected_09ad4448": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"combo_localfcn_multisite_784d2082": {
+"net": true,
+"species": 17,
+"reactions": 28,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"combo_multimol_unimol_d548ac5d": {
+"net": true,
+"species": 9,
+"reactions": 15,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"combo_shorthand_embed_74b23ffd": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"combo_strict_product_plus_c32e4a2c": {
+"net": true,
+"species": 6,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"combo_symmetric_rings_ca2c8cd0": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"combo_synth_degrade_equilibrium_1b6e9b2c": {
+"net": true,
+"species": 5,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"compartment_endocytosis_77197f13": {
+"net": true,
+"species": 5,
+"reactions": 5,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R1)"
+},
+"compartment_membrane_bound_4ac6c3a5": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R1)"
+},
+"compartment_nested_transport_09bd0be6": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R1)"
+},
+"compartment_nuclear_transport_c4aba9c7": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R1)"
+},
+"compartment_organelle_exchange_9ce720bc": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R2)"
+},
+"compartments_ad1c0ec0": {
+"net": true,
+"species": 20,
+"reactions": 60,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"competitive-enzyme-inhibition_e17ec14f": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"complement-activation-cascade_299dd18c": {
+"net": true,
+"species": 14,
+"reactions": 20,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"compression_v1_eecf2e6f": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"contact-inhibition-hippo-yap_fba5146c": {
+"net": true,
+"species": 13,
+"reactions": 15,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"continue_5ffb7073": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cooperative-binding_c74d9908": {
+"net": true,
+"species": 11,
+"reactions": 24,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"corrected_MAPK_8b56ac4e": {
+"net": true,
+"species": 34,
+"reactions": 65,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"cover_6e50757b": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"cs_diffie_hellman_4ee203c3": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": true,
+"fn": 4,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cs_hash_function_f2076400": {
+"net": true,
+"species": 9,
+"reactions": 9,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cs_huffman_a88f552d": {
+"net": true,
+"species": 7,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cs_monte_carlo_pi_7913d340": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"cs_pagerank_6abf5de1": {
+"net": true,
+"species": 4,
+"reactions": 15,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cs_pid_controller_7dd35b55": {
+"net": true,
+"species": 5,
+"reactions": 10,
+"ok": true,
+"fn": 6,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"cs_regex_nfa_c64b2cc1": {
+"net": true,
+"species": 5,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"db_3rd_order_EnergyBNGL_v1_0a3c6ee1": {
+"net": true,
+"species": 10,
+"reactions": 16,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule _R5)', 'rate law Arrhenius (ru"
+},
+"debug_708f44b2": {
+"net": true,
+"species": 7,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"debug_v3_e4b44414": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"decay_0b2ef512": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"degradation_test_2_873a2fc1": {
+"net": true,
+"species": 11,
+"reactions": 30,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"demo_6dcd1605": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"detailed_balance_2009b0d4": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"dimer_phos2_44b05443": {
+"net": true,
+"species": 16,
+"reactions": 51,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"diversity_a373bdb2": {
+"net": true,
+"species": 8,
+"reactions": 11,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"dna-damage-repair_1b5a66e0": {
+"net": true,
+"species": 18,
+"reactions": 28,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"dna-methylation-dynamics_5b55a449": {
+"net": true,
+"species": 7,
+"reactions": 10,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"double_exp_0bb971cd": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"dr5-apoptosis-signaling_2f2b8f3f": {
+"net": true,
+"species": 25,
+"reactions": 79,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"dual-site-phosphorylation_b2431d8b": {
+"net": true,
+"species": 10,
+"reactions": 22,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"e1_1_362e4e48": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e1_835d97a8": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e2_1_bcde4b04": {
+"net": true,
+"species": 18,
+"reactions": 48,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e2_8c9e4266": {
+"net": true,
+"species": 18,
+"reactions": 48,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e2f-rb-cell-cycle-switch_2f02cc84": {
+"net": true,
+"species": 9,
+"reactions": 12,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"e3_1_0e354e72": {
+"net": true,
+"species": 66,
+"reactions": 288,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e3_a0f2c79f": {
+"net": true,
+"species": 66,
+"reactions": 288,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e4_1_57632d27": {
+"net": true,
+"species": 258,
+"reactions": 1536,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e4_5fd24ab8": {
+"net": true,
+"species": 258,
+"reactions": 1536,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e5_1_4559a41d": {
+"net": true,
+"species": 1026,
+"reactions": 7680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e5_c7aad551": {
+"net": true,
+"species": 1026,
+"reactions": 7680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e6_1_f19868b5": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e6_2789216b": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e7_ad53d283": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e8_95b789cf": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"e9_b765636a": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"eco_coevolution_host_parasite_533c7e11": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"eco_food_web_chaos_3sp_d78ce2dd": {
+"net": true,
+"species": 3,
+"reactions": 8,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"eco_lotka_volterra_grid_4fca7e17": {
+"net": true,
+"species": 4,
+"reactions": 10,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R4)"
+},
+"eco_mutualism_obligate_41c3890c": {
+"net": true,
+"species": 2,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"eco_rock_paper_scissors_spatial_bd62700b": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_branched_polymer_94267b14": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_compound_op_swap_92401ba5": {
+"net": true,
+"species": 6,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"edg_double_state_change_be44277f": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_dynamic_rate_zero_obs_022a0382": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"edg_fixed_competition_d0abdf2a": {
+"net": true,
+"species": 6,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"edg_homotrimer_binding_b665763d": {
+"net": true,
+"species": 9,
+"reactions": 15,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_multi_pattern_obs_0f1a35f9": {
+"net": true,
+"species": 10,
+"reactions": 20,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_oscillator_e30d75f9": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"edg_pattern_local_fcn_35c96476": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_ring_break_constraint_9630b32a": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_seeded_ring_f5415a81": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_self_dimerize_7bb5a42a": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_state_increment_chain_f470508c": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_synth_bind_existing_dfea2121": {
+"net": true,
+"species": 4,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"edg_synth_bonded_complex_de2dabef": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"edg_three_mol_pattern_f646719e": {
+"net": true,
+"species": 10,
+"reactions": 17,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"edg_zero_rate_rule_37bbd13e": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"eff_val_62dfa2ad": {
+"net": true,
+"species": 10,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"eff_val_v4_55a43cb8": {
+"net": true,
+"species": 15,
+"reactions": 18,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"egfr-signaling-pathway_07f35a28": {
+"net": true,
+"species": 66,
+"reactions": 360,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"egfr_ground_70570e4a": {
+"net": true,
+"species": 356,
+"reactions": 3749,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"egfr_net_1eaf8bed": {
+"net": true,
+"species": 356,
+"reactions": 3749,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"egfr_net_6_4ac85c98": {
+"net": true,
+"species": 356,
+"reactions": 3749,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"egfr_net_bc7b8c38": {
+"net": true,
+"species": 356,
+"reactions": 3749,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"egfr_net_red_1_f2b29bf5": {
+"net": true,
+"species": 40,
+"reactions": 123,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"egfr_net_red_4ce5f1b3": {
+"net": true,
+"species": 40,
+"reactions": 123,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"egfr_nf_iter5p12h10_bb6d4ce1": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"egfr_path_1_252d73cf": {
+"net": true,
+"species": 18,
+"reactions": 37,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"egfr_path_cc8b4ed1": {
+"net": true,
+"species": 18,
+"reactions": 37,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"egfr_simple_4b7eb1d1": {
+"net": true,
+"species": 22,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"egg_7cb262fb": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"egg_gen99ind23_8f9f30f6": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"egg_gen99ind7_e86ea98d": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"egg_iter94p25_edb325a0": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"egg_iter99p7h0_086235e6": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"eif2a-stress-response_f0e853ab": {
+"net": true,
+"species": 9,
+"reactions": 14,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"elephant_9_4d7302c4": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"elephant_EFA_9d22fc0f": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"elephant_fit_1ebe57df": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"elephant_simplex_init0_68e83ee0": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"elephant_simplex_init0_f4cd48b1": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"elephant_simplex_iter29_pt43-2_5a536746": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"elephant_simplex_iter2_pt53-2_79e27c8d": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"endosomal-sorting-rab_50ba910d": {
+"net": true,
+"species": 10,
+"reactions": 15,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": true
+},
+"energy_allostery_mwc_d53c7ea7": {
+"net": true,
+"species": 7,
+"reactions": 14,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rate law Arrhenius (rule _R1)', 'rate law Arrhenius (rule _R2)', 'rate "
+},
+"energy_catalysis_mm_d2fa62c6": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rate law Arrhenius (rule _R1)', 'rate law Arrhenius (rule _R2)', 'rate "
+},
+"energy_cooperativity_adh_ddad7d5e": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rate law Arrhenius (rule _R1)', 'rate law Arrhenius (rule _reverse__R1)"
+},
+"energy_example1_55498952": {
+"net": true,
+"species": 11,
+"reactions": 24,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule R0)', 'rate law Arrhenius (rul"
+},
+"energy_linear_chain_03fa8287": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rate law Arrhenius (rule _R1)', 'rate law Arrhenius (rule _R2)', 'rate "
+},
+"energy_transport_pump_019ab95f": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rate law Arrhenius (rule _R1)', 'rate law Arrhenius (rule _R2)', 'rate "
+},
+"er-stress-response_60325c49": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"erk-nuclear-translocation_478653d0": {
+"net": true,
+"species": 13,
+"reactions": 20,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"erlang_ea8733e4": {
+"net": true,
+"species": 13,
+"reactions": 11,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"error_63b60788": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"error_with_too-much-nesting_5_00bf6ce1": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"example1_7cd765e3": {
+"net": true,
+"species": 14,
+"reactions": 36,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"example2_fit_e41e53fb": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"example3_fit_53146538": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"example3_fit__PATCHED_848e4d99": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"example5_starting_point_9c1af57d": {
+"net": true,
+"species": 15,
+"reactions": 54,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"example6_ground_truth_edc6e4a0": {
+"net": true,
+"species": 15,
+"reactions": 54,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"example_6ed1aeb5": {
+"net": true,
+"species": 19,
+"reactions": 34,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"exclude_test_951aa553": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fceri_fyn_0213265a": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fceri_ji_0a89f087": {
+"net": true,
+"species": 354,
+"reactions": 3680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fceri_ji_4_3c57a090": {
+"net": true,
+"species": 354,
+"reactions": 3680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fceri_ji_aa6551ef": {
+"net": true,
+"species": 354,
+"reactions": 3680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fceri_ji_red_3_34b6ff7a": {
+"net": true,
+"species": 172,
+"reactions": 1433,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fcr_9545f089": {
+"net": true,
+"species": 257,
+"reactions": 2484,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"feature_functional_rates_volume_bc9a80ea": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"feature_global_functions_scan_1ac8a3a2": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"feature_local_functions_explicit_57ec3330": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"feature_symmetry_factors_cyclic_138c85ae": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"feature_synthesis_degradation_ss_bd20c789": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"fgf-signaling-pathway_27d2d903": {
+"net": true,
+"species": 86,
+"reactions": 484,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"filamentation_blue_v1_66a74482": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"file_16ea21b3": {
+"net": true,
+"species": 8,
+"reactions": 22,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fit_edited_ae730360": {
+"net": true,
+"species": 188,
+"reactions": 743,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"fixedabundance_a2a478e0": {
+"net": true,
+"species": 15,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"flu_dynamics_v1_3248066b": {
+"net": true,
+"species": 14,
+"reactions": 19,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"forward_sens_anal_4d6cea9c": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"fqual_v1_51b01fde": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"ft_blbr_06db2b38": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_bond_wildcards_cb8c50c1": {
+"net": true,
+"species": 5,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_catalytic_unbinding_2e20c4ec": {
+"net": true,
+"species": 6,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_clamped_species_35a9fd20": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_clamped_species_strict_6d151609": {
+"net": true,
+"species": 2,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_competitive_binding_aa76875b": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_complex_seed_74e62589": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_conditional_rate_0c9adcd6": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_continue_6c7ee9ff": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_cooperative_binding_f6d7820a": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_delete_molecules_e72d260e": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_energy_patterns_d2f6f06a": {
+"net": true,
+"species": 16,
+"reactions": 64,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns']"
+},
+"ft_functional_rate_0b1a2cb8": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_local_functions_362f0c68": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_match_once_4d4a9733": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_mm_ratelaw_d8bbe81a": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"MM"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_multi_op_rule_f5bba061": {
+"net": true,
+"species": 5,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_multi_product_a7915abe": {
+"net": true,
+"species": 5,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_multi_site_binding_3e8e1a42": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_multimol_pattern_sym_nonreacting_8fb14c91": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_multimol_sym_obs_34e02a9d": {
+"net": true,
+"species": 14,
+"reactions": 44,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_multimol_unimol_unbind_sym_c99ceff2": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_multisite_phospho_9a0d5d42": {
+"net": true,
+"species": 258,
+"reactions": 1536,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_multistate_39fec03f": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_perturbation_26edd2ee": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_population_map_86c12105": {
+"net": true,
+"species": 7,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_push_pull_28dfb417": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_receptor_dimerization_b76ff345": {
+"net": true,
+"species": 12,
+"reactions": 36,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_receptor_heterogeneity_d12a4a22": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_ring_closure_be0294e3": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_signaling_cascade_6b1e7fae": {
+"net": true,
+"species": 11,
+"reactions": 17,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_species_vs_molecules_990f3b38": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_state_wildcards_fae6784d": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_stiff_system_0a5a6017": {
+"net": true,
+"species": 5,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_synthesis_degradation_bb7c20e3": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ft_tlbr_9f65f387": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ft_total_rate_544b845f": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": true
+},
+"full_model_v1_a946de71": {
+"net": true,
+"species": 19,
+"reactions": 34,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"gardner2000_toggle_swtich_4c2973da": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"gas6-axl-signaling_8cbdf6ba": {
+"net": true,
+"species": 50,
+"reactions": 222,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"gene-expression-toggle_8c7a64ff": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"geneModel_be7746e2": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"gene_expr_func_2_996e89c0": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"gene_expr_func_b7938b7f": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"genetic_bistability_energy_d093caca": {
+"net": true,
+"species": 12,
+"reactions": 36,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'rate law Arrhenius (rule _R3)', 'rate law Arrhenius (rule _R4)', 'rate "
+},
+"genetic_dna_replication_stochastic_d0dec447": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"genetic_goodwin_oscillator_83671c5f": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"genetic_switch_gardner2000_f1a9a271": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"genetic_translation_kinetics_881c8afb": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"genetic_turing_pattern_1d_aeb557ea": {
+"net": true,
+"species": 8,
+"reactions": 40,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R23)"
+},
+"gk_simple_f25ed3f6": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"glioblastoma-egfrviii-signaling_d0c7ee2b": {
+"net": true,
+"species": 10,
+"reactions": 18,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"glycolysis-branch-point_13405dde": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"gm_game_of_life_e04cc2a9": {
+"net": true,
+"species": 18,
+"reactions": 18,
+"ok": true,
+"fn": 18,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"gm_ray_marcher_6c33fe7d": {
+"net": true,
+"species": 12,
+"reactions": 16,
+"ok": true,
+"fn": 12,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"gpcr-desensitization-arrestin_075458a6": {
+"net": true,
+"species": 14,
+"reactions": 29,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"harmonicOscillator_1d921b51": {
+"net": true,
+"species": 26,
+"reactions": 84,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"hedgehog-signaling-pathway_baebfeb6": {
+"net": true,
+"species": 14,
+"reactions": 27,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"heise_4242914b": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"hematopoietic-growth-factor_4457b232": {
+"net": true,
+"species": 9,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"hif1a_degradation_loop_f622f190": {
+"net": true,
+"species": 7,
+"reactions": 14,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"hypoxia-response-signaling_cd2f3cdc": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"il1b-signaling_9aa1ef42": {
+"net": true,
+"species": 12,
+"reactions": 17,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"il6-jak-stat-pathway_d179f813": {
+"net": true,
+"species": 28,
+"reactions": 107,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"immob_compart_v1_dff20873": {
+"net": true,
+"species": 58,
+"reactions": 110,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"immob_equiv_lig_sites_4c37bbd6": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"immob_unavailR_v2_5fe04e7f": {
+"net": true,
+"species": 32,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"immob_unavailR_v4_ff02d37e": {
+"net": true,
+"species": 62,
+"reactions": 115,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"immob_unavailR_v6_74a2a188": {
+"net": true,
+"species": 30,
+"reactions": 56,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"immune-synapse-formation_20ad7a2f": {
+"net": true,
+"species": 8,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"inflammasome-activation_2bd9bec6": {
+"net": true,
+"species": 9,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"inhibitors_1_bf35ab72": {
+"net": true,
+"species": 13,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"inhibitors_532a4eba": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [],
+"synth": false,
+"del": false,
+"tr": false
+},
+"inhibitors_v2_557aada6": {
+"net": true,
+"species": 8,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"inositol-phosphate-metabolism_bd3930f3": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"insulin-glucose-homeostasis_1eb16380": {
+"net": true,
+"species": 9,
+"reactions": 11,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R5)"
+},
+"interferon-signaling_92e4aaaa": {
+"net": true,
+"species": 9,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ire1a-xbp1-er-stress_f74c5a87": {
+"net": true,
+"species": 10,
+"reactions": 18,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['rule _R3 has 3 reactant patterns']"
+},
+"isingspin_localfcn_a6f40785": {
+"net": true,
+"species": 64,
+"reactions": 496,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns']"
+},
+"isomerization_b5853e59": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"issue_198_short_11782004": {
+"net": true,
+"species": 4,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"jak-stat-cytokine-signaling_75a13e8b": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"jnk-mapk-signaling_d79f7a84": {
+"net": true,
+"species": 21,
+"reactions": 126,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"jobs_ground_7243f386": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"jobs_tofit_gen34ind26_167c0a9d": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"jobs_tofit_gen48ind13_2c33f25c": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"jobs_tofit_iter44p17_3352cd9f": {
+"net": false,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"junk_2_61afc54e": {
+"net": true,
+"species": 4,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"junk_babef7f3": {
+"net": true,
+"species": 30,
+"reactions": 80,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"kinetic_proofreading_hlavacek2001_0685e57e": {
+"net": true,
+"species": 9,
+"reactions": 14,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"kinetics_mb1n_64b00965": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"kir-channel-regulation_ca58040e": {
+"net": true,
+"species": 10,
+"reactions": 26,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"kp_407f301e": {
+"net": true,
+"species": 38,
+"reactions": 152,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"lac-operon-regulation_9cb70005": {
+"net": true,
+"species": 9,
+"reactions": 11,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"lac_operon_dreisigmeyer2008_a18cd671": {
+"net": true,
+"species": 3,
+"reactions": 8,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"lengthDist_0e762753": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"length_63db676a": {
+"net": true,
+"species": 8,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"lifetime_6089052a": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"line_continuation_158097be": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"linear_2934a0ae": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"lipid-mediated-pip3-signaling_735bf88d": {
+"net": true,
+"species": 9,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"local_func_bug_6e66633c": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"localfunc_2_bfd8faa5": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"localfunc_3_922036fb": {
+"net": true,
+"species": 6,
+"reactions": 11,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"localfunc_4daee215": {
+"net": true,
+"species": 7,
+"reactions": 11,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m01_exp_decay_11f9f218": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"m02_logistic_a3766c2f": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m03_Lotka_Volterra_fd7566e9": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m04_mass_action_branch_9a687a50": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m06_feedback_44ecbc7d": {
+"net": true,
+"species": 2,
+"reactions": 3,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m07_SIR_a901540c": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m08_Bertalanffy_d2578c25": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m09_A_plus_B_to_C_2af20097": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 3,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m11_Monod_chemostat_01bcb946": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m12_toy_mass_action_bdf208b4": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m14_Michaelis_Menten_prod_deg_20c7b427": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m15_96c4a429": {
+"net": true,
+"species": 31,
+"reactions": 66,
+"ok": true,
+"fn": 23,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m15_tryptophan_operon_f3f65822": {
+"net": true,
+"species": 3,
+"reactions": 10,
+"ok": true,
+"fn": 10,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m18_Goodwin_3ccd5c61": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m19_RM_predator_prey_beabd921": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m1_gen95ind15_3f9b1c40": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m1_gen97ind4_382d063b": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m1_ground_4da6fa69": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m1_iter74p0h2_adafff19": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m1_iter95p18_94b7cacd": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m20_Briggs_Haldane_0ca9ae18": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m21_Haldane_chemostat_ca0fd48b": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m22_Brusselator_e30b46e2": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m23_MWC_d3fad1b8": {
+"net": true,
+"species": 11,
+"reactions": 26,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mCaMKII_Ca_Spike_2b9434cc": {
+"net": true,
+"species": 375,
+"reactions": 954,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function",
+"MM"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"m_vs_p_v1_ddd4c358": {
+"net": true,
+"species": 18,
+"reactions": 28,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mapk-signaling-cascade_b4d4c006": {
+"net": true,
+"species": 10,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"meta_formal_game_theory_1c761226": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"meta_formal_molecular_clock_d3a86c3b": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"meta_formal_petri_net_b2ed73b3": {
+"net": true,
+"species": 4,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"michaelis-menten-kinetics_8cb53fe8": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"michment_1f19288b": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ml_gradient_descent_e262f8e3": {
+"net": true,
+"species": 5,
+"reactions": 10,
+"ok": true,
+"fn": 9,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ml_hopfield_574f88be": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 6,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ml_kmeans_3d7df9dc": {
+"net": true,
+"species": 4,
+"reactions": 8,
+"ok": true,
+"fn": 8,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ml_q_learning_9fb2c5dd": {
+"net": true,
+"species": 5,
+"reactions": 10,
+"ok": true,
+"fn": 9,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ml_svm_196e2d96": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 6,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mlnr_a8c731d1": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"mm_approx_9628b4fe": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"model1_987a7ef2": {
+"net": true,
+"species": 9,
+"reactions": 17,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model2_1_b7252b38": {
+"net": true,
+"species": 13,
+"reactions": 30,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_0214108b": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_1_e9b4779d": {
+"net": true,
+"species": 29,
+"reactions": 71,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_NAC_phase1_v6_fe015ca6": {
+"net": true,
+"species": 8,
+"reactions": 14,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_e685a6af": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_for_phase2_v12_a54a8b9f": {
+"net": true,
+"species": 32,
+"reactions": 60,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_for_phase2_v2_38e1bcf5": {
+"net": true,
+"species": 58,
+"reactions": 110,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_ground_3a19ea96": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_phase1_SVD_v1_fc0eb959": {
+"net": true,
+"species": 7,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_step1_v1_e49b1272": {
+"net": true,
+"species": 10,
+"reactions": 20,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_step2_v1_5b059b15": {
+"net": true,
+"species": 38,
+"reactions": 74,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_tofit_gen157ind72_a93048fc": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_tofit_gen212ind104_a6c4c15c": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_tofit_iter120596run2_026ced8f": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_tofit_iter137p1h5_794d67e2": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_tofit_iter176262run23_8ae57987": {
+"net": true,
+"species": 23,
+"reactions": 86,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"model_with_ActivatedCells_PyBNF_v8_eeddec72": {
+"net": true,
+"species": 6,
+"reactions": 13,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"modified_THEM_v1_1_fb88807d": {
+"net": true,
+"species": 25,
+"reactions": 63,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"monoBE_plusInh_9c55250a": {
+"net": true,
+"species": 8,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"motor_1_ad6d0f17": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"mt_arithmetic_compiler_c92ff53e": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 4,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mt_bngl_interpreter_b6355463": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mt_music_sequencer_6c7ead03": {
+"net": true,
+"species": 9,
+"reactions": 15,
+"ok": true,
+"fn": 14,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mt_pascal_triangle_21ec7770": {
+"net": true,
+"species": 15,
+"reactions": 13,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"mt_quine_2f392a8e": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"mtor-signaling_b174faa3": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"mtorc2-signaling_534cc088": {
+"net": true,
+"species": 15,
+"reactions": 33,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"multi_bonds_dc65042b": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"multiple_bonds_per_site_2861795e": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"mwc_54e6947a": {
+"net": true,
+"species": 22,
+"reactions": 72,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule R_B)', 'rate law Arrhenius (ru"
+},
+"mwc_dc81ab66": {
+"net": true,
+"species": 22,
+"reactions": 72,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule R_B)', 'rate law Arrhenius (ru"
+},
+"myogenic-differentiation_5c47188d": {
+"net": true,
+"species": 6,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nLbR_v2_90adef17": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"negative-feedback-loop_4b3fbedc": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"negative_rate_clamp_model_1726eff3": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"neurotransmitter-release_ee0270b8": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nf_branching_aggregate_eadcd433": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nf_large_multivalent_8899fc42": {
+"net": true,
+"species": 7,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nf_linear_polymer_cd92f1d9": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nfkb-feedback_3f32b675": {
+"net": true,
+"species": 7,
+"reactions": 12,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"nfkb_8f271f4a": {
+"net": true,
+"species": 22,
+"reactions": 31,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"nfkb_illustrating_protocols_52459124": {
+"net": true,
+"species": 22,
+"reactions": 31,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"nfsim_aggregation_gelation_a67c87bd": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nfsim_coarse_graining_3ef67a3d": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"nfsim_dynamic_compartments_0f84b4ee": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"nfsim_hybrid_particle_field_d58088ca": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nfsim_ring_closure_polymer_ee24b78b": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"nn_xor_99632c51": {
+"net": true,
+"species": 15,
+"reactions": 20,
+"ok": true,
+"fn": 12,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"no-cgmp-signaling_09603934": {
+"net": true,
+"species": 6,
+"reactions": 11,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"no_frees_11a49dea": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"normal_81f9313a": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"notch-delta-lateral-inhibition_d31b455a": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ode_vs_nf_discrepancy_ce276585": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"organelle_transport_38e3db6e": {
+"net": true,
+"species": 11,
+"reactions": 10,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"organelle_transport_struct_8952423e": {
+"net": true,
+"species": 11,
+"reactions": 10,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R2)"
+},
+"oscSystem_f765aef6": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"oscillator_19cf93bc": {
+"net": true,
+"species": 9,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"oscillator_1_15b2277c": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"oscillatory_system_a7d057f3": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"overlap_rules2_bda9bc7f": {
+"net": true,
+"species": 7,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"overlapping_rules_8122f58e": {
+"net": true,
+"species": 15,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"oxidative-stress-response_21a22005": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"p38-mapk-signaling_45c3b86d": {
+"net": true,
+"species": 8,
+"reactions": 10,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"p53-mdm2-oscillator_92c71c93": {
+"net": true,
+"species": 2,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"parabola_f3119e83": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"parabola_ground_a2fc7870": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"parp1-mediated-dna-repair_4207d577": {
+"net": true,
+"species": 7,
+"reactions": 10,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"pattern_counting_5ae6ac0f": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"pattern_test_bd58be19": {
+"net": true,
+"species": 7,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"person_v1_877ac374": {
+"net": true,
+"species": 30,
+"reactions": 71,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['local rate law: rule _R5: local function reads observable t globally (mixed scope)', 'local rat"
+},
+"ph_lorenz_attractor_4a65379c": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 6,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ph_nbody_gravity_ecdd16be": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 8,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ph_schrodinger_401dd96a": {
+"net": true,
+"species": 10,
+"reactions": 20,
+"ok": true,
+"fn": 20,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"ph_wave_equation__PATCHED_41905b9d": {
+"net": true,
+"species": 10,
+"reactions": 20,
+"ok": true,
+"fn": 20,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"phosphorelay-chain_1c2ab516": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"platelet-activation_973556c3": {
+"net": true,
+"species": 10,
+"reactions": 11,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"poly_55f8fa25": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"poly_6b9cf215": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['rule _R4 has 4 reactant patterns']"
+},
+"poly_net_truncated_7ca4d20c": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"polynomial_ground_26bbf785": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"population_scaling_1dddade1": {
+"net": true,
+"species": 9,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"predator-prey-dynamics_14d9671b": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"primary_infection_v4_fef3bb1d": {
+"net": true,
+"species": 6,
+"reactions": 9,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"primary_infection_withFDCs_7915c82a": {
+"net": true,
+"species": 6,
+"reactions": 9,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"prion2_YTLedits_d0255b5a": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"prion_model_0bb303c1": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"probsp_e0bf786c": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"process_actin_treadmilling_19ac9177": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"process_autophagy_flux_b2b64793": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"process_cell_adhesion_strength_73957255": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"process_kinetic_proofreading_tcr_190f43d4": {
+"net": true,
+"species": 9,
+"reactions": 14,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"process_quorum_sensing_switch_85572ebb": {
+"net": true,
+"species": 7,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"proliferation_9015ba03": {
+"net": true,
+"species": 3,
+"reactions": 5,
+"ok": true,
+"fn": 5,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"pt20485_d9dabd57": {
+"net": true,
+"species": 46,
+"reactions": 91,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"pulses_demo_fixed_2c1a2544": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"quasi_equilibrium_73cdf66e": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"quorum-sensing-circuit_c587abf5": {
+"net": true,
+"species": 5,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"rab-gtpase-cycle_258a3cce": {
+"net": true,
+"species": 8,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"rab_mon1ccz1_ox_62b1914b": {
+"net": true,
+"species": 38,
+"reactions": 126,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"rab_rab5_ox_30d3848a": {
+"net": true,
+"species": 38,
+"reactions": 126,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"rab_rab7_ox_6643e7bc": {
+"net": true,
+"species": 38,
+"reactions": 126,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"rab_wt_c29f448b": {
+"net": true,
+"species": 38,
+"reactions": 126,
+"ok": true,
+"fn": 8,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"race_ef68d811": {
+"net": true,
+"species": 49,
+"reactions": 68,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"random_synthesis_727e2643": {
+"net": true,
+"species": 16,
+"reactions": 33,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"rankl-rank-signaling_65c96562": {
+"net": true,
+"species": 10,
+"reactions": 12,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"rapamycin_v1_9c0d91ce": {
+"net": true,
+"species": 4,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ras-gef-gap-cycle_942ef8e8": {
+"net": true,
+"species": 7,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"receptor_nf_iter36p0h3_d85fd2dc": {
+"net": true,
+"species": 15,
+"reactions": 54,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"receptor_nf_iter91p28_43533d67": {
+"net": true,
+"species": 15,
+"reactions": 54,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"repressilator-oscillator_d8c8d671": {
+"net": true,
+"species": 12,
+"reactions": 18,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"residence_time_968090c5": {
+"net": true,
+"species": 10,
+"reactions": 13,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"retinoic-acid-signaling_64e985b2": {
+"net": true,
+"species": 8,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"rho-gtpase-actin-cytoskeleton_f0270716": {
+"net": true,
+"species": 10,
+"reactions": 11,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": true
+},
+"rings_c6124d13": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"rings_v2_bnf_min_e450f8b5": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"rm_tlbr_4520baec": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"scaffold_8db74912": {
+"net": true,
+"species": 6,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"scaling_example_535c1170": {
+"net": true,
+"species": 9,
+"reactions": 24,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"secant2_b2f1566a": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"secant_cd6e2e77": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"sensitivity_1_9074c5f3": {
+"net": true,
+"species": 19,
+"reactions": 44,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"sensitivity_23ef3293": {
+"net": true,
+"species": 74,
+"reactions": 140,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"sensitivity_2ndtry_v0_12aab2f8": {
+"net": true,
+"species": 9,
+"reactions": 13,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"shp2-phosphatase-regulation_06eca4bc": {
+"net": true,
+"species": 7,
+"reactions": 8,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"signal-amplification-cascade_a004b63d": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"simple-dimerization_07be2462": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simple1_4ac7bc8c": {
+"net": true,
+"species": 14,
+"reactions": 24,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simple_1_31161c80": {
+"net": true,
+"species": 5,
+"reactions": 11,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"simple_Syk_tuning_phos_70f61c98": {
+"net": true,
+"species": 228,
+"reactions": 1064,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simple_cBNGL_8044c2f8": {
+"net": true,
+"species": 25,
+"reactions": 74,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule L_R_int)"
+},
+"simple_model_1_3b85bf75": {
+"net": true,
+"species": 15,
+"reactions": 54,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simple_nfsim_93bcaf28": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simple_system_5_adae14d2": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simple_system_721fe0c0": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"simplifications_v1_ea997578": {
+"net": true,
+"species": 31,
+"reactions": 43,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"sir-epidemic-model_49eea5de": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"sir_2_ef1921e5": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"smad-tgf-beta-signaling_0445e31d": {
+"net": true,
+"species": 8,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"sonic-hedgehog-gradient_3a92801d": {
+"net": true,
+"species": 4,
+"reactions": 7,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"sp_fourier_synthesizer_6418aa41": {
+"net": true,
+"species": 7,
+"reactions": 14,
+"ok": true,
+"fn": 14,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"sp_image_convolution_c8ee5ead": {
+"net": true,
+"species": 35,
+"reactions": 12,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"sp_kalman_filter_82a7447a": {
+"net": true,
+"species": 6,
+"reactions": 11,
+"ok": true,
+"fn": 10,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"special_constants_20383c4d": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"specialconstants_e2062c7d": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"ss_branching_aggregate_4c18967a": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ss_long_polymer_a7b20038": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ss_symmetric_homopoly_e31a2866": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"ss_tlbr_rings_57761271": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"st_493f94ad": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"st_multi_1_667060b1": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"st_multi_2_8c9db61c": {
+"net": true,
+"species": 4,
+"reactions": 8,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"stat3-mediated-transcription_1391b516": {
+"net": true,
+"species": 43,
+"reactions": 153,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"state_change_86810576": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"steric_effects_hlavacek1999_001600a3": {
+"net": true,
+"species": 20,
+"reactions": 40,
+"ok": true,
+"fn": 20,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"stiff_76e2c69c": {
+"net": true,
+"species": 4,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"stress-response-adaptation_1b0acd66": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"study_849fbac1": {
+"net": true,
+"species": 46,
+"reactions": 140,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"synaptic-plasticity-ltp_68a31b8a": {
+"net": true,
+"species": 10,
+"reactions": 12,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"synbio_band_pass_filter_0d7c58a9": {
+"net": true,
+"species": 4,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"synbio_counter_molecular_bed8ab38": {
+"net": true,
+"species": 5,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"synbio_edge_detector_22cff502": {
+"net": true,
+"species": 3,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"synbio_logic_gates_enzymatic_0f16724b": {
+"net": true,
+"species": 7,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"synbio_oscillator_synchronization_a9cc6082": {
+"net": true,
+"species": 5,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"synthesis_efafe973": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"synthesis_v3_2e87c372": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"t-cell-activation_79f62b00": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"t3_6bdae4a2": {
+"net": true,
+"species": 10,
+"reactions": 26,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_72e8c7bc": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_gen20ind9_11b06d9c": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_gen20ind9_e9a44955": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_gen27ind33_2b451797": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_iter28p4h2_69122c9d": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_iter9p44_c5abf7bf": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tcr_signaling_2e51c2a0": {
+"net": true,
+"species": 37,
+"reactions": 97,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"temp_2cfab919": {
+"net": true,
+"species": 4,
+"reactions": 1,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['rule _R1 has 3 reactant patterns']"
+},
+"test2_5cd7e6a9": {
+"net": true,
+"species": 18,
+"reactions": 23,
+"ok": true,
+"fn": 7,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"testTLBR_v2_dc6a6108": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_07Feb2018_832d543b": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_2_13f55303": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_5_af117733": {
+"net": true,
+"species": 51,
+"reactions": 82,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_6_3b03f67e": {
+"net": true,
+"species": 12,
+"reactions": 21,
+"ok": true,
+"fn": 5,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_7_b9f095a2": {
+"net": true,
+"species": 1,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"test_8_860a6160": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"test_933b1a88": {
+"net": true,
+"species": 42,
+"reactions": 174,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_ANG_synthesis_simple_0169b1dc": {
+"net": true,
+"species": 5,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_ANG_synthesis_simple_21ccc805": {
+"net": true,
+"species": 5,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_BW_reset_b82f3d24": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_MM_ae23e9bd": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"MM"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_Mratio_1_99823cf7": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_continue_1_2458c997": {
+"net": true,
+"species": 22,
+"reactions": 76,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_fixed_1_8de18d44": {
+"net": true,
+"species": 12,
+"reactions": 18,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_fixed_3e6e0cf5": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_func_fde6a3ad": {
+"net": true,
+"species": 3,
+"reactions": 5,
+"ok": true,
+"fn": 4,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_mratio_dfe5e029": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_network_gen_37ae23eb": {
+"net": true,
+"species": 354,
+"reactions": 3680,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_paramname_c582bec4": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"test_sat_f24c1d70": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 1,
+"laws": [
+"Sat"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_synthesis_cBNGL_simple_ddfd63cd": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"test_synthesis_complex_0_cBNGL_3a9c9555": {
+"net": true,
+"species": 6,
+"reactions": 6,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"test_synthesis_complex_676eefe2": {
+"net": true,
+"species": 5,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"test_synthesis_complex_source_cBNGL_d0e49e51": {
+"net": true,
+"species": 8,
+"reactions": 6,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"test_tfun_2_9eaecf1d": {
+"net": true,
+"species": 5,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": false,
+"tr": false
+},
+"test_whitespace_1cce8336": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"testrings_wsh_6f63e7b9": {
+"net": true,
+"species": 10,
+"reactions": 16,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"time_var_demo_e99590cb": {
+"net": true,
+"species": 4,
+"reactions": 3,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"tlbr_8_38cb1134": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tlbr_solution_macken1982_85f983ac": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tlbr_yang2008_7a5c94d0": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tlmr_3de416b7": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tlr3-dsrna-sensing_1c8c8a11": {
+"net": true,
+"species": 33,
+"reactions": 161,
+"ok": false,
+"why": "operation ChangeCompartment not understood (rule _R5)"
+},
+"tnf-induced-apoptosis_26476848": {
+"net": true,
+"species": 10,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"toggle_466db4af": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"toy-jim_1_e23072dc": {
+"net": true,
+"species": 25,
+"reactions": 101,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"toy-jim_2_e2b32ec9": {
+"net": true,
+"species": 25,
+"reactions": 101,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"toy-jim_77b54e44": {
+"net": true,
+"species": 25,
+"reactions": 101,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"toy_jim_c61aa409": {
+"net": true,
+"species": 24,
+"reactions": 101,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"tr_distinct_0": {
+"net": false,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": true
+},
+"trafficking_v2_72db02d8": {
+"net": true,
+"species": 4,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"transport_v2_2548bca8": {
+"net": true,
+"species": 2,
+"reactions": 4,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"transport_v3_8f5e6968": {
+"net": true,
+"species": 3,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"two-component-system_0859df9b": {
+"net": true,
+"species": 5,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"univ_synth_29cc4e39": {
+"net": true,
+"species": 9,
+"reactions": 12,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['compartments']"
+},
+"v01_c8adbdcf": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v02_a63c2651": {
+"net": true,
+"species": 6,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v03_c3a9b675": {
+"net": true,
+"species": 5,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v04_98346c8d": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v05_eed66273": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v06_a5216312": {
+"net": true,
+"species": 8,
+"reactions": 18,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v07_0046be3c": {
+"net": true,
+"species": 79,
+"reactions": 634,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v08_4b5f1f41": {
+"net": true,
+"species": 6,
+"reactions": 10,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"v09_eaa2153b": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v10_81f968d5": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v11_4d60d8d1": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v12_6e9ad324": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"v13_6a81f89d": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"v14_2eac85fb": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v15_5c73683e": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v16_52368d48": {
+"net": true,
+"species": 3,
+"reactions": 3,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"v17_97d11794": {
+"net": true,
+"species": 4,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v18_3ffdaf62": {
+"net": true,
+"species": 5,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v19_86cbf9fb": {
+"net": true,
+"species": 6,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"v21_f5782174": {
+"net": true,
+"species": 1025,
+"reactions": 3328,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": false,
+"tr": true
+},
+"v22_b27bcec3": {
+"net": true,
+"species": 17,
+"reactions": 30,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": false,
+"tr": true
+},
+"v23_e490e088": {
+"net": true,
+"species": 17,
+"reactions": 30,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": true
+},
+"v24_13726bdf": {
+"net": true,
+"species": 17,
+"reactions": 32,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": true
+},
+"v29_f8364065": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"v30_29e2069f": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"v32_d84ce335": {
+"net": true,
+"species": 3,
+"reactions": 1,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"vaccine_v01_0dbcdc51": {
+"net": true,
+"species": 30,
+"reactions": 76,
+"ok": true,
+"fn": 2,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"vegf-angiogenesis_7ee44d29": {
+"net": true,
+"species": 21,
+"reactions": 58,
+"ok": true,
+"fn": 3,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": false,
+"del": true,
+"tr": false
+},
+"vilar_2002b_f2357821": {
+"net": true,
+"species": 10,
+"reactions": 24,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"vilar_2002c_c7cec272": {
+"net": true,
+"species": 12,
+"reactions": 36,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"viral-sensing-innate-immunity_7cdb0c50": {
+"net": true,
+"species": 10,
+"reactions": 9,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"visualize_079137be": {
+"net": true,
+"species": 15,
+"reactions": 30,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"volterra_8d4bc21f": {
+"net": true,
+"species": 3,
+"reactions": 5,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"voodoo_8f936052": {
+"net": true,
+"species": 8,
+"reactions": 6,
+"ok": true,
+"fn": 1,
+"laws": [
+"Ele",
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"wacky_alchemy_stone_d1d25da6": {
+"net": true,
+"species": 3,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"wacky_black_hole_56c69265": {
+"net": true,
+"species": 2,
+"reactions": 2,
+"ok": true,
+"fn": 2,
+"laws": [
+"Function"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"wacky_bouncing_ball_406c25f4": {
+"net": true,
+"species": 4,
+"reactions": 6,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"wacky_traffic_jam_asep_40c3a0de": {
+"net": true,
+"species": 32,
+"reactions": 64,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"wacky_zombie_infection_d64fd648": {
+"net": true,
+"species": 3,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"waiting_time_e7c9e97a": {
+"net": true,
+"species": 4,
+"reactions": 4,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"wnt-beta-catenin-signaling_6b09f44f": {
+"net": true,
+"species": 32,
+"reactions": 73,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"wofsy_goldstein_d74172cf": {
+"net": true,
+"species": 6,
+"reactions": 12,
+"ok": false,
+"why": "model uses features the engine does not support yet: ['ListOfEnergyPatterns', 'compartments', 'rate law Arrhenius (rule R0)', 'rate law Arrhenius (rul"
+},
+"wound-healing-pdgf-signaling_49baacaf": {
+"net": true,
+"species": 8,
+"reactions": 7,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"x3_2_eab34cbd": {
+"net": true,
+"species": 31,
+"reactions": 71,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+},
+"xlink_v4_1_31a0dd9b": {
+"net": false,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": false,
+"del": false,
+"tr": false
+},
+"zeroOrderRxn_3f60eb2d": {
+"net": true,
+"species": 1,
+"reactions": 2,
+"ok": true,
+"fn": 0,
+"laws": [
+"Ele"
+],
+"synth": true,
+"del": true,
+"tr": false
+}
+}

@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- ~/Documents/ezgillespz/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/tmp/wt-m01
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests/test_metal_L3_rt.py::test_pool_configure_two_pass_eviction_preserves_fitting_lru PASSED [  4%]
+tests/test_metal_L3_rt.py::test_mrt_error_thread_local_and_cleared_on_success PASSED [  9%]
+tests/test_metal_L3_rt.py::test_inline_bytes_preserves_embedded_nul_and_noncontiguous_slots PASSED [ 14%]
+tests/test_metal_L3_rt.py::test_prepared_res_dispatch_retains_buffer_references PASSED [ 19%]
+tests/test_metal_L3_rt.py::test_multithreaded_pool_200_cycle_torture_zero_leaks PASSED [ 23%]
+tests/test_metal_L3_rt.py::test_py2msl_soft_f64_pow_and_clock_edge_cases PASSED [ 28%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[exmisa-generated] PASSED [ 33%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[exmisa-compact] PASSED [ 38%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[erk_activation-generated] PASSED [ 42%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[erk_activation-reaction-centred] PASSED [ 47%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[fceri_ji-compact] PASSED [ 52%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[egfr_net-species-centred] PASSED [ 57%]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[toggle2_fn-compact] PASSED [ 61%]
+tests/test_metal_runtime_pool.py::test_metal_pool_zeroes_recycled_shared_and_private_buffers PASSED [ 66%]
+tests/test_metal_runtime_pool.py::test_metal_pool_take_host_defers_recycle_until_view_freed PASSED [ 71%]
+tests/test_metal_runtime_pool.py::test_metal_pool_strict_budget_lru_eviction_and_env_toggle PASSED [ 76%]
+tests/test_metal_runtime_pool.py::test_metal_pool_thread_safety PASSED   [ 80%]
+tests/test_metal_runtime_pool.py::test_zero_count_dispatch_and_mtl_debug_layer PASSED [ 85%]
+tests/test_metal_runtime_pool.py::test_as_inline_bytes_readonly_and_noncontiguous_memoryview PASSED [ 90%]
+tests/test_metal_runtime_pool.py::test_py2msl_chained_compare_and_clock_threshold PASSED [ 95%]
+tests/test_metal_runtime_pool.py::test_f64_round_u64_lt60_exact_boundaries PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[erk_activation-generated]
+tests/test_metal_L3_rt.py::test_metal_runtime_l3_walker_parity[erk_activation-reaction-centred]
+  /private/tmp/wt-m01/tests/test_metal_L3_rt.py:286: RateRoundingWarning: erk_activation: fixed-point scale 2^46 rounds the constant of reaction 38 (MEK(S~U,T292~U) + ERK(S~PP) -> ERK(S~PP) + MEK(S~U,T292~P)), k = 6e-10, to 42221 / 2^46: relative error -5.838e-06 (rate_tol 1e-06). Every kernel simulates the rounded constant, exactly and identically on GPU and CPU. A finer scale (less headroom; each bit halves the error) or constants exact in binary avoid it; the rule-level kernels give such a constant its own shift
+    tau = gg.prepare(m, 200)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 21 passed, 2 warnings in 34.85s ========================

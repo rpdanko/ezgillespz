@@ -1,0 +1,29 @@
+{
+  "pr": "pr100",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "tv/exmisa",
+      "main_mevs": null,
+      "pr_mevs": 2083.92,
+      "pr_med_s": 0.00769,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "ccd4b6a22e13f869",
+      "note": "main unsupported (new Metal port)"
+    },
+    {
+      "case": "tv/erk_activation",
+      "main_mevs": null,
+      "pr_mevs": 622.7,
+      "pr_med_s": 0.01797,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "ab8cd63998f181bd",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

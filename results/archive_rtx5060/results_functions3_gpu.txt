@@ -1,0 +1,20 @@
+Functional rate laws: checks on the GPU
+GPU 0: NVIDIA GeForce RTX 5060
+bngsim 0.16.0
+
+=== 7. Speed (million events per second; evolved ensembles, about 2,000 events per walker)
+    GPU, 64000 walkers, best of 3
+    schlogl               4 reactions,   0 functional (fastest walker fires at 2.0x the median rate): generated 20335.3 | compact 1900.2
+    schlogl_fn            2 reactions,   2 functional (fastest walker fires at 2.0x the median rate): generated (tables) 20939.7 | compact (tables) 1717.2 | generated (computed) 4901.9 | compact (computed) 1384.5
+    repressilator_fn     12 reactions,   3 functional (fastest walker fires at 1.4x the median rate): generated (tables) 17878.3 | compact (tables) 1810.7 | generated (computed) 1498.6 | compact (computed) 1391.0
+    fn_test               9 reactions,   6 functional (fastest walker fires at 2.0x the median rate): generated (tables) 5704.0 | compact (tables) 567.5 | generated (computed) 1626.2 | compact (computed) 484.4
+    fceri_ji           3680 reactions,   0 functional (fastest walker fires at 2.0x the median rate): compact 455.1
+    fceri_ji_fn        3680 reactions, 128 functional (fastest walker fires at 1.7x the median rate): compact (tables) 293.2 | compact (computed) 275.0
+
+=== 8. Models without functions: compact kernel before this change against the new one (GPU, 64000 walkers, million events per second, best of 3)
+    exmisa              before 939.1 | now 861.2 (-8%) | identical results: True (2 launches each) | new kernel, GPU = CPU: True  ok
+    Motivating_example  before 373.9 | now 369.2 (-1%) | identical results: True (2 launches each) | new kernel, GPU = CPU: True  ok
+    fceri_ji            before 463.9 | now 473.8 (+2%) | identical results: True (3 launches each) | new kernel, GPU = CPU: True  ok
+
+All checks passed.
+Wrote results_functions3_gpu.txt

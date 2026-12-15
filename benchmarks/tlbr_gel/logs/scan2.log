@@ -1,0 +1,50 @@
+### tlbr_sol_L20 walkers=8 dt=0.2 status=ok wall=48s segments=62184
+    t=0.200 events=148 wall=0.19s ev/s=773 new_species=8 total=10 engine_s=0.00 kernel_s=0.01 largest=6 slots_max=8
+    t=0.400 events=126 wall=0.00s ev/s=7.31e+04 new_species=14 total=24 engine_s=0.00 kernel_s=0.00 largest=9 slots_max=8
+    ...
+    t=12436.400 events=118 wall=0.00s ev/s=4.02e+04 new_species=27 total=127459 engine_s=0.00 kernel_s=0.00 largest=17 slots_max=9
+    t=12436.600 events=105 wall=0.00s ev/s=3.37e+05 new_species=0 total=127459 engine_s=0.00 kernel_s=0.00 largest=14 slots_max=9
+    t=12436.800 events=78 wall=0.00s ev/s=2.38e+05 new_species=0 total=127459 engine_s=0.00 kernel_s=0.00 largest=15 slots_max=10
+### tlbr_gel_L20 walkers=8 dt=0.2 status=ok wall=738s segments=636
+    t=0.200 events=502 wall=0.15s ev/s=3.38e+03 new_species=2842 total=2844 engine_s=0.05 kernel_s=0.01 largest=50 slots_max=4
+    t=0.400 events=154 wall=0.07s ev/s=2.12e+03 new_species=4221 total=7065 engine_s=0.07 kernel_s=0.00 largest=50 slots_max=4
+    ...
+    t=126.800 events=145 wall=0.07s ev/s=2.18e+03 new_species=3118 total=2053047 engine_s=0.06 kernel_s=0.00 largest=50 slots_max=5
+    t=127.000 events=117 wall=0.05s ev/s=2.33e+03 new_species=3038 total=2056085 engine_s=0.05 kernel_s=0.00 largest=50 slots_max=3
+    t=127.200 events=123 wall=0.10s ev/s=1.29e+03 new_species=2811 total=2058896 engine_s=0.09 kernel_s=0.00 largest=50 slots_max=3
+### tlbr_sol_L40 walkers=8 dt=0.2 status=ok wall=45s segments=27182
+    t=0.200 events=299 wall=0.09s ev/s=3.21e+03 new_species=11 total=13 engine_s=0.00 kernel_s=0.01 largest=8 slots_max=7
+    t=0.400 events=232 wall=0.00s ev/s=1.38e+05 new_species=13 total=26 engine_s=0.00 kernel_s=0.00 largest=8 slots_max=10
+    ...
+    t=5436.000 events=181 wall=0.00s ev/s=2.76e+05 new_species=0 total=335117 engine_s=0.00 kernel_s=0.00 largest=15 slots_max=13
+    t=5436.200 events=195 wall=0.00s ev/s=6.4e+05 new_species=0 total=335117 engine_s=0.00 kernel_s=0.00 largest=16 slots_max=13
+    t=5436.400 events=201 wall=0.00s ev/s=5.63e+05 new_species=0 total=335117 engine_s=0.00 kernel_s=0.00 largest=17 slots_max=12
+### tlbr_gel_L40 walkers=8 dt=0.2 status=ok wall=46s segments=40
+    t=0.200 events=973 wall=0.81s ev/s=1.21e+03 new_species=10805 total=10807 engine_s=0.71 kernel_s=0.01 largest=95 slots_max=5
+    t=0.400 events=306 wall=0.77s ev/s=398 new_species=17262 total=28069 engine_s=0.76 kernel_s=0.00 largest=96 slots_max=7
+    ...
+    t=7.600 events=305 wall=1.44s ev/s=212 new_species=17530 total=642775 engine_s=1.43 kernel_s=0.01 largest=98 slots_max=6
+    t=7.800 events=346 wall=1.05s ev/s=330 new_species=17727 total=660502 engine_s=1.04 kernel_s=0.00 largest=100 slots_max=7
+    t=8.000 events=331 wall=0.81s ev/s=409 new_species=17310 total=677812 engine_s=0.80 kernel_s=0.01 largest=94 slots_max=7
+### tlbr_sol_L80 walkers=8 dt=0.2 status=ok wall=45s segments=13213
+    t=0.200 events=623 wall=0.09s ev/s=6.87e+03 new_species=20 total=22 engine_s=0.00 kernel_s=0.01 largest=8 slots_max=9
+    t=0.400 events=468 wall=0.00s ev/s=1.46e+05 new_species=37 total=59 engine_s=0.00 kernel_s=0.00 largest=12 slots_max=13
+    ...
+    t=2642.200 events=376 wall=0.00s ev/s=4.88e+05 new_species=2 total=521600 engine_s=0.00 kernel_s=0.00 largest=28 slots_max=16
+    t=2642.400 events=399 wall=0.00s ev/s=1.29e+05 new_species=2 total=521602 engine_s=0.00 kernel_s=0.00 largest=25 slots_max=17
+    t=2642.600 events=388 wall=0.01s ev/s=6.47e+04 new_species=88 total=521690 engine_s=0.00 kernel_s=0.00 largest=29 slots_max=15
+### tlbr_gel_L80 walkers=8 dt=0.2 status=ok wall=95s segments=2
+    t=0.200 events=2029 wall=26.36s ev/s=77 new_species=42147 total=42149 engine_s=26.25 kernel_s=0.02 largest=185 slots_max=10
+    t=0.400 events=664 wall=68.22s ev/s=9.73 new_species=81876 total=124025 engine_s=68.19 kernel_s=0.01 largest=190 slots_max=9
+    ...
+    t=0.200 events=2029 wall=26.36s ev/s=77 new_species=42147 total=42149 engine_s=26.25 kernel_s=0.02 largest=185 slots_max=10
+    t=0.400 events=664 wall=68.22s ev/s=9.73 new_species=81876 total=124025 engine_s=68.19 kernel_s=0.01 largest=190 slots_max=9
+### tlbr_sol_L160 walkers=8 dt=0.2 status=ok wall=727s segments=6732
+    t=0.200 events=1218 wall=0.09s ev/s=1.31e+04 new_species=27 total=29 engine_s=0.00 kernel_s=0.01 largest=10 slots_max=12
+    t=0.400 events=1000 wall=0.00s ev/s=2.1e+05 new_species=60 total=89 engine_s=0.00 kernel_s=0.00 largest=15 slots_max=18
+    ...
+    t=1346.000 events=800 wall=0.01s ev/s=1.28e+05 new_species=43 total=652309 engine_s=0.00 kernel_s=0.00 largest=23 slots_max=24
+    t=1346.200 events=752 wall=0.00s ev/s=2.58e+05 new_species=1 total=652310 engine_s=0.00 kernel_s=0.00 largest=23 slots_max=24
+    t=1346.400 events=767 wall=0.02s ev/s=4.12e+04 new_species=301 total=652611 engine_s=0.02 kernel_s=0.00 largest=62 slots_max=21
+### tlbr_gel_L160 walkers=8 dt=0.2 status=TIMEOUT wall=661s segments=0
+    ...

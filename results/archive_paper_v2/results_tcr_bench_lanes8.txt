@@ -1,0 +1,26 @@
+# suite: paper  | machine desktop (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD) | GPU NVIDIA GeForce RTX 5070 Ti | package (no tag) c5719a99a88cac0588c4644f8d8b79b37801b839 | run rtx5070ti_c5719a99a88c | step tcr_bench_l8
+T-cell receptor model (Chylek et al. 2014), 67042 molecules | tcr_bench 2 (19 Oct 2026): GPU lanes (threads per walker) in the header, the GPU line and the summary; 1: TCR, network-free engine (GPU, CPU threads, one thread) vs NFsim, tools_bench window
+package at <project>\bench_suite\runs\rtx5070ti_c5719a99a88c\tree; NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe; CPU threads 16; GPU lanes 8 (threads per walker); window: simulated time 50 to 100
+GPU: NVIDIA GeForce RTX 5070 Ti
+evolved 16384 walkers to t = 50 on the GPU in 129 s (84 segments; 512 slots, scale 2^28, 3790071 species in the dictionary)
+ours, GPU       16384 walkers, lanes 8: 92.4 million events/s (best segment; mean 87.0; 20 segments over simulated time 5.19)
+ours, CPU        4096 walkers, 16 threads: 54.8 million events/s (best; mean 53.0)
+ours, CPU      one thread, 256 walkers: 0.124 us per event
+ours, the window on 4096 CPU walkers (not timed): 1098947 events per trajectory (spread between walkers 1.5%)
+NFsim (default)  one process: 4.27 us per event (1111666 events in the window) | 16 processes at once: 1.38 million events/s
+NFsim (-cb -bscb)  one process: 4.50 us per event (1088864 events in the window) | 16 processes at once: 1.29 million events/s
+observables at t = 100: ours (4096 walkers) vs NFsim -cb -bscb (64 runs): 20 compared, largest |z| 2.37, rms z 0.98
+    ITK_pY512                    ours      39.6484  NFsim      37.9844  z +2.37
+    TCR_pY123                    ours     232.0833  NFsim     235.3125  z -1.70
+    TCR_pY199_E                  ours       6.2766  NFsim       5.8750  z +1.33
+    DOK2_pY299                   ours     452.5945  NFsim     455.6250  z -1.29
+    TCR_pY171_G                  ours      57.3784  NFsim      58.4062  z -1.16
+    LCK_pY505                    ours    3253.7659  NFsim    3248.6875  z +1.10
+    PAG1_pY163                   ours     415.7812  NFsim     413.1875  z +0.95
+    LAT_pY191                    ours     159.8511  NFsim     157.9375  z +0.90
+events in the window: ours 1098947, NFsim -cb -bscb 1093997 (-0.5%, tolerance 3.0%, 17 trajectories)
+
+summary (whole machine, million events per second; one core, microseconds per event):
+  ours GPU (lanes 8) 92.4 | ours CPU 16 threads 54.8 | NFsim 16 processes 1.38 (default) | GPU / NFsim 67x, CPU / NFsim 40x
+  one core: ours 0.124 us, NFsim 4.27 us (default) -> NFsim / ours 35x
+VERDICT: PASS

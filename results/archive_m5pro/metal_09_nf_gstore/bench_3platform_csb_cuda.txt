@@ -1,0 +1,2 @@
+=== pr97 | device=cuda | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  nf_gstore/tlbr_sol_L20           main=    2.51 M/s  pr=    2.55 M/s  speedup=1.013x  parity=EXACT

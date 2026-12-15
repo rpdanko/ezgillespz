@@ -1,0 +1,16 @@
+Indexed core. 2026-10-05 21:27
+1. identity: CPU linear / CPU indexed / GPU linear / GPU indexed, 2000 walkers, 4000 events per walker per segment, 2 segments (compacted between)
+   fceri_x1  lanes  4, core   64, budget   0: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 2661 species, events 36472509)
+   fceri_x1  lanes  8, core  256, budget 300: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 2614 species, events 36628185)
+   egfr_x1   lanes  8, core    8, budget   0: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 11 species, events 15612790)
+   egfr_x1   lanes  4, core    4, budget 250: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 11 species, events 15612790)
+   bcr_x0.1  lanes  8, core   16, budget 300: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 24 species, events 30203790)
+   tcr       lanes  8, core   64, budget   0: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 140 species, events 7005518)
+   tcr       lanes  8, core  256, budget 300: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 140 species, events 7005518)
+   tcr       lanes 16, core 1024, budget   0: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 140 species, events 7005518)
+   tcr       lanes  4, core   32, budget 500: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 142 species, events 7005548)
+   tcr       lanes  8, core 4096, budget   0: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 140 species, events 7005518)
+   tcr       lanes  2, core  100, budget   0: CPU indexed identical, GPU linear identical, GPU indexed identical (dictionary 140 species, events 7005518)
+   ALL IDENTICAL
+   (part 1: 59 s)
+Finished 2026-10-05 21:28.

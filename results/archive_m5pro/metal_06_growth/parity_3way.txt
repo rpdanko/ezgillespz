@@ -1,0 +1,14 @@
+3-Way Bit-Exact SHA-256 Parity Extract — Metal port step 6 (GrowthEngine + SplitGrowthEngine + LineageWE)
+Case                                                 Events     Status
+------------------------------------------------------------------------
+growth/erk_activation_const_vol                       16149      EXACT
+growth/erk_activation_vol_scaled                      16326      EXACT
+growth/fceri_ji_vol_scaled                             6347      EXACT
+growth/growing_cell                                  143393      EXACT
+growth/growing_cell_multi_round_div                  286631      EXACT
+lineage_we/growing_cell_lin                          383577      EXACT
+lineage_we/growing_cell_pop                          385168      EXACT
+split_growth/growing_cell                             38636      EXACT
+split_growth/growing_cell_deep                       110100      EXACT
+------------------------------------------------------------------------
+TOTAL: 9/9 3-way CPU == Metal == CUDA SHA-256 bit-exact

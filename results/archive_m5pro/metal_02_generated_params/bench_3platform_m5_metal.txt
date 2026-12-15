@@ -1,0 +1,19 @@
+=== pr90 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  gen/schlogl                      main=N/A           pr= 4318.24 M/s  (new port)
+  gen/toggle2_fn                   main=N/A           pr= 4445.14 M/s  (new port)
+  gen/exmisa                       main=N/A           pr= 5109.04 M/s  (new port)
+  gen/erk_activation               main=N/A           pr= 3788.96 M/s  (new port)
+  gen/Motivating_example           main=N/A           pr=  737.46 M/s  (new port)
+  gp/exmisa                        main=N/A           pr=   0.58 ms   (new port)
+  gp/erk_activation                main=N/A           pr=   0.51 ms   (new port)
+  gp/toggle2_fn                    main=N/A           pr= 2829.21 M/s  (new port)
+  ERROR (main): Traceback (most recent call last):
+  File "~/scratch/paired_bench.py", line 589, in <module>
+    main()
+    ~~~~^^
+  File "~/scratch/paired_bench.py
+  ERROR (main): Traceback (most recent call last):
+  File "~/scratch/paired_bench.py", line 589, in <module>
+    main()
+    ~~~~^^
+  File "~/scratch/paired_bench.py
