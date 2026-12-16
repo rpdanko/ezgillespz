@@ -27,11 +27,11 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-import ezgillespz as gg
-from ezgillespz import compact_kernel as ck, network as nw, thinning as th
-from ezgillespz.testing import lawfuzz_gate as LG, lawtest as LT
+pytest.importorskip("scipy")  # ezgillespz.testing needs it too
 
-pytest.importorskip("scipy")
+import ezgillespz as gg  # noqa: E402
+from ezgillespz import compact_kernel as ck, network as nw, thinning as th  # noqa: E402
+from ezgillespz.testing import lawfuzz_gate as LG, lawtest as LT  # noqa: E402
 from scipy.linalg import expm  # noqa: E402
 
 

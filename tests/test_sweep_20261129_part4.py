@@ -70,6 +70,7 @@ def test_bng_expr_floor_source_is_float_valued():
 
 # ----------------------------------------------------------------------------- L1: lazy segment() arguments
 def _lazy():
+    pytest.importorskip("rbe")                                    # the rule engine, built from nfengine/rust
     from ezgillespz.nf import lazy_model as lz
     p = os.path.join(gg.MODELS_DIR, "features", "ft_functional_rate.xml")
     lm = lz.LazyRuleModel(p)

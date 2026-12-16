@@ -38,6 +38,7 @@ def _sbml(rev, law, a0, b0):
 
 
 def test_irreversible_negative_law_is_refused():
+    pytest.importorskip("libsbml")
     from ezgillespz.sbml.importer import SbmlModel, SbmlError
     with pytest.raises(SbmlError, match="irreversible but its law"):
         SbmlModel(_sbml("false", KAB, 0, 10))
@@ -46,6 +47,7 @@ def test_irreversible_negative_law_is_refused():
 
 
 def test_irreversible_nonnegative_law_still_imports():
+    pytest.importorskip("libsbml")
     from ezgillespz.sbml.importer import SbmlModel
     law = "<apply><times/><ci>k</ci><ci>A</ci><ci>B</ci></apply>"                            # k*A*B >= 0
     SbmlModel(_sbml("false", law, 5, 5))
@@ -171,6 +173,7 @@ def test_gp_run_inplace_checks_pi_range_and_lengths():
 
 # ----------------------------------------------------------------------------- F7, F8, F10 (lawtest), F9 (lawfuzz gate)
 def test_lawtest_counts_mixed_signedness_keeps_large_values_apart():
+    pytest.importorskip("scipy")
     from ezgillespz.testing import lawtest as LT
     rng = np.random.default_rng(1)
     a = ((1 << 60) + rng.integers(0, 64, 4000)).astype(np.uint64)
@@ -181,6 +184,7 @@ def test_lawtest_counts_mixed_signedness_keeps_large_values_apart():
 
 @pytest.mark.parametrize("fn", ["cont", "mean_z"])
 def test_lawtest_refuses_nan_and_big_values(fn):
+    pytest.importorskip("scipy")
     from ezgillespz.testing import lawtest as LT
     rng = np.random.default_rng(2)
     x = rng.normal(size=2000); y = rng.normal(size=2000); y[:20] = np.nan
@@ -192,6 +196,7 @@ def test_lawtest_refuses_nan_and_big_values(fn):
 
 
 def test_report_fails_on_nan_draws_and_nan_check():
+    pytest.importorskip("scipy")
     from ezgillespz.testing import lawtest as LT
     rng = np.random.default_rng(3)
     x = rng.normal(size=2000); y = rng.normal(size=2000); y[:20] = np.nan
@@ -206,6 +211,7 @@ def test_report_fails_on_nan_draws_and_nan_check():
 
 
 def test_gof_counts_draw_below_the_listed_range_is_impossible():
+    pytest.importorskip("scipy")
     from ezgillespz.testing import lawtest as LT
     from scipy import stats
     law = {k: float(stats.poisson.pmf(k, 3)) for k in range(13)}           # sums to < 1: a top 'elsewhere' cell
@@ -215,6 +221,7 @@ def test_gof_counts_draw_below_the_listed_range_is_impossible():
 
 
 def test_lawfuzz_gate_needs_its_controls_and_a_smoke_is_not_a_pass():
+    pytest.importorskip("scipy")
     from ezgillespz.testing import lawfuzz_gate as G
     assert G.main(["--sampler", "pkg", "--N", "200", "--controls", ""]) == 1
     r = G.gate("pkg", G.PACK, 200, ("K0",), 1, lambda s="": None)

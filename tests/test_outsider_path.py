@@ -26,7 +26,7 @@ def test_packaged_models_listed_in_pyproject():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     text = open(os.path.join(root, "pyproject.toml"), encoding="utf-8").read()
     assert '"ezgillespz.models" = "models"' in text
-    assert '"ezgillespz.models" = ["*.net", "*.xml"]' in text
+    assert '"ezgillespz.models" = ["*.net", "*.xml"' in text       # (then LICENSES.md, the models' licences)
 
 
 def test_simulate_birth_death_law():

@@ -84,7 +84,8 @@ MINUS = "<apply><minus/><apply><times/><ci>kf</ci><ci>A</ci></apply><apply><time
 
 
 def test_sbml_reversible_net_law_is_split():
-    sbml = pytest.importorskip("ezgillespz.sbml")
+    pytest.importorskip("libsbml")                                # optional: ezgillespz[sbml]
+    from ezgillespz import sbml
     sm = sbml.load_sbml(SBML_REV.replace("LAW", MINUS))
     assert [(r[0], r[1], r[2], r[3], r[4]) for r in sm.reactions] == [("r", [0], [1], "mass action", 1.0),
                                                                        ("r_rev", [1], [0], "mass action", 1.0)]
@@ -95,14 +96,16 @@ def test_sbml_reversible_net_law_is_split():
 
 
 def test_sbml_reversible_negative_law_not_of_the_form_f_minus_g_is_refused():
-    sbml = pytest.importorskip("ezgillespz.sbml")
+    pytest.importorskip("libsbml")                                # optional: ezgillespz[sbml]
+    from ezgillespz import sbml
     law = "<apply><minus/><apply><times/><ci>kf</ci><ci>A</ci></apply><apply><times/><ci>kr</ci><ci>B</ci></apply><ci>kr</ci></apply>"
     with pytest.raises(sbml.SbmlError, match="reversible"):
         sbml.load_sbml(SBML_REV.replace("LAW", law))
 
 
 def test_sbml_reversible_compartment_times_net_law_is_split():
-    sbml = pytest.importorskip("ezgillespz.sbml")
+    pytest.importorskip("libsbml")                                # optional: ezgillespz[sbml]
+    from ezgillespz import sbml
     law = "<apply><times/><ci>c</ci>" + MINUS + "</apply>"           # how models write it: size * (kf A - kr B)
     sm = sbml.load_sbml(SBML_REV.replace("LAW", law))
     assert [(r[0], r[3], r[4]) for r in sm.reactions] == [("r", "mass action", 1.0), ("r_rev", "mass action", 1.0)]

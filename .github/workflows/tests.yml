@@ -37,7 +37,7 @@ jobs:
     if: (github.event_name == 'workflow_dispatch' && (inputs.hosted || inputs.full)) ||
         (github.event_name != 'workflow_dispatch' && !github.event.repository.private)
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60                # the suite takes 28-40 min on a hosted runner
     strategy:
       fail-fast: false
       matrix:

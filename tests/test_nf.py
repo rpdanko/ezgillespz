@@ -233,6 +233,8 @@ def test_gpu_cpu_tail_equals_cpu(model):
     launch's misses deferred unless every running walker missed), so with defer=True and a tail the lazy dictionary
     grows in the same order and species ids match. Before this fix the tail filled at once: SID differed (counts, events
     equal) on these two models at N 1024, tail N/2 (developer diag_tail_schedule 1)."""
+    if SIM:
+        pytest.skip("a CUDA schedule check at N 1024: past 2 min on the CUDA simulator even at N 64")
     n = 1024
     c, _ = _run(model, "cpu", n=n)
     g, _ = _run(model, "gpu", n=n, tail=n // 2)
@@ -257,6 +259,8 @@ def test_gpu_auto_layout(model, want):
                                                ("ft_functional_rate", 0, "split"), ("ft_delete_molecules", 16, "split")])
 def test_gpu_lanes_equal_cpu(model, core, update):
     """8 GPU lanes per walker (coop_rule_kernel): identical to the one-thread CPU kernel, with the dense core too."""
+    if SIM and model != "ft_functional_rate":     # the simulator's warp barriers: ~30 s for this case, 3 min to past 5 for the others
+        pytest.skip("8 lanes per walker on the CUDA simulator: one case only (ft_functional_rate); all four on a GPU")
     c, _ = _run(model, "cpu", core=core)
     g, _ = _run(model, "gpu", lanes=8, core=core, update=update)
     assert _same(c, g)
@@ -268,6 +272,8 @@ def test_lazy_weighted_ensemble_gpu_matches_cpu(lanes):
     """LazyWeightedEnsemble on GPU (1-lane and 8-lane) reproduces CPU walker for walker."""
     from ezgillespz.nf import we_lazy
     from ezgillespz.weighted_ensemble import RectBins
+    if SIM and lanes > 1:                          # with the simulator's warp functions it ran past 30 min (hosted CI)
+        pytest.skip("8 lanes on the CUDA simulator: past the 30 min watchdog; test_gpu_lanes_equal_cpu covers the lanes there")
     sc = we_lazy.LazyWeightedEnsemble(_xml("fceri_x1"), ["RecPbeta"], RectBins([np.linspace(0, 400, 9)]), 8, 0.5,
                                       device="cpu", seed=3, capacity=96, rules="incr", sort=False)
     sg = we_lazy.LazyWeightedEnsemble(_xml("fceri_x1"), ["RecPbeta"], RectBins([np.linspace(0, 400, 9)]), 8, 0.5,

@@ -140,6 +140,7 @@ def _xml(name):
 
 
 def test_machine_refuses_a_partial_step():
+    pytest.importorskip("rbe")
     from ezgillespz.nf import machine
     with pytest.raises(ValueError, match="whole number of steps"):
         machine.run_device(_xml("edg_oscillator.xml"), 4, 11.0, 3.0, "cpu", 1, core=0)
@@ -148,6 +149,7 @@ def test_machine_refuses_a_partial_step():
 
 
 def test_lazy_model_refuses_sbml():
+    pytest.importorskip("rbe")
     from ezgillespz.nf import lazy_model as lz
     with pytest.raises(ValueError, match="no BioNetGen reaction rules"):
         lz.LazyRuleModel(_xml("reset_immigration_death.xml"))

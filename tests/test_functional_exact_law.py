@@ -13,11 +13,11 @@ import math
 import numpy as np
 import pytest
 
-import ezgillespz as gg
-from ezgillespz import network as nw
-from ezgillespz.testing import lawtest as LT
+pytest.importorskip("scipy")                                    # ezgillespz.testing needs it too
 
-pytest.importorskip("scipy")
+import ezgillespz as gg                                         # noqa: E402
+from ezgillespz import network as nw                            # noqa: E402
+from ezgillespz.testing import lawtest as LT                    # noqa: E402
 from scipy.linalg import expm                                   # noqa: E402
 
 N = 20000

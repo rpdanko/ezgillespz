@@ -10,8 +10,7 @@ import numpy as np
 import pytest
 
 import ezgillespz as gg
-from ezgillespz import sbml, rdme
-from ezgillespz.testing import lawtest as LT
+from ezgillespz import rdme
 
 # ----------------------------------------------------------------------------- SBML (P1, P2, P9)
 M = 'xmlns="http://www.w3.org/1998/Math/MathML"'
@@ -63,6 +62,8 @@ SBML = """<?xml version="1.0" encoding="UTF-8"?>
 
 @pytest.fixture(scope="module")
 def sbml_run():
+    pytest.importorskip("libsbml")                                # optional: ezgillespz[sbml]
+    from ezgillespz import sbml
     sm = sbml.load_sbml(SBML)
     sbml.prepare(sm, 1.0)
     snaps = dict(sbml.simulate(sm, 50, [0.0, 1.0], device="cpu", seed=1))
@@ -93,6 +94,7 @@ def test_time_in_a_state_event_assignment(sbml_run):
 
 
 def test_rational_multi_species_trigger_is_scaled_to_integers():
+    pytest.importorskip("libsbml")
     from ezgillespz.sbml import events as ce
     assert ce._exact(1.0 / 3.0) == ce.Fraction(1, 3) and ce._exact(0.1) == ce.Fraction(1, 10)
     assert ce._exact(math.pi) == ce.Fraction(math.pi)         # no simple fraction near: the float's own value
@@ -134,6 +136,8 @@ def test_rdme_D_is_checked():
 # ----------------------------------------------------------------------------- law test (P5)
 def test_lawtest_nan_p_value_fails_the_verdict():
     """P5: a NaN p-value among 5-sd-off samples gave PASS ('min p nan')."""
+    pytest.importorskip("scipy")                                  # ezgillespz.testing needs it
+    from ezgillespz.testing import lawtest as LT
     rng = np.random.default_rng(0)
     for rule in ("each", "holm"):
         R = LT.Report("nan", rule=rule)

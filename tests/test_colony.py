@@ -73,6 +73,7 @@ def test_washout_each_cell_survives_independently():
 
 # ---------------------------------------------------------------- division: Bin(x, 1/2), append, copy, conservation
 def test_division_binomial_split_and_yule():
+    pytest.importorskip("scipy")
     C, W, b, t, R0 = 16, 16384, 1.0, 0.4, 50
     m = col.ColonyModel(["R", "On", "G"], [])
     m.cell_reaction(b, cell=(), delta={"G": +1}, action="divide", name="grow")
@@ -175,6 +176,7 @@ def pair_chain():
 
 
 def test_two_cells_shared_pool_exact_cme():
+    pytest.importorskip("scipy")
     from scipy.sparse.linalg import expm_multiply
     from scipy.stats import poisson
     W, times = 32768, (1.0, 3.0)
