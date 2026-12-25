@@ -64,6 +64,7 @@ re-run on Apple Silicon after that change and pass (113 passed, 7 skipped).
 | A rule-based model whose network is too large to generate, from BioNetGen XML or BNGL | `ezgillespz.nf` | CUDA, Metal, HIP |
 | Multivalent binding through the gel point, where one complex changes at every event | `ezgillespz.nf.gstore`, the graph store | CUDA, Metal, HIP |
 | The same models with a different set of rate constants per walker, or rates that change in time (washout, pulses), exactly by thinning | `ezgillespz.nf.gstore_params` | CUDA, Metal |
+| Rule-based molecules with rings, and on a crowded 2-D or 3-D lattice with one molecule per site (experimental; [docs/GSTORE_LATTICE.md](docs/GSTORE_LATTICE.md)) | `ezgillespz.nf.gstore_rings`, `ezgillespz.nf.gstore_lattice` | CUDA |
 | Many parameter sets in one launch, each walker with its own rate constants (sweeps, likelihood-free inference) | `ezgillespz.codegen_params` | CUDA, Metal |
 | Rate constants that change in time, such as a dosing schedule or periodic forcing, exactly by thinning | `ezgillespz.codegen_timevar` | CUDA, Metal |
 | Every rate constant exactly, where the fixed-point scale would round a slow one | `make_engine(..., thin=True)` | CUDA, Metal |

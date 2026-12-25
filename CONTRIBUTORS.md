@@ -24,6 +24,8 @@ ChatGPT, OpenAI) working under the authors' direction.
   (`we_resamplers`).
 - **Network-free analysis.** Dynamic influence networks (`nf.din`, `nf.lazy_din`) and rule-level causal traces
   (`nf.trace`).
+- **Graph store with rings.** The per-event check of ring closure and ring opening (`nf.gstore_rings`) follows his work on
+  BioNetGen.
 - **Found:** rate constants below one fixed-point unit were rounded with a large error at a coarse scale; they are now
   rounded up and thinned.
 

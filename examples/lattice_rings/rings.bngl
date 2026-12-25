@@ -1,0 +1,23 @@
+begin model
+begin parameters
+  kb 0.002
+  ku 0.2
+  kc 6.0
+  ko 0.2
+end parameters
+begin molecule types
+  L(r,r,r)
+  R(l,l)
+end molecule types
+begin seed species
+  L(r,r,r) 300
+  R(l,l) 450
+end seed species
+begin reaction rules
+  bind:   L(r) + R(l) -> L(r!1).R(l!1) kb
+  unbind: L(r!1).R(l!1) -> L(r) + R(l) ku
+  close:  L(r).R(l) -> L(r!1).R(l!1) kc
+  open:   L(r!1).R(l!1) -> L(r).R(l) ko
+end reaction rules
+end model
+writeXML()

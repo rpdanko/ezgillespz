@@ -32,7 +32,7 @@ import numpy as _np
 from .network import NetModel, choose_scale, seeds_for
 from ._cuda import CUDA_IMPORT_ERROR
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["NetModel", "choose_scale", "seeds_for", "load_net", "prepare", "make_engine", "tile",
            "gpu_available", "gpu_backend", "CUDA_IMPORT_ERROR", "ENGINES", "GENERATED_MAX_REACTIONS", "MODELS_DIR",
            "simulate", "TimeCourse", "bngl", "list_models", "why_no_gpu", "scale_for_bound"]

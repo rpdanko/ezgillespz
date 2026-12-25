@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ezgillespz"
-version = "0.2.0"
+version = "0.2.1"
 description = "Exact Gillespie SSA of BioNetGen networks for large walker ensembles on NVIDIA GPUs (Numba CUDA), with a weighted-ensemble driver"
 readme = "README.md"
 license = { file = "LICENSE" }   # University of Pittsburgh academic-use EULA
