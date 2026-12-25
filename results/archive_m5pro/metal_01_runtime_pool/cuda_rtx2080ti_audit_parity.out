@@ -140,5 +140,5 @@ SPILL AUDIT: FAIL
   [OK] we/voronoi/species-centred                           ev=7981     (0.0231s)
   [OK] we/voronoi/compact                                   ev=8849     (0.0304s)
   [OK] we/voronoi/rule+incr                                 ev=3560     (18.5856s)
-Wrote /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/fp_L3_cuda.json (85 cases, 0 errors)
+Wrote ~/ezg_cuda_verify_tmp/fp_L3_cuda.json (85 cases, 0 errors)
 === AUDIT+PARITY DONE RC=1 ===

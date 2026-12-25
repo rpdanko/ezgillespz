@@ -2,7 +2,7 @@
   "env": {
     "time": "2026-12-05 15:04:00 -0500",
     "git": {
-      "branch": "metal/pr109-identity-and-thinning-fix",
+      "branch": "identity-and-thinning-fix",
       "commit": "0a0c8293b2e7daec24442faa2108e44a94125de7",
       "describe": "paper-engine-bench-timings-276-g0a0c829-dirty",
       "dirty": true

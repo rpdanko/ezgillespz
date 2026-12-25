@@ -1,0 +1,36 @@
+{
+  "pr": "cloning",
+  "device": "cpu",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [],
+  "cases": [
+    {
+      "case": "cloning/ep_schlogl",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.01301,
+      "pr_med_s": 0.01296,
+      "speedup": 1.004,
+      "parity": true,
+      "main_sha": "96846bdbe5113749",
+      "pr_sha": "96846bdbe5113749",
+      "main_times": [
+        0.012979,
+        0.012911,
+        0.013044,
+        0.013269,
+        0.013925,
+        0.012586
+      ],
+      "pr_times": [
+        0.01244,
+        0.013292,
+        0.013065,
+        0.012449,
+        0.013369,
+        0.012859
+      ]
+    }
+  ]
+}

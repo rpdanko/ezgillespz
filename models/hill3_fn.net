@@ -1,0 +1,36 @@
+# Three-gene repressilator whose rates read all three protein counts (so no rate is tabulated: every event evaluates
+# them in the kernel), with a Hill exponent that is not a whole number and exp, ln, tanh: the functional-rate path
+# that has to compute the same bits on the CPU and the GPU (nf.dmath; bng_expr.source det=True).
+# Written by hand in BioNetGen's .net format.
+begin parameters
+    1 a     60  # Constant
+    2 K     40  # Constant
+    3 n     2.3  # Constant
+    4 d     0.5  # Constant
+    5 Ke    400  # Constant
+    6 Kt    30  # Constant
+end parameters
+begin functions
+    1 synA() (a/(1+((NC/K)^n)))*exp(-((NA+NB)/Ke))
+    2 synB() (a/(1+((NA/K)^n)))*(1+(0.2*tanh((NC-NB)/Kt)))
+    3 synC() ((a*ln(2+NC))/(4*(1+((NB/K)^n))))*(1+(NA/(NA+K)))
+    4 degA() d*(1+(0.1*exp(-((NB+NC)/Ke))))
+end functions
+begin species
+    1 A() 60
+    2 B() 20
+    3 C() 5
+end species
+begin reactions
+    1 0 1 synA #_R1
+    2 0 2 synB #_R2
+    3 0 3 synC #_R3
+    4 1 0 degA #_R4
+    5 2 0 d #_R5
+    6 3 0 d #_R6
+end reactions
+begin groups
+    1 NA                   1
+    2 NB                   2
+    3 NC                   3
+end groups

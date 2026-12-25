@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ezgillespz"
-version = "0.1.0"
+version = "0.2.0"
 description = "Exact Gillespie SSA of BioNetGen networks for large walker ensembles on NVIDIA GPUs (Numba CUDA), with a weighted-ensemble driver"
 readme = "README.md"
 license = { file = "LICENSE" }   # University of Pittsburgh academic-use EULA
@@ -22,6 +22,7 @@ test = ["pytest", "scipy>=1.11"]                   # scipy: tests/test_lawfuzz_g
 testing = ["scipy>=1.11"]                          # ezgillespz.testing (the lawfuzz law gate)
 # the network-free engine (ezgillespz.nf) also needs the Rust rule engine rbe, built from nfengine/rust (nfengine/README.md)
 nf = ["antlr4-python3-runtime==4.13.2"]               # BNGL input: the parser generated from BNG3's grammar
+bngl = ["bionetgen>=0.8,<1"]                          # .bngl input to load_net / simulate: carries BioNetGen 2 (needs Perl)
 sbml = ["python-libsbml>=5.20"]                       # SBML input with events (ezgillespz.sbml)
 
 [tool.setuptools]

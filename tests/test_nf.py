@@ -10,7 +10,7 @@
   - the BNGL front end parses every feature model with BNG3's grammar;
   - the Rust engine reproduces BioNetGen 2's network exactly on the corpus's feature models (validation/nf/net_check);
   - energy patterns (Arrhenius rate laws, rbe 0.6): the engine reproduces BioNetGen 2's network and rates exactly on
-    the energy models (models/nf_energy.zip), the CPU kernel gives the research folder's rbe 0.6.0.dev1 walkers and
+    the energy models (models/nf_energy.zip), the CPU kernel gives the development repository's rbe 0.6.0.dev1 walkers and
     dictionary tables (fingerprints recorded there), and the GPU reproduces the CPU.
 
 Skipped where the Rust engine (rbe) is not installed; see nfengine/README.md.
@@ -232,7 +232,7 @@ def test_gpu_cpu_tail_equals_cpu(model):
     """The GPU engine's CPU tail keeps LazyCpuEngine's defer schedule (pending keys filled after the next launch, a
     launch's misses deferred unless every running walker missed), so with defer=True and a tail the lazy dictionary
     grows in the same order and species ids match. Before this fix the tail filled at once: SID differed (counts, events
-    equal) on these two models at N 1024, tail N/2 (developer diag_tail_schedule 1)."""
+    equal) on these two models at N 1024, tail N/2 (diag_tail_schedule 1)."""
     if SIM:
         pytest.skip("a CUDA schedule check at N 1024: past 2 min on the CUDA simulator even at N 64")
     n = 1024
@@ -425,7 +425,7 @@ def test_rule_engine_reproduces_bionetgen_networks():
 needs_energy = pytest.mark.skipif(not nf.available() or _rbe_features() < 5,
                                   reason="energy patterns need rbe 0.6 (FEATURES 5)")
 
-# validation/nf/fill_identity.one on the research folder's rbe 0.6.0.dev1 (Windows, 2026-10-07): walkers' end states and
+# validation/nf/fill_identity.one on the development repository's rbe 0.6.0.dev1 (Windows, 2026-10-07): walkers' end states and
 # event counts, and every dictionary table the kernel reads. The same on Linux with the engine built from nfengine/rust
 # (0.6.0-dev.2, whose faster fill changes none of them).
 ENERGY_DEV1 = {

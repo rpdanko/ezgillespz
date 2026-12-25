@@ -41,7 +41,7 @@ Most scripts take `--quick` (smaller sizes) or `--smoke` (tiny sizes, for testin
 
 ## The original batch files
 
-The research folder had one batch file per experiment. Each is one or more of these commands
+The development repository had one batch file per experiment. Each is one or more of these commands
 (`windows\run.bat` runs a command with the repository's environment):
 
 | Old batch file | Command(s) |

@@ -107,7 +107,7 @@ def test_wrap_cases(label, x0, reacts, tau, expect, s1):
     X = np.tile(np.asarray(x0, np.int32), (64, 1))
     eng = sk.CpuEngine3(m, guard=True)
     if not s1:
-        eng.LS = sg.Layout3S(m, 6, s1=False)           # the reaction's own order: theory's Proposition 5
+        eng.LS = sg.Layout3S(m, 6, s1=False)           # the reaction's own order
     o = eng.segment(X, 5, tau)
     early, bad, fl = judge(m, o)
     if expect == "none":

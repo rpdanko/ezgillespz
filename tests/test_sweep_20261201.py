@@ -101,7 +101,7 @@ def test_lazy_refuses_a_nan_rate_constant():
 
 
 # ----------------------------------------------------------------------------- M1, F6 (MSL text; no Metal needed)
-M1_FILES = ["codegen_timevar.py", "rdme/_metal_rdme.py", "sbml/events.py"]
+M1_FILES = ["codegen_timevar.py", "rdme/_metal_rdme.py", "_metal_cloning.py", "sbml/events.py", "score_kernel.py"]
 
 
 @pytest.mark.parametrize("f", M1_FILES)
@@ -234,6 +234,24 @@ def test_lawfuzz_gate_needs_its_controls_and_a_smoke_is_not_a_pass():
 def _bd():
     m = gg.load_net("exmisa"); tau = gg.prepare(m, target_events=100)
     return m, tau
+
+
+@pytest.mark.parametrize("bad", ["nan", "cols", "neg", "frac", "big"])
+def test_score_kernel_checks_segment_args(bad):
+    from ezgillespz import score_kernel as sc
+    m, tau = _bd()
+    X = gg.tile(m.x0, 4).astype(np.float64)
+    if bad == "cols":
+        X = X[:, :1]
+    elif bad == "neg":
+        X[0, 0] = -50
+    elif bad == "frac":
+        X[0, 0] = 2.7
+    elif bad == "big":
+        X[0, 0] = 2 ** 32 + 5
+    eng = sc.CpuEngineGS(m, [0] * m.nr)
+    with pytest.raises(ValueError):
+        eng.segment(X, 1, math.nan if bad == "nan" else tau)
 
 
 def test_gstore_run_checks_tau_and_chunks():

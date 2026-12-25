@@ -232,14 +232,14 @@ absent species).
 Bitmap scans cost what the event needs, not what the network is: each species stores only the bitmap words where it
 has partners, and each walker keeps a one-bit-per-word summary of non-empty presence words.
 
-Compact walker state (species-kernel port PR 2, Nov 2026): a walker keeps `B` only for species that own pairs (`bs`:
+Compact walker state (Nov 2026): a walker keeps `B` only for species that own pairs (`bs`:
 species → slot) and a tree leaf only for species whose own group can have a rate (`lf`: species → leaf; `ls`: leaf →
 species). Leaves keep species order, so the tree picks the same species for the same random number as with a leaf per
 species, and the walkers are unchanged. The one-reactant reactions of a species and the zero-order reactions are
 chosen by binary search over running sums (`suC`, `zC`): the entry a linear scan finds. `Layout3(m, compact=False)`
 keeps a `B` entry and a leaf per species (the wrap guard's layout, `guard=True`).
 
-Partner trees (species-kernel port PR 3, Nov 2026; option, default off): `Layout3(m, heavy=)`, `CpuEngine3(...,
+Partner trees (Nov 2026; option, default off): `Layout3(m, heavy=)`, `CpuEngine3(...,
 heavy=)`, `GpuEngine3(..., heavy=)`. An owner chosen by `heavy` (a pair-count threshold, or a per-species threshold
 array) keeps, after the `B` slots, a 64-ary sum tree over its pairs in pair order: leaves `pK x` partner count, one or
 two levels above (`hb` base, `h1`, `h2` level offsets; `tq` maps a partner-side entry to its pair, `pkp` a pair to its
@@ -248,7 +248,7 @@ partner order, the order the scan visits them in, so the descent lands on the pa
 the walkers without trees. A tree costs updates (every change of a partner of a present owner writes 2-3 levels) and a
 rebuild when the owner appears, and saves the scan when the group is chosen. `GpuEngine3(..., heavy="gate", pilot=,
 tau=)` lets **tree gate v3** (`tree_gate`) decide per owner from a cost model fitted on the RTX 5070 Ti (`GATE_COEF`)
-and a short timed pilot; its answer is in `engine.gate`. With no `heavy=` no tree is built (the research trunk's
+and a short timed pilot; its answer is in `engine.gate`. With no `heavy=` no tree is built (the development repository's
 default was 256 pairs; gate v3 chose no tree on each of the 7 RESULTS.md models). The wrap guard has no trees.
 
 * Memory per walker (`bytes_per_walker()`): 4 bytes per species for the counts, 8 per pair owner for `B`, 8 per tree
@@ -413,7 +413,9 @@ each variant's source written to a module file in the user's cache folder, `RK_K
 it compiles with Numba CUDA directly, so the backend layer's transpiler cannot carry it to Metal. On Metal,
 `LazyGpuEngine` dispatches instead to `nf._metal_nf`, which writes the one-lane and cooperative kernels in MSL
 by hand, with software double precision for functional rate laws; the network-free engine thus runs on the CPU, CUDA
-and Metal. The per-rule rate precision, the incremental rate table and the key layout (§4.5) are the same code in the
+and Metal. On an AMD GPU `nf._hip_nf` runs the Metal host path and kernels: it converts the kernels to HIP C++ and
+copies between host and card what the shared memory of a Mac makes unnecessary, sending only the table rows written
+since the last launch (`EZG_HIP_VERIFY=1` compares every array at every launch). The graph store's engines (§4.9) run there the same way. The per-rule rate precision, the incremental rate table and the key layout (§4.5) are the same code in the
 two Python kernels. Bringing the fork onto the backend layer is open (KNOWN_ISSUES #23).
 
 ### 4.8 The original register kernel — `benchmarks/ssa_bench.py`
@@ -801,7 +803,7 @@ prints overflow warnings that can be ignored).
 
 ```python
 import ezgillespz as gg
-gg.load_net(path_or_name) -> NetModel                                   # a name: one of gg.list_models()
+gg.load_net(path_or_name, bng_timeout=None) -> NetModel                 # a name: one of gg.list_models(); a .bngl: its network is made by nf.bngl_net or BioNetGen 2 (gg.bngl)
 gg.simulate(model, n, times, seed=1, device="cpu", kind="auto", observe=None, engine=None, **engine_options)
           -> TimeCourse: t, names, data (T, n, columns), tc[name] (T, n), mean(name), std(name), events, seconds;
           one seed per step (_inputs.step_seed), prepare() if the model has no scale, a flagged walker raises
@@ -839,7 +841,7 @@ growth: GrowthEngine(model, mass, m_ref, divide_at=None, vc=None, zero_order=Tru
           event); species-centred kernel, CPU and CUDA (not Metal). Rates scaling with the volume are rounded once
           more per mass level: class 1 as round(K m_ref / M_lo) M_lo / M, class 2 as round(K M_hi / m_ref) M / M_hi,
           relative error <= max(M_lo / (2 K m_ref), m_ref / (2 K M_hi)) on top of K's own rounding (7e-14 on
-          growing_cell at 2^49; theory check G4). nv_* rates are volume class 0
+          growing_cell at 2^49). nv_* rates are volume class 0
 rdme: Lattice(shape, periodic=False); LatticeEngine(lattice, species, D, reactions, h=1.0, device="cpu"|"gpu",
           leaf=4, counts="auto", masks=None, rate_tol=RATE_TOL, rounding="warn", rate_shift=RATE_SHIFT)
           .choose_scale(x0, tau) / .set_scale(bits); .run(x0, n, times, seed=1) -> [(n, V, S) int32];
@@ -860,6 +862,27 @@ growth_we: SplitGrowthEngine(model, mass, m_ref, divide_at, split=None, **Growth
           (each >= 1; an array of one value = the int, walker for walker; n0 defaults to M of x0's bin); .growth_rate(burn=0) (pop: log(mean W_t)/tau, W_t the total weight before
           renormalising; how="meanlog" is the old per-iteration mean, biased low by ~Var(W_t)/(2 tau)); population
           fractions are ratio estimators, biased O(1/M); lin: half weights at each division, unbiased
+cloning: choose_bits(model, xmax); CloneEP(model, device="cpu"|"gpu", pairs=None).run(X0, s, Nc, R, T, dtau, seed,
+          corrected=False) -> dict (lnZ (R,), lnZ_half, X, LMK, STK, overflow, summary); .propagate(X, seed, tau);
+          spread_summary(theta, T, Nc, theta_ref=None); pair_reverses(model, pairs=None). The SCGF of the medium entropy
+          production by cloning: reversible mass-action networks only (an irreversible reaction or a functional rate law
+          raises), counts < 65,536 (flagged beyond), CUDA and CPU (no Metal). The walker is codegen_kernel's stored-style
+          walker plus lines marked '# ep' (the same walkers from the same seeds); resampling is systematic, in integers,
+          so GPU = CPU through the whole loop. summary = the run's own bias estimate, -(T/2) Var(ln Z / T) across the
+          R >= 2 replicates; corrected=True adds theta_hat + (T/2) Var, labelled, off by default (observed on one
+          model, not derived). Cloning is an established estimator (Lazarescu, Cossetto, Falasco & Esposito 2019, J Chem Phys 151 064117)
+cloning_control (also from ezgillespz.cloning): Control(tables, species_table=None, groups=None), Control.ones(species, NH=2);
+          CloneControl(model, weights, control, tilt_rates=True, twist=True, device="cpu"|"gpu", logw="interval"|"event",
+          hoist=True).run(X0, s, Nc, R, T, dtau, seed) -> CloneEP.run's dict (+ theta_mid (R,), lnZ_ends); .propagate(X,
+          seed, tau, s=0.0) (+ lc, the Q32 control log weight). CloneCurrent with the rates tilted by a control h(x) =
+          prod over groups of h_k(sum of the group's species) (a Doob-type transform with an approximate eigenvector;
+          tilt_rates adds e^{s w_j}, the Doob form of the tilted generator) and the exact Radon-Nikodym reweighting
+          (escape-rate difference x sojourn - ln(a~/a) per jump, IEEE-only dlog, Q32 per interval; the twist psi = Q32 ln h
+          as Feynman-Kac end potentials), so the target E[exp(s J_T)] is the same for any positive control and only the
+          spread changes. Integer controlled rates a~ = ceil(a G / 2^24), G = round(2^24 g). h = 1 with the tilt off is
+          CloneCurrent walker for walker; GPU = CPU; hoist=True = hoist=False bit for bit; logw 'interval' and 'event'
+          differ by <= 2 Q32 units of log weight. J only, mass action, a channel changes a group's sum by 0 or +-1,
+          counts < 65,536, CUDA and CPU. Example: examples/14_controlled_cloning.py.
 rule_kernel: RuleModel.load(folder, name), choose_scale(rm, tau), CpuEngineR, GpuEngineR, pick_engine
 CpuEngineR / GpuEngineR: segment(X, seed, tau, chunks), segment_slots(SID, CNT, N, seed, tau, chunks),
           fit(SID, CNT), pack(X), unpack(SID, CNT, N)
@@ -872,6 +895,8 @@ nf.lazy_model: LazyRuleModel(xml_path, amount=1.0, class_inputs=False) (.rule_in
           engine.start(n) -> (SID, CNT, N); engine.segment(SID, CNT, N, seed, tau, chunks=1, defer=False, budget=0)
           compact(lm, states) -> (new model, new states, info)
 nf.we_lazy: LazyWeightedEnsemble(xml, pcoord, bins, target_count, tau, target=None, device="auto", ...).run(n_iter)
+nf.bngl_reader: xml_tree(bngl text without actions) -> the XML BioNetGen 2 would write (rbengine.Model takes it); raises Unsupported
+nf.bngl_net: network_text(bngl text without actions, timeout=None, limits=None) -> .net text; raises Unsupported, Growing
 nf.bngl_front: parse(path) -> Bngl (.actions, .parameters, .errors, .protocol()); model_xml(path) -> (xml text, how)
 python -m ezgillespz.nf.machine --xml model.xml --n 100000 --t-end 60 --step 5 [--devices both|gpu|cpu]
 ```

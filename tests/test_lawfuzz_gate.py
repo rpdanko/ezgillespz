@@ -1,7 +1,7 @@
 """The lawfuzz gate on the package's exact CPU kernel: the law of every read of 20 random mass-action models (K0), and
 the planted-fault controls caught (K1: the 1/nu! convention swap; K2: one event late). ~10 s on one core.
 
-The p-values must match the research copy's on the same kernel (tests/data/lawfuzz_pkg_pvalues.json) to 12 significant
+The p-values must match the development repository's on the same kernel (tests/data/lawfuzz_pkg_pvalues.json) to 12 significant
 digits (relative tolerance only, no abs_tol so exact zeros stay 0.0 and tiny p-values like 1.37e-275 stay pinned):
 same seeds, same judge, so any larger difference is a change in the walkers (a fingerprint change, see
 benchmarks/repro_hash.py). SciPy's chi2.sf can differ in its last few ULPs between builds (observed with scipy 1.18:
@@ -61,7 +61,7 @@ def test_the_shipped_pack_loads():
 
 
 def test_a_rounded_rate_constant_is_raised_not_sampled():
-    """KNOWN_ISSUES #34 at the gate: 2A <-> B at A0 = 1e8 (theory lawbig B7) puts k = 1e-13 on a scale where it rounds
+    """KNOWN_ISSUES #34 at the gate: 2A <-> B at A0 = 1e8 puts k = 1e-13 on a scale where it rounds
     to K = 2 (+13.7 %). The pkg sampler raises instead of returning a law the judge would reject as a kernel defect."""
     from ezgillespz.network import RateRoundingError
     spec = dict(name="b7", family=0, species=["A", "B"], x0={"A": 100000000, "B": 0},

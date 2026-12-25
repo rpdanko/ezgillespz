@@ -1,8 +1,8 @@
 # Results files cited by the v2 manuscript and SI
 
-Copies of the results files that `manuscript/ezgillespz_v2.tex` and `ezgillespz_v2_si.tex` cite in their `% src:`
-notes and that were not yet in the repository (EDITING_POINTS.md, Release). Each file is copied unchanged from the
-project's research folders on 29 Nov 2026; each header names the kernel copy it ran and the machine. Where several
+Copies of the results files that `manuscript/ezgillespz_v2.tex` and `ezgillespz_v2_si.tex` cite and that
+were not yet in the repository. Each file is copied unchanged from the
+development repository on 29 Nov 2026; each header names the kernel copy it ran and the machine. Where several
 runs left a file of the same name, the copy is from the paper's suite run `rtx5070ti_c5719a99a88c` (package c5719a9,
 desktop Ryzen 7 9700X + RTX 5070 Ti). The two `repro_hash` files are renamed by their run.
 
@@ -21,9 +21,9 @@ Files from the Apple M5 Pro (the raw Metal benchmark output) are not here; they 
 | `results_check_thinport_v2.txt` | thinning laws B1-B4 | `c80_rounding/results_check_thinport_v2.txt` |
 | `results_ci_overlap.txt` | which network-free speed rows are current | `bench_suite/runs/rtx5070ti_c5719a99a88c+fnlayout/results_ci_overlap.txt` |
 | `results_coop_rule_bench.txt` | TCR species per walker (note in Results) | `gpu/results_coop_rule_bench.txt` |
-| `results_e1_choice_check_cloud.txt` | fixed-point reaction choice | `theory/ref/results_e1_choice_check_cloud.txt` |
-| `results_e1_size_cloud.txt` | fixed-point rounding sizes | `theory/ref/results_e1_size_cloud.txt` |
-| `results_e2_size_cloud.txt` | fixed-point rounding sizes | `theory/ref/results_e2_size_cloud.txt` |
+| `results_e1_choice_check_cloud.txt` | fixed-point reaction choice | `ref/results_e1_choice_check_cloud.txt` |
+| `results_e1_size_cloud.txt` | fixed-point rounding sizes | `ref/results_e1_size_cloud.txt` |
+| `results_e2_size_cloud.txt` | fixed-point rounding sizes | `ref/results_e2_size_cloud.txt` |
 | `results_egfr_lanes_check.txt` | per-rule scale, EGFR x1 rerun | `c80_rounding/results_egfr_lanes_check.txt` |
 | `results_fast_small.txt` | GPU/CPU crossing on small ensembles | `bench_suite/runs/rtx5070ti_c5719a99a88c/results_fast_small.txt` |
 | `results_functions10_cpu.txt` | functional rate laws | `bench_suite/runs/rtx5070ti_c5719a99a88c/results_functions10_cpu.txt` |

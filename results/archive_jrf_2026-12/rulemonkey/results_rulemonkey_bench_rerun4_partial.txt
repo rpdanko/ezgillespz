@@ -16,7 +16,7 @@ MTORC1_assembly_v3_08f7823e              yes  16  RuleMonkey: 16 of 16 runs fail
 Rag_Ragulator_assembly_v4_2c172470       yes  14 |     6.79 4.63e+03  1.35e+04      10.9      10.9 |      93.4 meas  3.43e+04  5.53e+03 |   0.116 3.15e+03     509 | -
 
 # --- scraped 9 Dec 2026 20:06 (rerun 4) while it was still running,
-# for J. Faeder; the owner is killing the job to run it later. Rows above = the job's own table at 20:00 (10 of 31 models done;
+# the job was stopped to run it later. Rows above = the job's own table at 20:00 (10 of 31 models done;
 # model 11, Blinov_2006, was in progress and is not in the table; the other 20 were not reached). Raw runs:
 # results_rulemonkey_bench_rerun4_partial.json. Setup: RuleMonkey 3.13.0 via bngsim 0.19.0, 16 processes per model on
 # desktop, block same-complex binding on (RuleMonkey's strict-BNGL default); RM tr/h includes start-up, RM-su excludes it.

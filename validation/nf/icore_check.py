@@ -12,7 +12,7 @@ walkers and dictionaries of the linear ones.
      1,024 / 2,048 / 4,096 / 8,192, linear against indexed, warm segments of 0.1 s) and 16,384 on the CPU
 
   python validation/nf/icore_check.py [--parts 1] [--walkers 2000]        (writes results/results_icore_check.txt)
-  (part 2, whole-cell speed, needs the research folder's gpu_audit.py and tcr_scan_bench.py)
+  (part 2, whole-cell speed, needs the development repository's gpu_audit.py and tcr_scan_bench.py)
 """
 import argparse, math, os, sys, time, traceback, warnings
 warnings.filterwarnings("ignore")
@@ -76,7 +76,7 @@ def part1(say, n=2000, ev=4000.0, gpu=True, cases=None):
 
 def states(say, xml):
     """Whole-cell walkers at t = 3, 10, 20 s (8,192, evolved on the GPU with core 1,024), from disk when kept."""
-    import tcr_scan_bench as tsb, gpu_audit as ga          # research folder: part 2 runs there
+    import tcr_scan_bench as tsb, gpu_audit as ga          # development repository: part 2 runs there
     from ezgillespz.nf import lazy_model as lz
     looks = (3.0, 10.0, 20.0)
     paths = [os.path.join(HERE, "icore_state_t%g.npz" % t) for t in looks]
@@ -97,7 +97,7 @@ def states(say, xml):
 
 
 def part2(say):
-    import gpu_audit as ga                                   # research folder: part 2 runs there
+    import gpu_audit as ga                                   # development repository: part 2 runs there
     from ezgillespz.nf import tcr_fx, lazy_model as lz
     xml = tcr_fx.make(1.0)[0]
     say("2. speed, whole cell: linear against indexed core pick (warm segments of 0.1 s; GPU 65,536 walkers, CPU 16,384)")

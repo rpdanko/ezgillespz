@@ -1,7 +1,7 @@
 """
 Lanes per walker for the reaction-diffusion master equation: the lattice engine's events, with a group of G GPU lanes
 working on each walker (the cooperative design of ezgillespz.nf.coop_rule_kernel, applied to a sum tree over voxels).
-CUDA only. The fastest RDME engine of the package on a GPU.
+CUDA, Metal and AMD (HIP, RDNA GPUs). The fastest RDME engine of the package on a GPU.
 
 A group of G lanes (4, 8, 16 or 32) per walker, so 32 / G walkers share a warp and the scalar work of an event (clock,
 random numbers, the in-voxel choice) is done once per walker per instruction. Every lane holds the walker's scalar
@@ -216,6 +216,10 @@ class WarpLatticeEngine(LatticeEngine):
         if be is None:
             from .._backend import no_gpu_error
             raise no_gpu_error()
+        if be.name == "hip":
+            from . import _hip_rdme
+            self._kern[cnt] = _hip_rdme.build(be, self, cnt, _CACHE)
+            return self._kern[cnt]
         if be.name == "metal":
             key = ("metal-lanes", self.G, self.A, self.bits, cnt, self.source(cnt), self.NB.tobytes(), self.DEG.tobytes())
             if key in _CACHE:
@@ -252,11 +256,15 @@ class WarpLatticeEngine(LatticeEngine):
         V, S = self.lat.V, self.S
         x0 = np.asarray(x0)
         X = (np.broadcast_to(x0.reshape(1, V * S), (n, V * S)) if x0.ndim <= 2 else x0.reshape(n, V * S)).astype(_DT[cnt])
-        if built[0] == "metal":
-            from . import _metal_rdme as _mr
-            _tag, kern, dNB, dDEG = built
+        if built[0] in ("metal", "hip"):
             Sd = seeds_for(n, seed)
-            out, EV, MX, Sd, sec = _mr.metal_run_warp(self, kern, dNB, dDEG, X, Sd, n, times, chunks, cnt)
+            if built[0] == "hip":
+                from . import _hip_rdme
+                out, EV, MX, Sd, sec = _hip_rdme.run_warp(self, built, X, Sd, n, times, chunks)
+            else:
+                from . import _metal_rdme as _mr
+                _tag, kern, dNB, dDEG = built
+                out, EV, MX, Sd, sec = _mr.metal_run_warp(self, kern, dNB, dDEG, X, Sd, n, times, chunks, cnt)
             if out is None:
                 return None
             if (EV < 0).any():

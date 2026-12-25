@@ -1,5 +1,5 @@
 """
-Index sign chosen by network size under CUDA (species_kernel.auto_unsigned; release gpuknob, 6 Dec 2026): unsigned
+Index sign chosen by network size under CUDA (species_kernel.auto_unsigned; measured 6 Dec 2026): unsigned
 indices on networks of at most AUTO_UNSIGNED_MAX_REACTIONS reactions, signed above and off CUDA. The sign never
 changes a walker; these tests check the rule and, on the card, that each engine applies it and gives the same walkers
 as the other sign.

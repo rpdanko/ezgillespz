@@ -1,2 +1,2 @@
-=== pr102 | device=cpu | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+=== rdme | device=cpu | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
   rdme/lat_16x16                   main=   4.35 ms   pr=   4.26 ms   speedup=1.019x  parity=EXACT

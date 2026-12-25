@@ -253,7 +253,7 @@ class Layout3:
         self.lf = np.full(ns, -1, np.int32); self.lf[has_leaf] = np.arange(int(has_leaf.sum()), dtype=np.int32)
         self.ls = np.append(np.nonzero(has_leaf)[0], -1).astype(np.int32)
         self.nsl = int(has_leaf.sum())
-        # Partner trees (species-port PR 3; research trunk snapshot kernels_v6_2026-10-30). Owners chosen by `heavy`
+        # Partner trees (development repository snapshot kernels_v6_2026-10-30). Owners chosen by `heavy`
         # keep, after the B slots, a 64-ary sum tree over their pairs in pair order: leaves pK x partner count, one or two
         # levels above, B the root. Selection inside the group descends the tree instead of scanning the present partners
         # and lands on the same pair the scan finds (pairs are in partner order, the scan's order), so a tree changes how a
@@ -317,7 +317,7 @@ class _Unsigned(ast.NodeTransformer):
 _UNSIGNED = {}
 
 
-# Index sign under CUDA when the caller leaves `unsigned` unset (release gpuknob, 6 Dec 2026, RTX 5070 Ti):
+# Index sign under CUDA when the caller leaves `unsigned` unset (measured 6 Dec 2026, RTX 5070 Ti):
 # unsigned indices (no negative-index handling) are faster on small networks - exmisa (16
 # reactions) 1.2x, erk_activation (65) 1.0-1.1x - and slower on large ones at 64k+ walkers: species-centred
 # Motivating_example (354) 1.41x, egfr_net 1.29x, metapop_sir_100 1.16x, fceri_ji 1.14x signed over unsigned; compact
@@ -1830,15 +1830,15 @@ _STATIC_NAMES3 = _STATIC_NAMES + ["bs", "lf", "ls", "hb", "h1", "h2", "tq", "pkp
 #   the pilot and keep the smallest prefix whose median is within max(1 %, 3 sigma sqrt(2/rounds)) of the fastest.
 # Every choice gives the trees-off trajectories (a tree changes how a pair is found, not which), so the gate decides
 # speed only; no kernel source changes (the heavy array is a Layout3 table).
-# Adopted 29 Oct 2026 from the research copy tree_gate 1 (21 Oct), gate v3 (VERDICT PASS 9/9; every identity and
+# Adopted 29 Oct 2026 from the development repository tree_gate 1 (21 Oct), gate v3 (VERDICT PASS 9/9; every identity and
 # choice item PASS on the 7 RESULTS.md models and a whole-cell model, whose choice was 4.27-4.34x off, within 2 % of
 # the best).
 # GATE_COEF / GATE_EPS are fit_heavy_tree 1's on the RTX 5070 Ti; a CPU engine or another card needs its own fit, so
 # CpuEngine3 refuses heavy="gate" (tree_gate(..., gpu=False) runs, on the 5070 Ti's coefficients).
 # In the package the engines build no tree
-# unless asked (heavy= a threshold / array, or "gate"); the research copy's default was SK_HEAVY = 256 pairs. Gate v3
+# unless asked (heavy= a threshold / array, or "gate"); the development repository's default was SK_HEAVY = 256 pairs. Gate v3
 # chose no tree on each of the 7 RESULTS.md models, so no tree is its own answer there.
-GATE_VERSION = "tree_gate 1 (2026-10-21): gate v3 of bench_tree_gate3.py (developer, 18 Oct); ezgillespz species-port PR 3"
+GATE_VERSION = "tree_gate 1 (2026-10-21): gate v3 of bench_tree_gate3.py (18 Oct)"
 GATE_COEF = {"tree": 0.10395043280603822, "scan": 0.1387610340046383, "upd": 0.5178766705668382,
              "reb": 0.0321460103247157, "mem": 0.0034235942494990827}      # fit_heavy_tree 1, ns per unit, RTX 5070 Ti
 GATE_EPS = 0.0522                # the fit's rms relative error over the sweep's 64 configurations (its resolution)

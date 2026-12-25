@@ -628,14 +628,14 @@ SOURCE = "__Source"           # the hidden molecule standing in for "0" on the r
 
 
 class Model:
-    """A BioNetGen model read from its XML file.
+    """A BioNetGen model read from its XML file, or from the root element of such XML (bngl_reader.xml_tree).
 
     Rules with no reactant patterns (0 -> X) are given one: a hidden species __Source() with one copy that no rule
     changes (fixed), whose molecule every such rule matches as pure context, so the rule fires at its constant rate
     and adds its molecules. Fixed species ($ in BioNetGen) are listed in self.fixed (their BioNetGen strings)."""
 
     def __init__(self, path):
-        root = ET.parse(path).getroot()
+        root = path if isinstance(path, ET.Element) else ET.parse(path).getroot()
         model = _child(root, "model")
         # parameters: BioNetGen 2's XML rounds "value" to 8 significant digits (1/7 -> 0.14285714) while its networks use
         # the exact expression, so "expr" is evaluated (in order, as BioNetGen does) and "value" used only if it cannot be

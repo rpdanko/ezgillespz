@@ -1,0 +1,52 @@
+=== CUDA VERIFICATION: HOST & GPU INFO ===
+HOST=g006 DATE=2026-11-29T16:00:16Z JOB=58178167
+name, compute_cap, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
+=== 1. PYTEST (SUITES + PTX) ===
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
+tests/test_cloning.py::test_ep_walker_is_the_package_walker_plus_ep_lines[_cycle] PASSED [ 13%]
+tests/test_cloning.py::test_ep_walker_is_the_package_walker_plus_ep_lines[_schlogl] PASSED [ 14%]
+tests/test_cloning.py::test_irreversible_network_refused PASSED          [ 15%]
+tests/test_cloning.py::test_scale_must_be_set_first PASSED               [ 15%]
+tests/test_cloning.py::test_integer_increment_is_the_log_ratio_of_propensities PASSED [ 16%]
+tests/test_cloning.py::test_integer_exp_is_correctly_rounded PASSED      [ 17%]
+tests/test_cloning.py::test_spread_summary_arithmetic PASSED             [ 18%]
+tests/test_cloning.py::test_run_returns_the_summary_and_no_correction_by_default PASSED [ 18%]
+tests/test_cloning.py::test_s_zero_gives_ln_z_zero PASSED                [ 19%]
+tests/test_cloning.py::test_propagation_is_the_package_generated_engine PASSED [ 20%]
+tests/test_cloning.py::test_scgf_of_a_driven_cycle_matches_the_exact_eigenvalue[-0.5] PASSED [ 21%]
+tests/test_cloning.py::test_scgf_of_a_driven_cycle_matches_the_exact_eigenvalue[0.3] PASSED [ 21%]
+tests/test_cloning.py::test_gpu_propagation_equals_cpu_and_the_package_engine PASSED [ 22%]
+tests/test_cloning.py::test_gpu_cloning_loop_equals_cpu_bit_for_bit[-0.9] PASSED [ 23%]
+tests/test_cloning.py::test_gpu_cloning_loop_equals_cpu_bit_for_bit[-0.3] PASSED [ 24%]
+tests/test_cloning.py::test_current_walker_is_the_package_walker_plus_ep_lines[False] PASSED [ 24%]
+tests/test_cloning.py::test_current_walker_is_the_package_walker_plus_ep_lines[True] PASSED [ 25%]
+tests/test_cloning.py::test_current_ep_mode_is_clone_ep PASSED           [ 26%]
+tests/test_cloning.py::test_current_accumulator_is_the_host_replay PASSED [ 27%]
+tests/test_cloning.py::test_current_accepts_irreversible_networks_and_refuses_bad_weights PASSED [ 27%]
+tests/test_cloning.py::test_current_scgf_of_a_driven_cycle_matches_the_exact_eigenvalue[-0.5] PASSED [ 28%]
+tests/test_cloning.py::test_current_scgf_of_a_driven_cycle_matches_the_exact_eigenvalue[0.3] PASSED [ 29%]
+tests/test_cloning.py::test_gpu_current_cloning_loop_equals_cpu_bit_for_bit[-0.05] PASSED [ 30%]
+tests/test_cloning.py::test_gpu_current_cloning_loop_equals_cpu_bit_for_bit[0.1] PASSED [ 30%]
+tests/test_clone_control.py::test_i0_h1_is_clone_current[interval-cpu] PASSED [ 31%]
+tests/test_clone_control.py::test_i0_h1_is_clone_current[interval-gpu] PASSED [ 32%]
+tests/test_clone_control.py::test_i0_h1_is_clone_current[event-cpu] PASSED [ 33%]
+tests/test_clone_control.py::test_i0_h1_is_clone_current[event-gpu] PASSED [ 33%]
+tests/test_clone_control.py::test_z_h1_lc_zero[interval] PASSED          [ 34%]
+tests/test_clone_control.py::test_z_h1_lc_zero[event] PASSED             [ 35%]
+tests/test_clone_control.py::test_h_hoist_bit_identical[interval] PASSED [ 36%]
+tests/test_clone_control.py::test_h_hoist_bit_identical[event] PASSED    [ 36%]
+tests/test_clone_control.py::test_n_interval_vs_event PASSED             [ 37%]
+tests/test_clone_control.py::test_i1_gpu_equals_cpu[interval] PASSED     [ 38%]
+tests/test_clone_control.py::test_i1_gpu_equals_cpu[event] PASSED        [ 39%]
+tests/test_clone_control.py::test_refusals PASSED                        [ 39%]
+tests/test_clone_control.py::test_a_exact_doob_one_volume[-0.1] PASSED   [ 40%]
+tests/test_clone_control.py::test_a_exact_doob_one_volume[0.1] PASSED    [ 41%]
+SKIPPED [1] tests/test_sbml.py:12: could not import 'libsbml': No module named 'libsbml'
+SKIPPED [12] tests/test_ptx.py:195: the rule engine rbe is not installed
+================= 121 passed, 13 skipped in 806.94s (0:13:26) ==================
+PYTEST RC=0
+=== 2. 3-WAY PARITY FINGERPRINT (CUDA) ===
+=== 3. PTX AUDIT (CUDA) ===
+PTX_AUDIT RC=0
+=== SUMMARY RCS: PYT=0 FP=0 PTX=0 ===

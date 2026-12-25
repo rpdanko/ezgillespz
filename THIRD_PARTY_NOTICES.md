@@ -38,10 +38,46 @@ kinetic-proofreading models in `models/kpr/`, `tr_distinct`, and the small test 
 the table and are taken to be written for ezgillespz.
 
 **ExMISA.** `models/exmisa.net` is the reaction network BioNetGen 2.9.3 generates from the ExMISA gene switch in WEBNG
-(`tests/test.bngl` in [ASinanSaglam/webng](https://github.com/ASinanSaglam/webng), commit c44ee31d; same species, rules
-and parameters). WEBNG states no licence (its `LICENSE.md` is empty and its `setup.py` says "unlicensed"), so this file
-is not covered by an open licence. It is included with the written permission of James R. Faeder, whose laboratory
-developed WEBNG (9 December 2026).
+(`tests/test.bngl` in [RuleWorld/webng](https://github.com/RuleWorld/webng), as at commit c44ee31d; same species,
+rules and parameters). WEBNG is under the MIT licence, below.
+
+**WEBNG.** Three files in `benchmarks/westpa_compare/sim/` are adapted from WEBNG
+([RuleWorld/webng](https://github.com/RuleWorld/webng)): `bngsim_propagator.py` (its libRoadRunner propagator, with
+bngsim in place of libRoadRunner), `restart_plugin.py` (its restart plugin) and `system_voronoi.py` (the system file
+`webng setup` writes for adaptive Voronoi binning). Each file's first lines say what was changed.
+`data/ensemble_iter40.npy` holds 3,400 walker states from iteration 40 of a WEBNG run of the ExMISA model. WEBNG's licence
+(added to the repository on 24 December 2026, commit 169e1ee8), which also covers the ExMISA model above:
+
+> MIT License
+>
+> Copyright (c) 2019-2026 James R. Faeder
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+**fdlibm.** The deterministic elementary functions in `ezgillespz/nf/dmath.py` (exp, log, sin, cos, atan), and the
+Metal and HIP kernel text generated from them, are translations of fdlibm's routines and carry its coefficient
+tables. fdlibm's notice:
+
+> Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+> Developed at SunPro, a Sun Microsystems, Inc. business.
+> Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
+> preserved.
 
 **The bngsim method.** The reaction-centred kernel (`ezgillespz/network.py`) uses the same method as bngsim's SSA:
 Gillespie's direct method with a dependency graph and a sum tree over the propensities. It is a new implementation of

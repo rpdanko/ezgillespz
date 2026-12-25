@@ -1,8 +1,8 @@
 e1_choice_check.py -- the exact law of one event (choice loop, clock), checked on the package's code
 date 2026-10-14 08:51; machine vm (Linux-6.18.44-fc-v114-x86_64-with-glibc2.39); python 3.13.16; numba 0.68.0; numpy 2.5.3
-kernel copy: the package at ~/pkg (b444aeb); clock int; CPU only (the GPU computes the same integers: INVARIANTS A1)
+kernel copy: the package at ~/pkg (b444aeb); clock int; CPU only (the GPU computes the same integers)
 question: is each reaction chosen with probability w~_j / tot, |w~_j - w_j| < (levels) x tot / 2^64, exactly as
-          notes/E1_choice_loop.md states; and what is the exact law of the clock's E?
+          the choice loop's analysis states; and what is the exact law of the clock's E?
 assumption A0 (not checked here): successive mix(s) words are independent and uniform on 64-bit words
 
 A  _mulhi(z, t) == floor(z t / 2^64) against Python integers

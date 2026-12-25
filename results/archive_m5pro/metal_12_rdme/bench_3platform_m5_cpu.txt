@@ -1,2 +1,2 @@
-=== pr102 | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+=== rdme | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
   rdme/lat_16x16                   main=   0.79 ms   pr=   0.71 ms   speedup=1.110x  parity=EXACT

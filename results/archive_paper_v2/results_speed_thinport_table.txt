@@ -78,7 +78,7 @@ GPU generated (netexact 2), erk_activation       plain  thinned  thin+exact   (n
 models in these runs; its thin=True path is the trunk engine when nothing is thinned, and exact_choice on it was not
 measured outside erk_activation.)
 
-Reading (the owner decides "fast enough", RELEASE_POLICY 2b; nothing here is a verdict):
+Reading (nothing here is a verdict):
   * Default (thin=False, exact_choice=False): unchanged code on every kernel: 1.00x.
   * thin=True on the 7 models with no constant rounded above 1e-6: the trunk engine itself, 1.00x.
   * thin=True where constants are thinned (erk_activation, 18 of 65): GPU 0.88-0.98x, CPU 0.97-1.00x, generated GPU

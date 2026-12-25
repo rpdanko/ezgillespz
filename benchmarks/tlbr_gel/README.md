@@ -136,7 +136,7 @@ done
 
 ## Addendum (4 November 2026): the same models on one machine, with the graph store
 
-Added by the release lane, not part of the run above. Remedy 3 of the list above is the graph store,
+Added later, not part of the run above. Remedy 3 of the list above is the graph store,
 `ezgillespz.nf.gstore` (`docs/IMPLEMENTATION_GUIDE.md` §4.9). It and NFsim 1.14.3 were run on
 these twelve models, unmodified, on one machine (Ryzen 7 9700X, 16 threads, RTX 5070 Ti;
 VERDICT PASS; gstore kernel on package

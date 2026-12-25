@@ -1,4 +1,4 @@
-# tlbr_subgel.py (3 Dec 2026; Jim Q16 / p. 15)   2026-12-03 22:08
+# tlbr_subgel.py (3 Dec 2026; review Q16)   2026-12-03 22:08
 # kernel copy: package afb31c4a89f3 (LazyCpuEngine incr/scan), numba threads 16; NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe, 16 processes; machine desktop
 
 === sol_x1: engine, 512 trajectories, dt 1, t_end 30, awake cap 400 s

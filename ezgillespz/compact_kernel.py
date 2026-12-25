@@ -76,6 +76,27 @@ AUTO_CORE_SLOTS = 256               # layout "auto" under CUDA: "core" up to thi
 DIRECT = 8                           # short owner lists: direct SLOT probes beat bitmap rank/select
 _THIN_FN = bool(globals().get("_THIN_FN", False))       # True in thinning.module() patched copies with functional-rate thinning
 _THIN_NULLS = bool(globals().get("_THIN_NULLS", False)) # True in thinning.module() patched copies that track null-event counts
+# CUDA walker waves (GpuEngine5(wave=...)): the arms wave="auto" times, its throwaway segments' share of tau, rounds,
+# hysteresis and seed (checked on 17 models x 16k/64k/256k walkers)
+WAVE_ARMS = (24576, 32768, 49152)
+WAVE_PILOT_FRAC = 0.05
+WAVE_PILOT_ROUNDS = 2
+WAVE_PILOT_MARGIN = 1.03
+WAVE_PILOT_SEED = 0x5EED17
+
+
+def seed_vector(n, seed, seeds=None):
+    """The n per-walker seeds of a segment: seeds_for(n, seed), or `seeds` itself when given (n unsigned 64-bit
+    integers, e.g. a slice of a larger run's seeds_for vector: walker i then draws exactly the numbers it would draw
+    as walker a + i of that run)."""
+    if seeds is None:
+        return seeds_for(n, seed)
+    s = np.asarray(seeds)
+    if s.ndim != 1 or len(s) != n:
+        raise ValueError("seeds has shape %s for %d walkers" % (s.shape, n))
+    if s.dtype.kind not in "iu" or (s.dtype.kind == "i" and len(s) and int(s.min()) < 0):
+        raise ValueError("seeds must be non-negative integers (a seeds_for vector)")
+    return np.ascontiguousarray(s, dtype=np.uint64)
 
 
 def flag_of(events):
@@ -110,7 +131,7 @@ def _count_wraps(BX, N, EV):
 
 
 # ----------------------------------------------------------------------------- kernel pieces
-def fval_source(model):
+def fval_source(model, det=False):
     """Source of fval(k, OBS, i): the value of rate expression k for walker i from its observables.
     One function per model, a decision tree over k; each leaf computes only what that expression needs."""
     L = ["def fval(k, OBS, i):"]
@@ -120,7 +141,7 @@ def fval_source(model):
     def tree(lo, hi, ind):
         pad = " " * ind
         if hi - lo == 1:
-            L.extend(pad + l for l in model.rate_code([lo], lambda o: "float(OBS[i, %d])" % o))
+            L.extend(pad + l for l in model.rate_code([lo], lambda o: "float(OBS[i, %d])" % o, det))
             L.append(pad + "return g%d" % lo)
             return
         mid = (lo + hi) // 2
@@ -132,8 +153,13 @@ def fval_source(model):
     return "\n".join(L)
 
 
-def make_fval(src):
+def make_fval(src, djit=None, dkey=None):
+    """fval from its source; djit: compile nf.dmath for the target into its globals (a det source, fval_source(det=True)),
+    cached under dkey."""
     env = {"math": math, "NAN": math.nan, "INF": math.inf}
+    if djit is not None:
+        from .nf import dmath
+        env.update(dmath.compiled(djit, dkey))
     exec(src, env)
     fn = env["fval"]
     fn.__ezg_src__ = src                 # so the Metal transpiler can read the source back
@@ -718,7 +744,7 @@ def cpu_kernels5(fsrc="", layout=(), unsigned=False):
     key = ("cpu", fsrc, layout, bool(unsigned), _THIN_FN, _THIN_NULLS)
     if key not in _COMPILED:
         popc, mulhi = cpu_intrinsics()
-        init5, walk5 = _build5_variant(layout, unsigned)(nb.njit(error_model="numpy"), popc, make_fval(fsrc) if fsrc else None, mulhi=mulhi)
+        init5, walk5 = _build5_variant(layout, unsigned)(nb.njit(error_model="numpy"), popc, make_fval(fsrc, nb.njit(error_model="numpy"), "cpu") if fsrc else None, mulhi=mulhi)
 
         if _THIN_FN:
             @nb.njit(parallel=True, error_model="numpy")
@@ -837,7 +863,7 @@ def cpu_kernels5(fsrc="", layout=(), unsigned=False):
 def slot_dtype_for(C):
     """SLOT[species] holds slot + 1 (0 = absent), so it must hold C: uint8 up to 255 slots, uint16 up to 65,535,
     uint32 above (a whole-cell network with > 65,535 species present per walker; a uint16 SLOT used to wrap
-    there silently - found by theory)."""
+    there silently)."""
     C = int(C)
     if C <= 255:
         return np.uint8
@@ -1149,7 +1175,7 @@ class Common5:
             tables = (tables[0], ft_p) + tables[1:]
         self._extra = tuple(np.ascontiguousarray(a) for a in (L.so_ptr, L.so_idx, L.so_w, L.ggrp, L.gp_ptr, L.gp_idx,
                                                               L.grp_fn, L.grp_K, L.sf_ptr, L.sf_idx) + tables)   # observables, groups, function tables
-        self.fsrc = fval_source(model) if getattr(model, "has_functions", False) else ""
+        self.fsrc = fval_source(model, det=True) if getattr(model, "has_functions", False) else ""
         self._extra = self._extra + (self._rnet(),)       # per reaction: does it move a rate-read observable, net
         self._scal = (L.ns, L.nwords, L.nz, L.ngen, L.Zc, self.C)
         self.nobs, self.ngrp = L.nobs, L.ngrp
@@ -1348,18 +1374,18 @@ class CpuEngine5(Common5):
         return bool((G == G2).all() and (S1 == S12).all() and (P == P2).all() and (GEN == GEN2).all() and (OBS == OBS2).all() and (FKS == FKS2).all()
                     and (BX[:, 0::2][mask] == BX2[:, 0::2][mask]).all() and (TOT == TOT2).all())
 
-    def segment(self, X, seed, tau, chunks=1, count=False, rows=None, dense_out=True):
+    def segment(self, X, seed, tau, chunks=1, count=False, rows=None, dense_out=True, seeds=None):
         """Run every row of X (n, ns) for time tau; returns the dict ezgillespz.make_engine describes (check out["flag"]).
         seed picks the random numbers of every walker: the same seed, X and tau give the same walkers. In a loop of
         segments use a new seed for each call (seed + step): reusing one replays the same numbers every step and
-        gives the wrong law, with no error (audit 1 Dec A4)."""
+        gives the wrong law, with no error (audit 1 Dec A4). seeds: the per-walker seed vector itself (seed_vector)."""
         _inputs.segment_args(X, self.m.ns, tau, chunks)
         SID, CNT, N = self.pack(X, rows)
-        o = self.segment_slots(SID, CNT, N, seed, tau, chunks, count, check=True)
+        o = self.segment_slots(SID, CNT, N, seed, tau, chunks, count, check=True, seeds=seeds)
         o["X"] = self.unpack(o["SID"], o["CNT"], o["N"]) if (dense_out and o["flag"] is None) else None
         return o
 
-    def segment_slots(self, SID, CNT, N, seed, tau, chunks=1, count=False, check=False):
+    def segment_slots(self, SID, CNT, N, seed, tau, chunks=1, count=False, check=False, seeds=None):
         """One segment from slot tables (species ids, counts, slots used). Returns the same tables afterwards.
         check=True also verifies the kernel's stored state against a rebuild (for tests)."""
         _inputs.segment_args(None, self.m.ns, tau, chunks)
@@ -1368,7 +1394,7 @@ class CpuEngine5(Common5):
         st = self.state_slots(SID, CNT, N)
         t_init = time.perf_counter() - t0
         n = len(st[8])
-        S = seeds_for(n, seed); EV = np.zeros(n, np.int64); MX = np.zeros(n, np.uint64)
+        S = seed_vector(n, seed, seeds); EV = np.zeros(n, np.int64); MX = np.zeros(n, np.uint64)
         NUL = np.zeros(n, np.int64) if _THIN_NULLS else None
         CN = np.zeros((n, m.nr) if count else (1, 1), np.int32)
         t0 = time.perf_counter()
@@ -1394,11 +1420,24 @@ class GpuEngine5(Common5):
     """
 
     def __init__(self, model, C, tpb=128, layout="auto", unsigned=None, sort=False, backend=None,
-                 reuse_workspace=False, blk=BLK, b_mode="auto", fuse=True, gpu_sort=False):
+                 reuse_workspace=False, blk=BLK, b_mode="auto", fuse=True, gpu_sort=False, wave=0):
         """layout: item-major GPU layout ("auto" chooses the measured fast exact layout; on Metal the direct MSL
         engine's own choice); unsigned: unsigned array indices; sort: optional slot reordering at hand-over;
         reuse_workspace: keep the device scratch set between segments (see below); blk, b_mode, fuse, gpu_sort:
-        Metal direct MSL options (gpu_sort: opt-in GPU walker sort on Metal, bit-exact). See the module's docstring."""
+        Metal direct MSL options (gpu_sort: opt-in GPU walker sort on Metal, bit-exact). See the module's docstring.
+        wave (CUDA): 0 launches every walker at once (as before); an integer w > 0 runs a segment of n > w walkers as
+        consecutive waves of w walkers, each a full segment (all chunks) on its slice of the slot tables and of the
+        seed vector, so every walker is the same walker bit for bit - only the speed changes (a wave's state can stay
+        in L2); "auto" times short throwaway segments of one launch and each of WAVE_ARMS below n on the caller's own
+        walkers, once per walker count, and keeps a wave only if it beats one launch by WAVE_PILOT_MARGIN (the pick:
+        out["wave"], self.wave_picks). The direct Metal engine tiles on its own and ignores wave."""
+        if isinstance(wave, str):
+            if wave != "auto":
+                raise ValueError(f"wave must be 0, a whole number of walkers or 'auto', got {wave!r}")
+        elif isinstance(wave, bool) or int(wave) != wave or int(wave) < 0:
+            raise ValueError(f"wave must be 0, a whole number of walkers or 'auto', got {wave!r}")
+        self.wave = wave if isinstance(wave, str) else int(wave)
+        self.wave_picks = {}
         from ._backend import GpuKernelSpec, KernelSpec, get_backend
         self.backend = backend or get_backend("auto")
         if self.backend is None:
@@ -1540,7 +1579,11 @@ class GpuEngine5(Common5):
         jit = self.backend.device_function
         # build5 applies `jit` itself: pass the plain functions (its own stub evaluator covers a model
         # without functional rates, exactly as on the CPU and CUDA paths)
-        fval = make_fval(self.fsrc) if self.fsrc else None
+        if self.backend.name == "metal":                # float32 kernels; the Metal translator keeps math.*
+            self.fsrc = fval_source(model, det=False) if self.fsrc else ""
+            fval = make_fval(self.fsrc) if self.fsrc else None
+        else:
+            fval = make_fval(self.fsrc, jit, self.backend.name) if self.fsrc else None
         # the same source rewrite the CPU and CUDA paths use for the layout and unsigned indices
         variant = (tuple(sorted(self.tr)), self.unsigned)
         build = _build5_variant(*variant)
@@ -1758,12 +1801,15 @@ class GpuEngine5(Common5):
         L, C = self.L, self.C
         out = {"ns": L.ns, "nwords": L.nwords, "nz": L.nz, "ngen": L.ngen, "Zc": int(L.Zc), "C": C,
                "invs": np.float32(self.invs), "tau": float(tau), "do_count": int(count),
-               "nobs": self.nobs, "ngrp": self.ngrp, "fscale": np.float32(self.fscale), "nwalkers": n}
+               "nobs": self.nobs, "ngrp": self.ngrp, "fscale": float(self.fscale), "nwalkers": n}
+        # fscale is declared float64 (all_scalars) and is a float64 on the CPU: passed as np.float32, NumPy 2 makes
+        # fval(...) * fscale a float32 where the kernel runs as Python (CUDA simulator), so v loses its low bits and
+        # thinned functional groups (FKP == PNONE iff v is a whole number) skip draws the CPU makes (GPU != CPU).
         if self._direct_metal:
             out["nown"] = self.nown
         return out
 
-    def _run_metal_workspace(self, ws, n, seed, tau, chunks, count, t_sort):
+    def _run_metal_workspace(self, ws, n, seed, tau, chunks, count, t_sort, seeds=None):
         be, tr = self.backend, self.tr
         reuse = self.reuse_workspace and not count
 
@@ -1783,7 +1829,7 @@ class GpuEngine5(Common5):
         dP, dGEN, dTOT, dOBS, dFKS = d["P"], d["GEN"], d["TOT"], d["OBS"], d["FKS"]
         dS, dEV, dMX, dC = d["S"], d["EV"], d["MX"], d["CNT"]
 
-        self._copy_into(dS, seeds_for(n, seed))
+        self._copy_into(dS, seed_vector(n, seed, seeds))
         zero_into(dEV, ws["zero_EV"])
         zero_into(dMX, ws["zero_MX"])
         if count:
@@ -1845,11 +1891,11 @@ class GpuEngine5(Common5):
                 "init_seconds": t_init, "sort_seconds": t_sort, "flag": flag_of(EV),
                 "present_max": int(N1.max()) if n else 0}
 
-    def segment(self, X, seed, tau, chunks=1, count=False, rows=None, dense_out=True):
+    def segment(self, X, seed, tau, chunks=1, count=False, rows=None, dense_out=True, seeds=None):
         """Run every row of X (n, ns) for time tau; returns the dict ezgillespz.make_engine describes (check out["flag"]).
         seed picks the random numbers of every walker: the same seed, X and tau give the same walkers. In a loop of
         segments use a new seed for each call (seed + step): reusing one replays the same numbers every step and
-        gives the wrong law, with no error (audit 1 Dec A4)."""
+        gives the wrong law, with no error (audit 1 Dec A4). seeds: the per-walker seed vector itself (seed_vector)."""
         _inputs.segment_args(X, self.m.ns, tau, chunks)
         if (self._direct_metal and rows is None and not self.sort and "SID" not in self.tr and "X" not in self.tr):
             X = np.ascontiguousarray(X)
@@ -1877,17 +1923,86 @@ class GpuEngine5(Common5):
                     d["SID"]._mapped_view()[rr, pos] = cc
                     d["X"]._mapped_view()[rr, pos] = X[rr, cc]
                 d["N"]._mapped_view()[:] = cnt
-            o = self._run_metal_workspace(ws, n, seed, tau, chunks, count, 0.0)
+            o = self._run_metal_workspace(ws, n, seed, tau, chunks, count, 0.0, seeds=seeds)
             o["X"] = self.unpack(o["SID"], o["CNT"], o["N"]) if (dense_out and o["flag"] is None) else None
             return o
         SID, CNT, N = self.pack(X, rows)
-        o = self.segment_slots(SID, CNT, N, seed, tau, chunks, count)
+        o = self.segment_slots(SID, CNT, N, seed, tau, chunks, count, seeds=seeds)
         o["X"] = self.unpack(o["SID"], o["CNT"], o["N"]) if (dense_out and o["flag"] is None) else None
         return o
 
-    def segment_slots(self, SID, CNT, N, seed, tau, chunks=1, count=False):
-        """One segment from slot tables (species ids, counts, slots used). Returns the same tables afterwards."""
+    def segment_slots(self, SID, CNT, N, seed, tau, chunks=1, count=False, seeds=None):
+        """One segment from slot tables (species ids, counts, slots used). Returns the same tables afterwards.
+        seeds: the per-walker seed vector itself (seed_vector). On CUDA with wave set (see __init__) the walkers run
+        in waves; every walker is the same as in one launch."""
         _inputs.segment_args(None, self.m.ns, tau, chunks)
+        n = len(N)
+        if self._direct_metal:
+            return self._segment_slots_once(SID, CNT, N, seed, tau, chunks, count, seeds)
+        S = seed_vector(n, seed, seeds)
+        w = self._wave_for(SID, CNT, N, tau)
+        if w <= 0 or w >= n:
+            o = self._segment_slots_once(SID, CNT, N, None, tau, chunks, count, S)
+            o["wave"] = 0
+            return o
+        return self._segment_waves(SID, CNT, N, S, tau, chunks, count, w)
+
+    def _wave_for(self, SID, CNT, N, tau):
+        """The wave this segment of len(N) walkers runs in (0: one launch); wave="auto" picks it once per walker count."""
+        n = len(N)
+        if self.wave != "auto":
+            return int(self.wave)
+        if n in self.wave_picks:
+            return self.wave_picks[n]
+        arms = [int(a) for a in WAVE_ARMS if 0 < int(a) < n]
+        if not arms:
+            self.wave_picks[n] = 0
+            return 0
+        SID = np.asarray(SID); CNT = np.asarray(CNT); N = np.asarray(N)
+        k = min(n, 256)                         # warm-up off the clock (compile, first allocation)
+        self._segment_slots_once(SID[:k], CNT[:k], N[:k], None, tau * WAVE_PILOT_FRAC, 1, False,
+                                 seeds_for(k, WAVE_PILOT_SEED))
+        cand = [0] + arms
+        best = dict.fromkeys(cand, 0.0)
+        for r in range(WAVE_PILOT_ROUNDS):      # rounds interleaved; outputs discarded, the caller's tables untouched
+            S = seeds_for(n, WAVE_PILOT_SEED + 1 + r)
+            for a in cand:
+                if a == 0:
+                    o = self._segment_slots_once(SID, CNT, N, None, tau * WAVE_PILOT_FRAC, 1, False, S)
+                else:
+                    o = self._segment_waves(SID, CNT, N, S, tau * WAVE_PILOT_FRAC, 1, False, a)
+                if o["seconds"] > 0:
+                    best[a] = max(best[a], float(np.maximum(o["events"], 0).sum()) / o["seconds"])
+        top = max(arms, key=lambda a: best[a])
+        pick = top if best[top] >= WAVE_PILOT_MARGIN * best[0] else 0
+        self.wave_picks[n] = pick
+        return pick
+
+    def _segment_waves(self, SID, CNT, N, S, tau, chunks, count, w):
+        """n walkers as consecutive waves of w: each wave a full segment on its slice of the tables and of S."""
+        SID = np.asarray(SID); CNT = np.asarray(CNT); N = np.asarray(N)
+        n = len(N)
+        keep = self.reuse_workspace
+        self.reuse_workspace = True             # one allocation per wave size within the segment
+        try:
+            outs = [self._segment_slots_once(SID[a:a + w], CNT[a:a + w], N[a:a + w], None, tau, chunks, count,
+                                             S[a:a + w]) for a in range(0, n, w)]
+        finally:
+            self.reuse_workspace = keep
+            if not keep:
+                self._workspace = None
+        cat = lambda k: np.concatenate([o[k] for o in outs])
+        EV = cat("events"); N1 = cat("N")
+        out = {"SID": cat("SID"), "CNT": cat("CNT"), "N": N1, "events": EV, "max_total": cat("max_total"),
+               "counts": cat("counts") if count else outs[0]["counts"],
+               "seconds": sum(o["seconds"] for o in outs), "init_seconds": sum(o["init_seconds"] for o in outs),
+               "sort_seconds": sum(o["sort_seconds"] for o in outs), "flag": flag_of(EV),
+               "present_max": int(N1.max()) if n else 0, "wave": int(w), "waves": len(outs)}
+        if _THIN_NULLS:
+            out["nulls"] = cat("nulls")
+        return out
+
+    def _segment_slots_once(self, SID, CNT, N, seed, tau, chunks, count, seeds):
         be, m, L, C = self.backend, self.m, self.L, self.C
         n = len(N)
         if self._direct_metal:
@@ -1905,7 +2020,7 @@ class GpuEngine5(Common5):
             self._copy_into(d["SID"], SID.T if "SID" in tr else SID)
             self._copy_into(d["X"], CNT_i32.T if "X" in tr else CNT_i32)
             self._copy_into(d["N"], N)
-            return self._run_metal_workspace(ws, n, seed, tau, chunks, count, t_sort)
+            return self._run_metal_workspace(ws, n, seed, tau, chunks, count, t_sort, seeds=seeds)
 
         SID = np.ascontiguousarray(SID, dtype=np.int32); N = np.ascontiguousarray(N, dtype=np.int32)
         CNT = np.asarray(CNT)
@@ -1945,7 +2060,7 @@ class GpuEngine5(Common5):
             self._copy_into(dBX, bx.T if bx_tr else bx)
         self._copy_into(dSID, SID.T if "SID" in tr else SID)
         self._copy_into(dN, N)
-        self._copy_into(dS, seeds_for(n, seed))
+        self._copy_into(dS, seed_vector(n, seed, seeds))
         self._copy_into(dEV, ws["zero_EV"])
         self._copy_into(dMX, ws["zero_MX"])
         self._copy_into(dC, ws["zero_CNT"])

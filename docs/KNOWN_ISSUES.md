@@ -23,7 +23,7 @@ substitutes a stand-in; CPU engines work, GPU engines raise a clear `ImportError
 package's relative imports, that module needs `__package__`; it is now set. (Not a bug in the flat folder, where
 imports were absolute.)
 
-**4. Python 3.14.** bngsim 0.16 has no 3.14 build, which is why the original folder has two environments (`.venv`
+**4. Python 3.14.** bngsim 0.16 has no 3.14 build, which is why development used two environments (`.venv`
 3.14, a second environment on 3.13). Use Python 3.10–3.13; `pyproject.toml` says so.
 
 **37. Generated kernel on Windows: an LLVM stack overflow compiling large models.** LLVM's optimiser recurses on the
@@ -60,7 +60,7 @@ expressions may now use BioNetGen's built-in functions (`sin` ... `atanh`, `log2
 `&&` / `||`, besides `exp`, `ln`, `log10`, `sqrt`, `abs`, `min`, `max`): 22 corpus networks that failed with "cannot
 evaluate parameters" load (`pi 2*acos(0)`, `T0 if(...)`, `rint(...)`, `log2(2)/...`); a call to anything else is
 refused by name (e.g. `mratio()`). A function in the functions block whose value is a constant is inlined at every
-call and no longer registered as a function (theory): rates, propensities and starting states are unchanged
+call and no longer registered as a function: rates, propensities and starting states are unchanged
 on every corpus network, the generated walker's source changes only on the 14 that have such a function (dead
 entries gone), and on none of the packaged models (`repro_hash` fingerprints cannot move).
 `tests/test_net_reader.py`.
@@ -152,7 +152,7 @@ stayed at A = 0, B = 100; exact mean A about 50). A reversible reaction whose la
 with one such factor (`size * (kf*A - kr*B)`, as most models write it), is now two channels, `rid` (reactants ->
 products at f) and `rid_rev` (products -> reactants at g), with a note in `report()`; a reversible law of another form
 that is negative at a sampled state raises SbmlError. Of the 85 cached BioModels with a reversible reaction
-(`theory\census\biomodels_cache`), 10 that imported before now import with split channels (they were silently wrong)
+(a local BioModels cache), 10 that imported before now import with split channels (they were silently wrong)
 and one (BIOMD0000000626, a negative forward part) is now refused by name; the other 74 import as before. Found by the adversarial review of 16 November
 2026. `tests/test_sweep_20261128.py`.
 
@@ -168,6 +168,16 @@ initialValue. An event assignment that reads `time` raised `KeyError: '<time>'`;
 segment's start time (`t0`) and applies each walker's assignments at its own event time. Found by the adversarial
 review of 28 November 2026. `tests/test_sweep_20261128_part2.py`.
 
+**54. Cloning: T not a whole number of intervals, an unflagged accumulator wrap, and CloneControl's missing warnings
+(fixed 29 November 2026).** `CloneEP` / `CloneCurrent` / `CloneControl.run` ran `round(T / dtau)` intervals and
+divided by T: T 1.0 at dtau 0.3 ran 0.9 and gave `theta_hat` 5.32 where T 0.9 gives 4.79 (ratio exactly 0.9). T must
+now be a whole number of intervals (ValueError otherwise; `cloning.intervals`). The current's int64 Q32 accumulator
+could wrap without a flag (weights 2^20, about 6000 events in one interval: `lnZ` -204, `overflow` False); `overflow`
+is now also set when max |w| x events can pass the accumulator's range (`cloning.current_may_wrap`, a bound: it can
+flag a run that did not wrap, never miss one that did), with a warning. `CloneControl.run(corrected=True)` was accepted
+and ignored and gave none of `CloneEP.run`'s R < 2 and bias-limited warnings; it now gives `theta_corrected` and the
+same warnings (`cloning.finish_run`). No walker changes. Found by the review of 28 November 2026. `tests/test_sweep_20261128_part2.py`.
+
 **55. RDME: snapshot times that went back, a per-walker start in choose_scale, and unchecked D (fixed 29 November
 2026).** `LatticeEngine.run(times=[1.0, 0.5, 0.5, 2.0])` ran: snapshots 1-3 were identical and the one labelled 2.0
 was the state at 2.5. Times must now be finite, >= 0 and not decreasing (equal times are allowed). `choose_scale` with
@@ -177,10 +187,10 @@ meant "no hop": both now raise ValueError (leave a species out, or give 0, for n
 a species that does not hop raises ValueError naming it instead of KeyError. No walker changes. Found by the
 adversarial review of 28 November 2026. `tests/test_sweep_20261128_part2.py`.
 
-**56. The law test passed on a NaN p-value (fixed 29 November 2026).** `testing/lawtest.py` (theory's lawtest 1.2)
+**56. The law test passed on a NaN p-value (fixed 29 November 2026).** `testing/lawtest.py` (lawtest 1.2)
 compared each p-value with the bar; a NaN compares false, so a NaN p among samples 5 sd apart gave VERDICT PASS
 ("min p nan") under both `each` and `holm`, also with a rejected control present. A law test whose p-value is not a
-finite number now counts as a FAIL and is named in the summary (package lawtest 1.2.1; theory asked to take the same
+finite number now counts as a FAIL and is named in the summary (package lawtest 1.2.1; the development copy takes the same
 change). Found by the adversarial review of 28 November 2026. `tests/test_sweep_20261128_part2.py`.
 
 **57. Front ends: BNGL forward references, .net parameter errors, a dropped option, and the lazy ensemble's probe on
@@ -238,7 +248,8 @@ for the whole expression (Python's `math.sqrt` raises) where the kernels gave Na
 `tau / chunks` was negative); they now make #51's checks on `tau` and `chunks` and refuse a negative `budget`. The
 CUDA backend caches a compiled kernel pair with its static tables by spec, not by device, so after
 `network.pick_device` switched devices a second engine launched with the first device's tables; the pair now uploads
-its tables once more on each device it is launched on (`_CudaPair.set_table` replaces one). A launch with no walkers (a zero grid, which CUDA refuses) is skipped. Found by the adversarial review of 29
+its tables once more on each device it is launched on (`_CudaPair.set_table` replaces one, as `cloning_control`'s
+CT). A launch with no walkers (a zero grid, which CUDA refuses) is skipped. Found by the adversarial review of 29
 November 2026, part 2. `tests/test_sweep_20261129_part4.py`.
 
 **65. Rule engines: counts past 2^31 came back negative, a two-pattern count past 2^64 wrapped, and unchecked inputs
@@ -279,13 +290,13 @@ the state: #35). The lazy engine's lean copy numbers (uint32) wrapped past 2^32 
 100 births: mean 79); the update now stops the walker with flag "count", on the CPU, CUDA and Metal (L3). Growth's
 per-level class-1/2 constants (K m_ref / M_lo, K M_hi / m_ref) are integers rounded a second time; the error (z -26
 at `set_scale(3)`, about 1e-13 at the scale `prepare` picks) is now flagged against `rate_tol` as the base constants
-are (G1). *Metal.* Five kernel sites (`codegen_timevar`, `rdme/_metal_rdme` x2, `sbml/events`
-x2) wrote `ev = -1` on overflow where the CPU writes OVERFLOW = -2^40; added over launches, a walker
+are (G1). *Metal.* Nine kernel sites (`codegen_timevar`, `rdme/_metal_rdme` x2, `_metal_cloning` x3, `sbml/events`
+x2, `score_kernel`) wrote `ev = -1` on overflow where the CPU writes OVERFLOW = -2^40; added over launches, a walker
 with earlier events ended with EV >= 0, unflagged (M1). The native Metal rule kernel and the Metal lazy kernel lacked
 #65's two-pattern count test (m1 m2 >= 2^64 -> flag "count") (F6). The row-layout Metal rule kernel indexes rows in
 32 bits; `GpuEngineR.segment` on Metal now refuses walkers x row width past 2^32 (2^20 walkers on bcr) (M5). These
-Metal changes are checked on the emitted MSL text only (no Mac in the gate). *Inputs and hangs.* `segment` of
-`GrowthEngine`, `growth_we.segment_split` and `sbml.EventEngine`, and gstore's `Engine.run`,
+Metal changes are checked on the emitted MSL text only (no Mac in the gate). *Inputs and hangs.* `segment` of the
+score kernel (CPU, GPU), `GrowthEngine`, `growth_we.segment_split` and `sbml.EventEngine`, and gstore's `Engine.run`,
 now make #51's checks (tau NaN hung; wrong shapes, negative, fractional and 2^32 + 5 counts ran) (F1, F2, G2);
 `segment_args` refuses tau = inf (every engine looped forever) and tau >= 2^127 (F4); `rdme.LatticeEngine.run`
 refuses chunks < 1 (it returned x0 as every snapshot) (F3); `CpuEngineGP.run_inplace` checks PI's range and the
@@ -373,6 +384,20 @@ and events agreed: same law, different numbering. Tests ran the GPU engine at `t
 `tests/test_nf.py::test_gpu_cpu_tail_equals_cpu` (ft_multisite_phospho, egfr_x0.01, N 1024, tail N/2). Found by
 a separate identity check.
 
+**71. Functional rate laws on the generated and compact engines used the math library.** `bng_expr.source` wrote
+BioNetGen's exp, ln, log10, log2, the trig and hyperbolic functions, and a power not written as a product (an exponent
+that is not a whole number from 2 to 4) as `math.exp`, `math.log`, `math.pow`, ...: the C library on the CPU, NVIDIA's
+libdevice on the GPU, which differ in the last bit. On `models/hill3_fn.net` (rates of three observables, Hill exponent
+2.3, exp, ln, tanh) 45,039 of 262,144 rate values differed GPU vs CPU (RTX 5070 Ti). The integer rate moves by a few
+units of ~2^54, so walkers rarely part (none of 4,096 did over ~2,000 events), which is why no GPU = CPU test saw it; but
+nothing guaranteed it. The network-free engine already used `nf.dmath` (#28). *Fixed (19 December 2026):* `bng_expr.source(det=True)` writes `nf.dmath`'s functions (the network-free engine's mapping) and `dpow`;
+`network.rate_code`, `codegen_kernel`, `compact_kernel` and the thinned engines (`thinning`: compact with
+functional-rate groups thinned, the generated walker with thinning or the exact choice) pass it on the CPU and CUDA
+paths and compile dmath for the target (`nf.dmath.compiled`); Metal (float32) keeps `math.*`. Whole-number powers 2-4 stay products, so no shipped
+model's kernel source changes (`tests/test_dmath_rate_source.py`); `tests/test_gpu.py::test_gpu_dmath_rates_equal_cpu`
+and `test_gpu_dmath_rates_equal_cpu_thinned` check hill3_fn walker for walker. Not covered yet: the derived walkers that build their own environment from
+`codegen_kernel.walker_source` (`codegen_params`, `codegen_timevar`, `cloning`, `cloning_control`) still use `math.*`.
+
 ## Checked and found correct
 
 **5. Species-centred engine in the weighted-ensemble birth–death test.** In the recorded GPU run
@@ -410,7 +435,7 @@ statistically but not walker for walker after the first iteration.
 **9. Rule-level engines in the weighted-ensemble loop (`we_rule_validate`).** The first recorded GPU run (96 runs per
 engine) ended with "PROBLEM: a weighted mean is off by |z| = 4.1" (EGFR ×0.01, dimers at iteration 2: 4.12, where a
 300,000-walker reference run in the follow-up gives 4.35). The rule-level engines' z-scores were also on the high
-side on both models (root mean square about 1.45, against 0.7–0.8 for compact). A follow-up in the research folder (4 October 2026):
+side on both models (root mean square about 1.45, against 0.7–0.8 for compact). A follow-up in the development repository (4 October 2026):
 * the same runs on the CPU, with the GPU's walker ordering, reproduced the GPU's numbers to the last digit;
 * with 960 runs the largest |z| over all 20 EGFR comparisons was 1.8 (same starting seeds) and 1.9 (fresh seeds), and
   on FcεRI 1.4, with the means equal to the reference to three digits;
@@ -423,11 +448,32 @@ would be expected); the pooled results are unaffected. The run with the new defa
 
 ## Open questions and limits
 
+**72. The AMD (HIP) backend covers the network kernels, the RDME warp engine, the network-free engine and the graph store, and is opt-in.** `_hip.HipBackend` (`EZG_BACKEND=hip`, or
+`device="hip"` in `make_engine`) runs the generated, compact (every layout), species-centred and reaction-centred kernels
+(including deterministic `nf.dmath` functional rate laws), held to CUDA's bar: GPU = CPU walker for walker
+(`tests/test_gpu.py` with `EZG_BACKEND=hip`), and no rounding-changing operation in the compiled IR (`tests/test_hip_ir.py`,
+with a fast-math control). `rdme.WarpLatticeEngine` runs there too, held to the same two checks
+(`tests/test_hip_rdme.py`): its Metal kernel's text converted to HIP, with the clock in native doubles. It needs 32-lane
+wavefronts (RDNA; GCN and CDNA cards are refused) and launches every walker at once, so an ensemble whose trees outgrow the
+card's caches slows down (a 64x64 lattice at 65,536 walkers with G = 4): run such an ensemble in parts, or with G = 8.
+The network-free engine (`nf.LazyGpuEngine`, `nf.we_lazy`; `nf/_hip_nf.py`) runs its Metal host path and kernels the same way,
+held to the same two checks (`tests/test_hip_nf.py`, and `tests/test_nf.py` with `EZG_BACKEND=hip`), and so do the graph
+store's engines (`nf.gstore.Engine`, `nf.din.GStoreDinEngine`, `nf.trace.GStoreTraceEngine`; `tests/test_hip_gstore.py`).
+The graph store's lane count on HIP is chosen by a rule fitted on that card: on 57 measured points it reached on
+average 98 % of the best lane count's speed (lowest 83 %), and 67 % at the lowest on models left out of the fit;
+any lane count gives the same walkers.
+Limits: Linux ROCm only; tested on one card, an RX 9070 XT (gfx1201, RDNA4, wave32); no CI (the HIP tests run where
+ROCm is installed). Not yet on HIP, and refused with a message: thinning and `exact_choice`, sub-unit rate constants
+(they need thinning), parameter-table and time-varying engines (`codegen_params`, `compact_params`,
+`codegen_timevar`), the one-lane `rdme.LatticeEngine`, cloning, growth and SBML events. The weighted-ensemble loop and
+reused-workspace rule engine pass in `tests/test_gpu.py`, while the multi-config rule-level tests remain CUDA-only.
+"auto" does not pick HIP until those engines have HIP paths.
+
 **10. Compact kernel in the weighted-ensemble probe on egfr_net.** In `results_we_bench_gpu.txt` the engine probe timed
 the compact kernel at 15 M events/s on egfr_net against 316 M in `net_bench`, and chose species-centred (121).
 Plausible cause: the probe's short segment (tau/5) included a capacity re-build or a repeated segment after an
 `OVERCAP` flag (the slot capacity is re-derived from the ensemble before each run). A later benchmark of the whole
-loop (`results_we_rule.txt`, research folder) shows that rebuilds do happen while timed: the compact engine "was rebuilt
+loop (`results_we_rule.txt`, development repository) shows that rebuilds do happen while timed: the compact engine "was rebuilt
 for more slots while timed" in 8 of 16 FcεRI ×100 configurations, and those iterations have long hand-overs (25.3 ms
 against 4.4 ms for the rule-level engine, 1,000 walkers on the GPU). The hand-over also grows with the number of
 walkers without a rebuild, so the rebuild's share can't be read from that file. Instrumenting
@@ -460,8 +506,8 @@ double precision (two lines per kernel).
 **16. Not yet run on the GPU machine.** rebop comparison, the 24,000-run fceri_ji_fn check (`fn_validate --tests 10`),
 the final rule-kernel confirmation, and `we_rule_validate` with 192 runs; see the end of docs/RESULTS.md.
 
-**17. The original folder.** While this repository was being assembled, an empty file `.x` was created in
-the research folder by a write check; it can be deleted. `results_precise.txt` there (and in the archive) was overwritten
+**17. The development folder.** While this repository was being assembled, an empty file `.x` was created in
+the development repository by a write check; it can be deleted. `results_precise.txt` there (and in the archive) was overwritten
 by a later aborted run; `results_precise.json` holds the complete version-2 results.
 
 **18. Gene switch at 10,000 walkers against WESTPA, not repeated.** In the first same-answer check (one WESTPA + bngsim
@@ -571,7 +617,7 @@ non-integer stoichiometry, fast reactions, SBML packages) raises `SbmlError` nam
 `2A -> ...` with `A` a concentration: `k/C` at one `A`) is now refused by name as well. Before, the importer stored it
 as `law / (A (A-1))`, which is `inf` at `A = 1`, and the kernels' rate x falling factorial gave a NaN propensity there.
 Such a law is not a CTMC on the integers; SBML's dimer convention `A * (A - 1/size)` is mass action and is accepted.
-Found by a conformance suite (developer, `syn_dimer`); none of the 39 DSMTS cases uses such a law (the
+Found by a conformance suite (`syn_dimer`); none of the 39 DSMTS cases uses such a law (the
 importer's output on all 39 is byte-identical before and after).
 
 **34. Network kernels: rate constants are rounded to the common scale and flagged, not corrected.** The species-centred,
@@ -620,8 +666,8 @@ FAIL; `tests/test_species_wrapguard.py`). Cost, guarded / unguarded: GPU 0.77-1.
 (Schlogl and exmisa about 0.45). The growth path (`walk3_grow`) is not guarded. Without the option, and in the compact,
 network and rule kernels, the flag holds under H2.
 
-**36. Two parameter-name conventions of the research engine: `inst_*` is refused, `nv_*` is volume-free.** In `.net`
-files written for the research engine, a rate that is exactly a parameter named `inst_*` marks an instantaneous
+**36. Two parameter-name conventions of the development engine: `inst_*` is refused, `nv_*` is volume-free.** In `.net`
+files written for the development engine, a rate that is exactly a parameter named `inst_*` marks an instantaneous
 reaction (it fires as soon as it is enabled) and `nv_*` a rate not rescaled with the volume of a growing cell. The
 package's kernels have no instantaneous reactions, and read as a constant such a reaction is a different model (a
 whole-cell network with 1,102 of them ran complexation at a finite rate), so `NetModel` raises `ValueError` naming
@@ -634,7 +680,7 @@ generated walker (`codegen_kernel`) flags `OVERFLOW` as soon as a function's val
 A function that is large only while the reactions using it have a zero reactant count (propensity 0) therefore stops
 a walker that could have gone on. Nothing wrong is ever simulated - the flag is early, not missed - but a run can end
 in `OVERFLOW` that the exact process would not have reached. Remedies: a coarser scale (`prepare` with more headroom),
-or a rate law that stays bounded. Raised by theory (note E4c, outside the scope of its Theorem 1); the species-centred
+or a rate law that stays bounded. Outside the scope of the wrap guard's theorem; the species-centred
 kernel has not been checked for the same pattern.
 
 **40. A GPU weighted-ensemble run is bit-reproducible only while no segment's launch split changes.** On the GPU,
@@ -657,7 +703,7 @@ GPU used; with `engine="auto"` the probe still picks the engine by timing, so na
 **44. `nf.gstore`: what it runs, and where its arithmetic is guarded.** The graph store (Implementation guide §4.9)
 refuses, when a model is compiled, everything outside local rules on a static molecule pool: creating or deleting
 molecules, patterns of three or more molecules or two or more bonds, ring closure, functional rate laws, include /
-exclude, product checks. Its rates follow INVARIANTS A2 (fixed point, `OVERFLOW` at 2^62): each rule's count is capped
+exclude, product checks. Its rates follow the package's rule (fixed point, `OVERFLOW` at 2^62): each rule's count is capped
 so every propensity term stays below 2^60, which makes the block and total sums safe for up to 15 rules; a model with
 16 or more rules runs under hypothesis H2 like the other unguarded kernels (every corpus gel model has 2). The
 two-pattern choice is uniform over the valid pairs to about 2 (n1 + n2) / 2^64 whatever the number of rejection
@@ -783,14 +829,14 @@ exactly. *Fixed:* the CUDA backend launches every scalar declared unsigned as it
 Three guarantees that had no executable check now have one. Measured on the RTX
 5070 Ti, package at 7589301; no kernel changed.
 
-**30. The two rule-level kernels give the same walkers (INVARIANTS A10).** `tests/test_rule_kernel.py::
+**30. The two rule-level kernels give the same walkers.** `tests/test_rule_kernel.py::
 test_the_two_rule_kernels_agree` loads egfr with `ezgillespz.rule_kernel` and with `ezgillespz.nf.rule_kernel`, checks
 that both derive the same scale, constants and shifts, and runs 32 walkers on each CPU engine (generated/scan and
 incr/bitmap): states and event counts are identical. `..._on_the_gpu` runs 256 walkers on both GPU engines and both CPU
 engines (incr/scan): all four are identical. Checked by hand as well on bcr and on all six rules x species variants of
 both models.
 
-**31. No int64 compared with a uint64 (INVARIANTS B7).** `ezgillespz.ptx_audit.typed_int_as_float` reads Numba's typed
+**31. No int64 compared with a uint64.** `ezgillespz.ptx_audit.typed_int_as_float` reads Numba's typed
 IR rather than grepping the source: a comparison of two integers that Numba resolves as float64 is the trap, and the
 typed IR names the source line and sees the types each call site really gave. `tests/test_ptx.py::
 test_cpu_kernels_compare_integers_as_integers` runs it on the CPU copies of every engine and the rule-level kernels

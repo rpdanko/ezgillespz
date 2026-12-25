@@ -12,7 +12,7 @@ end is generated from.
 ## Installing rbe
 
 **From CI (no Rust needed).** The workflow `tests`, job `network-free`, builds the Linux wheel on every pull request
-and every push to `main` (on request while the repository is private: Actions > tests > Run workflow); a full run (the
+and every push to `main`; a full run (the
 `full` box) builds the Windows and macOS wheels too. Open the run on GitHub, download the artifact `rbe-wheel-<os>`,
 and:
 
@@ -56,15 +56,15 @@ wheel's `.dist-info/licenses/`). Regenerate it after any change to `Cargo.lock`,
 
 ## Where this came from
 
-The network-free work's frozen "kernels v1" (6 October 2026, in the research folder),
+The network-free work's frozen "kernels v1" (6 October 2026, in the development repository),
 moved in unchanged apart from imports and file locations. Development continues there from rbe 0.6.0-dev (energy
 patterns). `tests/test_nf.py` holds end-state digests recorded from the frozen copy, so a later sync shows at once
 whether results changed.
 
-Energy patterns (7 October 2026): the research folder's engine and the Python changes that use it, against the frozen
+Energy patterns (7 October 2026): the development repository's engine and the Python changes that use it, against the frozen
 v1. 0.6.0-dev.1 added energy patterns; 0.6.0-dev.2 makes the dictionary fill reuse each species' match classes and its
 energy-pattern weights (found when the species is first seen) instead of working them out again per entry, with
-identical results. Built from this source, the package gives the research folder's dev1 walkers, event counts and
+identical results. Built from this source, the package gives the development repository's dev1 walkers, event counts and
 dictionary tables on all 36 models of `validation/nf/fill_identity.py` (reference:
 `results/archive_nf/fill_identity_0.6.0.dev1.json`; dev1 and dev2 alike), and the frozen v1's end states on everything
 else.

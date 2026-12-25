@@ -615,11 +615,11 @@ def module(kind, pl, exact=False, force=False, nr=None):
 
 
 # ----------------------------------------------------------------------------- the generated kernel
-def walker_source(model, pl, exact_choice=False, style="stored"):
+def walker_source(model, pl, exact_choice=False, style="stored", det=False):
     """codegen_kernel.walker_source with (a) the thinned reactions' constants rounded up (literals KUP<q>) and an
     acceptance after the choice, (b) optionally the exact draw. With nothing thinned and exact_choice False this IS
-    codegen_kernel.walker_source."""
-    base = cg.walker_source(model, style)
+    codegen_kernel.walker_source. det: functional rates by nf.dmath, as in codegen_kernel.walker_source."""
+    base = cg.walker_source(model, style, det=det)
     if not pl.thin and not exact_choice:
         return base
     if style != "stored":
@@ -660,7 +660,7 @@ def walker_source(model, pl, exact_choice=False, style="stored"):
     return "\n".join(out + L[k:])
 
 
-def make_walker(model, pl, exact_choice=False, nlog=None, style="stored"):
+def make_walker(model, pl, exact_choice=False, nlog=None, style="stored", det=False, djit=None, dkey="cpu"):
     env = {"math": math, "F": F, "T": T, "U": U, "GAMMA": GAMMA, "M1": M1, "M2": M2, "S30": S30, "S27": S27, "S31": S31,
            "S32": S32, "S40": S40, "M32": M32, "UZERO": UZERO, "LIMIT": LIMIT, "HALF": HALF, "INV24": INV24,
            "OVERFLOW": OVERFLOW, "INVS": F(2.0 ** -model.scale_bits), "FSCALE": float(model.fscale), "FLIM": 4.0e18,
@@ -670,7 +670,10 @@ def make_walker(model, pl, exact_choice=False, nlog=None, style="stored"):
     for q, (Kup, P) in pl.thin.items():
         env["KUP%d" % q] = U(Kup)
         env["P%d" % q] = U(P)
-    src = walker_source(model, pl, exact_choice, style)
+    if det and model.has_functions:                          # nf.dmath compiled for the target (codegen_kernel.make_walker)
+        from .nf import dmath
+        env.update(dmath.compiled(djit if djit is not None else nb.njit(error_model="numpy"), dkey))
+    src = walker_source(model, pl, exact_choice, style, det)
     exec(src, env)
     fn = env["walker"]
     fn.__ezg_src__ = src
@@ -690,12 +693,12 @@ class CpuEngineGX(cg.CpuEngineG):
         # The thinned walker is a patched source, not the one _simd.SimdWalker mirrors, so there is no SIMD kernel here.
         self.simd, self.simd_reason = None, "thinning"
         self.FT = np.ascontiguousarray(model.FT)
-        key = ("cpu", walker_source(model, pl, exact_choice, style), model.K.tobytes(), pl.key)
+        key = ("cpu", walker_source(model, pl, exact_choice, style, True), model.K.tobytes(), pl.key)
         if key in _CACHE:
             self._run, self.compile_seconds = _CACHE[key], 0.0
             return
         t0 = time.perf_counter()
-        w = nb.njit(error_model="numpy")(make_walker(model, pl, exact_choice, style=style))
+        w = nb.njit(error_model="numpy")(make_walker(model, pl, exact_choice, style=style, det=True))
 
         @nb.njit(parallel=True, error_model="numpy")
         def run(X, S, EV, MX, tau, FT):
@@ -725,13 +728,15 @@ class GpuEngineGX(cg.GpuEngineG):
             raise no_gpu_error()
         self.m, self.style, self.tpb, self.plan, self.exact_choice = model, style, tpb, pl, exact_choice
         cg.GpuEngineG._init_workspace(self, reuse_workspace)
-        src = walker_source(model, pl, exact_choice, style)
+        det = self.backend.name != "metal"                  # Metal: float32 kernels, its translator keeps math.*
+        src = walker_source(model, pl, exact_choice, style, det)
         key = (self.backend.name, style, model.scale_bits, src, model.K.tobytes(), pl.key)
         if key in _CACHE:
             self._kernels, self.compile_seconds = _CACHE[key], 0.0
             return
         t0 = time.perf_counter()
-        w = make_walker(model, pl, exact_choice, self.backend.device_function(_nlog), style)
+        w = make_walker(model, pl, exact_choice, self.backend.device_function(_nlog), style, det,
+                        self.backend.device_function, self.backend.name)
         constants = {k: v for k, v in w.__ezg_env__.items() if k != "walker"}
         walk = KernelSpec(
             "kern", self.backend.device_function(w), scalars={"tau": np.float64},

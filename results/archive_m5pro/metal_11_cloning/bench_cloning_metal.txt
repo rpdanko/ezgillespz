@@ -1,0 +1,10 @@
+Metal Cloning Benchmark — Apple M5 Pro Metal vs 15-Core CPU
+Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O | Python 3.14.6 | NumPy 2.4.6 | Numba 0.68.0
+Model                     Wlk  Int    CPU ms  Metal ms  Speedup   CPU M/s   Met M/s   Parity
+--------------------------------------------------------------------------------------------
+ep/schlogl2             16384  200     62.06     24.07    2.58x      68.0     175.2   EXACT
+ep/cycle3               16384  200     43.39     21.10    2.06x       2.3       4.6   EXACT
+cur/schlogl2            16384  200    126.03     41.51    3.04x     375.2    1139.2   EXACT
+ctl/ring4_interval       8192  100    302.43    191.79    1.58x     171.3     270.1   EXACT
+ctl/ring4_event          8192  100    311.13    729.71    0.43x     166.5      71.0   EXACT
+ctl/vol12_doob          16384  200    345.81    261.46    1.32x     548.2     725.1   EXACT

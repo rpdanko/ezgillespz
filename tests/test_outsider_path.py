@@ -1,4 +1,4 @@
-"""The outsider path (consolidation step 4, audit 1 Dec 2026): example models found by name, gg.simulate's time course
+"""The outsider path (audit 1 Dec 2026): example models found by name, gg.simulate's time course
 against an exact law, and a GPU error that says why. CPU only; a few seconds."""
 import math
 import os

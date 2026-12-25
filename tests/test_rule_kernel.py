@@ -96,7 +96,7 @@ def _both(name="egfr"):
 
 @pytest.mark.parametrize("rules,species", [("generated", "scan"), ("incr", "bitmap")])
 def test_the_two_rule_kernels_agree(rules, species):
-    """INVARIANTS A10: the two copies of the rule-level kernel (KNOWN_ISSUES #23) give the same walkers, event for event,
+    """the two copies of the rule-level kernel (KNOWN_ISSUES #23) give the same walkers, event for event,
     from the same seeds, so a fix to one that is missing from the other shows here."""
     runs = {}
     for mod, (rm, tau) in _both().items():

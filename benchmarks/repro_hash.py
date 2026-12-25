@@ -42,6 +42,30 @@ GSTORE_VARIANTS = {"gstore": "base", "gstore+coop": "base+coop"}
 GSTORE_ARRAYS = ("ST", "PR", "CX", "CS", "MK", "NIMG", "DD", "EV", "S")   # + IMG / IPOS (images, ipos_full): the law's state
 
 
+def write_atomic(path, text, encoding=None, tries=6, wait=0.05):
+    """Write `text` to `path` through a temporary file in the same folder and os.replace, retrying OSError.
+
+    On Windows, opening a file for writing (or replacing it) can fail with EINVAL / EACCES for a moment while another
+    process holds it open (a virus scan or the indexer after the previous write); a run lost a case
+    to one such error. The temporary file means a reader never sees a half-written file. Raises the last OSError
+    if every try fails."""
+    tmp = "%s.tmp%d" % (path, os.getpid())
+    for i in range(tries):
+        try:
+            with open(tmp, "w", encoding=encoding) as f:
+                f.write(text)
+            os.replace(tmp, path)
+            return
+        except OSError:
+            if i == tries - 1:
+                try:
+                    os.remove(tmp)
+                except OSError:
+                    pass
+                raise
+            time.sleep(wait * 2 ** i)
+
+
 def kernels_for(model, wanted):
     if wanted != "auto":
         return wanted.split(",")
@@ -202,11 +226,17 @@ def main():
          "env": env_report.collect(gpu="gpu" in devices), "models": {}}
     out_dir = os.path.dirname(os.path.abspath(args.out)); os.makedirs(out_dir, exist_ok=True)
 
-    def save():
-        with open(args.out, "w") as f:
-            json.dump(R, f, indent=1)
-        with open(os.path.splitext(args.out)[0] + ".txt", "w", encoding="utf-8") as f:   # U+2260 in DIFFERS lines 
-            f.write("\n".join(log_lines) + "\n")
+    def save(final=False):
+        # checkpoints after each case: a failed write is a warning, never a case error (the final save writes it
+        # all); the final save raises
+        try:
+            write_atomic(args.out, json.dumps(R, indent=1))
+            write_atomic(os.path.splitext(args.out)[0] + ".txt", "\n".join(log_lines) + "\n",
+                         encoding="utf-8")   # U+2260 in DIFFERS lines
+        except OSError as e:
+            if final:
+                raise
+            print("  (checkpoint save failed, written at the end: %s)" % e, flush=True)
 
     say("repro_hash: %d walkers, ~%g events per segment, %d segments; devices %s; commit %s"
         % (walkers, events, segments, ",".join(devices), R["env"]["git"].get("commit", "?")[:12]))
@@ -333,8 +363,7 @@ def main():
     R["summary"] = {"cases_multi_device": len(within), "differ_within": ["%s/%s" % x for x in differ_within],
                     "reference_comparisons": len(vs_ref), "reference_differ": vs_ref.count(False), "errors": errors,
                     "unpinned": unpinned}
-    save()
-    say("Wrote %s" % args.out); save()
+    say("Wrote %s" % args.out); save(final=True)
     bad_unpinned = bool(unpinned) and not args.allow_unpinned
     sys.exit(2 if errors else (1 if (differ_within or False in vs_ref or bad_unpinned) else 0))
 

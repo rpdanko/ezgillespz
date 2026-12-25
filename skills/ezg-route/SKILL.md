@@ -56,6 +56,7 @@ one engine and was refused by the other; rewritten as a flat network of occupied
 | A colony of interacting cells on a shared pool (quorum sensing, washout, division, persisters) | `ezgillespz.colony` (`ColonyModel`): one walker = one colony | Cell reactions are families with per-cell propensities 1, x_a, x_a x_b or x_a(x_a-1)/2, optional cell / pool / pool x live-cell tables; CPU and CUDA (not Metal). `examples/12_colony_quorum.py` |
 | SBML with time or state events | `ezgillespz.sbml` (`load_sbml`, `prepare(sm, T)`, `simulate`) | `pip install ezgillespz[sbml]`; `simulate` picks the kind as `kind="auto"` does; see refusals |
 | A rare event (once per ~1e4+ time units) | `weighted_ensemble.WeightedEnsemble(..., engine="auto")` | Never brute force; `"auto"` times the candidate kernels on the real ensemble |
+| Large deviations of entropy production or a current | `ezgillespz.cloning` (`CloneEP`, `CloneControl`) | Reversible mass action only |
 | Rules whose network cannot be generated, complexes stay small or few distinct species are reached | `ezgillespz.nf.lazy_model` (needs the Rust engine `rbe`) | Every distinct complex is a species: **do not use it where one molecule carries many independent occupants** (a long mRNA with ribosomes, a polymer with many sites) - the dictionary grows combinatorially |
 | Rules that gel (multivalent binding past the gel point), each rule local | `ezgillespz.nf.gstore` | Narrow class: patterns of 1 molecule, or 2 joined by one bond; elementary rates; static molecule pool. Read `refusals.md` first |
 

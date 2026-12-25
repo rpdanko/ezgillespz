@@ -640,6 +640,27 @@ def test_gpu_equals_cpu_dynamic_soft_f64_precision(label, expr, tau, expect_null
     assert np.array_equal(oc["max_total"], og["max_total"]), label
 
 
+@gpu
+def test_gpu_equals_cpu_dynamic_fine_scale():
+    """hill3_fn: at a fine scale the dynamic factor v = fval * fscale
+    lies between 2^24 (every float32 is a whole number) and 2^52 (float64 still holds fractions), so whether a thinned
+    functional group draws (FKP != PNONE iff v is not a whole number) depends on v's low bits. The GPU engine passed
+    fscale as np.float32, which NumPy 2 kept as a float32 product where the kernel runs as Python (CUDA simulator):
+    the GPU skipped draws the CPU made and the walkers parted. Plain arithmetic only, so this holds on real CUDA
+    without det (transcendental rates need bit-identical fval: detmath_net)."""
+    m, _, _, _, _, times = _model_3obs_dynamic()
+    m.set_scale(40, rounding="ignore")
+    assert int(m.ft_obs[0]) == -1                     # the dynamic fval() -> FKP path
+    X = gg.tile(m.x0, 512)
+    oc = gg.make_engine(m, "compact", "cpu", thin=True).segment(X, seed=19, tau=times[1])
+    og = gg.make_engine(m, "compact", "gpu", thin=True).segment(X, seed=19, tau=times[1])
+    assert oc["flag"] is None and og["flag"] is None
+    assert np.array_equal(oc["X"], og["X"])
+    assert np.array_equal(oc["events"], og["events"])
+    assert np.array_equal(oc["nulls"], og["nulls"])
+    assert np.array_equal(oc["max_total"], og["max_total"])
+
+
 # ----------------------------------------------------------------------------- 6. Full lawfuzz_gate (K0-K3, N = 10,000)
 def _compact_thin_sampler(thin_arg):
     def _sample(spec, N, seed):

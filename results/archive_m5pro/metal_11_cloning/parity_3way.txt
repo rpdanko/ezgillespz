@@ -1,0 +1,10 @@
+3-Way Parity — CloneEP, CloneCurrent & CloneControl
+Devices: Apple M5 Pro CPU (macOS arm64) == Apple M5 Pro Metal == NVIDIA GeForce RTX 2080 Ti CUDA (Linux x86_64)
+Case                         CPU==Metal  CPU==CUDA      3-Way  SHA-256
+----------------------------------------------------------------------------------------------------
+cloning/ep_schlogl2               EXACT      EXACT      EXACT  3b685d12338f8925bb65163ed2e839c5e691de30b54855f82834b9ef7903ab51
+cloning/cur_schlogl2              EXACT      EXACT      EXACT  cd75d0a63e9a8fcee3b38ee8fd454c761687c1c769dacaffac7411c8c3a1f588
+cloning/ctl_ring4_interval        EXACT      EXACT      EXACT  034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2
+cloning/ctl_ring4_event           EXACT      EXACT      EXACT  034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2
+
+Result: 4/4 (100%) 3-way bit-for-bit EXACT

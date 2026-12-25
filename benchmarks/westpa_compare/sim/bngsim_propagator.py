@@ -1,7 +1,10 @@
 """WEBNG's in-process propagator (webng's libRR_propagator.py) with libRoadRunner replaced by bngsim.
 
 As in WEBNG: one simulator per worker process; for each segment the parent's final state is put into the simulator,
-the segment is simulated with a fresh seed, and the full final state goes back to WESTPA to be stored in west.h5."""
+the segment is simulated with a fresh seed, and the full final state goes back to WESTPA to be stored in west.h5.
+
+Adapted from WEBNG (https://github.com/RuleWorld/webng), MIT licence, Copyright (c) 2019-2026 James R. Faeder; the
+licence text is in THIRD_PARTY_NOTICES.md at the top of this repository."""
 import os, time, random, warnings
 import numpy as np
 from westpa.core.propagators import WESTPropagator

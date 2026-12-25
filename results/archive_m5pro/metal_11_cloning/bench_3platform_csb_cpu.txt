@@ -1,0 +1,2 @@
+=== cloning | device=cpu | Linux-5.15.0-198-generic-x86_64-with-glibc2.35 ===
+  cloning/ep_schlogl               main=  53.06 ms   pr=  52.72 ms   speedup=1.006x  parity=EXACT

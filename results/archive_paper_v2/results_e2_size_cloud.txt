@@ -1,4 +1,4 @@
-e2_size.py -- PLAN E2: rate rounding on the package's models: relative roundings, path KL per event, events to TV 1e-3
+e2_size.py -- rate rounding on the package's models: relative roundings, path KL per event, events to TV 1e-3
 date 2026-10-14 09:08; machine vm (Linux-6.18.44-fc-v114-x86_64-with-glibc2.39); python 3.13.16; numba 0.68.0; numpy 2.5.3
 kernel copy: the package at ~/pkg (b444aeb); compact kernel on the CPU; scale from gg.prepare(target_events=2000)
 question: how many events can one trajectory take before rate rounding could be seen in any observable (TV), and

@@ -155,6 +155,16 @@ centre is outside the class. "Moving a bond" is not a small extension.
   it has gone false and true again. No error is raised. Check any model that relies on one.
 - CPU, CUDA and Metal.
 
+## cloning
+
+- Reversible mass action only for the entropy production: "clone_ep: reaction %d (%s -> %s) has no reverse: ...";
+  `CloneCurrent` with `ep=False` does not need reversibility. Functional rates refused; `clone_control`: "mass
+  action only".
+- Counts below 65,536: "clone_ep: a count is >= %d (LN table)" at the start; a count passing it during a run is
+  flagged in `out["overflow"]`, not raised.
+- "T = %r is not a whole number of intervals of dtau ..."
+- CPU, CUDA and Metal.
+
 ## Metal (Apple GPUs)
 
 - Runs every module above except `colony`. The clock is a 64-bit fixed-point integer: a few walkers may end a

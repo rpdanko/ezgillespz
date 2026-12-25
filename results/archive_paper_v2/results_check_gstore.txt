@@ -1,10 +1,10 @@
 check_gstore.py (29 Oct 2026)
 linux-ws; Linux-6.8.0-147-generic-x86_64-with-glibc2.39 python 3.13.16, numpy 2.4.6, numba 0.68.0, 6 threads
-tool versions: gstore 2 (30 Oct 2026): CPU kernels compiled with numba's NRT off (no array refcounting: KSRC unchanged, bit-identical, 1.7-2.3x per event); gstore 1 (29 Oct 2026): labelled site-graph store for record-26 local rules (v1a: bond/unbond/state, static molecule pool); prototype; kernel copy: none of the trunk kernels - the graph store own source (KSRC md5 08cf1878b8d2) on the package primitives (species_kernel _mix/_mulhi/_nlog, nf.rule_kernel krate/rule_constants) from ~/gillespie/gstore/../../../ezgillespz (git no git); pass R: the package nf.lazy_model + rbe
-pre-registration: PREREG_gstore_v1a.md (with its one amendment, made before the first run)
-  hypothesis: gstore v1a samples record 26 exactly on the corpus gel models - integer rates (G1), the
+tool versions: gstore 2 (30 Oct 2026): CPU kernels compiled with numba's NRT off (no array refcounting: KSRC unchanged, bit-identical, 1.7-2.3x per event); gstore 1 (29 Oct 2026): labelled site-graph store for local rules (v1a: bond/unbond/state, static molecule pool); prototype; kernel copy: none of the trunk kernels - the graph store own source (KSRC md5 08cf1878b8d2) on the package primitives (species_kernel _mix/_mulhi/_nlog, nf.rule_kernel krate/rule_constants) from ~/gillespie/gstore/../../../ezgillespz (git no git); pass R: the package nf.lazy_model + rbe
+pre-registration: on file (with its one amendment, made before the first run)
+  hypothesis: gstore v1a samples the rule-based model exactly on the corpus gel models - integer rates (G1), the
               centre-image and valid-pair sets (G2), the bookkeeping (G2b), the stationary law against
-              pass R in the sol (G3) and against theory exact reference (G4), GPU = CPU (G5).
+              pass R in the sol (G3) and against exact reference (G4), GPU = CPU (G5).
   threshold:  G0-G2b and G5 exact equality; G3, G4a |z| <= 4 over 40 checks (budget 0.0025); G4b theory
               own C4 bars (bond fraction 1.5 %, largest share 0.03, D/(M1 M2) 0.03).
   decides:    PASS -> the law is CLOSED and the speed run is quotable; FAIL -> the law is OPEN and the
@@ -23,7 +23,7 @@ G0 load: the graph store class on the corpus network-free models (refusals named
   A_plus_B_rings           OUT  graph store: rule _R2 - a bond pattern whose reaction centre is not the bond's two ends
   testrings_wsh            OUT  graph store: rule _R3 - a bond pattern whose reaction centre is not the bond's two ends
 
-G1 rates: gstore integer a_r and fixed-point rate vs record 26 M1 M2 - D_r, copy by copy (rbengine)
+G1 rates: gstore integer a_r and fixed-point rate vs the reference M1 M2 - D_r, copy by copy (rbengine)
   ft_tlbr                    224 states x 2 rules:   896 comparisons, 0 differ
   ss_tlbr_rings              224 states x 2 rules:   896 comparisons, 0 differ
   combo_symmetric_rings      224 states x 2 rules:   896 comparisons, 0 differ
@@ -32,7 +32,7 @@ G1 rates: gstore integer a_r and fixed-point rate vs record 26 M1 M2 - D_r, copy
   nf_linear_polymer          224 states x 2 rules:   896 comparisons, 0 differ
   ss_long_polymer            224 states x 2 rules:   896 comparisons, 0 differ
 
-G2 images and pairs: the store image lists vs record 26 centre-image sets; accepted pairs vs M1 M2 - D
+G2 images and pairs: the store image lists vs the reference centre-image sets; accepted pairs vs M1 M2 - D
   ft_tlbr                    224 states: image-set differences 0, pair-count differences 0
   ss_tlbr_rings              224 states: image-set differences 0, pair-count differences 0
   combo_symmetric_rings      224 states: image-set differences 0, pair-count differences 0
@@ -76,7 +76,7 @@ G3 same law as pass R: gstore vs the package lazy dictionary engine, sol phase, 
   ss_symmetric_homopoly    wavg size  gstore     6.3295 +- 0.0112   pass R     6.3484 +- 0.0495   z  -0.37 
   ss_symmetric_homopoly    monomers   gstore    14.6794 +- 0.0426   pass R    14.4557 +- 0.1834   z   1.19 
 
-G4 theory exact reference (O11 Theorem O11.3 / Proposition O11.5)
+G4 exact reference
   G4a corpus size (S = 1), gstore vs o11_gelation.exact_laws, |z| <= 4
     ft_tlbr                kfx 1     E[bonds]      sampler   59.39528 +- 0.04316   exact   59.42368   z  -0.66 
     ft_tlbr                kfx 1     E[largest]    sampler   21.01028 +- 0.10081   exact   20.96557   z   0.44 
@@ -97,7 +97,7 @@ G4 theory exact reference (O11 Theorem O11.3 / Proposition O11.5)
     ss_symmetric_homopoly  kfx 1     P(max>=11)    sampler    0.93931 +- 0.00266   exact    0.93755   z   0.66 
     ss_symmetric_homopoly  kfx 1     P(max>=15)    sampler    0.49375 +- 0.00579   exact    0.48771   z   1.04 
     ss_symmetric_homopoly  kfx 1     P(max>=20)    sampler    0.11639 +- 0.00353   exact    0.11544   z   0.27 
-  G4b S = 100, gstore vs Proposition O11.5 (heuristic), theory C4 bars: bond fraction 1.5 % relative, largest share 0.03, D/(M1 M2) 0.03
+  G4b S = 100, gstore vs the heuristic formula, bars: bond fraction 1.5 % relative, largest share 0.03, D/(M1 M2) 0.03
     ft_tlbr                kfx 1     S 100  bond fraction   0.6666 vs   0.6667 (Flory   0.6667) | largest share  0.0142 vs  0.0000 | D/(M1 M2)  0.0007 vs  0.0000 | halves  2.2e-04   within the bars
     ft_tlbr                kfx 3     S 100  bond fraction   0.7968 vs   0.7973 (Flory   0.8051) | largest share  0.3633 vs  0.3845 | D/(M1 M2)  0.0748 vs  0.0714 | halves  5.1e-05   within the bars
     ft_tlbr                kfx 10    S 100  bond fraction   0.8562 vs   0.8563 (Flory   0.9034) | largest share  0.7877 vs  0.7953 | D/(M1 M2)  0.4808 vs  0.4802 | halves  5.4e-05   within the bars

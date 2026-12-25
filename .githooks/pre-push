@@ -1,6 +1,5 @@
 #!/bin/sh
 # Refuses a push to main unless the commit pushed is a merge commit, so a direct commit on main never reaches GitHub.
-# The repository is private on GitHub Free (no branch protection): this is the client-side half of "PR only".
 # Installed by windows/install_hooks.bat (git config core.hooksPath .githooks). Deliberate override for one push:
 # git push --no-verify.
 zero=0000000000000000000000000000000000000000

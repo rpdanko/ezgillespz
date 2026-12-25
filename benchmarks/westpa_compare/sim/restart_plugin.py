@@ -1,5 +1,8 @@
 """WEBNG's restart plugin: before an iteration is propagated, each segment is given its parent's final state from
-west.h5. Changed in one respect: the parents' states are read in one piece instead of one row at a time."""
+west.h5. Changed in one respect: the parents' states are read in one piece instead of one row at a time.
+
+Adapted from WEBNG (https://github.com/RuleWorld/webng), MIT licence, Copyright (c) 2019-2026 James R. Faeder; the
+licence text is in THIRD_PARTY_NOTICES.md at the top of this repository."""
 
 
 class RestartDriver:

@@ -147,7 +147,7 @@ costs the generated kernel 4–14×. fceri_ji_fn (3,680 reactions, 128 functiona
 
 **Skipping unchanged factors** (compact kernel; RTX 5070 Ti, 64,000 GPU / 16,000 CPU walkers, evolved states): a reaction that leaves
 every rate-read observable unchanged no longer re-evaluates the functional factors. Same walkers on every model
-(netobs = stock bit for bit). EEEV struct240 1.63× GPU / 4.17× CPU, EEEV both 1.42× / 3.36×, fceri_ji_fn CPU 1.43×
+(netobs = stock bit for bit). two larger functional models 1.63× GPU / 4.17× CPU and 1.42× / 3.36×, fceri_ji_fn CPU 1.43×
 (GPU 1.00×); the five small functional models 1.00–1.13× on the CPU (best of 9), 0.97–1.00× on the GPU; models without
 functions unchanged (0.98–1.01×).
 
@@ -335,7 +335,7 @@ Three options, measured from evolved ensembles with the same seeds (best of 3; G
 
 Every layout and both index types gave exactly the walkers of the kernel as it was, and every GPU variant exactly the
 walkers of the same variant on the CPU, on all 10 model states. (The two recorded runs used a scratch copy of these
-options, `compact_variants.py` in the research folder, which rewrites the kernel the same way as the package now does.)
+options, `compact_variants.py` in the development repository, which rewrites the kernel the same way as the package now does.)
 
 GPU, speed-up against the kernel as it was (signed indices, walker-major arrays):
 
@@ -386,7 +386,7 @@ ensembles from even to very uneven (64,000 walkers each):
   Each walker's computation is unchanged, so refill gives exactly the walkers of the kernel as it is (checked on every
   ensemble, for every form and order).
 
-The scripts (`refill_kernel.py`, `refill_bench.py`) are in the research folder, not in this repository.
+The scripts (`refill_kernel.py`, `refill_bench.py`) are in the development repository, not in this repository.
 
 Speed-up against one thread per walker, walkers unsorted (`results_refill2.txt`):
 
@@ -423,7 +423,7 @@ The compact kernel rewritten so that a group of GS lanes (1, 2, 4, 8, 16 or 32) 
 shares the parts of an event that grow with the number of species present: choosing the block, slot and partner,
 updating partners after an event, and summing a new species' partners. One lane does the short fixed parts and
 shares its results through shared memory. Every group size gave exactly the walkers of the kernel as it is, on all
-seven networks. The scripts (`coop_kernel.py`, `coop_bench.py`) are in the research folder, not in this repository.
+seven networks. The scripts (`coop_kernel.py`, `coop_bench.py`) are in the development repository, not in this repository.
 
 GPU, 64,000 walkers, speed-up against one thread per walker:
 
@@ -544,7 +544,7 @@ What it shows:
   larger reference) ours is within 0.7 of plain at every iteration; WESTPA is below at all six, by 0.7–2.4 standard
   errors, but the iterations share the same 8 runs, so these are not six independent deviations. The 10,000-walker
   case was not repeated with many runs (docs/KNOWN_ISSUES.md #18). (The script for this repeat is not in the
-  research folder; the single-run check is `wecmp_check.py`.)
+  development repository; the single-run check is `wecmp_check.py`.)
 
 ## 17. Adaptive Voronoi bins (WEBNG's setup) — `benchmarks/westpa_compare/voronoi_*.py` → `results_voronoi.txt`, `results_voronoi_replay.txt`
 
@@ -714,7 +714,7 @@ energy), and the energy models of the corpus survey.
   CUDA simulator (`tests/test_nf.py`, 3 models, one lane): identical.
 - The GPU against exact SSA (16,000 walkers against 4,000 bngsim runs, every observable at five times): 22 pass,
   0 fail; root mean square z 0.37–1.38 per model, largest |z| 2.49.
-- The same walkers, events and dictionary tables as the research folder's engine on all 36 models of `fill_identity.py`
+- The same walkers, events and dictionary tables as the development repository's engine on all 36 models of `fill_identity.py`
   (energy models and every local-function model), here on Linux from source against the 5060 machine's Windows wheel.
 
 Speed against bngsim's SSA on BioNetGen's network (all 16 cores; network generation not counted, though BioNetGen 2 took
@@ -770,7 +770,7 @@ source md5 908336b1364e, the package primitives at f7d3a54. M events/s with the 
 - **Per trajectory.** These are ensemble throughputs: 59 M events/s over 65,536 walkers is about 900 events per second
   for each trajectory. One CPU thread runs one trajectory at roughly the CPU column divided by 16 (0.07–0.6 M events/s).
 - **Identity and law** (all VERDICT PASS on the 5070 Ti): GPU = CPU walker for walker for base and base+coop;
-  coop = base; the exact laws of theory's G0–G6 checks on the gel models; the exact fallback past the rejection cap
+  coop = base; the exact laws of the G0–G6 checks on the gel models; the exact fallback past the rejection cap
   (uniform on the valid pairs, chi-square, and the whole engine with the cap at 0); the XML front end gives the same
   compiled tables and walkers as the research front end on all 15 points.
 - **Against NFsim** (same machine;

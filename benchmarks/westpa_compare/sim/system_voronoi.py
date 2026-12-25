@@ -1,6 +1,9 @@
 """WEBNG's system.py for adaptive Voronoi binning (as `webng setup` writes it), with two changes: `np.int` (removed
 from NumPy) replaced by `int`, and the first centre (the starting progress coordinate) read from the comparison case
-instead of bngl_conf/init.gdat. The distance function is WEBNG's, unchanged."""
+instead of bngl_conf/init.gdat. The distance function is WEBNG's, unchanged.
+
+Adapted from WEBNG (https://github.com/RuleWorld/webng), MIT licence, Copyright (c) 2019-2026 James R. Faeder; the
+licence text is in THIRD_PARTY_NOTICES.md at the top of this repository."""
 import os
 import numpy as np
 from westpa.core.systems import WESTSystem

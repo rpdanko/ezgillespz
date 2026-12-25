@@ -8,6 +8,12 @@ np.seterr(over="ignore")
 # The species-centred CPU engine's per-segment state check is opt-in for users (review of 6 Dec 2026); the suite runs
 # with it on, so every test that reads out["consistent"] keeps the tripwire. EZG_CHECK_STATE=0 overrides.
 os.environ.setdefault("EZG_CHECK_STATE", "1")
+# The lazy dictionary's memory guard (nf.lazy_model, KNOWN_ISSUES #45) reads this process's memory, and a whole-suite
+# pytest process holds what every earlier test left (18-20 GB after ~1,090 tests): on a host with <= 32 GB the guard's
+# default (half of physical memory) tripped in tests that build 2-5 species. The suite runs with the guard off;
+# tests/test_nf.py::test_dictionary_guard_names_compact clears this variable and checks the guard itself. It reads memory
+# only, so walkers are the same with it on or off. Set EZ_LAZY_MAX_GB to run the suite with a limit.
+os.environ.setdefault("EZ_LAZY_MAX_GB", "0")
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 

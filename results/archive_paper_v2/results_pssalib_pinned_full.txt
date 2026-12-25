@@ -2,7 +2,7 @@ pssalib_bench.py   2026-10-12 22:16
 Question: pSSAlib (spdm) against our compact kernel, million exact SSA events/s, evolved ensembles, CPU 1 core / all cores / GPU
 Machine: desktop, Windows-11-10.0.26200-SP0, 16 hardware threads; Python 3.13.16, numba 0.68.0, numpy 2.4.6
 kernel copy: trunk snapshot gpu\frozen\kernels_v2_2026-10-10 (pinned, MANIFEST.sha256 verified) - not the package; package git hash not applicable
-pSSAlib: ~/pssalib-2.0.0/pssalib-2.0.0/pssa_cli/simulator; pSSAlib command line interface (under WSL); annotation template \\wsl.localhost\Ubuntu\home\robin\pssalib-2.0.0\pssalib-2.0.0\examples\tutorial\Proctor2005_annotated_Fig2.xml; homo-dimer factor 1
+pSSAlib: ~/pssalib-2.0.0/pssalib-2.0.0/pssa_cli/simulator; pSSAlib command line interface (under WSL); annotation template ~/pssalib-2.0.0\pssalib-2.0.0\examples\tutorial\Proctor2005_annotated_Fig2.xml; homo-dimer factor 1
 Protocol: as measure-and-record section 1; deviations: pSSAlib timed by whole-program runs with the fixed cost cancelled (two lengths), one evolved state per SBML file; timing runs write their output to WSL's own disk (pSSAlib writes a status file per realisation; through the Windows drive that was 120x slower); events counted by our kernel
 GPU 0: NVIDIA GeForce RTX 5070 Ti
 Evolved ensembles (20 segments), about 5000 events per walker per segment. All-core figures use 16 processes/threads.

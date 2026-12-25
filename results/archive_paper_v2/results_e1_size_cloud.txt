@@ -1,4 +1,4 @@
-e1_size.py -- PLAN E1 step 3: the selection bias c 2^-64 / p_j on the package's models, next to rate rounding
+e1_size.py -- the selection bias c 2^-64 / p_j on the package's models, next to rate rounding
 date 2026-10-14 08:53; machine vm (Linux-6.18.44-fc-v114-x86_64-with-glibc2.39); python 3.13.16; numba 0.68.0; numpy 2.5.3
 kernel copy: the package at ~/pkg (b444aeb); compact kernel on the CPU (c = 2 draws per choice); scale from gg.prepare(target_events=2000)
 question: for which models, if any, is the multiply-shift bias comparable with the rounding of rate constants?

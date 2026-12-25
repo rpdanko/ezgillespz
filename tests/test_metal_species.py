@@ -3,7 +3,7 @@
 Covers:
   - Direct MSL unguarded parity across small/medium/large networks (erk_activation, fceri_ji, egfr_net,
     multisite_phos, fceri_gamma) under a poisoned MTLBuffer pool.
-  - Native Metal guard=True (exact E4c Theorem 4, counts=True/False, b_reg nown<=8, fused lv=1 init,
+  - Native Metal guard=True (exact, counts=True/False, b_reg nown<=8, fused lv=1 init,
     mulhi split_ok_fn, overflow detection).
   - Species-indexed owner bitmap (`obmap`) boundary owner counts (63, 64, 65, 128, 256, 257).
   - Opt-in gpu_sort=True and schedule='refill' bit-exact parity.

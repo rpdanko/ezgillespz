@@ -1,5 +1,5 @@
 {
- "what": "lawfuzz gate p-values of the package CPU kernel (theory results_lawfuzz_check_c4.jsonl, = theory's lawfuzz_gate G1/G2 on the same commit, max |dp| 0); key = arm model read",
+ "what": "lawfuzz gate p-values of the package CPU kernel; key = arm model read",
  "ezgillespz": "ae312a4",
  "N": 10000,
  "p": {

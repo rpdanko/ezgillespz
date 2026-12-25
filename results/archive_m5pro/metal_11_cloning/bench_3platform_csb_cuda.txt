@@ -1,0 +1,2 @@
+=== cloning | device=cuda | Linux-5.15.0-203-generic-x86_64-with-glibc2.35 ===
+  cloning/ep_schlogl               main=  19.76 ms   pr=  19.32 ms   speedup=1.022x  parity=EXACT

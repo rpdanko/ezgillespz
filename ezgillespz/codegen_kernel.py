@@ -364,7 +364,7 @@ def _incremental_update_tree(model, deps, lo, hi, ind, out):
     _incremental_update_tree(model, deps, mid, hi, ind + 4, out)
 
 
-def _function_lines(model):
+def _function_lines(model, det=False):
     """Each event: every functional rate as a fixed-point integer kf<k>.
     An expression of one or two observables is looked up in the model's table (FT) by the observables' values;
     beyond the table (an observable below zero included: weights may be negative), and for other expressions, the
@@ -385,7 +385,7 @@ def _function_lines(model):
         return [pad + "g%d = g%d * FSCALE" % (k, k),
                 pad + "kf%d = LIMIT if g%d >= FLIM else (U(g%d + 0.5) if g%d > 0.0 else UZERO)" % (k, k, k, k)]
     computed = [k for k in range(model.nfn) if model.ft_obs[k] < 0]
-    L = ["        " + l for l in model.rate_code(computed, obs_src)]
+    L = ["        " + l for l in model.rate_code(computed, obs_src, det)]
     for k in computed:
         L += scaled(k, "        ")
     for k in range(model.nfn):
@@ -402,19 +402,21 @@ def _function_lines(model):
                   "        if 0 <= q%d < %d and 0 <= r%d < %d:" % (k, model.ft_len[k], k, model.ft_len2[k]),
                   "            kf%d = FT[%d + q%d * %d + r%d]" % (k, model.ft_off[k], k, model.ft_len2[k], k),
                   "        else:"]
-        L += ["            " + l for l in model.rate_code([k], obs_src)] + scaled(k, "            ")
+        L += ["            " + l for l in model.rate_code([k], obs_src, det)] + scaled(k, "            ")
     for k in range(model.nfn):
         L += ["        if kf%d >= LIMIT:" % k, "            ev = OVERFLOW", "            break"]
     return L
 
 
-def walker_source(model, style="auto", block_size=None, native_mulhi=False, guard=False, counts=True):
+def walker_source(model, style="auto", block_size=None, native_mulhi=False, guard=False, counts=True, det=False):
+    """The walker's Python source. det: functional rates' transcendental functions and powers by nf.dmath (the CPU and
+    CUDA engines' setting; see make_walker)."""
     style, block_size = _resolved_style(model, style, block_size)
-    src = _plain_source(model, style, block_size, native_mulhi)
+    src = _plain_source(model, style, block_size, native_mulhi, det)
     return _guarded(model, style, src, counts)[0] if guard else src
 
 
-def _plain_source(model, style, block_size=None, native_mulhi=False):
+def _plain_source(model, style, block_size=None, native_mulhi=False, det=False):
     if model.nr == 0:                                  # sweep 1 Dec K4: a RecursionError from the selection tree
         raise ValueError("%s has no reactions: the generated kernel needs at least one (the compact and species-centred "
                          "kernels return x0)" % model.name)
@@ -444,7 +446,7 @@ def _plain_source(model, style, block_size=None, native_mulhi=False):
         else:
             L += ["    tot = UZERO"] + ["    tot += a%d" % q for q in range(nr)]
     L += ["    while True:"]
-    L += _function_lines(model)
+    L += _function_lines(model, det)
     if style in ("stored", "tree"):
         for q in range(nr):
             L.append("        c%d = %s%s" % (q, "" if q == 0 else "c%d + " % (q - 1), _term(model, q)))
@@ -520,10 +522,13 @@ def _plain_source(model, style, block_size=None, native_mulhi=False):
     return "\n".join(L)
 
 
-def make_walker(model, style="auto", nlog=None, block_size=None, mulhi=None, guard=False, counts=True):
+def make_walker(model, style="auto", nlog=None, block_size=None, mulhi=None, guard=False, counts=True, det=False,
+                djit=None, dkey="cpu"):
     """The plain-Python walker for this model at its current fixed-point scale (rate constants are literals).
     nlog: the clock's waiting-time function compiled for the target (default: for the CPU). guard, counts: the wrap
-    guard (module docstring); its bounds are literals too (L<q>, T<s>, X<q>, XG<q>_<j>, M31). mulhi: native mulhi fn."""
+    guard (module docstring); its bounds are literals too (L<q>, T<s>, X<q>, XG<q>_<j>, M31). mulhi: native mulhi fn.
+    det: functional rates by nf.dmath (IEEE + - * / only) instead of libm / libdevice, so CPU and GPU compute the same
+    bits; djit compiles dmath for the target (default: njit for the CPU), cached under dkey."""
     if guard and style == "auto":
         style, block_size = "stored", None
     else:
@@ -533,10 +538,13 @@ def make_walker(model, style="auto", nlog=None, block_size=None, mulhi=None, gua
            "OVERFLOW": OVERFLOW, "INVS": F(2.0 ** -model.scale_bits),
            "FSCALE": float(model.fscale), "FLIM": 4.0e18, "NAN": math.nan, "INF": math.inf,
            "nlog": nlog if nlog is not None else nb.njit(_nlog)}
+    if det and model.has_functions:
+        from .nf import dmath
+        env.update(dmath.compiled(djit if djit is not None else nb.njit(error_model="numpy"), dkey))
     for q in range(model.nr):
         env["K%d" % q] = U(int(model.K[q]))
     native_mulhi = mulhi is not None
-    src = _plain_source(model, style, block_size, native_mulhi)
+    src = _plain_source(model, style, block_size, native_mulhi, det)
     if mulhi is not None:
         env["mulhi"] = mulhi
     if guard:
@@ -568,10 +576,10 @@ def make_walker(model, style="auto", nlog=None, block_size=None, mulhi=None, gua
 #                 smallest, over them, largest count whose term is <= 2^62 - 1, in Python integers) and h |= T_s - U(x_s)
 #   per channel   several species: the integer count a_q (no K), exact (a pair) or by a 31-bit split of the true product
 #                 per further single count (hi >= 2^31 iff the product is >= 2^62), then h |= L_q - a_q, L_q = (2^62-1)//K_q;
-#                 gate G1 (E4c Prop. 2): a chain with two or more splits ORs its split words in only if every count >= 1
+#                 gate G1: a chain with two or more splits ORs its split words in only if every count >= 1
 #   functional    kf x (order 1): kf < 2^62 (the function guard), the same split
 #   fallback      two or more pairs, m >= 3 among others, functional order >= 2: checked 128-bit products (four-limb
-#                 mulhi), counted only if every x_j >= m_j (and kf != 0: gate G2, E4c Prop. 3)
+#                 mulhi), counted only if every x_j >= m_j (and kf != 0: gate G2)
 #   running sums  h |= c_q for q = 2, 5, 8, ...: with every term < 2^62, a partial below 2^62 plus three terms cannot wrap
 #   count line    (counts=True) h |= M31 - U(x_s) for every species an event can change and no T_s line bounds: the count
 #                 locals are int64, so a count can pass 2^31 - 1 within a segment (the int32 store would truncate it)
@@ -806,7 +814,8 @@ def _on_big_stack(fn, big=None, stack_mb=255):
     return out.get("value")
 
 
-def _key(model, style, backend, block_size=None, native_mulhi=False, native_clz=False, guard=False, counts=True):
+def _key(model, style, backend, block_size=None, native_mulhi=False, native_clz=False, guard=False, counts=True,
+         det=False):
     ft_sig = ()
     if backend != "cpu" and getattr(model, "has_functions", False):
         import hashlib
@@ -816,7 +825,7 @@ def _key(model, style, backend, block_size=None, native_mulhi=False, native_clz=
         from . import species_kernel as sk
         clk_sig = (sk.CLOCK,)
     return (backend, style, block_size, bool(native_mulhi), bool(native_clz), bool(guard), bool(counts), model.scale_bits,
-            walker_source(model, style, block_size, native_mulhi, guard, counts), model.K.tobytes()) + ft_sig + clk_sig
+            walker_source(model, style, block_size, native_mulhi, guard, counts, det), model.K.tobytes()) + ft_sig + clk_sig
 
 
 _SIMD = {}
@@ -911,7 +920,7 @@ def _emit_small_update_msl(ns, groups, c_names, pad, x_is_long=False):
 
 
 def _emit_msl_guard_terms(model, pad, counts=True):
-    """Emit exact E4c Theorem 1 wrap-guard propensity computation in MSL (for x0..x_{ns-1} as long).
+    """Emit exact wrap-guard propensity computation in MSL (for x0..x_{ns-1} as long).
     Matches `_guarded` bit-for-bit, using native Metal `mulhi` for fallback 128-bit checks."""
     nr = int(model.nr)
     tsp = {}
@@ -1023,7 +1032,7 @@ def _emit_msl_guard_terms(model, pad, counts=True):
 def _metal_small_msl(model, guard=False, counts=True, include_sched=False):
     """Metal MSL for small non-functional networks (nr <= 32): register-resident counts, coalesced
     adjacent identical stoichiometries, falling-factorial CSE, Apple AGX bit-exact clock, native mulhi,
-    exact E4c wrap guard when guard=True, and branchless/packed or binary-tree stoichiometry."""
+    exact wrap guard when guard=True, and branchless/packed or binary-tree stoichiometry."""
     ns, nr = int(model.ns), int(model.nr)
 
     # CSE shared falling-factorial pairs x_s * (x_s - 1) used in >= 2 reactions (unguarded path)
@@ -1295,7 +1304,7 @@ def _metal_small_fn_msl(model, guard=False, counts=True):
     """Metal MSL for small functional networks (nr <= 32, has_functions): constant-cache FT lookups
     with single-fast-path bounds intersection, combined bitwise-OR overflow check, Apple AGX bit-exact
     clock, exact IEEE-754 soft-FP64 out-of-table fallback, #pragma clang fp contract(off), optional
-    exact E4c wrap guard, and branchless/packed or binary-tree stoichiometry."""
+    exact wrap guard, and branchless/packed or binary-tree stoichiometry."""
     import ast
     from ._py2msl import Transpiler, F64, I32, I64
     from .nf import _f64_msl
@@ -1522,7 +1531,7 @@ def _metal_block_incr_msl(model, guard=False, counts=True):
     propensity maintenance without per-reaction propensity storage a[nr]. Keeps per-thread working
     set tiny, uses Apple AGX bit-exact clock, unit-stoich branchless negation, r-=v scan, adaptive
     2-level superblock hierarchy for large sparse networks, int16 stoichiometry deltas, constant-buffer
-    tables for nr > 400, and optional exact E4c Theorem 1 wrap guard (guard=True, counts=True)."""
+    tables for nr > 400, and optional exact wrap guard (guard=True, counts=True)."""
     ns, nr = int(model.ns), int(model.nr)
     max_ord = max((len(r) for r in model.reactants), default=0)
 
@@ -1549,7 +1558,7 @@ def _metal_block_incr_msl(model, guard=False, counts=True):
     sp_lin = [{} for _ in range(ns)]
     sp_gen = [[] for _ in range(ns)]
 
-    # Exact E4c Theorem 1 guard metadata (used when guard=True)
+    # Exact guard metadata (used when guard=True)
     tsp = {}
     chk2_map = [{} for _ in range(ns)]   # partner -> min L_q across 2-species reactions
     chk3_by_sp = [[] for _ in range(ns)] # 3-body multi-species / homodimer gen_q touching sp
@@ -2579,7 +2588,7 @@ class CpuEngineG:
         self.m, self.style, self.block_size = model, style, block_size
         self.FT = np.ascontiguousarray(model.FT)
         mulhi = cpu_intrinsics()[1]
-        key = _key(model, style, "cpu", block_size, mulhi is not None, False, self.guard, self.counts)
+        key = _key(model, style, "cpu", block_size, mulhi is not None, False, self.guard, self.counts, True)
         self._key = key
         if key in _CACHE:
             self._run, self.compile_seconds = _CACHE[key], 0.0
@@ -2587,7 +2596,7 @@ class CpuEngineG:
             return
         t0 = time.perf_counter()
         w = nb.njit(error_model="numpy")(make_walker(model, style, block_size=block_size, mulhi=mulhi,
-                                                    guard=self.guard, counts=self.counts))
+                                                    guard=self.guard, counts=self.counts, det=True))
 
         @nb.njit(parallel=True, error_model="numpy")
         def run(X, S, EV, MX, tau, FT):
@@ -2741,7 +2750,7 @@ class GpuEngineG:
 
     One function is written per model.  CUDA compiles it with Numba; Metal compiles direct MSL (or transpiles
     fallback cases).  Either way the walker keeps a walker's counts in registers (or block-incremental L1 state)
-    and reads the rates as literals.  ``guard=True`` enables the exact E4c Theorem 1 wrap guard on both CUDA
+    and reads the rates as literals.  ``guard=True`` enables the exact wrap guard on both CUDA
     and Metal. ``reuse_workspace=True`` retains one exact-walker-count set of input and accumulator buffers
     between calls; outputs remain host snapshots and ``release()`` drops the retained buffers. The default
     allocates per segment.
@@ -2778,8 +2787,9 @@ class GpuEngineG:
 
         _native_popc, native_mulhi = getattr(self.backend, "integer_intrinsics", lambda: (None, None))()
         native_clz = getattr(self.backend, "clz_intrinsic", lambda: None)()
+        self.det = self.backend.name != "metal"           # Metal: float32 kernels, its translator keeps math.*
         key = _key(model, style, self.backend.name, block_size, native_mulhi is not None, native_clz is not None,
-                   self.guard, self.counts)
+                   self.guard, self.counts, self.det)
         if key in _CACHE:
             self._kernels, self.compile_seconds = _CACHE[key], 0.0      # was self._kern: a second engine for the same model failed
         else:
@@ -2798,7 +2808,8 @@ class GpuEngineG:
                     )
                 nlog_fn = make_nlog_clz(native_clz) if native_clz is not None else _nlog
                 w = make_walker(model, style, self.backend.device_function(nlog_fn), block_size, native_mulhi,
-                                guard=self.guard, counts=self.counts)
+                                guard=self.guard, counts=self.counts, det=self.det,
+                                djit=self.backend.device_function, dkey=self.backend.name)
                 constants = {k: v for k, v in w.__ezg_env__.items() if k != "walker"}   # the rate literals
                 walk = KernelSpec(
                     "kern", self.backend.device_function(w), scalars={"tau": np.float64},

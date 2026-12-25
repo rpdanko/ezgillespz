@@ -1,4 +1,4 @@
-# tlbr_gstore.py (4 Dec 2026; Jim Q16 / p. 15: graph store vs NFsim, J. R. Faeder's protocol)   2026-12-04 08:47
+# tlbr_gstore.py (4 Dec 2026; review Q16: graph store vs NFsim, J. R. Faeder's protocol)   2026-12-04 08:47
 # kernel copy: package afb31c4a89f3 (ezgillespz.nf.gstore: gstore 6 (30 Oct 2026): BioNetGen XML in); numba threads 16; NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe, 16 processes; machine desktop
 
 === sol_x1: 750 molecules; gstore CPU, 512 trajectories, dt 1, t_end 30, awake cap 400 s

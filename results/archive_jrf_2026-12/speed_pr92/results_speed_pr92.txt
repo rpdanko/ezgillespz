@@ -1,4 +1,4 @@
-# results_speed_stack.txt - release gate step 7 for akutuva21's Metal stack (#89 runtime, #92 compact layout)
+# results_speed_stack.txt - speed check of the Metal stack (runtime, compact layout)
 # written 2026-12-03 13:25 by speed_stack.py --collate; GPU: NVIDIA GeForce RTX 5070 Ti
 # main  <project>\speed_pr92_20261203\wt_main
 # pr92  <project>\speed_pr92_20261203\wt_pr92
@@ -57,5 +57,5 @@ fn   toggle2_fn         GPU generated (computed)    2905.2    3337.6    1.149  y
 fn   toggle2_fn         GPU generated (tables)     42360.4   42671.6    1.007  yes   pr92 same
 
 # pr92 / main over 48 rows: geometric mean 1.027, min 0.877, max 1.468
-# speed: no threshold (RELEASE_GATE step 7): the owner answers ready / not
-VERDICT: PASS (identity I1, I2 on every row; speed table for the owner)
+# speed: no threshold: reported, not judged
+VERDICT: PASS (identity I1, I2 on every row; speed table reported)

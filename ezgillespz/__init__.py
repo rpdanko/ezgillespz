@@ -13,6 +13,7 @@ Modules
   compact_kernel     species-centred kernel storing only the species present (large networks; functional rates)
   rule_kernel        rule-level population kernel (prototype; products looked up in a dictionary)
   weighted_ensemble  weighted-ensemble loop (WESTPA split/merge resampling, recycling, bins) on top of the kernels
+  bngl               BioNetGen rule files (.bngl): BioNetGen writes the network, which is cached
   bng_expr           BioNetGen function expressions: parse, evaluate, emit kernel source
   kernel_variant     the compact kernel with unsigned array indices (a measured CPU speed-up)
 
@@ -31,10 +32,10 @@ import numpy as _np
 from .network import NetModel, choose_scale, seeds_for
 from ._cuda import CUDA_IMPORT_ERROR
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["NetModel", "choose_scale", "seeds_for", "load_net", "prepare", "make_engine", "tile",
            "gpu_available", "gpu_backend", "CUDA_IMPORT_ERROR", "ENGINES", "GENERATED_MAX_REACTIONS", "MODELS_DIR",
-           "simulate", "TimeCourse", "list_models", "why_no_gpu"]
+           "simulate", "TimeCourse", "bngl", "list_models", "why_no_gpu", "scale_for_bound"]
 
 _REPO_MODELS = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "models")
 _PACKAGED_MODELS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "models")
@@ -58,9 +59,10 @@ def _generated_too_big(model):
 
 
 def gpu_available():
-    """True if a GPU is usable: numba-cuda sees a CUDA GPU, or the Metal backend sees an Apple GPU."""
-    from ._backend import CudaBackend, MetalBackend
-    return CudaBackend.is_available() or MetalBackend.is_available()
+    """True if a GPU is usable: numba-cuda sees a CUDA GPU, or the Metal backend sees an Apple GPU; with
+    EZG_BACKEND set, checks the requested backend ('cpu' returns False)."""
+    from ._backend import gpu_available as _available
+    return _available()
 
 
 def why_no_gpu():
@@ -70,7 +72,7 @@ def why_no_gpu():
 
 
 def gpu_backend():
-    """The backend device="gpu" resolves to on this machine ("cuda", "metal"), or None if there is no GPU."""
+    """The backend device="gpu" resolves to on this machine ("cuda", "metal", "hip"), or None if there is no GPU."""
     from ._backend import get_backend
     b = get_backend("auto")
     return b.name if b else None
@@ -83,8 +85,26 @@ def list_models():
     return sorted(f[:-4] for f in _os.listdir(MODELS_DIR) if f.endswith(".net"))
 
 
-def load_net(path, name=None, params=None):
-    """A NetModel from a BioNetGen .net file. A bare model name ("exmisa", or "exmisa.net") that is not a file is
+def _not_a_net(path, text):
+    """Why a file that load_net was given is not a BioNetGen network, or None if it looks like one."""
+    import re
+    has = lambda what: re.search(r"^\s*begin\s+%s\b" % what, text, re.M)
+    if has("reactions") or (has("species") and not has(r"reaction\s+rules")):
+        return None
+    nm = _os.path.basename(path)
+    if has(r"reaction\s+rules") or has(r"seed\s+species") or has(r"molecule\s+types"):
+        return "%s holds BioNetGen rules, not a network: name it .bngl and BioNetGen is called for you" % nm
+    if "<sbml" in text[:4096]:
+        return "%s is an SBML file: read it with ezgillespz.sbml" % nm
+    if text.lstrip("\ufeff \t\r\n").startswith("<"):
+        return "%s is an XML file, not a BioNetGen network: BioNetGen XML is read by ezgillespz.nf" % nm
+    return "%s is not a BioNetGen network (.net) or rule file (.bngl): it has no 'begin species' block" % nm
+
+
+def load_net(path, name=None, params=None, bng_timeout=None):
+    """A NetModel from a BioNetGen .net file, or from a .bngl rule file, whose network is then made by the package's own
+    reader or by BioNetGen 2 (ezgillespz.bngl says which, where BioNetGen is looked for, and what is done with the
+    file's actions). bng_timeout: seconds that may take (default 600). A bare model name ("exmisa", or "exmisa.net") that is not a file is
     looked up among the example models (list_models()).
     params: {parameter name: value} overrides (NetModel)."""
     path = _os.fspath(path)
@@ -97,8 +117,17 @@ def load_net(path, name=None, params=None):
             if _os.path.dirname(path) == "":
                 raise FileNotFoundError("no file %r, and no example model of that name; the example models are: %s"
                                         % (path, ", ".join(list_models()) or "(none found in %s)" % MODELS_DIR))
-    with open(path) as f:
-        text = f.read()
+    if _os.path.isdir(path):
+        raise ValueError("%s is a folder: give a .net or .bngl file" % path)
+    if path.lower().endswith(".bngl"):
+        from .bngl import network_text
+        text = network_text(path, timeout=bng_timeout)
+    else:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        why = _not_a_net(path, text)
+        if why:
+            raise ValueError(why)
     return NetModel(text, name or _os.path.splitext(_os.path.basename(path))[0], params=params)
 
 
@@ -139,6 +168,53 @@ def prepare(model, target_events=2000.0, headroom_bits=6, rounds=6):
         tau *= target_events / ev_mean
     model.check_rounding(stacklevel=3)                    # the final scale's rounded constants, once (network.RATE_TOL)
     return tau
+
+
+def scale_for_bound(model, max_total=None, states=None, headroom_bits=1, rounding=None, subunit=None):
+    """Set the model's fixed-point scale from a known bound on the total rate instead of a pilot from x0: the finest
+    scale at which the largest total rate, in fixed point with every constant rounded UP (as a thinned engine runs
+    it), stays at or below 2^(62 - headroom_bits). Returns the bits chosen.
+
+    max_total  an upper bound on the total rate (model units) over every state the walkers can reach; or
+    states     rows of states (n, ns) whose largest total rate is that bound (e.g. every state of a finite chain;
+               for a one-molecule chain, the unit rows). Exactly one of the two.
+    subunit    passed to set_scale ("up": constants below one unit rounded up and thinned; make_engine(thin=True)).
+    The check uses integers: sum over reactions of (ceil(k 2^bits) or 1) h(x) for each row of `states` (or the
+    float bound times 2^bits, rounded up, plus one unit per reaction); the scale is coarsened until it holds."""
+    import math
+    from fractions import Fraction
+    from .network import SCALE_MIN, SCALE_MAX
+    if (max_total is None) == (states is None):
+        raise ValueError("give exactly one of max_total and states")
+    if states is not None:
+        X = _np.atleast_2d(_np.asarray(states, dtype=_np.float64))
+        if X.shape[1] != model.ns:
+            raise ValueError("states has %d columns, the model %d species" % (X.shape[1], model.ns))
+        if model.has_functions:
+            raise ValueError("states: constant rate laws only (functional rates are rounded per state); give max_total")
+        H = model.propensities(X) / _np.where(model.rates > 0, model.rates, 1.0)[None, :]   # h(x): the combinatorial factor
+        H = _np.rint(H)
+        top = float((model.propensities(X)).sum(axis=1).max())
+    else:
+        H, top = None, float(max_total)
+    if not top > 0:
+        raise ValueError("the bound on the total rate must be positive")
+    lim = 1 << (62 - int(headroom_bits))
+    bits = min(SCALE_MAX, 62 - int(headroom_bits) - int(math.ceil(math.log2(top))))
+    kmax = float(model.rates.max())
+    if kmax > 0:
+        bits = min(bits, 61 - int(math.floor(math.log2(kmax))))
+    while bits >= SCALE_MIN:
+        Kup = [0 if not k > 0 else max(1, math.ceil(Fraction(float(k)) * Fraction(2) ** bits)) for k in model.rates]
+        if H is not None:
+            worst = max(sum(Kup[j] * int(h[j]) for j in range(model.nr) if h[j] > 0) for h in H)
+        else:
+            worst = math.ceil(Fraction(top) * Fraction(2) ** bits) + model.nr
+        if worst <= lim:
+            break
+        bits -= 1
+    model.set_scale(bits, rounding=rounding, subunit=subunit)
+    return bits
 
 
 def make_engine(model, kind="compact", device="cpu", capacity=None, thin=False, exact_choice=False, **kw):
@@ -188,8 +264,13 @@ def make_engine(model, kind="compact", device="cpu", capacity=None, thin=False, 
     from . import codegen_kernel as cg, compact_kernel as ck, species_kernel as sk, network as nw
     if getattr(model, "scale_bits", None) is None:
         raise ValueError("set the fixed-point scale first (ezgillespz.prepare or model.set_scale)")
-    if device not in ("cpu", "gpu", "metal", "cuda"):
-        raise ValueError("device must be 'cpu', 'gpu' (CUDA if present, Metal otherwise), 'cuda' or 'metal'")
+    sub_q = tuple(getattr(model, "subunit_q", ()) or ())
+    if sub_q and (thin is None or thin is False):
+        raise ValueError("%d rate constants are below one fixed-point unit at scale 2^%d and were rounded up to one "
+                         "unit (set_scale(..., subunit='up')): only a thinned engine runs them exactly; use thin=True"
+                         % (len(sub_q), model.scale_bits))
+    if device not in ("cpu", "gpu", "metal", "cuda", "hip"):
+        raise ValueError("device must be 'cpu', 'gpu' (CUDA if present, Metal otherwise; EZG_BACKEND overrides), 'cuda', 'metal' or 'hip'")
     from ._backend import get_backend
     backend = get_backend("auto" if device == "gpu" else device)
     if device != "cpu" and backend is None:
@@ -206,6 +287,11 @@ def make_engine(model, kind="compact", device="cpu", capacity=None, thin=False, 
             raise ValueError("unknown engine %r; one of auto, %s" % (kind, ", ".join(ENGINES)))
         off = thin is None or thin is False
         pl = th.plan(model, None if thin is True else float("inf") if off else float(thin), fn=(kind == "compact"))
+        if sub_q:                                   # every sub-unit constant thinned, and exact within the tolerance
+            miss = [q for q in sub_q if q not in pl.thin]
+            if miss or pl.rounding_thinned > pl.tol:
+                raise ValueError("sub-unit constants: %d not thinned at tolerance %g, largest thinned rounding %.3g; "
+                                 "a finer scale (more bits) or thin=True" % (len(miss), pl.tol, pl.rounding_thinned))
         if pl.thin or (kind == "compact" and pl.thin_fn) or exact_choice:
             return th.make_engine(model, kind, backend, pl, bool(exact_choice), capacity=capacity, **kw)
         eng = make_engine(model, kind, device, capacity, **kw)      # nothing to thin: the trunk engine itself
@@ -248,4 +334,5 @@ def make_engine(model, kind="compact", device="cpu", capacity=None, thin=False, 
     raise ValueError("unknown engine %r; one of auto, %s" % (kind, ", ".join(ENGINES)))
 
 
+from . import bngl                               # noqa: E402
 from .timecourse import simulate, TimeCourse     # noqa: E402  (needs load_net, prepare, make_engine above)

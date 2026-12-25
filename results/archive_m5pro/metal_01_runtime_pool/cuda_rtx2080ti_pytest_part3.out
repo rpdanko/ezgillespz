@@ -4,7 +4,7 @@ name, compute_cap, memory.total [MiB]
 NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
 === PART 3A: gstore + cache_key + clock + backend + pick_device ===
 ============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
 cachedir: .pytest_cache
 rootdir: /scr/58112989/src
 configfile: pyproject.toml
@@ -63,7 +63,7 @@ SKIPPED [1] tests/test_clock.py:41: needs clang++ on an LP64 platform (MSL's lon
 ================== 46 passed, 1 skipped in 376.31s (0:06:16) ===================
 === PART 3B: test_weighted_ensemble.py (-k not max_launch_events) ===
 ============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
 cachedir: .pytest_cache
 rootdir: /scr/58112989/src
 configfile: pyproject.toml
@@ -82,7 +82,7 @@ SKIPPED [1] tests/test_weighted_ensemble.py:75: could not import 'westpa': No mo
 ================== 6 passed, 1 skipped, 1 deselected in 9.80s ==================
 === PART 3C: test_gpu.py::test_gpu_we_max_launch_events[compact] ===
 ============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
 cachedir: .pytest_cache
 rootdir: /scr/58112989/src
 configfile: pyproject.toml

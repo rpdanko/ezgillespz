@@ -1,4 +1,4 @@
-"""Parameter-name conventions of the research engine that the package's NetModel must not misread:
+"""Parameter-name conventions of the development engine that the package's NetModel must not misread:
 a rate that is exactly a parameter named inst_* is an instantaneous reaction - refused, since read as a
 constant it is a different model; nv_* is a volume-free rate - kept as a constant and given volume class 0 by growth."""
 import numpy as np

@@ -679,6 +679,12 @@ def _get_source(fn) -> str:
     raise ValueError(f"Cannot retrieve source for {fn!r}")
 
 
+def _returns_value(fn_def) -> bool:
+    """Whether a function returns a value anywhere. One that never does is emitted `void`: typed `long` it would fall
+    off its end, which is undefined behaviour in C++ (clang made such a HIP kernel unreachable)."""
+    return any(isinstance(nd, ast.Return) and nd.value is not None for nd in ast.walk(fn_def))
+
+
 def function_ast(fn) -> ast.FunctionDef:
     """The ast.FunctionDef of a kernel function (module-level, nested, or exec-compiled)."""
     src = _get_source(fn)
@@ -736,7 +742,7 @@ class Transpiler:
         self._float_type: str = F64 if self._soft_f64 else float_type
         self._tmp_id: int     = 0
         self._cur_ret_t: str | None = None
-        if self._soft_f64:
+        if self._soft_f64 or self._float_type == F64:
             self._struct_by_name["Ret_f64_frexp"] = (F64, I64)
         # module-level 1-D numpy arrays read by the kernels (e.g. the integer clock's tables): emitted once as
         # program-scope `constant` arrays.  name -> (msl element type, values)
@@ -1145,7 +1151,7 @@ class Transpiler:
         if isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name):
             if fn.value.id == "math":
                 if fn.attr == "frexp":
-                    return "Ret_f64_frexp" if self._soft_f64 else UNKNOWN
+                    return "Ret_f64_frexp" if (self._soft_f64 or self._float_type == F64) else UNKNOWN
                 if fn.attr == "ldexp":
                     return F64 if self._soft_f64 else self._float_type
                 if fn.attr in _MATH_BOOL_FNS:
@@ -1358,7 +1364,7 @@ class Transpiler:
                         rt = self._resolve_t(self._infer_expr(node.value, ret_types)[1])
                         ret_t = rt if ret_t == UNKNOWN else self._join_t(ret_t, rt)
             if ret_t == UNKNOWN:
-                ret_t = I64
+                ret_t = I64 if _returns_value(fn_def) else "void"   # falling off a non-void function is UB in C++
             self._fn_ret[name] = ret_t
             emitted = self._emit_static_fn(fn_def, param_types, all_types,
                                            array_params=array_params, name=name, ret_t=ret_t,
@@ -1404,7 +1410,7 @@ class Transpiler:
         if ret_t is None:
             ret_types = dict(all_types)
             ret_types.update(param_types)
-            ret_t = self._fn_ret.get(name, self._fn_ret.get(fn_def.name, I64))
+            ret_t = self._fn_ret.get(name, self._fn_ret.get(fn_def.name, I64 if _returns_value(fn_def) else "void"))
             for node in ast.walk(fn_def):
                 if isinstance(node, ast.Return) and isinstance(node.value, ast.Tuple):
                     ret_t = self._struct_name_for(name, node.value, ret_types)
@@ -2094,6 +2100,14 @@ class Transpiler:
                         emitted = [self._emit_expr(a, types) for a in node.args]
                         args_f32 = [f"f64_to_f32({self._cast_expr(e, at, F64)})" for e, at in emitted]
                         return (f"f64_from_f32({fn.attr}({', '.join(args_f32)}))", F64)
+                if not self._soft_f64 and self._float_type == F64:
+                    if fn.attr == "frexp":
+                        arg, at = self._emit_expr(node.args[0], types)
+                        return (f"f64_frexp({self._cast_expr(arg, at, F64)})", "Ret_f64_frexp")
+                    if fn.attr == "ldexp":
+                        a0, t0 = self._emit_expr(node.args[0], types)
+                        a1, t1 = self._emit_expr(node.args[1], types)
+                        return (f"ldexp({self._cast_expr(a0, t0, F64)}, (int)({a1}))", F64)
                 if fn.attr in _MATH_FNS:
                     emitted = [self._emit_expr(a, types) for a in node.args]
                     rt = self._resolve_t(F32 if any(at == F32 for _, at in emitted) else F64)

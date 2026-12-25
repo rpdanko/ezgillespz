@@ -278,7 +278,7 @@ class LazyWeightedEnsemble:
             chunks = 1
             if self.device == "gpu" and expected:
                 chunks = max(1, int(math.ceil(1.3 * expected / self.max_launch_events)))
-            if getattr(eng, "backend_name", None) == "metal":
+            if getattr(eng, "backend_name", None) in ("metal", "hip"):
                 o = eng.segment(SID, CNT, self.ens.N, seed, self.tau, chunks=chunks, _nocopy=True)
             else:
                 o = eng.segment(SID, CNT, self.ens.N, seed, self.tau, chunks=chunks)

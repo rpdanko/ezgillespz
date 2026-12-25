@@ -160,8 +160,9 @@ class _MetalBufferOwner:
         }
 
 
-def alloc_packed_state(gm, n: int, zero: bool = True):
-    """Allocate one 64-byte-aligned shared MetalArray for all 30 canonical walker state arrays.
+def alloc_packed_state(gm, n: int, zero: bool = True, rt=_metal):
+    """Allocate one 64-byte-aligned shared MetalArray for all 30 canonical walker state arrays (rt: the runtime that
+    holds it, `_metal` or, on AMD, `_hip_nf`, whose host view keeps its own memory alive).
 
     Returns (metal_buf, views_dict, offsets_dict).
     """
@@ -177,15 +178,15 @@ def alloc_packed_state(gm, n: int, zero: bool = True):
         layouts.append((nm, dtype, shape, cur, nbytes))
         cur += max(nbytes, 1)
     total = (cur + 63) & ~63
-    buf = _metal.device_array(total, np.uint8, zero=bool(zero))
-    base = np.array(_MetalBufferOwner(buf), copy=False)
+    buf = rt.device_array(total, np.uint8, zero=bool(zero))
+    base = np.array(_MetalBufferOwner(buf), copy=False) if rt is _metal else buf._mapped_view()
     views = {}
     for nm, dtype, shape, off, nbytes in layouts:
         views[nm] = base[off:off + nbytes].view(dtype).reshape(shape)
     return buf, views, offsets
 
 
-def alloc_compact_private_state(gm, n: int):
+def alloc_compact_private_state(gm, n: int, rt=_metal):
     """Allocate one 64-byte-aligned GPU-private MetalArray with int16 indices & uint32 BFS stamps.
 
     Returns (metal_buf, offsets_dict).
@@ -205,11 +206,11 @@ def alloc_compact_private_state(gm, n: int):
         offsets[nm] = cur
         cur += max(nbytes, 1)
     total = (cur + 63) & ~63
-    buf = _metal.device_array(total, np.uint8, storage_mode=_metal.STORAGE_PRIVATE, zero=False)
+    buf = rt.device_array(total, np.uint8, storage_mode=rt.STORAGE_PRIVATE, zero=False)
     return buf, offsets
 
 
-def pack_static_tables(gm):
+def pack_static_tables(gm, rt=_metal):
     """Pack all 38 model tables + st0 into one 8-byte-aligned read-only MetalArray."""
     cached = getattr(gm, "_metal_static_blob", None)
     if cached is not None:
@@ -227,7 +228,7 @@ def pack_static_tables(gm):
             blob.append(0)
         blob_bytes = bytes(blob)
         gm._metal_static_blob = (blob_bytes, offsets)
-    buf = _metal.to_device(np.frombuffer(blob_bytes, np.uint8))
+    buf = rt.to_device(np.frombuffer(blob_bytes, np.uint8))
     return buf, offsets
 
 
@@ -272,30 +273,62 @@ def pack_params(state_offs: dict, table_offs: dict, gm, n: int, tau: float,
     return struct.pack(_PARAM_STRUCT_FMT, *vals)
 
 
-def emit_msl(flags: tuple[int, int, int, int, int], bud: int, jmax: int, compact: int = 1, lanes: int = 1) -> str:
-    """Emit complete MSL source for gstore (k_init, k_walk, k_export) for a given variant."""
+_PTBL_NAMES = ("PI", "K_TAB", "SH_TAB", "L_TAB", "T_BREAK", "THIN_THR")
+
+_PARAM_EXTRA_FIELDS = [
+    ("poff_PI",       "ulong", "Q"),
+    ("poff_K_TAB",    "ulong", "Q"),
+    ("poff_SH_TAB",   "ulong", "Q"),
+    ("poff_L_TAB",    "ulong", "Q"),
+    ("poff_T_BREAK",  "ulong", "Q"),
+    ("poff_THIN_THR", "ulong", "Q"),
+    ("t0_bits",       "ulong", "Q"),
+    ("K_SETS",        "int",   "i"),
+    ("M_SEGS",        "int",   "i"),
+]
+
+
+def emit_msl(
+    flags: tuple[int, int, int, int, int],
+    bud: int,
+    jmax: int,
+    compact: int = 1,
+    lanes: int = 1,
+    has_params: int = 0,
+    has_tv: int = 0,
+) -> str:
+    """Emit complete MSL source for gstore (k_init, k_walk, optional k_recalc, optional k_export)."""
     from ezgillespz._py2msl import agx_nlog_msl_helpers, agx_clock_msl_helpers
     from ezgillespz.nf._f64_msl import F64_CLOCK_MSL
 
+    hp = int(bool(has_params))
+    htv = int(bool(has_tv))
+    if htv and not hp:
+        raise ValueError("has_tv=1 requires has_params=1")
+
     leaf, instr, uf, delta, coop = (int(x) for x in flags)
-    struct_lines = "\n".join(f"    {mtype} {nm};" for nm, mtype, _ in _PARAM_FIELDS)
+    fields = list(_PARAM_FIELDS) + (_PARAM_EXTRA_FIELDS if hp else [])
+    struct_lines = "\n".join(f"    {mtype} {nm};" for nm, mtype, _ in fields)
     agx_helpers = agx_nlog_msl_helpers() + agx_clock_msl_helpers(u64_to_f32=True, fast_ticks=False) + F64_CLOCK_MSL
+    ctx_pt = "\n    const device uchar* pt;" if hp else ""
 
     header = f"""#include <metal_stdlib>
 using namespace metal;
 
-#define LEAF    {leaf}
-#define INSTR   {instr}
-#define UF      {uf}
-#define DELTA   {delta}
-#define COOP     {coop}
-#define COMPACT  {int(compact)}
-#define LANES    {int(lanes)}
-#define LANES_SH {int(lanes).bit_length() - 1}
-#define LANES_M  {int(lanes) - 1}
-#define LANES_BM 0x{((1 << int(lanes)) - 1):08X}u
-#define BUD      {int(bud)}
-#define JMAX     {int(jmax)}L
+#define LEAF       {leaf}
+#define INSTR      {instr}
+#define UF         {uf}
+#define DELTA      {delta}
+#define COOP       {coop}
+#define COMPACT    {int(compact)}
+#define LANES      {int(lanes)}
+#define LANES_SH   {int(lanes).bit_length() - 1}
+#define LANES_M    {int(lanes) - 1}
+#define LANES_BM   0x{((1 << int(lanes)) - 1):08X}u
+#define BUD        {int(bud)}
+#define JMAX       {int(jmax)}L
+#define HAS_PARAMS {hp}
+#define HAS_TV     {htv}
 
 #if COMPACT
 typedef short idx_t;
@@ -333,6 +366,7 @@ constant long FC_HAS_CTX [[function_constant(4)]];
 #define C_PARK_PAIR 4L
 #define C_CONT      5L
 #define C_CONT_PAIR 6L
+#define C_THIN      7L
 
 {agx_helpers}
 
@@ -343,7 +377,7 @@ struct GStoreParams {{
 struct Ctx {{
     device uchar* st;
     constant uchar* tb;
-    constant GStoreParams* p;
+    constant GStoreParams* p;{ctx_pt}
 }};
 """
     return header + _MSL_BODY
@@ -417,6 +451,14 @@ _MSL_BODY = r"""
 #define P_CLS_PTR   ((constant int*)(ctx.tb + ctx.p->off_p_cls))
 #define P_OFF_PTR   ((constant long*)(ctx.tb + ctx.p->off_p_off))
 #define ST0_PTR     ((constant char*)(ctx.tb + ctx.p->off_st0))
+#if HAS_PARAMS
+#define PI_PTR       ((const device int*)(ctx.pt + ctx.p->poff_PI))
+#define K_TAB_PTR    ((const device ulong*)(ctx.pt + ctx.p->poff_K_TAB))
+#define SH_TAB_PTR   ((const device int*)(ctx.pt + ctx.p->poff_SH_TAB))
+#define L_TAB_PTR    ((const device ulong*)(ctx.pt + ctx.p->poff_L_TAB))
+#define T_BREAK_PTR  ((const device ulong*)(ctx.pt + ctx.p->poff_T_BREAK))
+#define THIN_THR_PTR ((const device ulong*)(ctx.pt + ctx.p->poff_THIN_THR))
+#endif
 
 // ----------------------------------------------------------------------------- primitives
 inline int div_nc(Ctx ctx, int s) {
@@ -456,6 +498,35 @@ inline ulong krate(ulong a, ulong k, int sh) {
     if (out == 0UL && a != 0UL) out = 1UL;
     return out;
 }
+
+#if HAS_TV
+inline int thin_accept(Ctx ctx, int i, int r, ulong t, thread ulong& s) {
+    int M = ctx.p->M_SEGS;
+    int R = GET_R();
+    int pi = PI_PTR[i];
+    f64_t t_abs = f64_add(ctx.p->t0_bits, t);
+    const device ulong* tbr = T_BREAK_PTR;
+    int lo = 0;
+    int hi = M;
+    while (lo < hi) {
+        int mid = (lo + hi) >> 1;
+        if (f64_le(tbr[mid], t_abs)) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    int seg = lo - 1;
+    if (seg < 0) return -1;
+    ulong thr = THIN_THR_PTR[((long)pi * (long)M + (long)seg) * (long)R + (long)r];
+    if (thr == 0UL) return 0;
+    if (thr != 0xFFFFFFFFFFFFFFFFUL) {
+        s = s + GAMMA;
+        if (mix64(s) >= thr) return 0;
+    }
+    return 1;
+}
+#endif
 
 // ----------------------------------------------------------------------------- graph store helpers
 inline int ctxok(Ctx ctx, int i, int m, int excl, int e0, int e1) {
@@ -1159,6 +1230,10 @@ inline int set_rates(Ctx ctx, int i) {
     device const int* NIMG = NIMG_PTR + (long)i * (long)P;
     device const long* DD = DD_PTR + (long)i * (long)R;
     device ulong* CUM = CUM_PTR + (long)i * (long)ctx.p->CUM_STRIDE;
+#if HAS_PARAMS
+    int pi = PI_PTR[i];
+    long rbase = (long)pi * (long)R;
+#endif
     int ovf = 0;
     ulong g = 0UL;
     for (int b = 0; b < NB; ++b) {
@@ -1177,11 +1252,19 @@ inline int set_rates(Ctx ctx, int i) {
                 if (v < 0L) return 2;
                 a = (ulong)v;
             }
+#if HAS_PARAMS
+            if (a > (L_TAB_PTR[rbase + r] >> 2UL)) {
+                ovf = 1;
+                a = 0UL;
+            }
+            ulong cr = krate(a, K_TAB_PTR[rbase + r], SH_TAB_PTR[rbase + r]);
+#else
             if (a > (R_L_PTR[r] >> 2UL)) {
                 ovf = 1;
                 a = 0UL;
             }
             ulong cr = krate(a, R_K_PTR[r], R_SH_PTR[r]);
+#endif
             CUM[r] = cr;
             bt += cr;
         }
@@ -1307,12 +1390,21 @@ kernel void k_init(
     device uchar* state [[buffer(0)]],
     constant uchar* tbl [[buffer(1)]],
     constant GStoreParams& prm [[buffer(2)]],
+#if HAS_PARAMS
+    const device uchar* ptbl [[buffer(3)]],
+    const device uchar* hstate [[buffer(4)]],
+#else
     const device uchar* hstate [[buffer(3)]],
+#endif
     uint gid [[thread_position_in_grid]])
 {
     int i = (int)gid;
     if (i >= prm.nwalkers) return;
+#if HAS_PARAMS
+    Ctx ctx = {state, tbl, &prm, ptbl};
+#else
     Ctx ctx = {state, tbl, &prm};
+#endif
     int NM = prm.NM;
     int NSITE = prm.NSITE;
     int P = GET_P();
@@ -1515,11 +1607,18 @@ kernel void k_walk(
     device uchar* state [[buffer(0)]],
     constant uchar* tbl [[buffer(1)]],
     constant GStoreParams& prm [[buffer(2)]],
+#if HAS_PARAMS
+    const device uchar* ptbl [[buffer(3)]],
+#endif
     uint gid [[thread_position_in_grid]])
 {
     int i = (int)gid;
     if (i >= prm.nwalkers) return;
+#if HAS_PARAMS
+    Ctx ctx = {state, tbl, &prm, ptbl};
+#else
     Ctx ctx = {state, tbl, &prm};
+#endif
     if (EV_PTR[i] < 0L) return;
 
     int NM = prm.NM;
@@ -1582,6 +1681,20 @@ kernel void k_walk(
             rr -= v;
             r += 1;
         }
+
+#if HAS_TV
+        {
+            int th = thin_accept(ctx, i, r, t, s);
+            if (th < 0) {
+                ev = BADSEL_FLAG;
+                break;
+            }
+            if (th == 0) {
+                nulls += 1L;
+                continue;
+            }
+        }
+#endif
 
         if (R_KIND_PTR[r] == 1) {
             int p = R_PAT_PTR[r * 2];
@@ -2141,6 +2254,14 @@ inline SelectOut step_select(Ctx ctx, int i, ulong s, ulong t) {
         r += 1;
     }
 
+#if HAS_TV
+    {
+        int th = thin_accept(ctx, i, r, t, s);
+        if (th < 0) return {BADSEL_FLAG, s, t, tot, draws, 0, 0, 0};
+        if (th == 0) return {C_THIN, s, t, tot, draws, 0, 0, 0};
+    }
+#endif
+
     if (R_KIND_PTR[r] == 1) {
         int p = R_PAT_PTR[r * 2];
         ulong n = (ulong)(long)NIMG[p];
@@ -2352,6 +2473,14 @@ inline SelectOut step_select_head(Ctx ctx, int i, ulong s, ulong t) {
         r += 1;
     }
 
+#if HAS_TV
+    {
+        int th = thin_accept(ctx, i, r, t, s);
+        if (th < 0) return {BADSEL_FLAG, s, t, tot, 0L, 0, 0, 0};
+        if (th == 0) return {C_THIN, s, t, tot, 0L, 0, 0, 0};
+    }
+#endif
+
     if (R_KIND_PTR[r] == 1) {
         int p = R_PAT_PTR[r * 2];
         ulong n = (ulong)(long)NIMG[p];
@@ -2372,10 +2501,17 @@ kernel void k_walk(
     device uchar* state [[buffer(0)]],
     constant uchar* tbl [[buffer(1)]],
     constant GStoreParams& prm [[buffer(2)]],
+#if HAS_PARAMS
+    const device uchar* ptbl [[buffer(3)]],
+#endif
     uint gid [[thread_position_in_grid]],
     uint lane [[thread_index_in_simdgroup]])
 {
+#if HAS_PARAMS
+    Ctx ctx = {state, tbl, &prm, ptbl};
+#else
     Ctx ctx = {state, tbl, &prm};
+#endif
     int i = (int)(gid >> LANES_SH);
     uint g = lane & (uint)LANES_M;
     ushort wbase = (ushort)(lane & ~(uint)LANES_M);
@@ -2417,6 +2553,10 @@ kernel void k_walk(
             } else if (sel.code < 0L) {
                 fl = sel.code;
                 live = 0;
+#if HAS_TV
+            } else if (sel.code == C_THIN) {
+                nu += 1L;
+#endif
             } else if (sel.code == C_CONT_PAIR) {
                 do_pair = 1;
                 do_apply = 1;
@@ -2579,10 +2719,17 @@ kernel void k_walk(
     device uchar* state [[buffer(0)]],
     constant uchar* tbl [[buffer(1)]],
     constant GStoreParams& prm [[buffer(2)]],
+#if HAS_PARAMS
+    const device uchar* ptbl [[buffer(3)]],
+#endif
     uint gid [[thread_position_in_grid]],
     uint lane [[thread_index_in_simdgroup]])
 {
+#if HAS_PARAMS
+    Ctx ctx = {state, tbl, &prm, ptbl};
+#else
     Ctx ctx = {state, tbl, &prm};
+#endif
     int i = (int)gid;
     int live = 0;
     ulong s = 0UL;
@@ -2614,6 +2761,10 @@ kernel void k_walk(
             } else if (sel.code < 0L) {
                 fl = sel.code;
                 live = 0;
+#if HAS_TV
+            } else if (sel.code == C_THIN) {
+                nu += 1L;
+#endif
             } else if (sel.code == C_PARK_PAIR) {
                 park_pair = 1;
                 do_apply = 1;
@@ -2712,6 +2863,24 @@ kernel void k_walk(
 }
 #endif
 #endif
+
+#if HAS_PARAMS
+kernel void k_recalc(
+    device uchar* state [[buffer(0)]],
+    constant uchar* tbl [[buffer(1)]],
+    constant GStoreParams& prm [[buffer(2)]],
+    const device uchar* ptbl [[buffer(3)]],
+    uint gid [[thread_position_in_grid]])
+{
+    int i = (int)gid;
+    if (i >= prm.nwalkers) return;
+    Ctx ctx = {state, tbl, &prm, ptbl};
+    if (EV_PTR[i] < 0L) return;
+    if (set_rates(ctx, i) != 0) {
+        EV_PTR[i] = OVERFLOW_FLAG;
+    }
+}
+#endif
 """
 
 _INIT_SIG = [
@@ -2721,10 +2890,25 @@ _INIT_SIG = [
     ("hstate", "array", "uchar", "B"),
 ]
 
+_INIT_PARAMS_SIG = [
+    ("state",  "array", "uchar", "B"),
+    ("tbl",    "array", "uchar", "B"),
+    ("prm",    "array", "uchar", "B"),
+    ("ptbl",   "array", "uchar", "B"),
+    ("hstate", "array", "uchar", "B"),
+]
+
 _WALK_SIG = [
     ("state", "array", "uchar", "B"),
     ("tbl",   "array", "uchar", "B"),
     ("prm",   "array", "uchar", "B"),
+]
+
+_WALK_PARAMS_SIG = [
+    ("state", "array", "uchar", "B"),
+    ("tbl",   "array", "uchar", "B"),
+    ("prm",   "array", "uchar", "B"),
+    ("ptbl",  "array", "uchar", "B"),
 ]
 
 _EXPORT_SIG = [
@@ -2738,12 +2922,15 @@ _METAL_SPEC_CACHE: dict = {}
 _METAL_LOCK = threading.Lock()
 
 
-def choose_lanes(flags: tuple[int, int, int, int, int], n: int, nm: int = 0) -> int:
+def choose_lanes(flags: tuple[int, int, int, int, int], n: int, nm: int = 0, hip: bool = False) -> int:
     """Select lanes-per-walker for gstore Metal walk kernel (1, 2, 4, 8, or 16).
 
     Targets ~8192 active GPU threads (256 simdgroups = 16 simdgroups/core on Apple M5 Pro)
     for large-graph memory-latency hiding, reduced warp divergence, and parallel JMAX
     rejection; targets ~2048 threads for small L2-resident graphs (NM < 200).
+    hip: measured on an RX 9070 XT. ~32768 threads fill the card; above ~1.6 million molecules in all (~200 MB of state,
+    far more than its caches hold) fewer walkers at a time are faster. A heuristic: 57 measured points average 98 % of the
+    best lane count's speed, the lowest 83 %; on models left out of the fit the lowest was 67 %. Any choice gives the same walkers.
     """
     if not int(flags[4]):
         return 1
@@ -2753,35 +2940,44 @@ def choose_lanes(flags: tuple[int, int, int, int, int], n: int, nm: int = 0) -> 
     n_i = int(n)
     if n_i <= 0:
         return 1
-    target = 8192
+    target = 32768 if hip else 8192
     lanes = 1
+    if hip and n_i * int(nm) > 1_600_000:
+        lanes = 16 if nm >= 500 else 8
     while lanes < 16 and n_i * (lanes * 2) <= target:
         lanes *= 2
     return lanes
 
 
 def metal_kernels(flags: tuple[int, int, int, int, int], bud: int, jmax: int,
-                  compact: int = 0, gm=None, lanes: int = 1):
-    """Compile and cache `(k_init, k_walk)` (or `(k_init, k_walk, k_export)` when `compact=1`).
+                  compact: int = 0, gm=None, lanes: int = 1, has_params: int = 0, has_tv: int = 0):
+    """Compile and cache gstore Metal kernels.
 
-    When `gm` is provided, specializes `(k_init, k_walk)` via Metal `[[function_constant]]`s
-    for `(NC, P, R, NB, has_ctx)`.
+    When `has_params=0` (default): returns `(k_init, k_walk)` or `(k_init, k_walk, k_export)`.
+    When `has_params=1`: returns `(k_init, k_walk, k_recalc, k_export)` (`k_export` is None if `compact=0`).
     """
     eff_lanes = int(lanes) if int(flags[4]) else 1
-    base_key = (tuple(int(x) for x in flags), int(bud), int(jmax), int(bool(compact)), eff_lanes)
+    hp = int(bool(has_params))
+    htv = int(bool(has_tv))
+    base_key = (tuple(int(x) for x in flags), int(bud), int(jmax), int(bool(compact)), eff_lanes, hp, htv)
     base = _METAL_KERNELS.get(base_key)
     if base is None:
         with _METAL_LOCK:
             base = _METAL_KERNELS.get(base_key)
             if base is None:
-                src = emit_msl(base_key[0], base_key[1], base_key[2], compact=base_key[3], lanes=base_key[4])
-                k_init = _metal.MetalKernel(src, "k_init", _INIT_SIG)
-                k_walk = _metal.MetalKernel(src, "k_walk", _WALK_SIG)
+                src = emit_msl(
+                    base_key[0], base_key[1], base_key[2],
+                    compact=base_key[3], lanes=base_key[4],
+                    has_params=hp, has_tv=htv,
+                )
+                k_init = _metal.MetalKernel(src, "k_init", _INIT_PARAMS_SIG if hp else _INIT_SIG)
+                k_walk = _metal.MetalKernel(src, "k_walk", _WALK_PARAMS_SIG if hp else _WALK_SIG)
+                k_recalc = _metal.MetalKernel(src, "k_recalc", _WALK_PARAMS_SIG) if hp else None
                 k_export = _metal.MetalKernel(src, "k_export", _EXPORT_SIG) if base_key[3] else None
-                base = (k_init, k_walk, k_export)
+                base = (k_init, k_walk, k_recalc, k_export)
                 _METAL_KERNELS[base_key] = base
 
-    k_init_b, k_walk_b, k_export = base
+    k_init_b, k_walk_b, k_recalc_b, k_export = base
     if gm is None:
         fc = ((0, 0), (1, 0), (2, 0), (3, 0), (4, 1))
     else:
@@ -2800,9 +2996,12 @@ def metal_kernels(flags: tuple[int, int, int, int, int], bud: int, jmax: int,
             if spec is None:
                 ki = k_init_b.specialize(fc)
                 kw = k_walk_b.specialize(fc)
-                spec = (ki, kw, k_export)
+                kr = k_recalc_b.specialize(fc) if k_recalc_b is not None else None
+                spec = (ki, kw, kr, k_export)
                 _METAL_SPEC_CACHE[spec_key] = spec
 
-    if compact:
+    if hp:
         return spec
+    if compact:
+        return spec[0], spec[1], spec[3]
     return spec[0], spec[1]

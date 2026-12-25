@@ -1,4 +1,4 @@
-=== pr102 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+=== rdme | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
   rdme/lat_16x16                   main=N/A           pr=   5.02 ms   (new port)
   ERROR (main): Traceback (most recent call last):
   File "~/scratch/paired_bench.py", line 588, in <module>

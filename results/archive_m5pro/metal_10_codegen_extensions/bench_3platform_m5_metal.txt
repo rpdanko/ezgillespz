@@ -1,4 +1,4 @@
-=== pr100 | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+=== codegen-extensions | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
   tv/exmisa                        main=N/A           pr= 2083.92 M/s  (new port)
   tv/erk_activation                main=N/A           pr=  622.70 M/s  (new port)
   ERROR (main): Traceback (most recent call last):

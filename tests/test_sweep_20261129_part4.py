@@ -149,7 +149,7 @@ def test_cuda_pair_uploads_its_tables_on_each_device():
     assert kw.calls[-1][1][0][0] == "dev1" and cu.uploads == [0, 1]
     p.launch_walk(1, 32, {"X": None}, {})               # uploaded once per device
     assert cu.uploads == [0, 1]
-    p.set_table("FT", np.zeros(3))                      # a replaced table drops the others
+    p.set_table("FT", np.zeros(3))                      # a replaced table (cloning_control's CT) drops the others
     assert kw.calls and cu.uploads == [0, 1, 1]
     cu.cur = 0
     p.launch_walk(1, 32, {"X": None}, {})

@@ -83,7 +83,7 @@ _CMP = ("lt", "le", "gt", "ge", "eq", "ne")
 
 
 def typed_int_as_float(dispatcher):
-    """The same defect read from Numba's typed IR instead of the PTX (INVARIANTS B7): each comparison whose two operands
+    """The same defect read from Numba's typed IR instead of the PTX: each comparison whose two operands
     are integers but which Numba resolved as a float64 comparison -- an int64 meeting a uint64 -- as
     'function:line  lhs-type vs rhs-type'.  It names the source line, needs no PTX, and reads CPU (numba) and CUDA
     (numba-cuda) dispatchers alike, device functions included.  The operand types are the ones the call site gave, so

@@ -341,7 +341,7 @@ class NetModel:
         for l in block("reactions"):
             _, rs, ps, expr = l.split(None, 3)
             rs_listed = species_list(rs, l.split()[0], "reactant")
-            # Two parameter-name conventions of the research engine (its net_bench): a rate that is exactly a
+            # Two parameter-name conventions of the development engine (its net_bench): a rate that is exactly a
             # parameter named inst_* is an INSTANTANEOUS reaction (fires as soon as enabled), which these kernels do
             # not have - read as a constant it would run complexation at a finite rate, a different model, silently;
             # nv_* is a VOLUME-FREE rate, not rescaled by a growing cell (growth.volume_classes gives it class 0).
@@ -448,15 +448,26 @@ class NetModel:
 
     rate_tol = None                                   # None: RATE_TOL (1e-6); per model: model.rate_tol = 1e-4
     rounding = "warn"                                 # "warn" | "raise" | "ignore" a constant rounded above rate_tol
+    subunit = "raise"                                 # "raise" | "up": a positive constant below one unit (set_scale)
+    subunit_q = ()                                    # reactions whose constant set_scale rounded up to one unit
 
-    def set_scale(self, bits, rounding=None):
+    def set_scale(self, bits, rounding=None, subunit=None):
         """Fixed point: propensities are stored in units of 2^-bits events per unit time. K = round(k 2^bits); the
         kernels simulate K / 2^bits exactly. rate_errors: (reaction index, its text, k, K, K / (k 2^bits) - 1) for every
         constant, worst first; rate_rounding the largest |error|. Above rate_tol (RATE_TOL) it is flagged as
         `rounding` (default the model's: "warn") says. K and the walkers do not depend on the flag: a flagged constant
         is documented (docs/KNOWN_ISSUES.md #34), not corrected. rate_rounding covers constant rate laws only;
         functional rates are rounded per state (floor(f 2^bits + 1/2)). A constant at or above 2^62 on this scale
-        raises OverflowError (an ArithmeticError, so the scale searches do not read it as "too coarse")."""
+        raises OverflowError (an ArithmeticError, so the scale searches do not read it as "too coarse").
+
+        A positive constant with k 2^bits < 1/2 (K would be 0) raises ValueError, unless `subunit` (default the model's
+        own setting, "raise") is "up": its K is then 1 unit, the reaction is listed in subunit_q, and only a thinned
+        engine (make_engine(..., thin=True)) runs the model - thinning keeps a firing through K = 1 with probability
+        k 2^bits, so the constant is exact to ~1e-19 (ezgillespz.thinning); make_engine refuses thin=False. With every
+        K >= 1 at this scale, subunit changes nothing (same K, same tables, same walkers)."""
+        mode = self.subunit if subunit is None else subunit
+        if mode not in ("raise", "up"):
+            raise ValueError("subunit: 'raise' or 'up'")
         if not (SCALE_MIN <= int(bits) <= SCALE_MAX):
             # sweep 1 Dec K1 / K2: the clock divides by float32(tot) * float32(2^-bits). From 2^150 on that factor is 0
             # (every walker ran 0 events, unflagged); below 2^-66 a total near 2^62 passes float32's max and the clock
@@ -481,12 +492,18 @@ class NetModel:
             raise OverflowError("%s: fixed-point scale 2^%d puts the sum of the %d zero-order constants at or above "
                                 "2^62, the kernels' limit on the total rate (the sum would wrap at 2^64 unflagged): use "
                                 "a coarser scale (fewer bits)" % (self.name, self.scale_bits, len(z0)))
-        if (K[self.rates > 0] < 1).any():
-            raise ValueError("fixed-point scale 2^%d cannot hold the smallest rate constant" % bits)
+        sub = np.flatnonzero((self.rates > 0) & (K < 1))
+        if len(sub) and mode != "up":
+            raise ValueError("fixed-point scale 2^%d cannot hold the smallest rate constant (%d constants below one "
+                             "unit; set_scale(..., subunit='up') with make_engine(..., thin=True) keeps them exact)"
+                             % (bits, len(sub)))
+        K[sub] = 1.0                                  # rounded UP to one unit; thinning makes them exact
+        self.subunit_q = tuple(int(j) for j in sub)
         self.K = K.astype(np.uint64)                  # zero for reactions with a functional rate law
         self.fscale = float(2.0 ** bits)              # a function's value times this, rounded, is its fixed-point rate
         self._build_tables()
         nz = self.rates > 0
+        nz[sub] = False                               # sub-unit constants: listed in subunit_q, run only thinned
         self.rate_rounding = float(np.max(np.abs(K[nz] / 2.0 ** bits / self.rates[nz] - 1.0))) if nz.any() else 0.0
         q = np.flatnonzero(nz)
         e = K[q] / 2.0 ** bits / self.rates[q] - 1.0
@@ -649,19 +666,20 @@ class NetModel:
                 out.append(np.where(v > 0, v, 0.0))
         return out
 
-    def rate_code(self, ks, obs_src):
+    def rate_code(self, ks, obs_src, det=False):
         """Source lines that compute g<k>, the float64 value of rate expression k, for each k in ks.
-        obs_src(o) is the source text for observable o as a float64."""
+        obs_src(o) is the source text for observable o as a float64. det: transcendental functions and powers by
+        nf.dmath (bng_expr.source det=True; the kernel's globals must hold nf.dmath.compiled(...))."""
         ks = list(ks)
         need_f = sorted({f for k in ks for f in self.fn_funs[k]})
         need_o = sorted({o for k in ks for o in self.fn_obs[k]})
         lines = ["o%d = %s" % (o, obs_src(o)) for o in need_o]
         pre = []                                          # temporaries w<n>, numbered across the whole block
         for f in need_f:                                  # index order is dependency order
-            n0 = len(pre); src = bx.source(self.fun_ast[f], pre)
+            n0 = len(pre); src = bx.source(self.fun_ast[f], pre, det)
             lines += pre[n0:] + ["f%d = %s" % (f, src)]
         for k in ks:
-            n0 = len(pre); src = bx.source(self.rate_fn[k], pre)
+            n0 = len(pre); src = bx.source(self.rate_fn[k], pre, det)
             lines += pre[n0:] + ["g%d = %s" % (k, src)]
         return lines
 
@@ -2872,9 +2890,10 @@ def check_tree(model, engine, X, W):
 
 
 PILOT_COARSER_BITS = 8                                    # choose_scale: each repeat of an overflowed pilot is this much coarser
+PILOT_EVENTS = 1 << 24                                    # choose_scale: events per pilot walker before a capped pilot stops
 
 
-def choose_scale(model, tau, headroom_bits=5, make_engine=None, rounding=None):
+def choose_scale(model, tau, headroom_bits=5, make_engine=None, rounding=None, pilot_events=PILOT_EVENTS, cap_first=False):
     """Pick the fixed-point scale from a short CPU pilot: the largest total rate seen, plus headroom. The pilot's coarse
     scale is never flagged for rounding; the chosen one is, as `rounding` (default: the model's setting) says.
 
@@ -2882,7 +2901,14 @@ def choose_scale(model, tau, headroom_bits=5, make_engine=None, rounding=None):
     10^5-10^7 x its start) overflows it; the same pilot (same walkers, seed, tau, engine) is then repeated
     PILOT_COARSER_BITS coarser at a time, down to the coarsest scale that still holds the smallest constant, and only
     an overflow there raises OverflowError. A pilot that does not overflow at the first scale gives the same result
-    as before, bit for bit. The final rule (peak + headroom, capped so every constant stays below 2^62) is unchanged."""
+    as before, bit for bit. The final rule (peak + headroom, capped so every constant stays below 2^62) is unchanged.
+
+    Event budget: a coarser pilot can run for a very long time, since its walkers stop only
+    at 2^62 or a count past 2^31 - 1. The repeated pilots run on capped copies of the CPU walkers (pilotcap): a walker
+    stops after pilot_events events (default PILOT_EVENTS) and the pilot raises OverflowError. cap_first=True caps the
+    first pilot too. A walker under the cap is the package's own walker, bit for bit, so a pilot that stays under it gives
+    the same scale as before. pilot_events=None: no cap (the uncapped walkers, as before). A make_engine pilot is never
+    capped."""
     a0 = model.propensities(model.x0)[0].sum()
     bits = 62 - 16 - int(math.ceil(math.log2(max(a0, 1e-300))))
     kmax = float(model.rates.max()) if model.nr else 0.0
@@ -2897,13 +2923,18 @@ def choose_scale(model, tau, headroom_bits=5, make_engine=None, rounding=None):
         except ValueError:
             bits += 1
     first = bits
+    if pilot_events is not None and int(pilot_events) < 1:
+        raise ValueError("choose_scale: pilot_events must be at least 1, or None for no cap; got %r" % (pilot_events,))
     while True:
+        cap = None if (make_engine or pilot_events is None or (bits == first and not cap_first)) else int(pilot_events)
+        if cap is not None:
+            from . import pilotcap
         if make_engine:
             eng = make_engine(model)
         elif model.has_functions:
-            eng = ck.CpuEngine5(model, ck.capacity_for(model.ns, model.ns))
+            eng = (pilotcap.module("compact", cap) if cap else ck).CpuEngine5(model, ck.capacity_for(model.ns, model.ns))
         else:
-            eng = CpuEngine2(model, 6 if model.tree(6)[2] <= 4 else 8)
+            eng = (pilotcap.module("network", cap).CpuEngine2 if cap else CpuEngine2)(model, 6 if model.tree(6)[2] <= 4 else 8)
         out = eng.segment(np.tile(model.x0, (64, 1)), 99, tau, 1)
         if not (out["events"] < 0).any():
             break
@@ -2911,6 +2942,10 @@ def choose_scale(model, tau, headroom_bits=5, make_engine=None, rounding=None):
             raise OverflowError("pilot run: a species count passed 2^31 - 1 within tau = %g, which the kernels' int32 "
                                 "counts cannot hold (no fixed-point scale changes that); shorten tau, or rescale the "
                                 "model's amounts" % tau)
+        if cap is not None and pilotcap.capped(out["events"]):
+            raise OverflowError("pilot run at 2^%d passed its event budget (pilot_events = %d per walker) within tau = %g%s; "
+                                "shorten tau, or raise pilot_events (None: no cap)" % (bits, cap, tau, "" if bits == first else
+                                " (the pilot at 2^%d overflowed the fixed-point range)" % first))
         nxt = bits - PILOT_COARSER_BITS                  # overflowed: the same pilot, coarser, but never so coarse
         while nxt < bits:                                 # that the smallest constant rounds to zero
             try:

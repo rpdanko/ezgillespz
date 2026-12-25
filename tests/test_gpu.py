@@ -1,7 +1,7 @@
 """GPU engines reproduce the CPU walker for walker.  Skipped without a GPU.
 
 `device="gpu"` uses CUDA where there is an NVIDIA driver and Apple Metal where there is an Apple GPU, so these
-tests run on both.  MSL has no double precision (Apple silicon GPUs do not implement fp64), so on Metal the
+tests run on both; with EZG_BACKEND=hip it uses the AMD backend (ROCm), held to CUDA's exact bar (float64 on the device).  MSL has no double precision (Apple silicon GPUs do not implement fp64), so on Metal the
 segment clock is a fixed-point 64-bit integer (`_py2msl.integer_clock`) and the segment end is an int64 computed
 on the host from the float64 `tau` (`_py2msl.clock_threshold`); reaction choice and the waiting time's `-ln` are
 exact integer arithmetic on both backends.  The one known remaining difference on Metal is the single-precision
@@ -26,8 +26,17 @@ try:
 except Exception:
     HAVE_CUDA = False
 
-METAL = (not HAVE_CUDA) and _metal.is_available()
-pytestmark = pytest.mark.skipif(not (HAVE_CUDA or METAL), reason="no CUDA or Metal GPU")
+HAVE_HIP = False                         # AMD: opt-in with EZG_BACKEND=hip (device="gpu" then resolves to HIP)
+if not HAVE_CUDA and os.environ.get("EZG_BACKEND", "").strip().lower() in ("hip", "amd", "rocm"):
+    try:
+        from ezgillespz._hip import HipBackend
+
+        HAVE_HIP = HipBackend.is_available()
+    except Exception:
+        HAVE_HIP = False
+METAL = (not HAVE_CUDA) and (not HAVE_HIP) and _metal.is_available()
+EXACT = HAVE_CUDA or HAVE_HIP            # float64 on the device: held to exact walker-for-walker equality
+pytestmark = pytest.mark.skipif(not (HAVE_CUDA or HAVE_HIP or METAL), reason="no CUDA, HIP or Metal GPU")
 ENGINES = gg.ENGINES
 
 # Metal: how many walkers must be identical, and how close the total event count
@@ -36,8 +45,8 @@ MAX_EVENT_DIFF = 1e-5
 
 
 def _assert_agrees(c, g, what):
-    """CUDA reproduces the CPU exactly; Metal agrees to within the window kept until a Mac run (KNOWN_ISSUES #19)."""
-    if HAVE_CUDA:
+    """CUDA and HIP reproduce the CPU exactly; Metal agrees to within the window kept until a Mac run (KNOWN_ISSUES #19)."""
+    if EXACT:
         assert (c["X"] == g["X"]).all() and (c["events"] == g["events"]).all(), what
     else:
         assert _same(c, g).mean() >= MIN_IDENTICAL, what
@@ -57,7 +66,7 @@ def test_gpu_equals_cpu(kind):
     X = gg.tile(m.x0, 8 if CUDA else 4096)
     c = gg.make_engine(m, kind, "cpu").segment(X, 7, tau)
     g = gg.make_engine(m, kind, "gpu").segment(X, 7, tau)
-    if HAVE_CUDA:
+    if EXACT:
         assert (c["X"] == g["X"]).all() and (c["events"] == g["events"]).all()
     else:
         identical = _same(c, g).mean()
@@ -96,10 +105,37 @@ def test_gpu_functional_rates(kind):
     X = gg.tile(m.x0, 8 if CUDA else 4096)
     c = gg.make_engine(m, kind, "cpu").segment(X, 3, tau)
     g = gg.make_engine(m, kind, "gpu").segment(X, 3, tau)
-    if HAVE_CUDA:
+    if EXACT:
         assert (c["X"] == g["X"]).all(), kind
     else:
         assert _same(c, g).mean() >= MIN_IDENTICAL, kind
+
+
+@pytest.mark.skipif(not EXACT, reason="nf.dmath rates are the CPU, CUDA and HIP paths (Metal keeps math.*)")
+@pytest.mark.parametrize("kind", ("generated", "compact"))
+def test_gpu_dmath_rates_equal_cpu(kind):
+    """hill3_fn: every rate reads three observables (none tabulated), with a Hill exponent of 2.3 and exp, ln, tanh.
+    With nf.dmath in the rate code (bng_expr.source det=True) GPU = CPU walker for walker; with libm / libdevice the
+    rates differed in the last bit (17 % of values on an RTX 5070 Ti)."""
+    m = gg.load_net(os.path.join(os.path.dirname(gg.__file__), "..", "models", "hill3_fn.net"))
+    tau = gg.prepare(m, 30 if SIM else 2000)
+    X = gg.tile(m.x0, 8 if SIM else 4096)
+    c = gg.make_engine(m, kind, "cpu").segment(X, 7, tau)
+    g = gg.make_engine(m, kind, "gpu").segment(X, 7, tau)
+    assert (c["X"] == g["X"]).all() and (c["events"] == g["events"]).all(), kind
+
+
+@pytest.mark.skipif(not HAVE_CUDA, reason="nf.dmath rates are the CPU and CUDA paths (Metal keeps math.*)")
+@pytest.mark.parametrize("kind,opts", (("compact", {"thin": True}), ("generated", {"exact_choice": True})))
+def test_gpu_dmath_rates_equal_cpu_thinned(kind, opts):
+    """As above on the thinned engines (ezgillespz.thinning): compact with its functional-rate groups thinned, and the
+    generated walker patched for the exact choice."""
+    m = gg.load_net(os.path.join(os.path.dirname(gg.__file__), "..", "models", "hill3_fn.net"))
+    tau = gg.prepare(m, 30 if SIM else 2000)
+    X = gg.tile(m.x0, 8 if SIM else 4096)
+    c = gg.make_engine(m, kind, "cpu", **opts).segment(X, 7, tau)
+    g = gg.make_engine(m, kind, "gpu", **opts).segment(X, 7, tau)
+    assert (c["X"] == g["X"]).all() and (c["events"] == g["events"]).all(), kind
 
 
 @pytest.mark.parametrize("name", ("exmisa", "toggle2_fn"))
@@ -157,7 +193,7 @@ def test_gpu_more_models(name):
     X = gg.tile(m.x0, 8 if CUDA else 2048)
     c = gg.make_engine(m, "compact", "cpu").segment(X, 5, tau)
     g = gg.make_engine(m, "compact", "gpu").segment(X, 5, tau)
-    if HAVE_CUDA:
+    if EXACT:
         assert (c["X"] == g["X"]).all(), name
     else:
         assert _same(c, g).mean() >= MIN_IDENTICAL, name
@@ -169,13 +205,16 @@ def test_gpu_engine_selection():
 
     m = gg.load_net("exmisa")
     gg.prepare(m, 100)
-    assert gg.gpu_backend() == ("cuda" if HAVE_CUDA else "metal")
+    assert gg.gpu_backend() == ("cuda" if HAVE_CUDA else "hip" if HAVE_HIP else "metal")
     assert type(gg.make_engine(m, "compact", "gpu")).__name__ == "GpuEngine5"
     if METAL:
         assert isinstance(gg.make_engine(m, "compact", "metal").backend, MetalBackend)
         assert isinstance(get_backend("cuda"), CudaBackend)      # constructible; not usable here
     if HAVE_CUDA:
         assert isinstance(gg.make_engine(m, "compact", "cuda").backend, CudaBackend)
+    if HAVE_HIP:
+        from ezgillespz._hip import HipBackend
+        assert isinstance(gg.make_engine(m, "compact", "hip").backend, HipBackend)
 
 @pytest.mark.parametrize("species,rules", [("scan", "generated"), ("bitmap", "generated"), ("scan", "incr"), ("bitmap", "incr")])
 def test_gpu_rule_level_equals_cpu(species, rules):
@@ -308,21 +347,26 @@ def test_gpu_we_max_launch_events(kind):
     from ezgillespz import weighted_ensemble as we
     m = gg.load_net("schlogl")
 
+    # The small sizes on CUDA, the simulator AND a real card: launches per iteration grow with max_launch_events=40
+    # (1, 98, 163, 302, ...), so 24 walkers/bin x 40 iterations, run twice on the GPU and once on the CPU, took a real
+    # card past the suite's 1800 s watchdog; 8 x 6 already needs several launches (max(u0) > 1) and takes ~2 min.
+    small = SIM or HAVE_CUDA
+
     def run(device):
-        sim = we.WeightedEnsemble(m, [[1.0]], we.RectBins([np.arange(100.0, 400, 10.0)]), 8 if CUDA else 24, 0.25,
+        sim = we.WeightedEnsemble(m, [[1.0]], we.RectBins([np.arange(100.0, 400, 10.0)]), 8 if small else 24, 0.25,
                                   target=lambda pc: pc[:, 0] >= 400, engine=kind, device=device, seed=11, sort=False,
                                   max_launch_events=40)
         used = []
         orig = sim.engine.chunks
         sim.engine.chunks = lambda e: used.append(orig(e)) or used[-1]
-        sim.run(6 if CUDA else 40)
+        sim.run(6 if small else 40)
         return sim, used
 
     g0, u0 = run("gpu")
     g1, u1 = run("gpu")
     assert max(u0) > 1 and u0 == u1, (u0, u1)
     assert g0.events == g1.events and np.array_equal(g0.w, g1.w) and np.array_equal(g0.ens.dense(), g1.ens.dense())
-    if HAVE_CUDA:
+    if EXACT:
         c, uc = run("cpu")
         assert uc == u0
         assert c.events == g0.events and np.array_equal(c.w, g0.w) and np.array_equal(c.ens.dense(), g0.ens.dense())

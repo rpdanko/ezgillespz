@@ -1,4 +1,4 @@
-"""simulate(): an ensemble's time course in one call, for a BioNetGen network (.net).
+"""simulate(): an ensemble's time course in one call, for a BioNetGen network (.net) or rule file (.bngl).
 
     import ezgillespz as gg
     tc = gg.simulate("schlogl", n=10_000, times=[0, 1, 2, 5, 10], seed=1)
@@ -109,7 +109,8 @@ def simulate(model, n, times, seed=1, device="cpu", kind="auto", observe=None, e
     """The time course of n independent walkers started from the model's initial state: a TimeCourse holding the
     state at each of `times`.
 
-    model    a NetModel, a .net file path, or the name of an example model (ezgillespz.list_models())
+    model    a NetModel, the path of a .net or .bngl file, or the name of an example model (ezgillespz.list_models());
+             for a .bngl file BioNetGen writes the network and the file's own actions are not run (ezgillespz.bngl)
     n        number of walkers (independent trajectories)
     times    output times, non-decreasing, >= 0; a time 0 gives the initial state; a time listed twice is kept twice
     seed     the run's seed (an int >= 0); step k between output times uses its own seed derived from it, so the

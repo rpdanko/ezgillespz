@@ -30,6 +30,15 @@ CALLS = {
 }
 
 
+# With det=True (the CPU and CUDA kernels): the transcendental functions and a power that is not written as a product
+# are the deterministic double-precision ones of nf.dmath (IEEE + - * / only, compiled without FMA), so the CPU and the
+# GPU compute the same bits; the kernel's globals must hold dmath's functions compiled for its target
+# (nf.dmath.compiled). sqrt, fabs, floor, ceil are exact or correctly rounded on both and stay as they are.
+DET_CALLS = {"exp": "dexp", "ln": "dlog", "log": "dlog", "log10": "dlog10", "log2": "dlog2",
+             "sin": "dsin", "cos": "dcos", "tan": "dtan", "asin": "dasin", "acos": "dacos", "atan": "datan",
+             "sinh": "dsinh", "cosh": "dcosh", "tanh": "dtanh", "asinh": "dasinh", "acosh": "dacosh", "atanh": "datanh"}
+
+
 class ExprError(ValueError):
     pass
 
@@ -207,10 +216,12 @@ def evaluate(a, obs, fun):
     return CALLS[name][2](args[0])
 
 
-def source(a, pre=None):
+def source(a, pre=None, det=False):
     """Python source for an expression, for Numba (CPU and CUDA). Observables are o<k>, functions f<k>, all float64.
     With a list `pre`, a power with a whole-number exponent from 2 to 4 is written as a product; if its base is not
-    a plain name, an assignment of the base to a temporary is appended to `pre` (to be emitted before the expression)."""
+    a plain name, an assignment of the base to a temporary is appended to `pre` (to be emitted before the expression).
+    det: the transcendental functions and other powers by nf.dmath (DET_CALLS, dpow) instead of math (libm on the
+    CPU, libdevice on the GPU, which differ in the last bit)."""
     kind = a[0]
     if kind == "num":
         v = a[1]
@@ -222,26 +233,26 @@ def source(a, pre=None):
     if kind == "fun":
         return "f%d" % a[1]
     if kind == "un":
-        x = source(a[2], pre)
+        x = source(a[2], pre, det)
         return "(-%s)" % x if a[1] == "-" else "(1.0 if %s == 0.0 else 0.0)" % x
     if kind == "bin":
         if a[1] == "^" and pre is not None and a[3][0] == "num" and a[3][1] in (2.0, 3.0, 4.0):
-            x = source(a[2], pre)
+            x = source(a[2], pre, det)
             if a[2][0] not in ("obs", "fun", "num"):
                 pre.append("w%d = %s" % (len(pre), x))
                 x = "w%d" % (len(pre) - 1)
             return "(%s)" % " * ".join([x] * int(a[3][1]))
-        op, x, y = a[1], source(a[2], pre), source(a[3], pre)
+        op, x, y = a[1], source(a[2], pre, det), source(a[3], pre, det)
         if op in "+-*/":
             return "(%s %s %s)" % (x, op, y)
         if op == "^":
-            return "math.pow(%s, %s)" % (x, y)
+            return ("dpow(%s, %s)" if det else "math.pow(%s, %s)") % (x, y)
         if op == "&&":
             return "(1.0 if (%s != 0.0 and %s != 0.0) else 0.0)" % (x, y)
         if op == "||":
             return "(1.0 if (%s != 0.0 or %s != 0.0) else 0.0)" % (x, y)
         return "(1.0 if %s %s %s else 0.0)" % (x, op, y)
-    name, args = a[1], [source(x, pre) for x in a[2]]
+    name, args = a[1], [source(x, pre, det) for x in a[2]]
     if name == "if":
         return "(%s if %s != 0.0 else %s)" % (args[1], args[0], args[2])
     if name in ("min", "max", "sign"):
@@ -272,4 +283,6 @@ def source(a, pre=None):
             x = "w%d" % (len(pre) - 1)
         inner = ("math.ceil(%s)" if name == "ceil" else "math.floor(%s)") % x
         return "(%s if not (math.fabs(%s) < 4503599627370496.0) else float(%s))" % (x, x, inner)
+    if det and name in DET_CALLS:
+        return "%s(%s)" % (DET_CALLS[name], args[0])
     return CALLS[name][1] % args[0]

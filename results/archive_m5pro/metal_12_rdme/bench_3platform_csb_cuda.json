@@ -1,5 +1,5 @@
 {
-  "pr": "pr102",
+  "pr": "rdme",
   "device": "cuda",
   "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
   "python": "3.11.10",

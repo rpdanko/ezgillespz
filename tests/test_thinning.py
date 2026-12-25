@@ -223,7 +223,7 @@ def test_patch_anchors_start_lines():
 @cuda_only
 def test_gpu_thinned_kernels_ptx():
     """The patched kernels compiled above (B1 and erk_activation, thinned and exact): no fma / ftz / approx instruction
-    (INVARIANTS A5) and no integer comparison carried out in float64 (A2: TQ, TP, TB are compared as integers)."""
+    and no integer comparison carried out in float64 (A2: TQ, TP, TB are compared as integers)."""
     from ezgillespz import ptx_audit as pa
     m = _b1(3)
     X = gg.tile(m.x0, 256)

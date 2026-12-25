@@ -1,0 +1,10 @@
+=== cloning | device=metal | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  cloning/ep_schlogl               main=N/A           pr=   8.03 ms   (new port)
+  ERROR (main): scratch/wt_m5/main/ezgillespz/cloning.py", line 558, in __init__
+    self._kernels = be.build(GpuKernelSpec(key, None, be.finish_spec(spec)))
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/
+  ERROR (main): scratch/wt_m5/main/ezgillespz/cloning.py", line 558, in __init__
+    self._kernels = be.build(GpuKernelSpec(key, None, be.finish_spec(spec)))
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/

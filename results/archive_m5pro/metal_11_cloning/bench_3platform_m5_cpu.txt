@@ -1,0 +1,2 @@
+=== cloning | device=cpu | macOS-27.0.1-arm64-arm-64bit-Mach-O ===
+  cloning/ep_schlogl               main=  13.01 ms   pr=  12.96 ms   speedup=1.004x  parity=EXACT

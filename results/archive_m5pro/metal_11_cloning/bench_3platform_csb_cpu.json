@@ -1,0 +1,36 @@
+{
+  "pr": "cloning",
+  "device": "cpu",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "cloning/ep_schlogl",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.05306,
+      "pr_med_s": 0.05272,
+      "speedup": 1.006,
+      "parity": true,
+      "main_sha": "96846bdbe5113749",
+      "pr_sha": "96846bdbe5113749",
+      "main_times": [
+        0.057359,
+        0.052457,
+        0.045269,
+        0.055918,
+        0.053664,
+        0.044753
+      ],
+      "pr_times": [
+        0.057187,
+        0.052314,
+        0.04451,
+        0.054072,
+        0.053129,
+        0.043011
+      ]
+    }
+  ]
+}

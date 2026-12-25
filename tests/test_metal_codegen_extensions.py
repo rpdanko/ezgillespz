@@ -1,10 +1,12 @@
-"""Comprehensive Apple Metal tests for PR 10 (codegen_timevar, sbml.EventEngine)."""
+"""Comprehensive Apple Metal tests for codegen_timevar, score_kernel/we_score, sbml.EventEngine."""
 import numpy as np
 import pytest
 
 import ezgillespz as gg
 from ezgillespz import _metal
 from ezgillespz import codegen_timevar as tv
+from ezgillespz import score_kernel as SK
+from ezgillespz import we_score as WS
 from ezgillespz.network import NetModel, choose_scale
 from ezgillespz.weighted_ensemble import RectBins
 
@@ -66,6 +68,41 @@ def test_metal_timevar_edge_tau_and_empty():
     Xe = np.zeros((0, m.ns), dtype=np.int32)
     ge = gpu.segment(Xe, seed=5, tau=1.0)
     assert ge["X"].shape == (0, m.ns) and ge["events"].size == 0
+
+
+# ----------------------------------------------------------------------------- score_kernel / we_score
+def test_metal_score_kernel_bit_exact_chunks_and_plant():
+    _poison_pool()
+    m = gg.load_net("exmisa")
+    tau = gg.prepare(m, target_events=300)
+    groups = [q % 5 if q % 7 != 0 else -1 for q in range(m.nr)]
+    X = gg.tile(m.x0, 517)
+    rng = np.random.default_rng(42)
+    SC0 = rng.normal(size=(len(X), 5)).astype(np.float64)
+
+    be = gg._backend.get_backend("metal")
+    for plant in (None, "flip0"):
+        cpu = SK.CpuEngineGS(m, groups, plant=plant)
+        gpu = SK.GpuEngineGS(m, groups, backend=be, plant=plant)
+        for chunks in (1, 3):
+            c = cpu.segment(X, seed=31, tau=tau, chunks=chunks, SC=SC0)
+            g = gpu.segment(X, seed=31, tau=tau, chunks=chunks, SC=SC0)
+            for k in ("X", "events", "max_total"):
+                assert np.array_equal(c[k], g[k]), (plant, chunks, k)
+            # 0-ULP bit-for-bit IEEE-754 float64 identity on SC
+            assert np.array_equal(c["SC"].view(np.uint64), g["SC"].view(np.uint64)), (plant, chunks)
+
+
+def test_metal_score_weighted_ensemble_exact():
+    from tests.test_we_score import schlogl, run_we, same_we
+    m_c = schlogl(20, 2)
+    m_g = schlogl(20, 2)
+    groups = [0, 1, 2, 3, 0, 1, 2, 3]
+    c = run_we(m_c, groups=groups, device="cpu", seed=17, n_iter=15, sort=False)
+    g = run_we(m_g, groups=groups, device="metal", seed=17, n_iter=15, sort=False)
+    assert same_we(c, g, score=True)
+    assert np.array_equal(c.S.view(np.uint64), g.S.view(np.uint64))
+    assert np.array_equal(np.array(c.dflux).view(np.uint64), np.array(g.dflux).view(np.uint64))
 
 
 # ----------------------------------------------------------------------------- sbml.EventEngine

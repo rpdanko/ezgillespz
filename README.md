@@ -49,21 +49,30 @@ models from public repositories. It refuses the other 45 when they are loaded, e
 
 ## What it simulates
 
-The four network kernels run on NVIDIA GPUs (CUDA), on Apple GPUs (Metal) and on the CPU. Everything else in this
-table runs on the CPU and on NVIDIA GPUs.
+Everything in this table runs on the CPU. The GPU column says where else: NVIDIA GPUs (CUDA), Apple GPUs (Metal) and
+AMD GPUs (HIP, opt-in, Linux; [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) #72 lists what it covers).
+
+How each backend is tested: the whole test suite runs on NVIDIA cards for every release. The HIP tests run on one
+card, an RX 9070 XT. The Metal tests run on Apple hardware when a Mac is at hand, not in the release run; the Metal
+records in `results/archive_m5pro` are from an M5 Pro. The network-free and graph-store work for HIP changed host code
+that the Metal path shares (the Metal kernel text is unchanged); the Metal network-free and graph-store tests were
+re-run on Apple Silicon after that change and pass (113 passed, 7 skipped).
 
 | To simulate | Use | GPU |
 |---|---|---|
-| A BioNetGen network (`.net` file), including functional rate laws | `ezgillespz.make_engine`: the generated, compact, species-centred and reaction-centred kernels | CUDA, Metal |
-| A rule-based model whose network is too large to generate, from BioNetGen XML or BNGL | `ezgillespz.nf` | CUDA |
-| Multivalent binding through the gel point, where one complex changes at every event | `ezgillespz.nf.gstore`, the graph store | CUDA |
-| Many parameter sets in one launch, each walker with its own rate constants (sweeps, likelihood-free inference) | `ezgillespz.codegen_params` | CUDA |
-| Rate constants that change in time, such as a dosing schedule or periodic forcing, exactly by thinning | `ezgillespz.codegen_timevar` | CUDA |
-| Every rate constant exactly, where the fixed-point scale would round a slow one | `make_engine(..., thin=True)` | CUDA |
+| A BioNetGen network (`.net` file), including functional rate laws | `ezgillespz.make_engine`: the generated, compact, species-centred and reaction-centred kernels | CUDA, Metal, HIP |
+| A rule-based model whose network is too large to generate, from BioNetGen XML or BNGL | `ezgillespz.nf` | CUDA, Metal, HIP |
+| Multivalent binding through the gel point, where one complex changes at every event | `ezgillespz.nf.gstore`, the graph store | CUDA, Metal, HIP |
+| The same models with a different set of rate constants per walker, or rates that change in time (washout, pulses), exactly by thinning | `ezgillespz.nf.gstore_params` | CUDA, Metal |
+| Many parameter sets in one launch, each walker with its own rate constants (sweeps, likelihood-free inference) | `ezgillespz.codegen_params` | CUDA, Metal |
+| Rate constants that change in time, such as a dosing schedule or periodic forcing, exactly by thinning | `ezgillespz.codegen_timevar` | CUDA, Metal |
+| Every rate constant exactly, where the fixed-point scale would round a slow one | `make_engine(..., thin=True)` | CUDA, Metal |
 | Rare events by weighted ensemble, with WESTPA's resampling rules and adaptive Voronoi bins | `ezgillespz.weighted_ensemble` | CUDA, Metal |
-| Cells that grow and divide, following one lineage or keeping both daughters | `ezgillespz.growth`, `ezgillespz.growth_we` | CUDA |
-| Reaction and diffusion on a 1-, 2- or 3-D lattice | `ezgillespz.rdme` | CUDA |
-| An SBML model with time events and state events | `ezgillespz.sbml` | CUDA |
+| The gradient of a rare-event rate in every rate constant, from the same weighted-ensemble run | `ezgillespz.we_score` | CUDA, Metal |
+| Large deviations of a current or of the entropy production, by cloning | `ezgillespz.cloning`, `ezgillespz.cloning_control` | CUDA, Metal |
+| Cells that grow and divide, following one lineage or keeping both daughters | `ezgillespz.growth`, `ezgillespz.growth_we` | CUDA, Metal |
+| Reaction and diffusion on a 1-, 2- or 3-D lattice | `ezgillespz.rdme` | CUDA, Metal, HIP |
+| An SBML model with time events and state events | `ezgillespz.sbml` | CUDA, Metal |
 | A check that any sampler draws from the exact law, against 20 random models with known answers | `ezgillespz.testing.gate` | none (CPU) |
 
 Which network kernel to use depends on the network.
@@ -106,9 +115,17 @@ compile ([docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
   `windows\run.bat <script> [args]` runs any script in the repository with it.
 - **macOS with an Apple GPU.** Nothing else is needed. The first Metal launch compiles a small Objective-C shim
   (`ezgillespz/_metal_rt.m`) with `xcrun clang`.
+- **Linux with an AMD GPU (ROCm).** Set `EZG_BACKEND=hip` (or pass `device="hip"`): the species-centred, compact,
+  generated and reaction-centred kernels then run through ROCm's own `libhiprtc` / `libamdhip64` (nothing to pip
+  install), walker for walker equal to the CPU, and so do the RDME engine `rdme.WarpLatticeEngine`, the
+  network-free engine and the graph store (RDNA GPUs). The other GPU engines refuse it for now; see
+  [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) #72.
 - **Network-free simulation.** `ezgillespz.nf` also needs `rbe`, the Rust rule engine in `nfengine/rust`. Download
   its wheel from a CI run (artifact `rbe-wheel-<os>`) or build it with maturin, as
   [nfengine/README.md](nfengine/README.md) describes. BNGL input also needs `pip install ".[nf]"`.
+- **`.bngl` input.** Most models need only `rbe`, the rule engine above. The others, and all of them without `rbe`, need
+  BioNetGen 2: `pip install ".[bngl]"` installs the `bionetgen` package, which carries it. It needs Perl: Linux and
+  macOS have it, and on Windows the one that comes with Git is found.
 - **SBML input.** `pip install ".[sbml]"` installs python-libsbml.
 - **No GPU.** Everything but the GPU engines works. `NUMBA_ENABLE_CUDASIM=1` runs the CUDA code paths slowly on
   Numba's simulator.
@@ -120,14 +137,22 @@ A time course of 10,000 walkers of the Schlögl model, on the CPU:
 ```python
 import ezgillespz as gg
 
-tc = gg.simulate("schlogl", n=10_000, times=[0, 1, 2, 5, 10], seed=1)   # an example model, or a path to any .net file
+tc = gg.simulate("schlogl", n=10_000, times=[0, 1, 2, 5, 10], seed=1)   # an example model, or a path to a .net or .bngl file
 tc.names          # the species the time course holds (or the species and groups asked for with observe=[...])
 tc["X"]           # counts of X at each time: an array (5 times, 10,000 walkers)
 tc.mean("X"), tc.std("X")
 ```
 
-`simulate` takes a BioNetGen network: a `.net` file, which BioNetGen's `generate_network` writes from a `.bngl`
-model. `device="gpu"` runs it on an NVIDIA or Apple GPU, and `gg.why_no_gpu()` says why none is found. The same
+`simulate` takes a BioNetGen network (a `.net` file) or a BioNetGen model (a `.bngl` file). For a `.bngl` file it makes
+the network from the rules, with the rule engine `rbe`. Models with compartments, energy patterns, local functions,
+`TotalRate` or the rate laws `MM`, `Sat` and `Hill` go to BioNetGen 2 instead, and so does every model where `rbe` is not
+installed; that needs BioNetGen (`pip install bionetgen`, or set `BNG2` to the path of `BNG2.pl`) and Perl, and its
+network is kept in a cache folder. Both make the same network but number its species and reactions differently, so the
+same seed gives different walkers of the same law. The file's actions
+(`simulate`, `setConcentration`, ...) are not run: the walkers start from the seed species. The limits in the model's own
+`generate_network` are kept. A model whose complexes grow without limit has no finite network; use `ezgillespz.nf`.
+
+`device="gpu"` runs it on an NVIDIA or Apple GPU, and `gg.why_no_gpu()` says why none is found. The same
 `seed` gives the same walkers again, on the CPU and on an NVIDIA GPU. A walker whose count would pass 2^31 - 1, or
 whose total rate leaves the fixed-point range, stops the run with an error instead of returning a wrong count.
 
@@ -155,7 +180,8 @@ for step in range(40):
     X = out["X"]
 ```
 
-`device="gpu"` picks CUDA or Metal, whichever the machine has, and `gg.gpu_backend()` reports which.
+`device="gpu"` picks CUDA or Metal, whichever the machine has, and `gg.gpu_backend()` reports which. `EZG_BACKEND`
+(`cuda`, `metal`, `hip`, `cpu`) overrides the choice; the AMD backend is reached only this way (or `device="hip"`).
 `device="cpu"` runs on every CPU thread.
 
 A weighted-ensemble run on the same model:
@@ -188,6 +214,9 @@ sim.flux        # weight recycled per iteration
 | [examples/10_population_growth.py](examples/10_population_growth.py) | a growing population with both daughters kept, its growth rate against the exact answer (`ezgillespz.growth_we`) |
 | [examples/11_gelation_tlbr.py](examples/11_gelation_tlbr.py) | multivalent binding through the gel point, exactly, with the graph store (`ezgillespz.nf.gstore`) |
 | [examples/12_colony_quorum.py](examples/12_colony_quorum.py) | a quorum-sensing colony of interacting cells as one exact walker (`ezgillespz.colony`) |
+| [examples/13_scgf_entropy_production.py](examples/13_scgf_entropy_production.py) | large deviations of the entropy production by cloning, against the exact tilted eigenvalue (`ezgillespz.cloning`) |
+| [examples/14_controlled_cloning.py](examples/14_controlled_cloning.py) | controlled cloning: the same estimator target with a smaller spread of clone weights (`ezgillespz.cloning.CloneControl`) |
+| [examples/15_score_gradient.py](examples/15_score_gradient.py) | a rare-event flux's gradient in every rate constant from the same weighted-ensemble run, path scores carried by the walkers (`ezgillespz.we_score`) |
 
 Each runs in under a minute on a CPU. Add `--device gpu` to run it on the GPU. Example 02 runs on both devices by
 itself. [examples/README.md](examples/README.md) lists each example's options and sample output.
@@ -233,6 +262,9 @@ ezgillespz/             the library
   _metal_rt.m           Metal host shim (Objective-C), compiled to build/libmetalrt.dylib on first use
   _metal.py             Metal runtime: buffers, pipelines, dispatch (the same surface numba.cuda offers)
   _py2msl.py            transpiler: the kernels' Python sources -> Metal Shading Language
+  _hip.py               AMD backend: the transpiler's output as HIP C++, entry kernels, launches
+  _hiprt.py             ROCm's hiprtc and HIP module API through ctypes
+  _hip_msl.py           the hand-written Metal kernels (lanes per walker) as HIP C++
   _cpu.py               native CPU integer instructions (LLVM intrinsics), checked against the portable helpers
   _simd.py              the generated-code walker 8 walkers per core in SIMD lanes (LLVM IR through llvmlite)
   network.py            NetModel (.net reader, fixed-point scale), reaction-centred kernels, bngsim helpers
@@ -247,11 +279,16 @@ ezgillespz/             the library
                         triggering event); species-centred kernel, CPU and CUDA
   growth_we.py          division as the split: both daughters kept (segment_split), and a weighted ensemble over lineage
                         trees (LineageWE: population growth rate, population or lineage measure)
+  cloning.py            cloning (population dynamics) of the medium entropy production on the generated walker: SCGF
+                        of a reversible mass-action network, resampling on the device (CPU and CUDA)
+  cloning_control.py    controlled cloning: rates tilted by a control, with the exact reweighting (CloneControl)
   rule_kernel.py        rule-level population kernel (prototype)
   rdme/                 exact reaction-diffusion (RDME) on 1-3-D lattices: sum-tree lattice engine (CPU, CUDA; 16-bit
                         counts, hop masks) and a lanes-per-walker GPU engine; constant rate laws
   sbml/                 SBML models (libsbml) on the exact kernels: time events, and state events fired at the reaction
                         that sets them off; optional dependency (pip install ezgillespz[sbml])
+  score_kernel.py       the generated walker with per-group float64 path-score columns (CPU, CUDA, Metal)
+  we_score.py           ScoreWeightedEnsemble: WE walkers that carry the score; the flux's gradient from the same run
   weighted_ensemble.py  weighted-ensemble loop (WESTPA resampling rules, recycling, bins, engine auto-selection;
                         rule-level engines when the model is also supplied as rules)
   bng_expr.py           BioNetGen expression parser / evaluator / code generator
@@ -260,7 +297,7 @@ ezgillespz/             the library
   legacy/               earlier kernel versions, kept for the before/after benchmark
   nf/                   network-free: the rule-level kernel filled on demand by the Rust rule engine (lazy_model),
                         lanes per walker, functional rates and local functions, weighted ensemble, BNGL front end,
-                        and the graph store for gelation (gstore)
+                        and the graph store for gelation (gstore); gstore_params: rates per walker or in time
   testing/              the lawfuzz law gate: any sampler against the exact laws of 20 random models
 nfengine/               the Rust rule engine rbe (source; CI builds the wheels) and BNG3's BNGL grammar
 examples/               worked examples (start here)
@@ -280,7 +317,7 @@ results/archive_m5pro   the recorded outputs on an Apple M5 Pro (Metal)
 results/archive_nf      the network-free engine's recorded validation (frozen v1)
 hpc/                    the benchmarking kit for ACCESS clusters: Slurm job scripts, environment, suites
 manuscript/             the paper's source
-docs/                   implementation guide, results, history, known issues
+docs/                   implementation guide, results, known issues
 windows/                setup.bat / run.bat
 ```
 
@@ -300,6 +337,9 @@ windows/                setup.bat / run.bat
   was first built for.
 * Gillespie 1977 (direct method); Ramaswamy, González-Segredo & Sbalzarini 2009 (partial-propensity methods);
   Huber & Kim 1996 (weighted ensemble); Gupta & Mendes 2018 (FcεRI, EGFR and BCR benchmark models).
+
+The code, tests and documentation were written with the help of AI assistants (Claude, Anthropic; Gemini, Google;
+ChatGPT, OpenAI) working under the authors' direction. [CONTRIBUTORS.md](CONTRIBUTORS.md) says who contributed what.
 
 ## Licence
 

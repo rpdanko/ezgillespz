@@ -1440,7 +1440,7 @@ class GpuEngineCP(_CommonCP):
         return {
             "ns": L.ns, "nwords": L.nwords, "nz": L.nz, "ngen": L.ngen, "C": C,
             "invs": np.float32(self.invs), "tau": float(tau), "do_count": int(count),
-            "nobs": self.nobs, "ngrp": self.ngrp, "fscale": np.float32(self.fscale),
+            "nobs": self.nobs, "ngrp": self.ngrp, "fscale": float(self.fscale),   # float64, as declared (compact_kernel._scalars)
             "nwalkers": n,
         }
 

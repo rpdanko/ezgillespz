@@ -1,4 +1,4 @@
-"""The PTX the GPU runs has no instruction that would break GPU = CPU (INVARIANTS A5, A2).
+"""The PTX the GPU runs has no instruction that would break GPU = CPU.
 
 For every kernel of the reference cases (ezgillespz.ptx_audit.CASES: each engine, compact layouts, functional rate laws,
 the rule-level kernels, the network-free kernels with one and eight lanes):

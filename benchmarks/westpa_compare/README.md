@@ -21,10 +21,10 @@ Linux. Cases, plain trajectories and our runs go to `results/westpa_compare/` (o
 | `voronoi_compare.py` | Weighted distributions of A and B (means and tails) from WESTPA runs and/or ours against plain simulation |
 | `voronoi_replay.py` | Replays a finished WESTPA Voronoi run through our bins: centres and bins must be identical |
 
-`results_voronoi.txt` is `run_voronoi.bat` from the research folder; benchmarks/README.md lists its commands. For
+`results_voronoi.txt` is `run_voronoi.bat` from the development repository; benchmarks/README.md lists its commands. For
 `results_voronoi_replay.txt`: WESTPA runs made with `wecmp_run.py --case …/exmisa_x1.npz --voronoi Atot,Btot --iters 30`,
 then `voronoi_replay.py RUN_DIR …`. The repeated same-answer check in §16 (8 WESTPA runs, 32 of ours, 30,000 plain
-trajectories) was made from these pieces; its own script is not in the research folder.
+trajectories) was made from these pieces; its own script is not in the development repository.
 
 WESTPA run folders for `summarise.py` are named `<case>_<anything>`, case one of `f1`, `f100`, `e1`, `b01`, `x`
 (bngsim) and `nf1` (NFsim).

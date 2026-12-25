@@ -4,7 +4,7 @@ name, compute_cap, memory.total [MiB]
 NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
 === PART 2: ptx + growth + wrapguard + thinning + rc_zero + codegen_features ===
 ============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
 cachedir: .pytest_cache
 rootdir: /scr/58112988/src
 configfile: pyproject.toml

@@ -1,9 +1,9 @@
-r"""lawtest.py - theory (S38): one vetted set of two-sample law tests + a verdict writer for engine checks.
+r"""lawtest.py: one vetted set of two-sample law tests + a verdict writer for engine checks.
 
 QUESTION. Every engine check (identity checks, prototype checks, toy models) compares an engine sample with
 a reference sample and ends in a VERDICT line. In Nov 2026, 45 such scripts each defined their own chi2 / two_sample /
 verdict, copied script to script, with different merge rules and different handling of the degenerate case. Four of the
-seven variants audited in notes/S38_lawtest.md return p = 1.0 (or skip the test) when merging leaves fewer than two
+seven variants audited for this module return p = 1.0 (or skip the test) when merging leaves fewer than two
 cells - a silent PASS on small or unbalanced samples. This module is the one copy to import instead.
 
 WHAT IT GIVES (all tests two-sample, H0: both samples i.i.d. from one law; a, b independent):
@@ -55,7 +55,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import stats
 
-VERSION = "lawtest 1.2.2 (1 Dec 2026)"   # 1.1: mde(); 1.2: gof_*(), exact 2-value fallback, perm floor flagged (S38 s5); 1.2.1 (package): a NaN p-value fails the verdict; 1.2.2 (package, sweep 1 Dec F7 F8 F10): NaN / inf draws and float64 magnitudes >= 2^53 refused (SampleRefused; a Report row FAILs), mixed uint64 / int64 counts compared as integers, check() needs a truth value, a gof_counts draw below the listed values is impossible
+VERSION = "lawtest 1.2.2 (1 Dec 2026)"   # 1.1: mde(); 1.2: gof_*(), exact 2-value fallback, perm floor flagged; 1.2.1 (package): a NaN p-value fails the verdict; 1.2.2 (package, sweep 1 Dec F7 F8 F10): NaN / inf draws and float64 magnitudes >= 2^53 refused (SampleRefused; a Report row FAILs), mixed uint64 / int64 counts compared as integers, check() needs a truth value, a gof_counts draw below the listed values is impossible
 B_MAX = 200000         # a control on the permutation path escalates B up to this, to reach its bar if it can
 MIN_EXP = 5.0          # smallest expected count in the smaller sample for a chi-square cell
 B_PERM = 9999          # permutation draws for the exact fallback
@@ -266,7 +266,7 @@ def mean_z(a, b):
     return Test(float(2 * stats.norm.sf(abs(z))), float(z), 0, "z", 0, a.size, b.size)
 
 
-# ---------------------------------------------------------------- one-sample goodness of fit (1.2; S38 s5, developer audit 231400)
+# ---------------------------------------------------------------- one-sample goodness of fit (1.2)
 def _gof_table(obs, probs, n, ordered, rng, B):
     """obs counts and law probabilities per raw cell (law order). Cells merged by the LAW alone (expected n p >= 5), so
     the partition is fixed before the sample (Pearson's classical GOF). < 2 cells: exact binomial (2 raw cells) or a

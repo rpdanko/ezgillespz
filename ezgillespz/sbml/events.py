@@ -435,6 +435,8 @@ class EventEngine:
         if be is None:
             from .._backend import no_gpu_error
             raise no_gpu_error()
+        from .._backend import refuse_hip
+        refuse_hip(be, "SBML events")
         if be.name == "metal":
             from .. import _metal
             key = ("metal-sbml", sk.CLOCK, self.m.scale_bits, self.src, self.m.K.tobytes(), self.FT.tobytes())

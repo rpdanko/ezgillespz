@@ -1700,7 +1700,7 @@ def bytes_per_walker(model, kind, cap, rule_model=None):
 class WeightedEnsemble:
     def __init__(self, model, pcoord, bins, target_count, tau, target=None, engine="auto", device="auto",
                  seed=1, sort=True, headroom_bits=6, start=None, verbose=False, rule_model=None, allow=None, engine_options=None,
-                 max_launch_events=None, zero_copy="auto", resample_streams=False):
+                 max_launch_events=None, zero_copy="auto", resample_streams=False, resampler=None):
         """
         model         network.NetModel (ezgillespz.load_net)
         pcoord        (dimensions, species) weights, or a list of group names from the .net file
@@ -1738,15 +1738,24 @@ class WeightedEnsemble:
                       different merge choices; independent of thread count and other ensembles).
         """
         self.model, self.bins, self.target_count, self.tau, self.target = model, bins, int(target_count), float(tau), target
+        self.resampler = resampler
+        if self.bins is None and self.resampler is None:
+            raise ValueError("either bins or resampler must be provided")
         self.rule_model = rule_model
         self.engine_options = dict(engine_options or {})
         self.max_launch_events = max_launch_events
         if rule_model is not None and rule_model.net is not model:
             raise ValueError("rule_model must be built on the same network object as model")
-        if isinstance(pcoord, (list, tuple)) and isinstance(pcoord[0], str):
-            pcoord = np.array([model.groups[g] for g in pcoord])
-        self.W = np.atleast_2d(np.asarray(pcoord, dtype=np.float64))
-        self._W_sparse = _prepare_sparse_W(self.W)
+        if callable(pcoord):
+            self._pcoord_fn = pcoord
+            self.W = None
+            self._W_sparse = None
+        else:
+            self._pcoord_fn = None
+            if isinstance(pcoord, (list, tuple)) and isinstance(pcoord[0], str):
+                pcoord = np.array([model.groups[g] for g in pcoord])
+            self.W = np.atleast_2d(np.asarray(pcoord, dtype=np.float64))
+            self._W_sparse = _prepare_sparse_W(self.W)
         self.x_start = np.asarray(model.x0 if start is None else start, dtype=np.int32)
         if device == "auto":
             from . import gpu_available
@@ -1761,10 +1770,16 @@ class WeightedEnsemble:
         self.device, self.sort, self.headroom, self.verbose = device, sort, headroom_bits, verbose
         self.rng_seed = int(seed)
         self.resample_streams = bool(resample_streams)
-        self.ens = DenseEnsemble(np.tile(self.x_start, (self.target_count, 1)))
-        self.pc_start = self.x_start.astype(np.float64) @ self.W.T
-        self.w = np.full(self.target_count, 1.0 / self.target_count)
-        self.key = np.zeros(self.target_count, np.int64)
+        init_n = getattr(resampler, "n_walkers", None) if resampler is not None else None
+        init_n = int(init_n) if init_n is not None else self.target_count
+        self.ens = DenseEnsemble(np.tile(self.x_start, (init_n, 1)))
+        if self._pcoord_fn is not None:
+            pc0 = np.atleast_2d(np.asarray(self._pcoord_fn(DenseEnsemble(self.x_start[None, :])), dtype=np.float64))
+            self.pc_start = pc0[0]
+        else:
+            self.pc_start = self.x_start.astype(np.float64) @ self.W.T
+        self.w = np.full(init_n, 1.0 / init_n)
+        self.key = np.zeros(init_n, np.int64)
         self.iteration = 0
         self.flux, self.n_walkers, self.events = [], [], []
         self.timing = {"propagate": 0.0, "kernel": 0.0, "pcoord_bins": 0.0, "resample": 0.0, "gather": 0.0, "bin_update": 0.0}
@@ -1875,7 +1890,16 @@ class WeightedEnsemble:
             self._rescale()
         near_limit = self.engine.max_total * 4.0 > 2.0 ** (62 - self.model.scale_bits)      # within two bits of the range
         t1 = time.perf_counter()
-        pc = ens1.pcoord(self.W)
+        if self._pcoord_fn is not None:
+            pc = np.asarray(self._pcoord_fn(ens1), dtype=np.float64)
+            if pc.ndim == 1 and pc.shape[0] == len(ens1):
+                pc = pc[:, None]
+            elif pc.ndim != 2 or pc.shape[0] != len(ens1):
+                # a (D, N) result must not be reshaped: its rows would mix several walkers' values
+                raise ValueError("pcoord callable must return shape (N,) or (N, D) with N = %d walkers; got %s"
+                                 % (len(ens1), pc.shape))
+        else:
+            pc = ens1.pcoord(self.W)
         flux = 0.0
         pc_end = pc                                                             # where the walkers ended (adaptive bins learn from it)
         if self.target is not None:
@@ -1886,15 +1910,24 @@ class WeightedEnsemble:
                 ens1.reset(hit, self.x_start)
                 pc[hit] = self.pc_start
         cached_voronoi = None
-        if hasattr(self.bins, "assign_with_dist"):
-            b, d_v, pc_v = self.bins.assign_with_dist(pc)
-            if pc_end is pc:
-                cached_voronoi = (d_v, pc_v)
+        if self.bins is not None:
+            if hasattr(self.bins, "assign_with_dist"):
+                b, d_v, pc_v = self.bins.assign_with_dist(pc)
+                if pc_end is pc:
+                    cached_voronoi = (d_v, pc_v)
+            else:
+                b = self.bins.assign(pc)
         else:
-            b = self.bins.assign(pc)
+            b = None
         t2 = time.perf_counter()
         self.last = {"pcoord": pc, "weights": self.w, "bins": b}                # the ensemble at the end of the segment, before resampling
-        if self.resample_streams:
+        if self.resampler is not None:
+            from .we_resamplers import validate_resampling
+            w2, parents = self.resampler(
+                pc, self.w, ens=ens1, seed=self.rng_seed, iteration=self.iteration, target_count=self.target_count
+            )
+            w2, parents = validate_resampling(self.w, w2, parents)
+        elif self.resample_streams:
             w2, parents = resample(b, self.w, self.target_count, seed=self.rng_seed, iteration=self.iteration)
         else:
             w2, parents = resample(b, self.w, self.target_count)

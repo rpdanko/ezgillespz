@@ -1,6 +1,6 @@
 # Line endings. The repository stores text with LF; Windows checkouts get the native ending for everything
 # except the files below, whose consumers care. Without this, a Windows checkout shows every file as modified
-# once an editor has saved it with CRLF (docs/KNOWN_ISSUES.md, TOOL_REGISTRY §8 "CRLF").
+# once an editor has saved it with CRLF (docs/KNOWN_ISSUES.md).
 *               text=auto
 
 # Scripts that other programs read: bash on the clusters fails on CRLF, cmd.exe wants CRLF.

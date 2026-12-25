@@ -2,7 +2,7 @@
 gstore (ezgillespz.nf.gstore): the graph store for local rule-based models through the gel point.
 
   - every corpus gelation model compiles from its BioNetGen XML; a model outside the class is refused by name;
-  - reproducibility (INVARIANTS A4): the same seed gives the same walkers, bit for bit; another seed does not;
+  - reproducibility: the same seed gives the same walkers, bit for bit; another seed does not;
   - the integer counts are the local-rules chain's: for every two-pattern rule, NIMG[p1] NIMG[p2] - D_r equals the number of
     image pairs in different complexes, counted from the walker's graph;
   - the GPU default variant (base+coop) is the base walker, bit for bit, on the CPU path (park / resume);

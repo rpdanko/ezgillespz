@@ -1327,14 +1327,29 @@ def _cpu_kernels_resume_serial(lm, rules, species, hc):
     return pair
 
 
+def _rows(d, r0, r1):
+    """Rows r0..r1 of table d's host view, to write. A HIP array (_hip_nf) has its own device memory: it notes the rows
+    and sends only those; a Metal array is shared memory."""
+    note = getattr(d, "rows_to_write", None)
+    return d._mapped_view()[r0:r1] if note is None else note(r0, r1)
+
+
+def _slots(d, idx):
+    """Table d's whole host view, of which only the rows idx will be written."""
+    note = getattr(d, "slots_to_write", None)
+    return d._mapped_view() if note is None else note(idx)
+
+
 def _select_nf_backend(backend=None):
-    """Resolve the GPU backend for LazyGpuEngine: 'cuda' or 'metal'."""
+    """Resolve the GPU backend for LazyGpuEngine: 'cuda', 'metal' or 'hip'."""
     from .. import _backend
     if backend is not None:
         b = str(backend).lower()
         if b in ("cuda", "metal"):
             return b
-        raise ValueError("unknown GPU backend %r; use 'cuda', 'metal' or None" % (backend,))
+        if b in ("hip", "amd", "rocm"):
+            return "hip"
+        raise ValueError("unknown GPU backend %r; use 'cuda', 'metal', 'hip' or None" % (backend,))
     b = _backend.get_backend("auto")
     if b is None:
         from .._backend import no_gpu_error
@@ -1343,9 +1358,10 @@ def _select_nf_backend(backend=None):
 
 
 class LazyGpuEngine(LazyCpuEngine):
-    """The same on the GPU (CUDA or Apple Metal): one thread per walker (lanes=1) or a cooperative group of lanes
-    per walker (lanes=2..32); each launch gives every walker at most tau / chunks of time; walkers that miss stop
-    on the GPU while the others go on; between launches the host fills the missed entries and updates the tables."""
+    """The same on the GPU (CUDA, Apple Metal, or AMD through HIP, which runs the Metal path): one thread per walker
+    (lanes=1) or a cooperative group of lanes per walker (lanes=2..32); each launch gives every walker at most
+    tau / chunks of time; walkers that miss stop on the GPU while the others go on; between launches the host fills the
+    missed entries and updates the tables."""
 
     def __init__(self, lm, C, layout="auto", tpb=128, tail=None, rules="generated", lanes=1, species="scan", update=None, maxreg=None, unroll=None, scan=None, core=0,
                  core_pick=None, backend=None):
@@ -1401,9 +1417,15 @@ class LazyGpuEngine(LazyCpuEngine):
         self._metal_mm_dtype = None
         self.audit = None          # a list: one record per launch is appended to it (costs a copy of the event counts per launch)
         self.upload_seconds = 0.0
-        if self.backend_name == "metal":
+        self._host_path = "cuda" if self.backend_name == "cuda" else "metal"        # HIP takes the Metal host code
+        if self._host_path == "metal":
             self.cuda = None
-            from .. import _metal
+            if self.backend_name == "hip":
+                from . import _hip_nf as _metal                    # the same calls, on HIP arrays and converted kernels
+                _metal.check_device()
+                self.tpb = max(32, (int(tpb) + 31) // 32 * 32)     # whole waves: a walker's lanes never span two
+            else:
+                from .. import _metal
             from . import _metal_nf
             self._metal = _metal
             self._metal_nf = _metal_nf
@@ -1439,7 +1461,7 @@ class LazyGpuEngine(LazyCpuEngine):
             self._cinit, self._cwalk = rk.cpu_kernels_resume(lm, rules, species, "net", "lean", self.hc, core=self._kc)
 
     def _can_use_slab(self, DC: int = 0, halves: bool = False) -> bool:
-        if self.backend_name != "metal" or self.lanes != 1 or self._kc != 0 or DC != 0 or halves:
+        if self._host_path != "metal" or self.lanes != 1 or self._kc != 0 or DC != 0 or halves:
             return False
         if getattr(self.lm, "local_rules", None):
             return False
@@ -1465,14 +1487,20 @@ class LazyGpuEngine(LazyCpuEngine):
                 self.lm, self.rules, self.species, "net", "lean", self.hc,
                 self.layout, core=self._kc, mm_dtype=mm_dtype)
             self._slab_kernels = None
+        self._init, self._walk = self._kernel(self._init), self._kernel(self._walk)
         self._metal_mm_dtype = mm_dtype
         self._walk_fc_cache = {}
         self._slab_walk_fc_cache = {}
 
+    def _kernel(self, k):
+        """A kernel of _metal_nf for this engine's device: itself on Metal, converted on HIP."""
+        return k if self.backend_name == "metal" else self._metal.kernel(k)
+
     def _get_slab_kernels(self):
         if self._slab_kernels is None or getattr(self, "_slab_C", None) != self.C:
-            self._slab_kernels = self._metal_nf.metal_kernels_1lane_slab(
+            ks = self._metal_nf.metal_kernels_1lane_slab(
                 self.lm, self.C, self.hc, self.rules, self.species, mm_dtype=self._metal_mm_dtype)
+            self._slab_kernels = tuple(self._kernel(k) for k in ks[:3]) + tuple(ks[3:])
             self._slab_C = self.C
             self._slab_walk_fc_cache = {}
         return self._slab_kernels
@@ -1514,7 +1542,7 @@ class LazyGpuEngine(LazyCpuEngine):
 
     def release(self):
         """Explicitly release persistent GPU buffers held by this engine."""
-        if getattr(self, "backend_name", None) != "metal":
+        if getattr(self, "_host_path", None) != "metal":
             return
         self._release_ws()
         seen = set()
@@ -1594,14 +1622,14 @@ class LazyGpuEngine(LazyCpuEngine):
                     d.release()
                 cap = max(int(n * TABLE_GROWTH) + 16, 16)
                 d = mt.device_array((cap,) + a.shape[1:], a.dtype, zero=False)
-                d._mapped_view()[:n] = a
+                _rows(d, 0, n)[:] = a
                 self._buf[slot] = d
                 self._dev[slot] = d
                 reallocated = True
             else:
                 s0 = self._up[slot] if self._up[slot] >= 2 else 0
                 if n > s0:
-                    d._mapped_view()[s0:n] = a[s0:n]
+                    _rows(d, s0, n)[:] = a[s0:n]
             self._up[slot] = n
 
         def _sync_pair_i32(slot, a_raw, b_raw):
@@ -1615,18 +1643,18 @@ class LazyGpuEngine(LazyCpuEngine):
                     d.release()
                 cap = max(int(n * TABLE_GROWTH) + 16, 16)
                 d = mt.device_array((cap, 2), np.int32, zero=False)
-                mv = d._mapped_view()
-                mv[:n, 0] = a
-                mv[:n, 1] = b
+                mv = _rows(d, 0, n)
+                mv[:, 0] = a
+                mv[:, 1] = b
                 self._buf[slot] = d
                 self._dev[slot] = d
                 reallocated = True
             else:
                 s0 = self._up[slot] if self._up[slot] >= 2 else 0
                 if n > s0:
-                    mv = d._mapped_view()
-                    mv[s0:n, 0] = a[s0:n]
-                    mv[s0:n, 1] = b[s0:n]
+                    mv = _rows(d, s0, n)
+                    mv[:, 0] = a[s0:n]
+                    mv[:, 1] = b[s0:n]
             self._up[slot] = n
 
         # Slot 0: packed RuleMeta[R] (32 bytes each), updated only when shape/scale changes
@@ -1667,14 +1695,14 @@ class LazyGpuEngine(LazyCpuEngine):
                 d_mm.release()
             cap = max(int(n_mm * TABLE_GROWTH) + 16, 16)
             d_mm = mt.device_array((cap,) + a_mm.shape[1:], want_mm, zero=False)
-            d_mm._mapped_view()[:n_mm] = conv_mm(a_mm)
+            _rows(d_mm, 0, n_mm)[:] = conv_mm(a_mm)
             self._buf[1] = d_mm
             self._dev[1] = d_mm
             reallocated = True
         else:
             s0 = self._up[1] if self._up[1] >= 2 else 0
             if n_mm > s0:
-                d_mm._mapped_view()[s0:n_mm] = conv_mm(a_mm[s0:n_mm])
+                _rows(d_mm, s0, n_mm)[:] = conv_mm(a_mm[s0:n_mm])
         self._up[1] = n_mm
 
         # Slots 2..7: sig_ptr, sig_pat, sig_m, dg_ptr, dg_rule, dg_w
@@ -1704,11 +1732,10 @@ class LazyGpuEngine(LazyCpuEngine):
         elif len(log) > self._hlog:
             idx = np.unique(np.concatenate(log[self._hlog:]))
             self._hlog = len(log)
-            out_u64 = self._dev[8]._mapped_view().ravel()
             if len(idx) > len(hk) // 8:
-                _pack_hash_full(hk, he, ht, e_rx_arr, out_u64)
+                _pack_hash_full(hk, he, ht, e_rx_arr, self._dev[8]._mapped_view().ravel())
             else:
-                _pack_hash_idx(idx, hk, he, ht, e_rx_arr, out_u64)
+                _pack_hash_idx(idx, hk, he, ht, e_rx_arr, _slots(self._dev[8], idx).ravel())
 
         # Slots 12..14: packed int2 pairs (si, sv), (dm_pat, dm_val), (dd_rule, dd_val)
         _sync_pair_i32(12, st[18], st[19])
@@ -1728,9 +1755,9 @@ class LazyGpuEngine(LazyCpuEngine):
         if d_rp is None or nr + 1 > d_rp.shape[0]:
             cap_p = max(int((nr + 1) * TABLE_GROWTH) + 16, 16)
             new_p = mt.device_array((cap_p, 4), np.int32, zero=False)
-            pv = new_p._mapped_view()
+            pv = _rows(new_p, 0, self._dr_nr + 1)
             if d_rp is not None and self._dr_nr > 0:
-                pv[:self._dr_nr + 1] = d_rp._mapped_view()[:self._dr_nr + 1]
+                pv[:] = d_rp._mapped_view()[:self._dr_nr + 1]
                 d_rp.release()
             else:
                 pv[0, :] = 0
@@ -1757,12 +1784,12 @@ class LazyGpuEngine(LazyCpuEngine):
                 _as_c(st[26], np.int32),
                 has_o, o_ptr, o_rule, int(lm.R),
             )
-            pv = d_rp._mapped_view()
             j0 = self._dr_nr
-            pv[j0 + 1:nr + 1, 0] = sp_arr[j0 + 1:nr + 1]
-            pv[j0 + 1:nr + 1, 1] = dm_ptr[j0 + 1:nr + 1]
-            pv[j0 + 1:nr + 1, 2] = dd_ptr[j0 + 1:nr + 1]
-            pv[j0 + 1:nr + 1, 3] = ptrs_new
+            pv = _rows(d_rp, j0 + 1, nr + 1)
+            pv[:, 0] = sp_arr[j0 + 1:nr + 1]
+            pv[:, 1] = dm_ptr[j0 + 1:nr + 1]
+            pv[:, 2] = dd_ptr[j0 + 1:nr + 1]
+            pv[:, 3] = ptrs_new
             if n_add > 0:
                 need = self._dr_len + n_add
                 d_dr = self._buf[15]
@@ -1770,13 +1797,13 @@ class LazyGpuEngine(LazyCpuEngine):
                     cap_r = max(int(need * TABLE_GROWTH) + 16, 16)
                     new_r = mt.device_array(cap_r, np.int32, zero=False)
                     if self._dr_len > 0:
-                        new_r._mapped_view()[:self._dr_len] = d_dr._mapped_view()[:self._dr_len]
+                        _rows(new_r, 0, self._dr_len)[:] = d_dr._mapped_view()[:self._dr_len]
                     d_dr.release()
                     self._buf[15] = new_r
                     self._dev[15] = new_r
                     d_dr = new_r
                     reallocated = True
-                d_dr._mapped_view()[self._dr_len:need] = rules_new[:n_add]
+                _rows(d_dr, self._dr_len, need)[:] = rules_new[:n_add]
                 self._dr_len = need
             self._dr_nr = nr
 
@@ -1868,7 +1895,7 @@ class LazyGpuEngine(LazyCpuEngine):
         halves: the two halves of the ensemble take turns (halves_schedule): one half's launch runs while the host fills
         the other half's missed entries; the CPU engine with halves=True gives the same results."""
         _segment_checks(tau, chunks, budget)
-        if self.backend_name == "metal":
+        if self._host_path == "metal":
             return self._segment_metal(SID, XC, N, seed, tau, chunks=chunks, defer=defer, budget=budget, halves=halves, _nocopy=_nocopy)
         self._budget = int(budget)
         cuda, lm, C = self.cuda, self.lm, self.C
@@ -2066,9 +2093,14 @@ class LazyGpuEngine(LazyCpuEngine):
         return out
 
     def _segment_metal(self, SID, XC, N, seed, tau, chunks=1, defer=False, budget=0, halves=False, _nocopy=False):
-        """Apple Metal implementation of LazyGpuEngine.segment with 100% CPU-vs-Metal parity."""
+        """Apple Metal implementation of LazyGpuEngine.segment with 100% CPU-vs-Metal parity, and AMD's (_hip_nf).
+
+        On Metal the host's views are the device's memory. On HIP they are copies, so this code says what it does with
+        them: `wrote(a, ...)` after writing through a view it kept, `_mapped_view()` for a view to read or write now.
+        Only the status arrays (marked `eager`) are up to date in a kept view after a launch."""
         self._budget = int(budget)
         mt, mnf, lm, C = self._metal, self._metal_nf, self.lm, self.C
+        wrote = getattr(mt, "wrote", lambda *arrays: None)
         if self._tbl_ptrs is None:
             self._tbl_ptrs = mt.device_array(mnf.N_TABLE_SLOTS, np.uint64)
         if self._scal_buf is None:
@@ -2109,6 +2141,9 @@ class LazyGpuEngine(LazyCpuEngine):
             dTAU = mt.device_array(n, np.float64, zero=False)
             dKM  = mt.device_array(n, np.uint64, zero=False)
             dMF  = mt.device_array(n, np.int8, zero=False)
+            if self.backend_name == "hip":
+                for a in (dEV, dTAU, dKM, dMF):                    # read after every launch (_status_scan_view)
+                    a.eager = True
             ws = {
                 "dSID": dSID, "dXC": dXC, "dN": dN,
                 "dSLOT": None if use_slab else mt.device_array(shp("SLOT", self.hc), np.uint16, zero=False),
@@ -2141,6 +2176,7 @@ class LazyGpuEngine(LazyCpuEngine):
             dN.copy_from(N)
             if n > 0:
                 sort_fn(sid_v, xc_v, n_v)
+                wrote(dSID, dXC)
         else:
             SID_c = np.array(SID, I32, order="C")
             XC_c = np.array(XC, np.uint32, order="C")
@@ -2152,10 +2188,12 @@ class LazyGpuEngine(LazyCpuEngine):
                 sort_fn(SID_c, XC_c, N_c)
             if "SID" in tr:
                 _transpose_into_2d(SID_c, sid_v)
+                wrote(dSID)
             else:
                 dSID.copy_from(SID_c)
             if "XC" in tr:
                 _transpose_into_2d(XC_c, xc_v)
+                wrote(dXC)
             else:
                 dXC.copy_from(XC_c)
             dN.copy_from(N_c)
@@ -2164,6 +2202,7 @@ class LazyGpuEngine(LazyCpuEngine):
         dEV.zero()
         dMX.zero()
         tau_v.fill(float(tau))
+        wrote(dTAU)
         dMF.zero()
 
         CH = float(tau) / chunks * (1 + 1e-12)
@@ -2253,9 +2292,9 @@ class LazyGpuEngine(LazyCpuEngine):
                     (self._init, blocks, self.tpb, (dSID, dXC, dSLOT, dM, dD, dBM, dN, self._tbl_ptrs, self._scal_buf)),
                 ]
                 if DC:
-                    init_ops.append((mnf.metal_core_add_kernel(), blocks, self.tpb, (dBM, dM, dD, self._tbl_ptrs, self._scal_buf)))
+                    init_ops.append((self._kernel(mnf.metal_core_add_kernel()), blocks, self.tpb, (dBM, dM, dD, self._tbl_ptrs, self._scal_buf)))
                     if self._kc == 2:
-                        init_ops.append((mnf.metal_icore_sums_kernel(), blocks, self.tpb, (dBM, dCS, self._tbl_ptrs, self._scal_buf)))
+                        init_ops.append((self._kernel(mnf.metal_icore_sums_kernel()), blocks, self.tpb, (dBM, dCS, self._tbl_ptrs, self._scal_buf)))
 
             gbox.update(dM=dM, dD=dD, dCUM=dCUM, dBM=dBM, dSLAB=dSLAB, dCS=dCS, W=Wk,
                         dpc_core=dpc_core, dfn=dfn, shape=lm.shape_version, pending_init=init_ops)
@@ -2289,6 +2328,7 @@ class LazyGpuEngine(LazyCpuEngine):
                         M_d1=dM.shape[1], D_d1=dD.shape[1], CUM_d1=dCUM.shape[1],
                         BM_d1=dBM.shape[1], CNT_d1=dCN.shape[1], CS_d1=dCS.shape[1],
                     )
+                wrote(self._scal_buf)
                 cb_init = mt.submit_batch_res(init_ops, resources=_make_res(dev))
                 mt.wait_cb(cb_init)
                 gbox["pending_init"] = None
@@ -2335,6 +2375,7 @@ class LazyGpuEngine(LazyCpuEngine):
                         BM_d1=dBM.shape[1], CNT_d1=dCN.shape[1], CS_d1=dCS.shape[1],
                         w_off=c0,
                     )
+                    wrote(self._scal_buf)
                     box["t0"] = time.perf_counter()
                     box["cb"] = mt.submit_res(
                         walk_k, (nh * self.lanes + self.tpb - 1) // self.tpb, self.tpb,
@@ -2437,6 +2478,7 @@ class LazyGpuEngine(LazyCpuEngine):
                         M_d1=dM.shape[1], D_d1=dD.shape[1], CUM_d1=dCUM.shape[1],
                         BM_d1=dBM.shape[1], CNT_d1=dCN.shape[1], CS_d1=dCS.shape[1],
                     )
+                wrote(self._scal_buf)
                 t0 = time.perf_counter()
                 pend_init = gbox.get("pending_init")
                 if pend_init:
@@ -2496,7 +2538,7 @@ class LazyGpuEngine(LazyCpuEngine):
                     t0 = time.perf_counter()                                     # pending goes to the tail: filled after its first launch
                     _unpack_slab_if_needed()
                     if _nocopy and DC == 0 and "SID" not in tr and "XC" not in tr:
-                        SIDh, XCh, Nh, Sh, EVh, MXh, TAU = sid_v, xc_v, n_v, ws["dS_v"], ev_v, mx_v, tau_v
+                        SIDh, XCh, Nh, Sh, EVh, MXh, TAU = (a._mapped_view() for a in (dSID, dXC, dN, dS, dEV, dMX, dTAU))
                     else:
                         TAU = tau_v.copy()
                         SIDh, XCh, Nh, Sh, EVh, MXh = get("SID", dSID), get("XC", dXC), dN.copy_to_host(), dS.copy_to_host(), dEV.copy_to_host(), dMX.copy_to_host()
@@ -2522,8 +2564,7 @@ class LazyGpuEngine(LazyCpuEngine):
                 flag = rk.flag_of(EV)
                 if flag is not None:
                     return {"flag": flag}
-                SIDo, XCo, No = sid_v, xc_v, n_v
-                MXo = mx_v
+                SIDo, XCo, No, MXo = (a._mapped_view() for a in (dSID, dXC, dN, dMX))
             else:
                 EV = dEV.copy_to_host()
                 flag = rk.flag_of(EV)

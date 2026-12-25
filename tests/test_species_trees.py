@@ -1,9 +1,9 @@
-"""Partner trees on the species-centred kernel (species-port PR 3; Layout3 / CpuEngine3 / GpuEngine3 heavy=, default
+"""Partner trees on the species-centred kernel (Layout3 / CpuEngine3 / GpuEngine3 heavy=, default
 off) and tree gate v3 (tree_gate, gate_decide).
 
 A partner tree changes how a pair is found inside an owner's group, not which: selection descends a 64-ary sum tree over
 the owner's pairs in pair order, which is the order the scan visits present partners in, so the walkers with trees are
-the walkers without them, draw for draw. The research trunk's evidence: developer's heavy_tree bench and the gate v3
+the walkers without them, draw for draw. The evidence: the heavy_tree bench and the gate v3
 checks (every identity item PASS on the 7 RESULTS.md models and the whole cell).
 """
 import numpy as np

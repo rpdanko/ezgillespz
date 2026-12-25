@@ -7,7 +7,7 @@ of walk3 / init3 implementing an exact guard:
   S1  the partner pass handles a reaction's stoichiometry entries with dv < 0 before those with dv > 0 (a static
       reorder at layout, stable within a sign); every final value is the same, so unflagged walkers are walk3's.
   S2  every value written is exact or flagged, and a flag needs a true value >= 2^62: static bounds per pair and per
-      species (Python integers at layout), 31-bit split products (E4c Lemma 2), compares after each sum.
+      species (Python integers at layout), 31-bit split products, compares after each sum.
   S4  the sum of an event's positive leaf deltas is checked as it grows: flag at 2^62.
   S5  the initial tree is built with checked leaves and node sums; a failed check sets the root to 2^62, so the first
       loop test flags OVERFLOW.
@@ -97,8 +97,8 @@ def _exact_sums(m):
 
 
 class Layout3S:
-    """Layout3 plus design B1's static parts: the reordered stoichiometry (S1) and the bounds of S2.
-    s1=False keeps the reaction's own order (the negative control of S1: theory's Proposition 5)."""
+    """Layout3 plus the guard's static parts: the reordered stoichiometry (S1) and the bounds of S2.
+    s1=False keeps the reaction's own order (the negative control of S1)."""
 
     def __init__(self, m, bshift=6, s1=True):
         self.L = L = Layout3(m, bshift, compact=False)       # the guard keeps a B entry and a leaf per species

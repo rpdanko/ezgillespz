@@ -4,7 +4,7 @@ Files the manuscript cites that were not yet in the repository. Copied as record
 
 ## egfr_nfsim_slowdown/
 
-Why NFsim's time per event on EGFR rises from x0.01 to x1 (manuscript introduction, CHECK at L117; SI S5.11).
+Why NFsim's time per event on EGFR rises from x0.01 to x1 (manuscript introduction, SI S5.11).
 
 - `results_egfr_nfsim_slowdown.txt`, `.json`: run 5 Dec 2026, desktop (AMD, 16 threads),
   NFsim 1.14.3 as distributed with BioNetGen 0.8.7, one NFsim process at a time, seeds 101 and 202.

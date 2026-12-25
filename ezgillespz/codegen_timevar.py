@@ -412,6 +412,8 @@ class GpuEngineGT:
         if self.backend is None:
             from ._backend import no_gpu_error
             raise no_gpu_error()
+        from ._backend import refuse_hip
+        refuse_hip(self.backend, "time-varying rates (GpuEngineGT)")
         self.m, self.sched, self.tpb = model, sched, tpb
         self.KT, self.KB = tables(model, sched)
         if self.backend.name == "metal":

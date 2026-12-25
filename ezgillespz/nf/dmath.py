@@ -9,6 +9,14 @@ fused multiply-add switched off for the kernels that use them (fn_kernel.nofma) 
 bits. Accuracy: exp, log, sin, cos, atan within about 1 ulp (fdlibm's algorithms); pow with a non-integer exponent
 through exp(y log x), relative error up to about |y ln x| x 2^-53; integer powers by repeated squaring.
 
+exp, log, sin, cos and atan below are translations of fdlibm (e_exp.c, e_log.c, the k_sin.c and k_cos.c kernels,
+s_atan.c), with its coefficient tables. fdlibm's notice:
+
+    Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+    Developed at SunPro, a Sun Microsystems, Inc. business.
+    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice
+    is preserved.
+
 Plain Python functions: rule_kernel and coop_rule_kernel compile them with the kernel (CPU: njit, GPU: device
 functions); they also run as they are in Python (the host's reference for the kernels' numbers).
 """
@@ -369,3 +377,42 @@ def dmax2(a, b):
 NAMES = ("dexp", "dlog", "dlog10", "dlog2", "dpow", "_ksin", "_kcos", "_quadrant", "dsin", "dcos", "dtan",
          "dsinh", "dcosh", "dtanh", "datan", "dasin", "dacos", "dasinh", "dacosh", "datanh", "dsign", "dfloor", "dceil", "drint",
          "dsqrt", "dmin2", "dmax2")
+
+
+def module_text(deco="jit"):
+    """dmath as module text with each function wrapped by `deco` (a name the namespace defines), so that the compiled
+    functions call each other's compiled forms (nf.fn_kernel.module_source does the same for its kernels)."""
+    import inspect
+    parts = ["import math", "import numpy as np", "INF = math.inf", "NAN = math.nan"]
+    for name, val in list(globals().items()):
+        if name.startswith("_") and name.upper() == name and isinstance(val, float):
+            parts.append("%s = %r" % (name, val))
+    for name in NAMES:
+        parts.append(inspect.getsource(globals()[name]))          # _i32: set by the caller (compiled)
+        parts.append("%s = %s(%s)" % (name, deco, name))
+    return "\n".join(parts) + "\n"
+
+
+_COMPILED = {}
+
+
+def compiled(jit, key=None):
+    """{name: function} for NAMES, compiled with `jit` (numba.njit, numba.cuda.jit(device=True), a backend's
+    device_function). key: cache the result under it (compilation itself is lazy: only the functions a kernel calls
+    are compiled, when it is)."""
+    if key is not None and key in _COMPILED:
+        return _COMPILED[key]
+    import inspect
+    import os
+    # ldexp's exponent: int32 for CUDA's libdevice (and njit); a Python int on numba's CUDA simulator, whose device
+    # functions run as Python (math.ldexp refuses numpy integers)
+    ns = {"jit": jit, "_i32": int if os.environ.get("NUMBA_ENABLE_CUDASIM") == "1" else np.int32}
+    exec(module_text("jit"), ns)
+    out = {name: ns[name] for name in NAMES}
+    for name in NAMES:
+        fn = getattr(out[name], "fn", None)
+        if fn is not None and not getattr(fn, "__ezg_src__", None):
+            fn.__ezg_src__ = inspect.getsource(globals()[name])
+    if key is not None:
+        _COMPILED[key] = out
+    return out

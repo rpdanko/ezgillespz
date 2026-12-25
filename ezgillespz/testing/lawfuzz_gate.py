@@ -2,14 +2,14 @@ r"""ezgillespz.testing.lawfuzz_gate - a law check of ANY sampler of mass-action 
 from the exact law? numpy + scipy only.
 
 THE PACK. 20 random mass-action models in 10 families, drawn and solved exactly (finite state projection) by the
-research copy's generator, frozen, and shipped here as each model's spec and the exact MARGINAL law of each of its two
+development repository's generator, frozen, and shipped here as each model's spec and the exact MARGINAL law of each of its two
 reads (lawfuzz_pack/, every file md5-checked against pack.json). Solving the models again takes about an hour; testing
 a sampler against the frozen laws takes seconds. Three tiers, one judge:
     gate     this module: the pack, N 1e4, controls K0-K3          seconds   per commit / any sampler
-    verify   (research copy) regenerate the pack, byte-check     ~1 h      nightly (certifies the generator)
-    full     (research copy) a larger set at N 1e5                 hours     on a change to a choice loop or read path
+    verify   (development repository) regenerate the pack, byte-check     ~1 h      nightly (certifies the generator)
+    full     (development repository) a larger set at N 1e5                 hours     on a change to a choice loop or read path
 
-THE SAMPLER CONTRACT (what a lane writes; the only thing it writes):
+THE SAMPLER CONTRACT (what a caller writes; the only thing it writes):
     def my_sampler(spec, N, seed) -> integer array, shape (N, 2, K)
         spec   dict, the model (mNNN.json): species (order = K axis), x0 {species: count}, reactions [[reac, prod, c]]
                with reac / prod dicts {species: multiplicity}, reads t1 and t2 (= T). Mass action, BioNetGen .net convention:
@@ -40,11 +40,11 @@ RUN (needs scipy: pip install ezgillespz[testing]):
 Exit 0 iff VERDICT PASS (never for a subset run). A Holm rejection of a sampler is a CANDIDATE defect, to be confirmed by a re-run at another
 seed and 10x N against a re-derived exact law - never reported as a defect from the gate alone.
 
-PACKAGE COPY. Ported from the research copy (lawfuzz_gate 1, 20 Nov 2026) with these changes only:
+PACKAGE COPY. Ported from the development repository (lawfuzz_gate 1, 20 Nov 2026) with these changes only:
 lawtest is imported from this package; the pack is package data (lawfuzz_pack/, byte for byte, md5-checked);
 'pkg' is the installed ezgillespz; a changed pack raises ValueError (not SystemExit); the pack is not rebuilt here
-(regeneration needs the generator and the exact solver, which stay in the research copy: a new pack arrives by PR).
-The judge, the seeds and the controls are unchanged, so the p-values equal the research copy's on the same kernel
+(regeneration needs the generator and the exact solver, which stay in the development repository: a new pack arrives by PR).
+The judge, the seeds and the controls are unchanged, so the p-values equal the development repository's on the same kernel
 (tests/test_lawfuzz_gate.py).
 1.1 (package, sweep 1 Dec 2026 F9): VERDICT PASS needs the K1 and K2 controls to have run (with them switched off a
 sampler that never simulates passed); a subset run (--models) returns verdict "SMOKE PASS" / "SMOKE FAIL" and exit 1;
@@ -140,7 +140,7 @@ def pkg_id():
 def run_pkg(spec, N, seed, kind=None):
     """The package's exact CPU kernel (NetModel from a .net written from the spec; CpuEngine.segment to each read).
     kind: one of ezgillespz.ENGINES, built by make_engine on the CPU, instead of CpuEngine (samplers 'pkg-<kind>';
-    audit 1 Dec 2026 T1). 'pkg' itself is unchanged, so its p-values stay pinned to the research copy's."""
+    audit 1 Dec 2026 T1). 'pkg' itself is unchanged, so its p-values stay pinned to the development repository's."""
     import ezgillespz as ez
     from ezgillespz import network as nw
     with tempfile.TemporaryDirectory(prefix="lawfuzz_gate_") as d:

@@ -180,3 +180,54 @@ fitted loss rate is checked against that chain's exact slowest eigenvalue (`--ch
 turn over slowly. Panel B, the same cells growing, dividing (receptors split Binomial(R, 1/2), state copied) and washed
 out of a chemostat, so the number of cells changes from event to event. CPU or CUDA, GPU = CPU walker for walker.
 
+## 13_scgf_entropy_production.py — large deviations of the entropy production by cloning
+
+```
+python examples/13_scgf_entropy_production.py [--device gpu] [--clones 2048] [--reps 8]
+```
+`ezgillespz.cloning`: the scaled cumulant generating function of the medium entropy production of a driven
+three-state cycle (forward rates 2, backward 1), by cloning on the generated walker, against the exact largest
+eigenvalue of the 3 x 3 tilted generator; the exact values show the Gallavotti-Cohen symmetry theta(s) = theta(-1 - s).
+The last columns are the run's own bias estimate (-(T/2) Var across replicates). Reversible mass-action networks only.
+```
+cycle3, 2048 clones x 8 replicates, T 8, dtau 0.01, cpu
+     s   theta (boundary-corrected)   exact theta  theta(-1-s) |  ln Z_T / T: mean +- se, bias_hat
+  -1.5     0.54169 +- 0.00989          0.53553      0.53553 |    0.53865 +- 0.00615, -0.00121
+  -1.0     0.00530 +- 0.00642          0.00000      0.00000 |    0.00268 +- 0.00434, -0.00060
+  -0.5    -0.17158 +- 0.00333         -0.17157     -0.17157 |   -0.17406 +- 0.00118, -0.00004
+  +0.0     0.00000 +- 0.00000          0.00000      0.00000 |    0.00000 +- 0.00000, -0.00000
+  +0.5     0.53732 +- 0.00338          0.53553      0.53553 |    0.53650 +- 0.00180, -0.00010
+```
+
+## 14_controlled_cloning.py — controlled cloning: the same target, a smaller spread
+
+```
+python examples/14_controlled_cloning.py [--device gpu] [--clones 200] [--reps 8]
+```
+`ezgillespz.cloning.CloneControl`: the SCGF of the current births - deaths of the Schlogl model in one volume, by
+plain cloning (CloneCurrent) and by cloning with a control h(x) (here the exact Perron eigenvector, from the helper
+`clone_control_tables.py`; needs scipy), against the exact eigenvalue. The control leaves the target unchanged (exact
+reweighting) and shrinks the replicates' spread; any positive h is valid, a better one gives a smaller spread.
+```
+Schlogl J0, one volume V 12; 200 clones x 8 replicates, T 2, dtau 0.005, cpu
+     s     exact theta |  plain: theta_mid +- se    |  Doob control: theta_mid +- se   | spread ratio
+  -0.10    153.883668 |   153.319804 +- 2.82e-01 |   153.883668 +- 7.88e-08 |  3585306x
+  -0.03     38.710203 |    38.406698 +- 1.18e-01 |    38.710203 +- 9.25e-08 |  1277034x
+  +0.03     -2.597215 |    -2.696617 +- 3.85e-02 |    -2.597215 +- 3.26e-08 |  1180002x
+  +0.10     -6.028391 |    -5.968159 +- 7.27e-02 |    -6.028391 +- 1.51e-08 |  4807773x
+```
+
+To use a model written in BNGL, let BioNetGen write the network first: add `generate_network({overwrite=>1})` to the
+actions block and run `BNG2.pl model.bngl`; pass the resulting `model.net` to `gg.load_net`.
+
+## 15_score_gradient.py — the flux's gradient in every rate constant, from the same run
+
+```
+python examples/15_score_gradient.py [--device gpu] [--runs 4] [--iterations 150]
+```
+`ezgillespz.we_score.ScoreWeightedEnsemble(..., score=groups)`: walkers that carry their path score per parameter
+group, so `dflux[n]` (the recycled walkers' weight times score) estimates d E[flux_n] / d ln k beside the flux, from
+one run. Part 1 checks the estimator against an exact derivative (immigration-death); part 2 is example 4's Schlogl
+run with d ln(flux) / d ln k per reaction. The walkers are exactly a plain WeightedEnsemble's; `score=None` is that
+class itself. Generated engine, CPU and CUDA. Central finite differences of plain runs are cheaper when a step size can
+be chosen (costs in `ezgillespz/we_score.py`).

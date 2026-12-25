@@ -1,6 +1,6 @@
 # ezgillespz on ACCESS: benchmarking kit
 
-Runs the cross-GPU benchmarking campaign (the ACCESS plan, kept in the research folder as `ACCESS_BENCHMARK_PLAN.md`)
+Runs the cross-GPU benchmarking campaign (the ACCESS plan)
 on ACCESS systems: one Slurm job script per system, an environment built the same way everywhere, suites A–F that
 wrap the repository's benchmarks and validations, and four scripts that make results from different machines
 comparable.

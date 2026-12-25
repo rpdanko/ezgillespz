@@ -1,0 +1,28 @@
+{
+  "pr": "cloning",
+  "device": "metal",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "errors": [
+    {
+      "side": "main",
+      "error": "scratch/wt_m5/main/ezgillespz/cloning.py\", line 558, in __init__\n    self._kernels = be.build(GpuKernelSpec(key, None, be.finish_spec(spec)))\n                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/_backend.py\", line 368, in build\n    tables.update({n: self.to_device(a) for n, a in k.tables})\n                      ~~~~~~~~~~~~~~^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/_backend.py\", line 289, in to_device\n    return self.cuda.to_device(np.ascontiguousarray(arr))\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 231, in _require_cuda_context\n    with _runtime.ensure_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/anaconda3/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 121, in ensure_context\n    with driver.get_active_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 499, in __enter__\n    driver.cuCtxGetCurrent(byref(hctx))\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 295, in __getattr__\n    raise CudaSupportError(\"Error at driver init: \\n%s:\" %\n                           self.initialization_error)\nnumba.cuda.cudadrv.error.CudaSupportError: Error at driver init: \n\nCUDA driver library cannot be found.\nIf you are sure that a CUDA driver is installed,\ntry setting environment variable NUMBA_CUDA_DRIVER\nwith the file path of the CUDA driver shared library.\n:\n"
+    },
+    {
+      "side": "main",
+      "error": "scratch/wt_m5/main/ezgillespz/cloning.py\", line 558, in __init__\n    self._kernels = be.build(GpuKernelSpec(key, None, be.finish_spec(spec)))\n                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/_backend.py\", line 368, in build\n    tables.update({n: self.to_device(a) for n, a in k.tables})\n                      ~~~~~~~~~~~~~~^^^\n  File \"~/scratch/wt_m5/main/ezgillespz/_backend.py\", line 289, in to_device\n    return self.cuda.to_device(np.ascontiguousarray(arr))\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 231, in _require_cuda_context\n    with _runtime.ensure_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/anaconda3/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/devices.py\", line 121, in ensure_context\n    with driver.get_active_context():\n         ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 499, in __enter__\n    driver.cuCtxGetCurrent(byref(hctx))\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Documents/ezgillespz/.venv/lib/python3.14/site-packages/numba/cuda/cudadrv/driver.py\", line 295, in __getattr__\n    raise CudaSupportError(\"Error at driver init: \\n%s:\" %\n                           self.initialization_error)\nnumba.cuda.cudadrv.error.CudaSupportError: Error at driver init: \n\nCUDA driver library cannot be found.\nIf you are sure that a CUDA driver is installed,\ntry setting environment variable NUMBA_CUDA_DRIVER\nwith the file path of the CUDA driver shared library.\n:\n"
+    }
+  ],
+  "cases": [
+    {
+      "case": "cloning/ep_schlogl",
+      "main_mevs": null,
+      "pr_mevs": 0.0,
+      "pr_med_s": 0.00803,
+      "speedup": null,
+      "parity": null,
+      "pr_sha": "c380cef9bc3bb0a6",
+      "note": "main unsupported (new Metal port)"
+    }
+  ]
+}

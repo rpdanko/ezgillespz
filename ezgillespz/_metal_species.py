@@ -2762,7 +2762,7 @@ def build_metal_species_pair(backend, model, L, static_names: list[str],
 
 
 # ---------------------------------------------------------------------------
-# Native Fast Metal MSL guard=True (E4c Theorem 4 / design B1)
+# Native Fast Metal MSL guard=True
 # ---------------------------------------------------------------------------
 
 def _build_guarded_table_blob(LS, static_names_g: list[str], has_homo: bool, has_owners: bool
@@ -2883,7 +2883,7 @@ def _emit_species_guarded_msl(LS, t_off: dict[str, int], tbl_types: dict[str, st
                               nlog_c: np.ndarray, nlog_n: np.ndarray,
                               invs_f32: float, counts: bool,
                               tbl_qual: str = "const device") -> str:
-    """Emit native Apple Silicon Metal MSL implementing exact E4c Theorem 4 (design B1) wrap guard."""
+    """Emit native Apple Silicon Metal MSL implementing exact wrap guard."""
     L = LS.L
     m = L.m
     ns = int(L.ns)

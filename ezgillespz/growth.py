@@ -743,6 +743,8 @@ class GrowthEngine:
             if be is None:
                 from ._backend import no_gpu_error
                 raise no_gpu_error()
+            from ._backend import refuse_hip
+            refuse_hip(be, "the growth engine")
             self.backend = be
             self.gpu = True
             self.metal = (be.name == "metal")

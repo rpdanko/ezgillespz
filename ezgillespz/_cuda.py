@@ -60,7 +60,9 @@ def install_nofma():
         from numba.cuda.cudadrv import nvvm
     except Exception:
         return
-    orig = nvvm.compile_ir
+    orig = getattr(nvvm, "compile_ir", None)
+    if orig is None:
+        return
 
     def compile_ir(llvmir, **options):
         if "gen-lto" not in options and not options.get("fastmath"):
@@ -84,6 +86,10 @@ def kernel_nofma(kernel):
     opts = getattr(kernel, "targetoptions", None)
     if opts is None:                    # the CUDA simulator's kernels: nothing is compiled
         return kernel
+    if not _NOFMA:
+        raise RuntimeError("kernel_nofma: this numba-cuda has no numba.cuda.cudadrv.nvvm.compile_ir to patch, so "
+                           "fused multiply-add cannot be switched off and GPU = CPU would not hold for this kernel "
+                           "(tested with numba-cuda 0.30; docs/KNOWN_ISSUES.md #28)")
     if getattr(kernel, "overloads", None):
         raise RuntimeError("kernel_nofma: the kernel is already compiled")
     opts["lto"] = False

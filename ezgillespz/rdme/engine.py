@@ -522,6 +522,8 @@ class LatticeEngine:
             if be is None:
                 from .._backend import no_gpu_error
                 raise no_gpu_error()
+            from .._backend import refuse_hip
+            refuse_hip(be, "the one-lane RDME engine (LatticeEngine)", instead="rdme.WarpLatticeEngine runs on HIP, with the same walkers")
             if be.name == "metal":
                 from .. import _metal
                 from . import _metal_rdme as _mr

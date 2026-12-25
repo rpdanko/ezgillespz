@@ -1,4 +1,4 @@
-egfr_lanes_check.py (gpu\, research copy, read-only), Mon 10/19/2026  4:20:28.82 
+egfr_lanes_check.py (read-only), Mon 10/19/2026  4:20:28.82 
 == --tol 1e-6 --lanes 4 --layout aos 
 egfr_x1  incr tol 1e-6  walkers  2000 lanes 4 aos  shifted 16: identical
 == --tol off --lanes 4 --layout aos 

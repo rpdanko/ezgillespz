@@ -4,7 +4,7 @@ name, compute_cap, memory.total [MiB]
 NVIDIA GeForce RTX 2080 Ti, 7.5, 11264 MiB
 === PART 1A: test_gpu.py (29 items) ===
 ============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
 cachedir: .pytest_cache
 rootdir: /scr/58112987/src
 configfile: pyproject.toml
@@ -43,7 +43,7 @@ tests/test_gpu.py::test_gpu_we_max_launch_events[generated] PASSED       [100%]
 ================ 29 passed, 1 deselected in 1143.70s (0:19:03) =================
 === PART 1B: rule_kernel + workspaces + trees + nrt + netobs ===
 ============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- /net/dali/home/mscbio/ark426/ezg_cuda_verify_tmp/venv/bin/python
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0 -- ~/ezg_cuda_verify_tmp/venv/bin/python
 cachedir: .pytest_cache
 rootdir: /scr/58112987/src
 configfile: pyproject.toml

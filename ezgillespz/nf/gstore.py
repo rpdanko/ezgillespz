@@ -8,7 +8,7 @@ patterns counted as maps on the reaction centre at k_r / g_r (g_r = rbengine's c
 joining two DIFFERENT complexes, its count M1 M2 - D_r. The store keeps, per walker, a labelled site graph - each
 component's state and bond partner, each molecule's complex - and per pattern the list of its images, so a rule's
 rate is an integer count times its fixed-point constant (the same krate / block scan / OVERFLOW rule as the other
-kernels, INVARIANTS A2) and an event's cost does not grow with the number of species.
+kernels) and an event's cost does not grow with the number of species.
 
 The class it runs (anything else is refused when the model is compiled, by name, with the reason):
   * molecule types: any number of components, repeated names allowed (L(r,r,r)); states and bond sites.
@@ -25,7 +25,7 @@ exact whatever the number of trials (the trial count is a stopping time); after 
 (pair_exact) takes over. A bond merges two complexes (the smaller relabelled); an unbond runs an interleaved search
 from the two ends to find the smaller piece. Then the images of the touched molecules and their neighbours are
 re-tested and the rates recomputed. Words per event: 1 (clock) + 1 (rule) + 1 or 2J (choice), J the trials (2 more
-past JMAX) - INVARIANTS A4.
+past JMAX).
 
 GPU = CPU: one kernel source (KSRC) compiled by numba for the CPU (prange over walkers) and by numba.cuda for the
 GPU; integer arithmetic, splitmix64, the integer -ln clock; the same seeds give the same walkers on both, bit for
@@ -41,7 +41,7 @@ BUD = GSTORE_BUD molecules, default 64, is finished by the walker's whole warp),
 
 examples/11_gelation_tlbr.py is the minimal example; docs/RESULTS.md has the speed table.
 """
-VERSION = "gstore 6 (30 Oct 2026): BioNetGen XML input on the package's rbengine (XmlRules); KSRC unchanged from gstore 5; gstore 5 (30 Oct 2026): exact fallback at JMAX - the pair-rejection loop hands over to pair_exact (O11.2 (b2)) instead of flagging BADSEL (release condition 2a); trajectories that accept within JMAX unchanged bit for bit; gstore 4 (30 Oct 2026): compact image lists - IMG / IPOS span only the sites of each pattern's centre class (README item 3; 2 x P x NM x NC int32 -> 2 x sum |class(p)|); every list keeps its contents and order, so walkers are bit for bit gstore 3's (KSRC changed); gstore 3 (30 Oct 2026): variant `coop` - a connectivity search over BUD molecules is parked and finished by the walker's whole warp (README item 4; base unchanged, KSRC unchanged); gstore 2 (30 Oct 2026): CPU kernels compiled with numba's NRT off (no array refcounting: KSRC unchanged, bit-identical, 1.7-2.3x per event); gstore 1 (29 Oct 2026): labelled site-graph store for local rules (v1a: bond/unbond/state, static molecule pool); prototype"
+VERSION = "gstore 6 (30 Oct 2026): BioNetGen XML input on the package's rbengine (XmlRules); KSRC unchanged from gstore 5; gstore 5 (30 Oct 2026): exact fallback at JMAX - the pair-rejection loop hands over to pair_exact instead of flagging BADSEL (release condition 2a); trajectories that accept within JMAX unchanged bit for bit; gstore 4 (30 Oct 2026): compact image lists - IMG / IPOS span only the sites of each pattern's centre class (README item 3; 2 x P x NM x NC int32 -> 2 x sum |class(p)|); every list keeps its contents and order, so walkers are bit for bit gstore 3's (KSRC changed); gstore 3 (30 Oct 2026): variant `coop` - a connectivity search over BUD molecules is parked and finished by the walker's whole warp (README item 4; base unchanged, KSRC unchanged); gstore 2 (30 Oct 2026): CPU kernels compiled with numba's NRT off (no array refcounting: KSRC unchanged, bit-identical, 1.7-2.3x per event); gstore 1 (29 Oct 2026): labelled site-graph store for local rules (v1a: bond/unbond/state, static molecule pool); prototype"
 # CPU only. The kernel allocates nothing, so numba's reference counting (NRT) is pure overhead: with it on, every
 # call to a helper that takes arrays increfs / decrefs each array with a locked atomic (~120 call sites in `match`
 # alone, ~150 in `walk`): about half of the per-event time at small molecule counts (check_nrt.py). CUDA has no
@@ -57,18 +57,19 @@ import numpy as np
 
 NRT = os.environ.get("GSTORE_NRT", "0") == "1"   # see VERSION: CPU kernels compile with refcounting off
 BUD = int(os.environ.get("GSTORE_BUD", "64"))     # coop: molecules a search may scan inline before it is parked
-C_EV, C_DONE, C_PARK, C_NULL = 0, 1, 2, 3     # coop: step() / resume() codes
+C_EV, C_DONE, C_PARK, C_NULL, C_THIN = 0, 1, 2, 3, 7  # coop: step() / resume() codes; C_THIN = Lewis-Shedler thinning null
 
 from ezgillespz.nf import rbengine as rbe                                  # the package's own reader
 from ezgillespz.nf import rule_kernel as rk                                # the package's primitives, unchanged
 from ezgillespz.species_kernel import _mulhi, _mix, _nlog, U, F, T, GAMMA, S40, UZERO, U1, LIMIT, OVERFLOW
+PNONE = U((1 << 64) - 1)                              # thinning sentinel: p_acc == 1 (skip uniform draw)
 
 I64 = np.int64
 I32 = np.int32
 BLK = rk.INCR_BLOCK
 BADSEL = rk.BADSEL
-# Trials in the pair-rejection loop before the exact fallback (pair_exact, O11.2 (b2)) takes over; the loop terminates
-# a.s. (O11.2), so the cap only bounds the work. GSTORE_JMAX overrides it - for the fallback's own check only.
+# Trials in the pair-rejection loop before the exact fallback (pair_exact) takes over; the loop terminates
+# a.s., so the cap only bounds the work. GSTORE_JMAX overrides it - for the fallback's own check only.
 JMAX = int(os.environ.get("GSTORE_JMAX", str(1 << 24)))
 
 P_MOL, P_BOND = 0, 1                 # pattern kinds
@@ -306,7 +307,7 @@ class GStoreModel:
         elif len(P.mols) == 2 and len(P.bonds) == 1:
             kind = P_BOND
         elif len(P.mols) >= 2 and not P.bonds:
-            raise Refused("graph store: rule %s - a disconnected reactant pattern (ring closure is v1b, O11 section 6)" % rname)
+            raise Refused("graph store: rule %s - a disconnected reactant pattern (ring closure is v1b)" % rname)
         elif len(P.mols) > 2:
             raise Refused("graph store: rule %s - a reactant pattern with %d molecules (v1a: 1, or 2 joined by one bond)" % (rname, len(P.mols)))
         else:
@@ -423,14 +424,14 @@ class GStoreModel:
             act = A_BOND if nb else (A_UNBOND if nu else A_NONE)
             if act == A_BOND:
                 if len(r.reactants) != 2:
-                    raise Refused("graph store: rule %s - a bond rule with one reactant pattern (ring closure): v1b, O11 section 6" % nm)
+                    raise Refused("graph store: rule %s - a bond rule with one reactant pattern (ring closure): v1b" % nm)
                 if len(r.products) != 1:
                     raise Refused("graph store: rule %s - a bond rule with %d product patterns (1: the merged complex)" % (nm, len(r.products)))
             if act == A_UNBOND:
                 if len(r.reactants) != 1 or self.pkeys[slots[0]][0] != P_BOND:
                     raise Refused("graph store: rule %s - an unbond rule whose reactant is not one bond pattern" % nm)
                 if len(r.products) != 2:
-                    raise Refused("graph store: rule %s - an unbond rule with %d product patterns (ring opening is v1b, O11 section 6)" % (nm, len(r.products)))
+                    raise Refused("graph store: rule %s - an unbond rule with %d product patterns (ring opening is v1b)" % (nm, len(r.products)))
             if act == A_NONE and len(r.reactants) == 2:
                 raise Refused("graph store: rule %s - two reactant patterns and no bond operation" % nm)
             self.r_pat.append((slots + [slots[0]])[:2])
@@ -628,7 +629,7 @@ for _lf in (0, 1):
                     VARIANTS[_n] = (_lf, _in, _uf, _dl, _co)
 
 # ---------------------------------------------------------------------------------------------------- the kernel source
-KSRC = '''
+_KSRC_TMPL = '''
 def ctxok(i, m, excl, e0, e1, ST, PR, NC, mtype, c_name, t_nc, x_ptr, x_name, x_sm, x_bk, x_q):
     """The pattern end's context components on molecule m: for each name group, enough components of that name pass
     its test (the centre site `excl` excluded). Images are maps on the centre, so only existence is asked."""
@@ -782,7 +783,7 @@ def pair_exact(i, s, r, p1, p2, IMG, CX, CM, DD, UPS, NIMG, NC, P, p_off):
     homotypic rule that excludes a itself), and the shares sum to NIMG[p1] NIMG[p2] - DD[r], the rule's own integer
     count. So: one draw picks a by its share over a scan of p1's list, one draw picks b uniformly among
     p2's images outside cx(a). Integers only; uniform over the valid pairs to multiply-shift's bias, as the rejection
-    loop is (O11.2). Two words. A walker that accepts within JMAX trials never comes here, so its trajectory is the
+    loop is. Two words. A walker that accepts within JMAX trials never comes here, so its trajectory is the
     same bit for bit as before the fallback existed."""
     n1 = I64(NIMG[i, p1])
     n2 = I64(NIMG[i, p2])
@@ -1031,9 +1032,9 @@ def relabel(i, at, n, newlab, CX, CS, CM, MK, DD, QQ, UPS, P, R, r_pat, r_kind):
     CS[i, newlab] = CS[i, newlab] + I32(n)
 
 
-def set_rates(i, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L):
+def set_rates(i, %(p_arg)sNIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L):
     """Every rule's fixed-point rate from the image lists (A2); the block sums and the total after."""
-    ovf = 0
+    %(p_rbase)sovf = 0
     for r in range(R):
         if r_kind[r] == 1:
             a = U(I64(NIMG[i, I64(r_pat[r, 0])]))
@@ -1044,10 +1045,10 @@ def set_rates(i, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L):
             if v < 0:
                 return 2
             a = U(v)
-        if a > (r_L[r] >> U(2)):
+        if a > (r_L[%(r_idx)s] >> U(2)):
             ovf = 1
             a = UZERO
-        CUM[i, r] = krate(a, r_K[r], I64(r_sh[r]))
+        CUM[i, r] = krate(a, r_K[%(r_idx)s], I64(r_sh[%(r_idx)s]))
     for b in range(NB):
         t = UZERO
         q0 = b * BLK
@@ -1062,6 +1063,31 @@ def set_rates(i, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L):
         g = g + CUM[i, R + b]
     CUM[i, R + NB] = g
     return ovf
+
+
+def thin_accept(pi, r, t0, t, s, M_segs, R, T_BREAK, THIN_THR):
+    """Exact Lewis-Shedler thinning check at t_abs = t0 + t against sorted T_BREAK[0..M_segs-1].
+    Returns (1, s) accept, (0, s) reject/null, or (-1, s) if t_abs < T_BREAK[0]."""
+    t_abs = t0 + t
+    lo = I64(0)
+    hi = M_segs
+    while lo < hi:
+        mid = (lo + hi) >> I64(1)
+        if T_BREAK[mid] <= t_abs:
+            lo = mid + 1
+        else:
+            hi = mid
+    seg = lo - 1
+    if seg < 0:
+        return I64(-1), s
+    thr = THIN_THR[(pi * M_segs + seg) * R + r]
+    if thr == UZERO:
+        return I64(0), s
+    if thr != PNONE:
+        s = s + GAMMA
+        if mix(s) >= thr:
+            return I64(0), s
+    return I64(1), s
 
 
 def dirty(i, PR, DIR, NC, mtype, t_nc, nt):
@@ -1087,7 +1113,7 @@ def dirty(i, PR, DIR, NC, mtype, t_nc, nt):
     return n
 
 
-def walk(i, s, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
+def walk(i, s, tau, %(tv_arg)s%(p_arg)sST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
          VIS, VMX, VHI, UPS, NCP, NMT,
          NM, NC, P, R, NB, invs,
          mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
@@ -1132,7 +1158,7 @@ def walk(i, s, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, Q
                 break
             rr -= v
             r += 1
-        # ---- the images: one per reactant pattern
+        %(thin_walk)s# ---- the images: one per reactant pattern
         if r_kind[r] == 1:
             p = I64(r_pat[r, 0])
             n = U(I64(NIMG[i, p]))
@@ -1161,7 +1187,7 @@ def walk(i, s, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, Q
                     acc = 1
                     break
             draws += 2 * j
-            if acc == 0:                                  # JMAX trials rejected: the exact sampler (O11.2 (b2))
+            if acc == 0:                                  # JMAX trials rejected: the exact sampler
                 s, a, bb = pair_exact(i, s, r, p1, p2, IMG, CX, CM, DD, UPS, NIMG, NC, P, p_off)
                 draws += 2
             SEL[i, 0] = I32(a)
@@ -1272,14 +1298,14 @@ def walk(i, s, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, Q
             for e in range(nd):
                 fill(i, I64(DIR[i, e]), ST, PR, CX, CM, MK, IMG, IPOS, NIMG, DD, UPS, NMT, NM, NC, P, R, r_pat, r_kind,
                      mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q, s_cls, s_rank, p_cls, p_off)
-        if set_rates(i, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L) != 0:
+        if set_rates(i, %(p_arg)sNIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L) != 0:
             ev = OVERFLOW
             break
         ev += 1
     return s, ev, mx, nulls, draws
 
 
-def run_init(i, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
+def run_init(i, %(p_arg)sST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
              VIS, VMX, VHI, UPS, NCP, NMT,
              NM, NC, P, R, NB, invs,
              mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
@@ -1293,11 +1319,11 @@ def run_init(i, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, M
     for m in range(NM):
         fill(i, m, ST, PR, CX, CM, MK, IMG, IPOS, NIMG, DD, UPS, NMT, NM, NC, P, R, r_pat, r_kind,
              mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q, s_cls, s_rank, p_cls, p_off)
-    return set_rates(i, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L)
+    return set_rates(i, %(p_arg)sNIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L)
 '''
 
 # The cooperative search (variant coop): the park / resume path, shared by both devices
-KSRC_COOP = '''
+_KSRC_COOP_TMPL = '''
 # ---------------------------------------------------------------------------------------------- the cooperative search
 # README item 4 (30 Oct 2026): the GPU warp waits for the slowest of its 32 walkers'
 # connectivity searches (E[max of 32] = 3.5-7x the mean, results_cut_profile.txt). `coop` runs each search inline up
@@ -1317,7 +1343,7 @@ KSRC_COOP = '''
 #  * the search consumes no random words. Only the scratch arrays (QQ, MKS, STM) see a different order.
 # With `uf` the relabel resolves the old slot from a different piece molecule, so the slot chains (UPS, CX) differ:
 # label-only, as for `uf` itself (SEMANTIC_NOLABEL).
-# Every walker graph is a forest (O11.7 (i): v1a refuses ring closure), so two lanes of one chunk never discover the
+# Every walker graph is a forest (v1a refuses ring closure), so two lanes of one chunk never discover the
 # same molecule and plain marks are race-free; the meeting test (still one complex) is kept for the general case.
 
 def split_bfs_b(i, ma, mb, PR, QQ, MKS, stamp, NM, NC, mtype, t_nc):
@@ -1422,7 +1448,7 @@ def split_relabel(i, w, CX, CS, CM, MK, DD, LF, NLF, QQ, UPS, NCP, NM, P, R, r_p
         UPS[i, nl] = I32(nl)
 
 
-def tail(i, r, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UPS, NMT,
+def tail(i, %(p_arg)sr, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UPS, NMT,
          NM, NC, P, R, NB, mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
          r_pat, r_kind, r_K, r_sh, r_L, at_msk, an_msk, s_cls, s_rank, p_cls, p_off):
     """The images of every dirty molecule, then the rates (walk's last two steps, verbatim). Returns set_rates'
@@ -1440,10 +1466,10 @@ def tail(i, r, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UP
         for e in range(nd):
             fill(i, I64(DIR[i, e]), ST, PR, CX, CM, MK, IMG, IPOS, NIMG, DD, UPS, NMT, NM, NC, P, R, r_pat, r_kind,
                  mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q, s_cls, s_rank, p_cls, p_off)
-    return set_rates(i, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L)
+    return set_rates(i, %(p_arg)sNIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L)
 
 
-def step(i, s, t, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
+def step(i, s, t, tau, %(tv_arg)s%(p_arg)sST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
          VIS, VMX, VHI, UPS, NCP, NMT,
          NM, NC, P, R, NB, invs,
          mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
@@ -1487,7 +1513,7 @@ def step(i, s, t, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF
         rr -= v
         r += 1
     r = I64(r)
-    if r_kind[r] == 1:
+    %(thin_step)sif r_kind[r] == 1:
         p = I64(r_pat[r, 0])
         n = U(I64(NIMG[i, p]))
         u = UZERO
@@ -1515,7 +1541,7 @@ def step(i, s, t, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF
                 acc = 1
                 break
         draws += 2 * j
-        if acc == 0:                                      # JMAX trials rejected: the exact sampler (O11.2 (b2))
+        if acc == 0:                                      # JMAX trials rejected: the exact sampler
             s, a, bb = pair_exact(i, s, r, p1, p2, IMG, CX, CM, DD, UPS, NIMG, NC, P, p_off)
             draws += 2
         SEL[i, 0] = I32(a)
@@ -1578,14 +1604,14 @@ def step(i, s, t, tau, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF
                 return C_NULL, s, t, tot, draws, Z, r, nd, nt, Z, Z, Z
         else:
             split_relabel(i, w, CX, CS, CM, MK, DD, LF, NLF, QQ, UPS, NCP, NM, P, R, r_pat, r_kind)
-    if tail(i, r, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UPS, NMT,
+    if tail(i, %(p_arg)sr, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UPS, NMT,
             NM, NC, P, R, NB, mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
             r_pat, r_kind, r_K, r_sh, r_L, at_msk, an_msk, s_cls, s_rank, p_cls, p_off) != 0:
         return I64(OVERFLOW), s, t, tot, draws, Z, r, nd, nt, Z, Z, Z
     return code, s, t, tot, draws, Z, r, nd, nt, Z, Z, Z
 
 
-def resume(i, kind, r, nd, nt, w, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
+def resume(i, %(p_arg)skind, r, nd, nt, w, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, LF, NLF, QQ, MKS, STM, DIR, SEL, JS,
            VIS, VMX, VHI, UPS, NCP, NMT,
            NM, NC, P, R, NB, invs,
            mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
@@ -1598,7 +1624,7 @@ def resume(i, kind, r, nd, nt, w, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, C
     elif w == 0:
         if unsplit_null(i, r, PR, JS, o_ptr, o_a, o_b, r_bop, r_nprod) == 1:
             return C_NULL
-    if tail(i, r, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UPS, NMT,
+    if tail(i, %(p_arg)sr, nd, nt, ST, PR, CX, CS, CM, MK, IMG, IPOS, NIMG, DD, CUM, DIR, UPS, NMT,
             NM, NC, P, R, NB, mtype, c_name, t_nc, p_kind, p_t, p_cn, p_sm, p_bk, x_ptr, x_name, x_sm, x_bk, x_q,
             r_pat, r_kind, r_K, r_sh, r_L, at_msk, an_msk, s_cls, s_rank, p_cls, p_off) != 0:
         return I64(OVERFLOW)
@@ -1858,12 +1884,58 @@ def wsync():
 '''
 
 _ARGS = "%s, %s, %s" % (STATE, DIMS, STATIC)
-_CPU_DRIVER = '''
-def cpu_walk(S, EV, MX, NUL, DRW, tau, %s):
+
+_THIN_WALK_CODE = (
+    "ok_th, s = thin_accept(I64(PI[i]), I64(r), t0, t, s, M_segs, R, T_BREAK, THIN_THR)\n"
+    "        if ok_th < 0:\n"
+    "            ev = BADSEL\n"
+    "            break\n"
+    "        if ok_th == 0:\n"
+    "            nulls += 1\n"
+    "            continue\n"
+    "        "
+)
+_THIN_STEP_CODE = (
+    "ok_th, s = thin_accept(I64(PI[i]), r, t0, t, s, M_segs, R, T_BREAK, THIN_THR)\n"
+    "    if ok_th < 0:\n"
+    "        return I64(BADSEL), s, t, tot, draws, Z, Z, Z, Z, Z, Z, Z\n"
+    "    if ok_th == 0:\n"
+    "        return C_THIN, s, t, tot, draws, Z, Z, Z, Z, Z, Z, Z\n"
+    "    "
+)
+
+
+def _ksrc_subs(params=0, has_tv=0):
+    p = bool(params)
+    tv = bool(has_tv)
+    if tv and not p:
+        raise ValueError("has_tv=1 requires params=1")
+    return {
+        "a": _ARGS,
+        "p_arg": "PI, " if p else "",
+        "p_rbase": "rbase = I64(PI[i]) * R\n    " if p else "",
+        "r_idx": "rbase + r" if p else "r",
+        "tv_arg": "t0, T_BREAK, THIN_THR, M_segs, " if tv else "",
+        "thin_walk": _THIN_WALK_CODE if tv else "",
+        "thin_step": _THIN_STEP_CODE if tv else "",
+        "cpu_thin_branch": "\n            if code == C_THIN:\n                nu += 1\n                continue" if tv else "",
+        "gpu_thin_branch": "\n            elif code == C_THIN:\n                nu += 1" if tv else "",
+    }
+
+
+def _render_ksrc(tmpl, params=0, has_tv=0):
+    return tmpl % _ksrc_subs(params=params, has_tv=has_tv)
+
+
+KSRC = _render_ksrc(_KSRC_TMPL, 0, 0)
+KSRC_COOP = _render_ksrc(_KSRC_COOP_TMPL, 0, 0)
+
+_CPU_DRIVER_TMPL = '''
+def cpu_walk(S, EV, MX, NUL, DRW, tau, %(tv_arg)s%(p_arg)s%(a)s):
     for i in prange(S.shape[0]):
         if EV[i] < 0:
             continue
-        s, ev, mx, nu, dr = walk(i, S[i], tau, %s)
+        s, ev, mx, nu, dr = walk(i, S[i], tau, %(tv_arg)s%(p_arg)s%(a)s)
         S[i] = s
         if ev < 0:
             EV[i] = ev
@@ -1875,17 +1947,17 @@ def cpu_walk(S, EV, MX, NUL, DRW, tau, %s):
         DRW[i] += dr
 
 
-def cpu_init(EV, %s):
+def cpu_init(EV, %(p_arg)s%(a)s):
     for i in prange(EV.shape[0]):
-        if run_init(i, %s) != 0:
+        if run_init(i, %(p_arg)s%(a)s) != 0:
             EV[i] = OVERFLOW
-''' % (_ARGS, _ARGS, _ARGS, _ARGS)
-_GPU_DRIVER = '''
-def k_walk(S, EV, MX, NUL, DRW, tau, %s):
+'''
+_GPU_DRIVER_TMPL = '''
+def k_walk(S, EV, MX, NUL, DRW, tau, %(tv_arg)s%(p_arg)s%(a)s):
     i = cuda.grid(1)
     if i < S.shape[0]:
         if EV[i] >= 0:
-            s, ev, mx, nu, dr = walk(i, S[i], tau, %s)
+            s, ev, mx, nu, dr = walk(i, S[i], tau, %(tv_arg)s%(p_arg)s%(a)s)
             S[i] = s
             if ev < 0:
                 EV[i] = ev
@@ -1895,10 +1967,10 @@ def k_walk(S, EV, MX, NUL, DRW, tau, %s):
                 MX[i] = mx
             NUL[i] += nu
             DRW[i] += dr
-''' % (_ARGS, _ARGS)
+'''
 
-_CPU_DRIVER_COOP = '''
-def cpu_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
+_CPU_DRIVER_COOP_TMPL = '''
+def cpu_walk(S, EV, MX, NUL, DRW, tau, %(tv_arg)s%(p_arg)s%(a)s):
     for i in prange(S.shape[0]):
         if EV[i] < 0:
             continue
@@ -1910,7 +1982,7 @@ def cpu_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
         dr = I64(0)
         fl = I64(0)
         while True:
-            code, s, t, tot, d1, kind, r, nd, nt, a1, a2, a3 = step(i, s, t, tau, %(a)s)
+            code, s, t, tot, d1, kind, r, nd, nt, a1, a2, a3 = step(i, s, t, tau, %(tv_arg)s%(p_arg)s%(a)s)
             dr += d1
             if tot > mx:
                 mx = tot
@@ -1918,11 +1990,11 @@ def cpu_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
                 break
             if code < 0:
                 fl = code
-                break
+                break%(cpu_thin_branch)s
             if code == C_PARK:
                 w = cpu_finish(i, kind, a1, a2, a3, PR, CX, CS, CM, MK, DD, LF, NLF, QQ, MKS, STM, UPS, NCP,
                                NM, NC, P, R, mtype, t_nc, r_pat, r_kind)
-                code = resume(i, kind, r, nd, nt, w, %(a)s)
+                code = resume(i, %(p_arg)skind, r, nd, nt, w, %(a)s)
                 if code < 0:
                     fl = code
                     break
@@ -1940,17 +2012,17 @@ def cpu_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
         DRW[i] += dr
 
 
-def cpu_init(EV, %(a)s):
+def cpu_init(EV, %(p_arg)s%(a)s):
     for i in prange(EV.shape[0]):
-        if run_init(i, %(a)s) != 0:
+        if run_init(i, %(p_arg)s%(a)s) != 0:
             EV[i] = OVERFLOW
-''' % {"a": _ARGS}
+'''
 
 # One walker per lane, as k_walk; but every lane does ONE event per round, and the round ends with the warp
 # finishing its parked searches together. A lane whose launch is over (or past the last walker) stays in the loop
 # to help: the warp leaves only when no lane is live.
-_GPU_DRIVER_COOP = '''
-def k_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
+_GPU_DRIVER_COOP_TMPL = '''
+def k_walk(S, EV, MX, NUL, DRW, tau, %(tv_arg)s%(p_arg)s%(a)s):
     i = cuda.grid(1)
     lane = I64(cuda.threadIdx.x %% 32)
     live = 0
@@ -1975,7 +2047,7 @@ def k_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
         a2 = I64(0)
         a3 = I64(0)
         if live == 1:
-            code, s, t, tot, d1, kind, r, nd, nt, a1, a2, a3 = step(i, s, t, tau, %(a)s)
+            code, s, t, tot, d1, kind, r, nd, nt, a1, a2, a3 = step(i, s, t, tau, %(tv_arg)s%(p_arg)s%(a)s)
             dr += d1
             if tot > mx:
                 mx = tot
@@ -1983,7 +2055,7 @@ def k_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
                 live = 0
             elif code < 0:
                 fl = code
-                live = 0
+                live = 0%(gpu_thin_branch)s
             elif code == C_PARK:
                 park = 1
             else:
@@ -2005,7 +2077,7 @@ def k_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
             if lane == L:
                 wres = w
         if park == 1:
-            code = resume(i, kind, r, nd, nt, wres, %(a)s)
+            code = resume(i, %(p_arg)skind, r, nd, nt, wres, %(a)s)
             if code < 0:
                 fl = code
                 live = 0
@@ -2025,26 +2097,49 @@ def k_walk(S, EV, MX, NUL, DRW, tau, %(a)s):
             MX[i] = mx
         NUL[i] += nu
         DRW[i] += dr
-''' % {"a": _ARGS}
+'''
+
+_RECALC_CPU = '''
+def cpu_recalc(EV, PI, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L):
+    for i in prange(EV.shape[0]):
+        if EV[i] < 0:
+            continue
+        if set_rates(i, PI, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L) != 0:
+            EV[i] = OVERFLOW
+'''
+
+_RECALC_GPU = '''
+def k_recalc(EV, PI, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L):
+    i = cuda.grid(1)
+    if i < EV.shape[0]:
+        if EV[i] >= 0:
+            if set_rates(i, PI, NIMG, DD, CUM, P, R, NB, r_pat, r_kind, r_K, r_sh, r_L) != 0:
+                EV[i] = OVERFLOW
+'''
+
+_CPU_DRIVER = _render_ksrc(_CPU_DRIVER_TMPL, 0, 0)
+_GPU_DRIVER = _render_ksrc(_GPU_DRIVER_TMPL, 0, 0)
+_CPU_DRIVER_COOP = _render_ksrc(_CPU_DRIVER_COOP_TMPL, 0, 0)
+_GPU_DRIVER_COOP = _render_ksrc(_GPU_DRIVER_COOP_TMPL, 0, 0)
 
 _KERNELS = {}
 
 
-def _env(jit, flags=(0, 0, 0, 0, 0), gpu=False):
+def _env(jit, flags=(0, 0, 0, 0, 0), gpu=False, params=0, has_tv=0):
     leaf, instr, uf, delta, coop = flags
     env = {"LEAF": int(leaf), "INSTR": int(instr), "UF": int(uf), "DELTA": int(delta),                  # frozen globals: numba folds the branches away
            "COOP": int(coop), "BUD": I64(BUD), "C_EV": I64(C_EV), "C_DONE": I64(C_DONE), "C_PARK": I64(C_PARK),
-           "C_NULL": I64(C_NULL),
+           "C_NULL": I64(C_NULL), "C_THIN": I64(C_THIN), "PNONE": PNONE,
            "math": math, "np": np, "U": U, "F": F, "T": T, "I64": I64, "I32": I32, "GAMMA": GAMMA, "S40": S40,
            "UZERO": UZERO, "U1": U1, "LIMIT": LIMIT, "OVERFLOW": OVERFLOW, "BADSEL": BADSEL, "BLK": BLK,
            "JMAX": JMAX, "mulhi": jit(_mulhi), "mix": jit(_mix), "nlog": jit(_nlog)}
     exec(rk.KRATE_SRC, env)
     env["krate"] = jit(env["krate"])
-    exec(KSRC, env)
+    exec(_render_ksrc(_KSRC_TMPL, params=params, has_tv=has_tv), env)
     fs = ["ctxok", "match", "cxof", "slot_free", "merge_uf", "cm_add", "pair_exact", "strip", "fill", "delta_mol",
-          "collect", "degree", "note_visits", "split_bfs", "relabel", "set_rates", "dirty", "walk", "run_init"]
+          "collect", "degree", "note_visits", "split_bfs", "relabel", "set_rates", "thin_accept", "dirty", "walk", "run_init"]
     if coop:
-        exec(KSRC_COOP, env)
+        exec(_render_ksrc(_KSRC_COOP_TMPL, params=params, has_tv=has_tv), env)
         fs += ["split_bfs_b", "apply_ops", "unsplit_null", "split_relabel", "tail", "step", "resume", "cpu_finish"]
         if gpu:
             from numba import config, cuda
@@ -2058,33 +2153,60 @@ def _env(jit, flags=(0, 0, 0, 0, 0), gpu=False):
     return env
 
 
-def cpu_kernels(flags=(0, 0, 0, 0, 0)):
-    k = ("cpu", NRT, BUD) + tuple(flags)
+def cpu_kernels(flags=(0, 0, 0, 0, 0), params=0, has_tv=0):
+    p = int(bool(params))
+    tv = int(bool(has_tv))
+    k = ("cpu", NRT, BUD, p, tv) + tuple(flags)
     if k not in _KERNELS:
         import numba as nb
-        env = _env(nb.njit(error_model="numpy", _nrt=NRT), flags)
+        env = _env(nb.njit(error_model="numpy", _nrt=NRT), flags, params=p, has_tv=tv)
         env["prange"] = nb.prange
-        exec(_CPU_DRIVER_COOP if flags[4] else _CPU_DRIVER, env)
-        _KERNELS[k] = (nb.njit(parallel=True, error_model="numpy", _nrt=NRT)(env["cpu_walk"]),
-                       nb.njit(parallel=True, error_model="numpy", _nrt=NRT)(env["cpu_init"]))
+        tmpl = _CPU_DRIVER_COOP_TMPL if flags[4] else _CPU_DRIVER_TMPL
+        exec(_render_ksrc(tmpl, params=p, has_tv=tv), env)
+        cw = nb.njit(parallel=True, error_model="numpy", _nrt=NRT)(env["cpu_walk"])
+        ci = nb.njit(parallel=True, error_model="numpy", _nrt=NRT)(env["cpu_init"])
+        if p:
+            exec(_RECALC_CPU, env)
+            cr = nb.njit(parallel=True, error_model="numpy", _nrt=NRT)(env["cpu_recalc"])
+            _KERNELS[k] = (cw, ci, cr)
+        else:
+            _KERNELS[k] = (cw, ci)
     return _KERNELS[k]
 
 
-def gpu_kernels(flags=(0, 0, 0, 0, 0)):
-    k = ("gpu", BUD) + tuple(flags)
+def gpu_kernels(flags=(0, 0, 0, 0, 0), params=0, has_tv=0):
+    p = int(bool(params))
+    tv = int(bool(has_tv))
+    k = ("gpu", BUD, p, tv) + tuple(flags)
     if k not in _KERNELS:
-        from numba import cuda
-        env = _env(cuda.jit(device=True), flags, gpu=True)
+        from ezgillespz._cuda import cuda, kernel_nofma
+        env = _env(cuda.jit(device=True), flags, gpu=True, params=p, has_tv=tv)
         env["cuda"] = cuda
-        exec(_GPU_DRIVER_COOP if flags[4] else _GPU_DRIVER, env)
-        _KERNELS[k] = cuda.jit(env["k_walk"])
+        tmpl = _GPU_DRIVER_COOP_TMPL if flags[4] else _GPU_DRIVER_TMPL
+        exec(_render_ksrc(tmpl, params=p, has_tv=tv), env)
+        kw = cuda.jit(env["k_walk"])
+        if tv:
+            kw = kernel_nofma(kw)
+        if p:
+            exec(_RECALC_GPU, env)
+            _KERNELS[k] = (kw, cuda.jit(env["k_recalc"]))
+        else:
+            _KERNELS[k] = kw
     return _KERNELS[k]
 
 
-def _resolve_gpu_backend(device):
+def _resolve_gpu_backend(device, hip=False):
+    """'cuda', 'metal', 'hip' or None (the CPU) for an engine's device; hip: the engine has an AMD path."""
     d = (device or "cpu").lower()
     if d == "cpu":
         return None
+    if d == "gpu" and os.environ.get("EZG_BACKEND", "").strip().lower() in ("hip", "amd", "rocm"):
+        d = "hip"
+    if d in ("hip", "amd", "rocm"):
+        if not hip:
+            from ezgillespz._backend import refuse_hip
+            refuse_hip("hip", "this gstore engine")
+        return "hip"
     if d == "cuda":
         return "cuda"
     if d == "metal":
@@ -2096,22 +2218,42 @@ def _resolve_gpu_backend(device):
         if MetalBackend.is_available():
             return "metal"
         raise RuntimeError("device='gpu' requested, but neither CUDA nor Metal is available")
-    raise ValueError("device %r: one of 'cpu', 'gpu', 'cuda', 'metal'" % (device,))
+    raise ValueError("device %r: one of 'cpu', 'gpu', 'cuda', 'metal', 'hip'" % (device,))
+
+
+def _metal_runtime(gpu_be, what):
+    """(runtime, kernel, wrote) of the Metal host path. On Metal: `_metal`, kernels as they are, nothing to declare. On
+    AMD (HIP) the same calls from `_hip_nf`: kernels converted, and the host says which arrays it wrote (its views are
+    copies)."""
+    if gpu_be == "metal":
+        from ezgillespz import _metal
+        return _metal, lambda k: k, lambda *arrays: None
+    from ezgillespz.nf import _hip_nf
+    _hip_nf.check_device(what)
+    return _hip_nf, _hip_nf.kernel, _hip_nf.wrote
+
+
+def _keep_views(gpu_be, *arrays):
+    """The host keeps views of these arrays and reads them after a run: on HIP they are copied back after each one."""
+    if gpu_be == "hip":
+        for a in arrays:
+            a.eager = True
 
 
 # ---------------------------------------------------------------------------------------------------- the engine
 class Engine:
     """n walkers of a GStoreModel, all at the same time t (each launch advances every walker by the same tau; the
     waiting time after a launch's end is drawn afresh in the next - exact, waiting times are memoryless).
-    device "cpu", "gpu" (CUDA if available else Metal), "cuda", or "metal"; seeds per walker: seeds_for(n, seed).
+    device "cpu", "gpu" (CUDA if available else Metal), "cuda", "metal", or "hip" (AMD, opt-in; EZG_BACKEND=hip makes
+    "gpu" mean it); it runs the Metal kernels, converted. seeds per walker: seeds_for(n, seed).
     variant: None (the default) is "base+coop" on the GPU and "base" on the CPU (31 Oct 2026: coop is what
     keeps the GPU ahead of the CPU on large gels; on the CPU it gains nothing). Both give the same walkers bit for bit."""
 
     def __init__(self, gm, n, seed=1, device="cpu", tpb=None, variant=None):
-        gpu_be = _resolve_gpu_backend(device)
+        gpu_be = _resolve_gpu_backend(device, hip=True)
         is_gpu = gpu_be is not None
         if tpb is None:
-            tpb = 32 if gpu_be == "metal" else 128
+            tpb = 32 if gpu_be in ("metal", "hip") else 128
         if variant is None:
             variant = "base+coop" if is_gpu else "base"
         if variant not in VARIANTS:
@@ -2127,23 +2269,24 @@ class Engine:
         self.gpu_seconds = 0.0
         self._static = tuple(gm.tab[k.strip()] for k in STATIC.split(","))
         self._dims = (I64(NM), I64(NC), I64(P), I64(R), I64(NB), gm.invs)
-        if gpu_be == "metal":
-            from ezgillespz import _metal
+        if gpu_be in ("metal", "hip"):
             from ezgillespz.nf import _gstore_metal as gm_metal
+            _metal, self._kernel, self._wrote = _metal_runtime(gpu_be, "gstore.Engine")
             self._metal = _metal
             self._gm_metal = gm_metal
             self._m_compact = gm_metal.can_use_compact(gm)
             self._m_state, views, self._m_state_offs = gm_metal.alloc_packed_state(
-                gm, self.n, zero=(not self._m_compact or self.n == 0)
+                gm, self.n, zero=(not self._m_compact or self.n == 0), rt=_metal
             )
+            _keep_views(gpu_be, self._m_state)
             for k, v in views.items():
                 setattr(self, k, v)
             self.S[:] = rk.seeds_for(self.n, seed)
             if self._m_compact:
-                self._m_cstate, self._m_cstate_offs = gm_metal.alloc_compact_private_state(gm, self.n)
+                self._m_cstate, self._m_cstate_offs = gm_metal.alloc_compact_private_state(gm, self.n, rt=_metal)
             else:
                 self._m_cstate, self._m_cstate_offs = None, None
-            self._m_tbl, self._m_tbl_offs = gm_metal.pack_static_tables(gm)
+            self._m_tbl, self._m_tbl_offs = gm_metal.pack_static_tables(gm, rt=_metal)
             self._m_prm = _metal.device_array(gm_metal._PARAM_STRUCT_BYTES, np.uint8, zero=False)
             self._m_prm_view = self._m_prm._mapped_view()
             self._m_run_cache = None
@@ -2153,7 +2296,9 @@ class Engine:
                         self._m_cstate_offs, self._m_tbl_offs, gm, self.n, 0.0, host_offs=self._m_state_offs
                     )
                     self._m_prm_view[:] = np.frombuffer(pbytes, dtype=np.uint8)
-                    k_init, _, k_export = gm_metal.metal_kernels(self.vflags, BUD, JMAX, compact=1, gm=gm)
+                    self._wrote(self._m_prm)
+                    k_init, _, k_export = map(self._kernel, gm_metal.metal_kernels(
+                        self.vflags, BUD, JMAX, compact=1, gm=gm))
                     blocks = (self.n + self.tpb - 1) // self.tpb
                     exp_blocks = (self.n * 32 + 127) // 128
                     _metal.dispatch_batch([
@@ -2165,7 +2310,8 @@ class Engine:
                 else:
                     pbytes = gm_metal.pack_params(self._m_state_offs, self._m_tbl_offs, gm, self.n, 0.0)
                     self._m_prm_view[:] = np.frombuffer(pbytes, dtype=np.uint8)
-                    k_init, _ = gm_metal.metal_kernels(self.vflags, BUD, JMAX, compact=0, gm=gm)
+                    self._wrote(self._m_prm)
+                    k_init, _ = map(self._kernel, gm_metal.metal_kernels(self.vflags, BUD, JMAX, compact=0, gm=gm))
                     blocks = (self.n + self.tpb - 1) // self.tpb
                     k_init[blocks, self.tpb](self._m_state, self._m_tbl, self._m_prm, self._m_state)
             return
@@ -2293,28 +2439,29 @@ class Engine:
         import time
         chunks = int(chunks)
         h = float(tau) / chunks
-        if self._gpu_backend == "metal":
+        if self._gpu_backend in ("metal", "hip"):
             t0 = time.perf_counter()
             if self.n > 0 and chunks > 0:
-                lanes = self._gm_metal.choose_lanes(self.vflags, self.n, self.gm.NM)
+                lanes = self._gm_metal.choose_lanes(self.vflags, self.n, self.gm.NM, hip=self._gpu_backend == "hip")
                 rkey = (lanes, BUD, JMAX, self._m_compact)
                 rc = self._m_run_cache
                 if rc is None or rc[0] != rkey:
                     blocks = (self.n * lanes + self.tpb - 1) // self.tpb
                     if self._m_compact:
-                        _, k_walk, k_export = self._gm_metal.metal_kernels(
+                        _, k_walk, k_export = map(self._kernel, self._gm_metal.metal_kernels(
                             self.vflags, BUD, JMAX, compact=1, gm=self.gm, lanes=lanes
-                        )
+                        ))
                         exp_blocks = (self.n * 32 + 127) // 128
                         rc = (rkey, blocks, k_walk.pipeline(), k_export.pipeline(), exp_blocks)
                     else:
-                        _, k_walk = self._gm_metal.metal_kernels(
+                        _, k_walk = map(self._kernel, self._gm_metal.metal_kernels(
                             self.vflags, BUD, JMAX, compact=0, gm=self.gm, lanes=lanes
-                        )
+                        ))
                         rc = (rkey, blocks, k_walk.pipeline(), None, 0)
                     self._m_run_cache = rc
                 _, blocks, walk_pipe, exp_pipe, exp_blocks = rc
                 self._gm_metal.update_params_tau(self._m_prm_view, h)
+                self._wrote(self._m_prm)
                 if self._m_compact:
                     ops = [
                         {"pipe": walk_pipe, "blocks": blocks, "tpb": self.tpb,

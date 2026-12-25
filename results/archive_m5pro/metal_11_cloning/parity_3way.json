@@ -1,0 +1,38 @@
+{
+  "title": "3-Way Parity \u2014 CloneEP, CloneCurrent & CloneControl",
+  "cpu_env": "Apple M5 Pro (macOS-27.0.1-arm64, Python 3.14.6, NumPy 2.4.6, Numba 0.68.0)",
+  "metal_env": "Apple M5 Pro (16 GPU cores, Metal 4)",
+  "cuda_env": "NVIDIA GeForce RTX 2080 Ti (CC 7.5, Linux x86_64, Python 3.11.10, NumPy 2.4.6, Numba 0.68.1, numba-cuda 0.30.4, jobs 58178167/58179065)",
+  "exact_count": 4,
+  "total_count": 4,
+  "cases": [
+    {
+      "case": "cloning/ep_schlogl2",
+      "cpu_sha256": "3b685d12338f8925bb65163ed2e839c5e691de30b54855f82834b9ef7903ab51",
+      "metal_sha256": "3b685d12338f8925bb65163ed2e839c5e691de30b54855f82834b9ef7903ab51",
+      "cuda_sha256": "3b685d12338f8925bb65163ed2e839c5e691de30b54855f82834b9ef7903ab51",
+      "exact_3way": true
+    },
+    {
+      "case": "cloning/cur_schlogl2",
+      "cpu_sha256": "cd75d0a63e9a8fcee3b38ee8fd454c761687c1c769dacaffac7411c8c3a1f588",
+      "metal_sha256": "cd75d0a63e9a8fcee3b38ee8fd454c761687c1c769dacaffac7411c8c3a1f588",
+      "cuda_sha256": "cd75d0a63e9a8fcee3b38ee8fd454c761687c1c769dacaffac7411c8c3a1f588",
+      "exact_3way": true
+    },
+    {
+      "case": "cloning/ctl_ring4_interval",
+      "cpu_sha256": "034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2",
+      "metal_sha256": "034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2",
+      "cuda_sha256": "034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2",
+      "exact_3way": true
+    },
+    {
+      "case": "cloning/ctl_ring4_event",
+      "cpu_sha256": "034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2",
+      "metal_sha256": "034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2",
+      "cuda_sha256": "034df05bff6ba7b255f03d367e7f442362a62eef31e2670793dfb5a8fbfa67c2",
+      "exact_3way": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "pr": "cloning",
+  "device": "cuda",
+  "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
+  "python": "3.11.10",
+  "errors": [],
+  "cases": [
+    {
+      "case": "cloning/ep_schlogl",
+      "main_mevs": 0.0,
+      "pr_mevs": 0.0,
+      "main_med_s": 0.01976,
+      "pr_med_s": 0.01932,
+      "speedup": 1.022,
+      "parity": true,
+      "main_sha": "c380cef9bc3bb0a6",
+      "pr_sha": "c380cef9bc3bb0a6",
+      "main_times": [
+        0.020892,
+        0.020577,
+        0.020444,
+        0.019069,
+        0.018632,
+        0.018512
+      ],
+      "pr_times": [
+        0.019603,
+        0.022052,
+        0.019044,
+        0.019894,
+        0.018811,
+        0.018777
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Comprehensive Apple Metal tests for PR 12 (ezgillespz.rdme: LatticeEngine & WarpLatticeEngine)."""
+"""Comprehensive Apple Metal tests for ezgillespz.rdme: LatticeEngine & WarpLatticeEngine."""
 import numpy as np
 import pytest
 

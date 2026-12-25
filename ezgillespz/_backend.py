@@ -1679,13 +1679,39 @@ class _MetalPair(GpuKernelPair):
 # ------------------------------------------------------------------------------------------- the selector
 
 
+def _env_backend():
+    return os.environ.get("EZG_BACKEND", "").strip().lower()
+
+
+def gpu_available():
+    """True if device="gpu" finds a GPU: the backend EZG_BACKEND names, or without it CUDA or Metal ("cpu": False)."""
+    env = _env_backend()
+    if env == "cpu":
+        return False
+    if env in ("hip", "amd", "rocm"):
+        from ._hip import HipBackend
+        return HipBackend.is_available()
+    if env == "cuda":
+        return CudaBackend.is_available()
+    if env == "metal":
+        return MetalBackend.is_available()
+    return CudaBackend.is_available() or MetalBackend.is_available()
+
+
 def why_no_gpu():
-    """Why the "auto" backend finds no GPU on this machine (a sentence), or None if it finds one."""
-    if CudaBackend.is_available() or MetalBackend.is_available():
+    """Why device="gpu" finds no GPU on this machine (a sentence), or None exactly when gpu_available()."""
+    if gpu_available():
         return None
     import importlib.util
     import sys
-    if sys.platform == "darwin":
+    env = _env_backend()
+    if env == "cpu":
+        return "EZG_BACKEND=cpu turns the GPU off"
+    if env in ("hip", "amd", "rocm"):
+        return "EZG_BACKEND asks for the AMD (HIP) backend, which found no ROCm GPU (it needs libamdhip64.so and libhiprtc.so)"
+    if env == "metal":
+        return "EZG_BACKEND asks for the Metal backend, which found no Apple GPU (it needs macOS on Apple silicon and xcrun clang)"
+    if sys.platform == "darwin" and env != "cuda":
         return "no Apple GPU was found by the Metal backend (it needs macOS on Apple silicon and xcrun clang)"
     from ._cuda import CUDA_IMPORT_ERROR
     if CUDA_IMPORT_ERROR is not None:
@@ -1703,21 +1729,44 @@ def no_gpu_error(what=None):
 
 
 def get_backend(name: str = "auto") -> "GpuBackend | None":
-    """The backend to use: "cuda", "metal", "auto" (CUDA if present, else Metal), or None for the CPU."""
+    """The backend to use: "cuda", "metal", "hip", "auto", or None for the CPU ("cpu").
+
+    "auto" is CUDA if present, else Metal, unless the environment variable EZG_BACKEND names a backend
+    (cuda / metal / hip / cpu): then "auto" (and so device="gpu") resolves to that one. The AMD backend ("hip") is
+    opt-in this way until every engine has a HIP path; engines without one refuse it (refuse_hip)."""
     name = (name or "auto").lower()
+    if name == "auto":
+        env = os.environ.get("EZG_BACKEND", "").strip().lower()
+        if env and env != "auto":
+            name = env
     if name in ("cuda", "gpu"):
         return CudaBackend()
     if name == "metal":
         return MetalBackend()
+    if name in ("hip", "amd", "rocm"):
+        from ._hip import HipBackend
+        return HipBackend()
     if name == "cpu":
         return None
     if name != "auto":
-        raise ValueError("unknown GPU backend %r; use 'auto', 'cuda', 'metal' or 'cpu'" % name)
+        raise ValueError("unknown GPU backend %r; use 'auto', 'cuda', 'metal', 'hip' or 'cpu'" % name)
     if CudaBackend.is_available():
         return CudaBackend()
     if MetalBackend.is_available():
         return MetalBackend()
     return None
+
+
+def refuse_hip(be, what, instead=""):
+    """Raise for an engine that has no HIP (AMD) path yet. Engines that build through KernelSpec run on HIP; engines
+    with their own host code (the one-lane RDME engine, cloning, growth, SBML events) call this
+    first; `instead` names an engine that does run there."""
+    if be is not None and getattr(be, "name", be) == "hip":            # a backend, or its name
+        raise NotImplementedError(
+            "%s has no AMD (HIP) path yet; the HIP backend runs the species-centred, compact, generated and "
+            "reaction-centred engines, the RDME warp engine, the network-free engine and the graph store. %s%s."
+            % (what, (instead + "; or use device='cpu' here") if instead else "Use device='cpu' here", " (EZG_BACKEND=hip sends device='gpu' to HIP; unset it for CUDA or Metal)"
+               if os.environ.get("EZG_BACKEND", "").strip().lower() in ("hip", "amd", "rocm") else ""))
 
 
 def gpu_backend_name() -> str:
