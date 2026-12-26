@@ -1,0 +1,58 @@
+# e1_span - E1 Theorem 5: a holding time across segment / launch boundaries vs Exp(1), exact over 2^24 atoms
+# e1_span 1 (27 Nov 2026); script md5 7d54ea1980b7; kernel copy: package <project>\ezgillespz @ fcb0695 (species_kernel._nlog_int, CLOCK=int; network.CpuEngine2 walk2)
+# machine desktop, python 3.14.6, numpy 2.3.5, numba 0.64.0; 2026-11-27T18:23:35; CPU only
+# atoms: 16777216 values (16777216 distinct), min 2.980e-08, max 17.328680 (ln 2^25 = 17.328680)
+T0 R0 = W1(E, Exp(1)) = 2.916158e-07 (S60: 2.9162e-7)  PASS
+   kappa = sup |F_E - F_Exp| = 5.2094e-08 = 1.748 x 2^-25 (at y 1); max signed F_E - F (at atom) 5.204e-08 at y 1.00328; min (just below atom) -5.209e-08 at y 1.00014
+
+  layout                                      W1(H, Exp)     bound B    W1/B   W1-R0      N_sigma  (R0+kap)(1+N)
+  one at 1e-06                               2.9308e-07  5.9651e-07  0.491  +1.467e-09    1.0000  6.8742e-07
+  one at 0.001                               2.9219e-07  5.9306e-07  0.493  +5.747e-10    0.9990  6.8708e-07
+  one at 0.01                                2.8910e-07  5.8560e-07  0.494  -2.513e-09    0.9900  6.8400e-07
+  one at 0.1                                 2.6659e-07  5.6697e-07  0.470  -2.502e-08    0.9048  6.5471e-07
+  one at 0.5                                 1.8512e-07  4.7513e-07  0.390  -1.065e-07    0.6065  5.5218e-07
+  one at 1                                   1.5619e-07  4.4935e-07  0.348  -1.354e-07    0.3679  4.7015e-07
+  one at 2                                   8.1746e-08  3.4773e-07  0.235  -2.099e-07    0.1353  3.9023e-07
+  one at 5                                   7.9378e-08  2.9405e-07  0.270  -2.122e-07    0.0067  3.4603e-07
+  one at 10                                  1.7051e-07  3.1044e-07  0.549  -1.211e-07    0.0000  3.4373e-07
+  one at 15                                  2.3436e-07  2.9949e-07  0.783  -5.726e-08    0.0000  3.4371e-07
+  one at 17                                  2.7202e-07  3.0982e-07  0.878  -1.959e-08    0.0000  3.4371e-07
+  one at 17.3                                2.8991e-07  3.2055e-07  0.904  -1.709e-09    0.0000  3.4371e-07
+  one at 17.33                               2.9162e-07  3.2138e-07  0.907  +0.000e+00    0.0000  3.4371e-07
+  one at 17.4                                2.9162e-07  3.1937e-07  0.913  +0.000e+00    0.0000  3.4371e-07
+  one at 30                                  2.9162e-07  2.9162e-07  1.000  +0.000e+00    0.0000  3.4371e-07
+  one at 1.00328                             1.5734e-07  4.5058e-07  0.349  -1.343e-07    0.3667  4.6974e-07
+  one at 1.00014                             1.2421e-07  4.0639e-07  0.306  -1.674e-07    0.3678  4.7014e-07
+  two at 0.5, 1.0                            1.2142e-07  5.8643e-07  0.207  -1.702e-07    0.9744  6.7862e-07
+  two at 17, 34                              2.7202e-07  3.0982e-07  0.878  -1.959e-08    0.0000  3.4371e-07
+  periodic gap 0.01 x 4000                   5.3003e-07  2.9837e-05  0.018  +2.384e-07   99.5009  3.4543e-05
+  periodic gap 0.1 x 400                     1.2283e-07  3.1851e-06  0.039  -1.688e-07    9.5083  3.6118e-06
+  periodic gap 1 x 40                        9.5460e-08  5.4115e-07  0.176  -1.962e-07    0.5820  5.4374e-07
+  periodic gap 5 x 8                         7.7941e-08  2.9406e-07  0.265  -2.137e-07    0.0068  3.4604e-07
+  periodic gap 17 x 2                        2.7202e-07  3.0982e-07  0.878  -1.959e-08    0.0000  3.4371e-07
+  periodic adversarial gap 1.003 (+) x 1     1.5734e-07  4.5058e-07  0.349  -1.343e-07    0.3667  4.6974e-07
+  periodic adversarial gap 1.003 (+) x 2     1.1821e-07  5.0887e-07  0.232  -1.734e-07    0.5011  5.1595e-07
+  periodic adversarial gap 1.003 (+) x 10    9.7868e-08  5.4260e-07  0.180  -1.937e-07    0.5789  5.4270e-07
+  periodic adversarial gap 1.003 (+) x 100   9.7862e-08  5.4262e-07  0.180  -1.938e-07    0.5790  5.4271e-07
+  periodic adversarial gap 1 (-) x 1         1.2421e-07  4.0639e-07  0.306  -1.674e-07    0.3678  4.7014e-07
+  periodic adversarial gap 1 (-) x 2         6.3831e-08  4.4861e-07  0.142  -2.278e-07    0.5031  5.1664e-07
+  periodic adversarial gap 1 (-) x 10        2.9907e-08  4.7316e-07  0.063  -2.617e-07    0.5818  5.4369e-07
+  periodic adversarial gap 1 (-) x 100       2.9897e-08  4.7317e-07  0.063  -2.617e-07    0.5818  5.4370e-07
+  random 0 (4)                               6.4472e-08  9.1240e-07  0.071  -2.271e-07    1.9800  1.0243e-06
+  random 1 (2)                               9.5168e-08  6.5571e-07  0.145  -1.964e-07    1.0897  7.1826e-07
+  random 2 (5)                               4.6291e-08  6.0948e-07  0.076  -2.453e-07    1.0437  7.0242e-07
+  random 3 (4)                               4.8936e-08  7.9084e-07  0.062  -2.427e-07    1.5682  8.8271e-07
+  random 4 (1)                               1.4340e-07  4.3468e-07  0.330  -1.482e-07    0.3921  4.7847e-07
+  random 5 (3)                               5.9398e-08  3.2172e-07  0.185  -2.322e-07    0.0774  3.7030e-07
+  random 6 (3)                               7.4849e-08  5.0263e-07  0.149  -2.168e-07    0.6983  5.8373e-07
+  random 7 (4)                               8.0057e-08  9.5872e-07  0.084  -2.116e-07    2.0260  1.0401e-06
+
+T exact W1 <= B <= (R0 + kappa)(1 + N_sigma) on all 40 layouts: PASS
+C1 control 'a crossing costs nothing' (W1 <= R0) fails on 3 layouts: rejected as it must be
+C2 control 'one crossing whatever the count' (W1 <= R0 + kappa) fails on 1 layouts: rejected as it must be
+G chunks   1 (gap 4 mean waiting times): twin = engine on 4096 walkers, X and events: PASS (mismatches 0; mean events 4.051)
+G chunks   8 (gap 0.5 mean waiting times): twin = engine on 4096 walkers, X and events: PASS (mismatches 0; mean events 3.991)
+G chunks  64 (gap 0.0625 mean waiting times): twin = engine on 4096 walkers, X and events: PASS (mismatches 0; mean events 3.999)
+G chunks 512 (gap 0.007812 mean waiting times): twin = engine on 4096 walkers, X and events: PASS (mismatches 0; mean events 3.981)
+G model 0 -> A, kb 1 at bits 4 (K 16): tot x 2^-bits = 1, so time units = E units
+VERDICT PASS  (T0, T, C1, C2, G)  (104 s)

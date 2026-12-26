@@ -1,0 +1,156 @@
+kasim_h2h check - lawtest 1.2 (13 Nov 2026) lawtest.py (md5 2d2d6ab36284), rule holm, family alpha 0.001; controls must reach p < 0.001; permutation B 9999, seed 20261113
+kasim_h2h 2 (27 Nov 2026): repeated-site observables rewritten exactly (TRuML over-counts with 3+ copies); 1: three-way law check ours / KaSim / NFsim before timing (C2) | lawtest lawtest 1.2 (13 Nov 2026) | KaSim sha256 58a91219f4cb | NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe sha256 d7a4adea8421 | package <project>\ezgillespz fcb0695 | kappa_bench.py md5 254cff683e48, ka_translate.py md5 0c91b99e79aa (ka_translate 5 (27 Nov 2026): observables on repeated sites written exactly; 4 (24 Nov 2026): function names lose TRuML's (), created-agent dots not counted as components; 3: states starting with a digit renamed ~0 -> ~s0, names starting with _ renamed u_; 2: rate x 1/|Aut(rule)| (BioNetGen symmetry factor; TRuML missed unimolecular ones), bonds renumbered per side; 1: integer seeds, Species->Molecules observables, TRuML 32906bf (py3 port), {0} on two-component LHS)
+ours 4096 CPU walkers; KaSim and NFsim 256 runs each; T_chk ~ 1e+05 events per trajectory; Holm alpha 1e-3 over every observable x pair; gate 2: largest |z| of means per pair < 4
+[tcr] T 4.498: ours 4096 walkers, KaSim 256 runs, NFsim 256 runs
+  events per trajectory: ours 5.24e+04 (includes rejected molecularity attempts); KaSim [E] 5.235e+04 + null [E-] 0.01172; NFsim reactions 5.241e+04 + null 0.01953
+    tcr TCR_pY149_D ours-KaSim               p 0.5495     chi2  cells 19   n 4096 / 256  stat 16.62
+    tcr TCR_pY149_D ours-NFsim               p 0.2846     chi2  cells 19   n 4096 / 256  stat 20.9
+    tcr TCR_pY149_D KaSim-NFsim              p 0.3495     chi2  cells 18   n 256 / 256  stat 18.64
+    tcr TCR_pY171_G ours-KaSim               p 0.3153     chi2  cells 19   n 4096 / 256  stat 20.32
+    tcr TCR_pY171_G ours-NFsim               p 0.6667     chi2  cells 19   n 4096 / 256  stat 14.93
+    tcr TCR_pY171_G KaSim-NFsim              p 0.6679     chi2  cells 17   n 256 / 256  stat 13.07
+    tcr TCR_pY111 ours-KaSim                 p 0.5266     chi2  cells 23   n 4096 / 256  stat 20.9
+    tcr TCR_pY111 ours-NFsim                 p 0.05638    chi2  cells 23   n 4096 / 256  stat 33.41
+    tcr TCR_pY111 KaSim-NFsim                p 0.02493    chi2  cells 23   n 256 / 256  stat 36.79
+    tcr TCR_pY123 ours-KaSim                 p 0.6848     chi2  cells 22   n 4096 / 256  stat 17.43
+    tcr TCR_pY123 ours-NFsim                 p 0.1262     chi2  cells 22   n 4096 / 256  stat 28.51
+    tcr TCR_pY123 KaSim-NFsim                p 0.4304     chi2  cells 20   n 256 / 256  stat 19.42
+    tcr TCR_pY188_E ours-KaSim               p 0.8952     chi2  cells 12   n 4096 / 256  stat 5.658
+    tcr TCR_pY188_E ours-NFsim               p 0.103      chi2  cells 12   n 4096 / 256  stat 17.17
+    tcr TCR_pY188_E KaSim-NFsim              p 0.2525     chi2  cells 12   n 256 / 256  stat 13.66
+    tcr TCR_pY199_E ours-KaSim               p 0.647      chi2  cells 12   n 4096 / 256  stat 8.728
+    tcr TCR_pY199_E ours-NFsim               p 0.7129     chi2  cells 12   n 4096 / 256  stat 8.005
+    tcr TCR_pY199_E KaSim-NFsim              p 0.5656     chi2  cells 12   n 256 / 256  stat 9.612
+    tcr ZAP70_pY493 ours-KaSim               p 0.3453     chi2  cells 17   n 4096 / 256  stat 17.64
+    tcr ZAP70_pY493 ours-NFsim               p 0.6328     chi2  cells 18   n 4096 / 256  stat 14.48
+    tcr ZAP70_pY493 KaSim-NFsim              p 0.5592     chi2  cells 17   n 256 / 256  stat 14.53
+    tcr LCK_pY424 ours-KaSim                 p 0.1921     chi2  cells 24   n 4096 / 256  stat 28.65
+    tcr LCK_pY424 ours-NFsim                 p 0.6182     chi2  cells 25   n 4096 / 256  stat 21.35
+    tcr LCK_pY424 KaSim-NFsim                p 0.1977     chi2  cells 22   n 256 / 256  stat 26.23
+    tcr LCK_pY192 ours-KaSim                 p 0.8988     chi2  cells 37   n 4096 / 256  stat 25.69
+    tcr LCK_pY192 ours-NFsim                 p 0.657      chi2  cells 37   n 4096 / 256  stat 32.05
+    tcr LCK_pY192 KaSim-NFsim                p 0.4557     chi2  cells 36   n 256 / 256  stat 35.26
+    tcr ITK_pY512 ours-KaSim                 p 0.8908     chi2  cells 23   n 4096 / 256  stat 14.29
+    tcr ITK_pY512 ours-NFsim                 p 0.03639    chi2  cells 24   n 4096 / 256  stat 36.53
+    tcr ITK_pY512 KaSim-NFsim                p 0.7181     chi2  cells 23   n 256 / 256  stat 17.79
+    tcr PTPN6_pY566 ours-KaSim               p 0.883      chi2  cells 20   n 4096 / 256  stat 12.06
+    tcr PTPN6_pY566 ours-NFsim               p 0.8472     chi2  cells 20   n 4096 / 256  stat 12.83
+    tcr PTPN6_pY566 KaSim-NFsim              p 0.827      chi2  cells 21   n 256 / 256  stat 14.07
+    tcr WAS_pY291 ours-KaSim                 p 0.3124     chi2  cells 24   n 4096 / 256  stat 25.76
+    tcr WAS_pY291 ours-NFsim                 p 0.725      chi2  cells 24   n 4096 / 256  stat 18.59
+    tcr WAS_pY291 KaSim-NFsim                p 0.1456     chi2  cells 23   n 256 / 256  stat 28.97
+    tcr PAG1_pY163 ours-KaSim                p 0.274      chi2  cells 23   n 4096 / 256  stat 25.5
+    tcr PAG1_pY163 ours-NFsim                p 0.7072     chi2  cells 22   n 4096 / 256  stat 17.06
+    tcr PAG1_pY163 KaSim-NFsim               p 0.3352     chi2  cells 23   n 256 / 256  stat 24.23
+    tcr DOK2_pY299 ours-KaSim                p 0.6111     chi2  cells 23   n 4096 / 256  stat 19.55
+    tcr DOK2_pY299 ours-NFsim                p 0.4353     chi2  cells 23   n 4096 / 256  stat 22.42
+    tcr DOK2_pY299 KaSim-NFsim               p 0.7027     chi2  cells 22   n 256 / 256  stat 17.14
+    tcr DOK1_pY449 ours-KaSim                p 0.06861    chi2  cells 23   n 4096 / 256  stat 32.54
+    tcr DOK1_pY449 ours-NFsim                p 0.3679     chi2  cells 23   n 4096 / 256  stat 23.61
+    tcr DOK1_pY449 KaSim-NFsim               p 0.07607    chi2  cells 22   n 256 / 256  stat 30.86
+    tcr PLCG1_pY783 ours-KaSim               p 0.7493     chi2  cells 8    n 4096 / 256  stat 4.26
+    tcr PLCG1_pY783 ours-NFsim               p 0.1374     chi2  cells 8    n 4096 / 256  stat 11.03
+    tcr PLCG1_pY783 KaSim-NFsim              p 0.2191     chi2  cells 8    n 256 / 256  stat 9.494
+    tcr LAT_pY191 ours-KaSim                 p 0.07335    chi2  cells 31   n 4096 / 256  stat 41.88
+    tcr LAT_pY191 ours-NFsim                 p 0.0393     chi2  cells 32   n 4096 / 256  stat 46.14
+    tcr LAT_pY191 KaSim-NFsim                p 0.4292     chi2  cells 30   n 256 / 256  stat 29.7
+    tcr LCK_pY505 ours-KaSim                 p 0.2906     chi2  cells 38   n 4096 / 256  stat 41.23
+    tcr LCK_pY505 ours-NFsim                 p 0.5014     chi2  cells 36   n 4096 / 256  stat 34.31
+    tcr LCK_pY505 KaSim-NFsim                p 0.0908     chi2  cells 42   n 256 / 256  stat 53.53
+    tcr NCK_TCR ours-KaSim                   p 0.5765     chi2  cells 39   n 4096 / 256  stat 35.7
+    tcr NCK_TCR ours-NFsim                   p 0.3386     chi2  cells 37   n 4096 / 256  stat 38.95
+    tcr NCK_TCR KaSim-NFsim                  p 0.5596     chi2  cells 38   n 256 / 256  stat 35.07
+    tcr NCK_LCP2 ours-KaSim                  p 0.5891     chi2  cells 16   n 4096 / 256  stat 13.17
+    tcr NCK_LCP2 ours-NFsim                  p 0.5866     chi2  cells 15   n 4096 / 256  stat 12.25
+    tcr NCK_LCP2 KaSim-NFsim                 p 0.8333     chi2  cells 16   n 256 / 256  stat 9.781
+  largest |z| of means: ours-KaSim 1.87 (NCK_LCP2); ours-NFsim 2.02 (TCR_pY149_D); KaSim-NFsim 1.71 (LCK_pY424)
+    tcr NCK_TCR, KaSim at 2T (every rate x 2) p 0          chi2  cells 39   n 4096 / 256  stat 4267  [control]
+  tcr: checked (1437 s)
+  tlbr_sol: observables rewritten (repeated sites; TRuML over-counts with 3+ copies): L_free_r = |L(r0[.])|+|L(r1[.])|+|L(r2[.])|; R_free_l = |R(l0[.])|+|R(l1[.])|; L_bound = |L(r0[_])|+|L(r1[_])|+|L(r2[_])|; R_bound = |R(l0[_])|+|R(l1[_])|; Complexes = |L(r0[_])|+|L(r1[_])|+|L(r2[_])|
+tlbr_sol: error ezgillespz.nf.lazy_model.DictionaryMemoryError: lazy dictionary: 10898444 species, 586434 entries; this process holds 32.0 GB over the limit 31.8 GB (lazy_model.MAX_GB / EZ_LAZY_MAX_GB). The dictionary keeps every species ever seen until it is compacted: call lazy_model.compact(lm, states) between segments (the same process, species renumbered; docs/KNOWN_ISSUES.md #45), use shorter segments, or run through nf.machine, which compacts past gc_cap species (we_lazy.LazyWeightedEnsemble: gc_cap=).
+  tlbr_sol: error (1357 s)
+[Model_V600E_BRAF_v4_fe020cd5] T 0.2346: ours 4096 walkers, KaSim 256 runs, NFsim 256 runs
+  events per trajectory: ours 1.168e+05 (includes rejected molecularity attempts); KaSim [E] 1.168e+05 + null [E-] 0.003906; NFsim reactions 1.168e+05 + null 0.003906
+    Model_V600E_BRAF_v4_fe020cd5 apoRAS ours-KaSim p 0.1315     chi2  cells 2    n 4096 / 256  stat 2.275
+    Model_V600E_BRAF_v4_fe020cd5 apoRAS ours-NFsim p 0.4962     chi2  cells 2    n 4096 / 256  stat 0.4631
+    Model_V600E_BRAF_v4_fe020cd5 apoRAS KaSim-NFsim p 0.5893     chi2  cells 2    n 256 / 256  stat 0.2915
+    Model_V600E_BRAF_v4_fe020cd5 GTP_loaded_RAS ours-KaSim p 0.1762     chi2  cells 16   n 4096 / 256  stat 19.89
+    Model_V600E_BRAF_v4_fe020cd5 GTP_loaded_RAS ours-NFsim p 0.9813     chi2  cells 16   n 4096 / 256  stat 5.904
+    Model_V600E_BRAF_v4_fe020cd5 GTP_loaded_RAS KaSim-NFsim p 0.5715     chi2  cells 17   n 256 / 256  stat 14.37
+    Model_V600E_BRAF_v4_fe020cd5 GDP_loaded_RAS ours-KaSim p 0.2811     chi2  cells 16   n 4096 / 256  stat 17.66
+    Model_V600E_BRAF_v4_fe020cd5 GDP_loaded_RAS ours-NFsim p 0.9312     chi2  cells 16   n 4096 / 256  stat 7.808
+    Model_V600E_BRAF_v4_fe020cd5 GDP_loaded_RAS KaSim-NFsim p 0.4987     chi2  cells 17   n 256 / 256  stat 15.36
+    Model_V600E_BRAF_v4_fe020cd5 RAS_bound_to_effectors ours-KaSim p 0.35       chi2  cells 48   n 4096 / 256  stat 50.14
+    Model_V600E_BRAF_v4_fe020cd5 RAS_bound_to_effectors ours-NFsim p 0.5127     chi2  cells 47   n 4096 / 256  stat 45.03
+    Model_V600E_BRAF_v4_fe020cd5 RAS_bound_to_effectors KaSim-NFsim p 0.166      chi2  cells 47   n 256 / 256  stat 55.2
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF ours-KaSim p 0.4177     chi2  cells 43   n 4096 / 256  stat 43.25
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF ours-NFsim p 0.4428     chi2  cells 42   n 4096 / 256  stat 41.64
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF KaSim-NFsim p 0.4021     chi2  cells 43   n 256 / 256  stat 43.63
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_S642_0 ours-KaSim p 0.6928     chi2  cells 43   n 4096 / 256  stat 36.93
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_S642_0 ours-NFsim p 0.4613     chi2  cells 44   n 4096 / 256  stat 43.23
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_S642_0 KaSim-NFsim p 0.2551     chi2  cells 44   n 256 / 256  stat 48.68
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_S642_P ours-KaSim p 0.1623     chi2  cells 34   n 4096 / 256  stat 40.9
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_S642_P ours-NFsim p 0.8998     chi2  cells 34   n 4096 / 256  stat 23.12
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_S642_P KaSim-NFsim p 0.2901     chi2  cells 33   n 256 / 256  stat 35.91
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_DmCRAF ours-KaSim p 0.866      chi2  cells 41   n 4096 / 256  stat 30.32
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_DmCRAF ours-NFsim p 0.4812     chi2  cells 42   n 4096 / 256  stat 40.76
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_DmCRAF KaSim-NFsim p 0.93       chi2  cells 41   n 256 / 256  stat 27.67
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_DmBRAF ours-KaSim p 0.6031     chi2  cells 39   n 4096 / 256  stat 35.13
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_DmBRAF ours-NFsim p 0.344      chi2  cells 39   n 4096 / 256  stat 40.91
+    Model_V600E_BRAF_v4_fe020cd5 Ras_CRAF_DmBRAF KaSim-NFsim p 0.3265     chi2  cells 38   n 256 / 256  stat 40.3
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF ours-KaSim p 0.4749     chi2  cells 46   n 4096 / 256  stat 44.93
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF ours-NFsim p 0.6105     chi2  cells 47   n 4096 / 256  stat 42.72
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF KaSim-NFsim p 0.8538     chi2  cells 46   n 256 / 256  stat 35.16
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_T753_0 ours-KaSim p 0.4749     chi2  cells 46   n 4096 / 256  stat 44.93
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_T753_0 ours-NFsim p 0.6105     chi2  cells 47   n 4096 / 256  stat 42.72
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_T753_0 KaSim-NFsim p 0.8538     chi2  cells 46   n 256 / 256  stat 35.16
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_DmBRAF ours-KaSim p 0.2854     chi2  cells 11   n 4096 / 256  stat 11.99
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_DmBRAF ours-NFsim p 0.8581     chi2  cells 11   n 4096 / 256  stat 5.465
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_DmBRAF KaSim-NFsim p 0.3991     chi2  cells 11   n 256 / 256  stat 10.48
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_DmCRAF ours-KaSim p 0.8        chi2  cells 43   n 4096 / 256  stat 34.16
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_DmCRAF ours-NFsim p 0.2669     chi2  cells 43   n 4096 / 256  stat 47.25
+    Model_V600E_BRAF_v4_fe020cd5 Ras_BRAF_DmCRAF KaSim-NFsim p 0.4864     chi2  cells 42   n 256 / 256  stat 40.64
+    Model_V600E_BRAF_v4_fe020cd5 monomer_RASGTP_BRAF ours-KaSim p 0.333      chi2  cells 45   n 4096 / 256  stat 47.47
+    Model_V600E_BRAF_v4_fe020cd5 monomer_RASGTP_BRAF ours-NFsim p 0.5996     chi2  cells 45   n 4096 / 256  stat 41.03
+    Model_V600E_BRAF_v4_fe020cd5 monomer_RASGTP_BRAF KaSim-NFsim p 0.3485     chi2  cells 46   n 256 / 256  stat 48.1
+    Model_V600E_BRAF_v4_fe020cd5 monomer_cytosolic_BRAF ours-KaSim p 0.945      chi2  cells 45   n 4096 / 256  stat 30.12
+    Model_V600E_BRAF_v4_fe020cd5 monomer_cytosolic_BRAF ours-NFsim p 0.9826     chi2  cells 45   n 4096 / 256  stat 26.56
+    Model_V600E_BRAF_v4_fe020cd5 monomer_cytosolic_BRAF KaSim-NFsim p 0.8958     chi2  cells 46   n 256 / 256  stat 33.53
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_BRAF_RAS_xlinked ours-KaSim p 0.7865     chi2  cells 5    n 4096 / 256  stat 1.723
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_BRAF_RAS_xlinked ours-NFsim p 0.2371     chi2  cells 5    n 4096 / 256  stat 5.53
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_BRAF_RAS_xlinked KaSim-NFsim p 0.7689     chi2  cells 5    n 256 / 256  stat 1.819
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_BRAF_no_RAS_xlinking ours-KaSim p 0.3415     chi2  cells 11   n 4096 / 256  stat 11.21
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_BRAF_no_RAS_xlinking ours-NFsim p 0.4412     chi2  cells 11   n 4096 / 256  stat 9.992
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_BRAF_no_RAS_xlinking KaSim-NFsim p 0.4069     chi2  cells 12   n 256 / 256  stat 11.44
+    Model_V600E_BRAF_v4_fe020cd5 monomer_RASGTP_CRAF ours-KaSim p 0.3182     chi2  cells 41   n 4096 / 256  stat 43.67
+    Model_V600E_BRAF_v4_fe020cd5 monomer_RASGTP_CRAF ours-NFsim p 0.1806     chi2  cells 41   n 4096 / 256  stat 47.99
+    Model_V600E_BRAF_v4_fe020cd5 monomer_RASGTP_CRAF KaSim-NFsim p 0.7094     chi2  cells 40   n 256 / 256  stat 33.71
+    Model_V600E_BRAF_v4_fe020cd5 monomer_cytosolic_CRAF ours-KaSim p 0.2371     chi2  cells 41   n 4096 / 256  stat 46.02
+    Model_V600E_BRAF_v4_fe020cd5 monomer_cytosolic_CRAF ours-NFsim p 0.3394     chi2  cells 41   n 4096 / 256  stat 43.12
+    Model_V600E_BRAF_v4_fe020cd5 monomer_cytosolic_CRAF KaSim-NFsim p 0.3877     chi2  cells 40   n 256 / 256  stat 40.88
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_CRAF_no_RAS_xlinking ours-KaSim p 0.8362     chi2  cells 41   n 4096 / 256  stat 31.29
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_CRAF_no_RAS_xlinking ours-NFsim p 0.3922     chi2  cells 42   n 4096 / 256  stat 42.84
+    Model_V600E_BRAF_v4_fe020cd5 homodimer_CRAF_no_RAS_xlinking KaSim-NFsim p 0.58       chi2  cells 41   n 256 / 256  stat 37.57
+    Model_V600E_BRAF_v4_fe020cd5 FreeRasGDP ours-KaSim p 0.2811     chi2  cells 16   n 4096 / 256  stat 17.66
+    Model_V600E_BRAF_v4_fe020cd5 FreeRasGDP ours-NFsim p 0.9312     chi2  cells 16   n 4096 / 256  stat 7.808
+    Model_V600E_BRAF_v4_fe020cd5 FreeRasGDP KaSim-NFsim p 0.4987     chi2  cells 17   n 256 / 256  stat 15.36
+    Model_V600E_BRAF_v4_fe020cd5 FreeRasGTP ours-KaSim p 0.0627     chi2  cells 47   n 4096 / 256  stat 61.51
+    Model_V600E_BRAF_v4_fe020cd5 FreeRasGTP ours-NFsim p 0.2858     chi2  cells 47   n 4096 / 256  stat 50.93
+    Model_V600E_BRAF_v4_fe020cd5 FreeRasGTP KaSim-NFsim p 0.2237     chi2  cells 47   n 256 / 256  stat 52.95
+  largest |z| of means: ours-KaSim 1.82 (homodimer_BRAF_no_RAS_xlinking); ours-NFsim 1.43 (Ras_BRAF); KaSim-NFsim 1.96 (homodimer_BRAF_no_RAS_xlinking)
+  Model_V600E_BRAF_v4_fe020cd5: checked (1320 s)
+Rab_v5_4_18416e24: runs failed (KaSim 256, NFsim 0 of 256): NFsim runs 0 of 256
+  Rab_v5_4_18416e24: runs failed (1966 s)
+Rab_endosome_dynamics_3a451d82: not translated (TRuML: )
+  Rab_endosome_dynamics_3a451d82: refused (275 s)
+MS2007_tryptophan_operon_cf18bf0b: runs failed (KaSim 256, NFsim 0 of 256): NFsim runs 0 of 256
+  MS2007_tryptophan_operon_cf18bf0b: runs failed (874 s)
+    planted control placed                   ok
+    every model checked                      FAIL  (tlbr_sol error, Rab_v5_4_18416e24 runs failed, Rab_endosome_dynamics_3a451d82 refused, MS2007_tryptophan_operon_cf18bf0b runs failed)
+    largest |z| of means < 4 on every pair   ok
+
+SUMMARY kasim_h2h check
+  rule holm: 126 tests at family alpha 0.001; min p 0.02493 (tcr TCR_pY111 KaSim-NFsim)
+  section tcr  PASS
+  section Model_V600E_BRAF_v4_fe020cd5 FAIL  (every model checked)
+VERDICT: FAIL kasim_h2h check - 126 law tests (0 exact-permutation), 1 controls, 3 asserts; sections tcr PASS Model_V600E_BRAF_v4_fe020cd5 FAIL

@@ -1,0 +1,717 @@
+kappa_native check - lawtest 1.2 (13 Nov 2026) lawtest.py (md5 2d2d6ab36284), rule holm, family alpha 0.001; controls must reach p < 0.001; permutation B 9999, seed 20261113
+kappa_native 3 (27 Nov 2026): check's control goes on the first checked model whose law moves between T and 2 T (z >= 6 on ours alone; 2 put it on 101, stationary by T, blind at p 0.607) + an assert that it was placed; check exits 1 on a FAIL verdict (2 exited 0) | 2 (27 Nov 2026): perl found on PATH or in Git for Windows usr\bin (queue's cmd.exe PATH lacks it); 1 (24 Nov 2026): KaSim's own models via ka2bngl; translate / check / speed | ka2bngl 1 (24 Nov 2026): Kappa 3/4 -> BNGL; rate x |Aut|, +/. variants on both sides, bond types expanded, DeleteMolecules | lawtest lawtest 1.2 (13 Nov 2026) | KaSim sha256 58a91219f4cb | package <project>\kappa_bench\..\..\..\ezgillespz fcb0695 | BNG2.pl <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\BNG2.pl
+models: KappaTools v4.1.3.1 examples/ (Kappa-Dev/KappaTools git tree at the tag); ours: ssa_check.ours (network-free engine, CPU) 4096 walkers; KaSim 256 runs on the original Kappa text
+[101] T 5010 (KaSim pilot 21037 events to 527): ours 4096 CPU walkers (events/walker 6.104e+05) vs KaSim 256 runs (events/run 2.049e+05); 5 Kappa rules -> 9 BNGL rules
+    101 o_Trimer                             p 0.3406     chi2  cells 2    n 4096 / 256  stat 0.9082
+  control placement: max z(ours 2T vs T, at KaSim's n 256) 1.8 on o_Trimer (needs >= 6)
+  101 (kappa): checked 1 observables (37 s)
+[MDT] T 261.1 (KaSim pilot 20260 events to 26.4): ours 4096 CPU walkers (events/walker 3.292e+04) vs KaSim 256 runs (events/run 3.211e+04); 9 Kappa rules -> 18 BNGL rules
+    MDT a_A_b_free                           p 0.01112    chi2  cells 44   n 4096 / 256  stat 66.96
+    MDT a_A_c_free                           p 0.3173     chi2  cells 42   n 4096 / 256  stat 44.75
+    MDT a_B_a_free                           p 0.01112    chi2  cells 44   n 4096 / 256  stat 66.96
+    MDT a_B_c_free                           p 0.475      chi2  cells 44   n 4096 / 256  stat 42.92
+    MDT a_C_b_free                           p 0.475      chi2  cells 44   n 4096 / 256  stat 42.92
+    MDT a_C_a_free                           p 0.3173     chi2  cells 42   n 4096 / 256  stat 44.75
+  control placement: max z(ours 2T vs T, at KaSim's n 256) 244.2 on a_B_c_free (needs >= 6)
+    MDT a_B_c_free, KaSim at 2T (every rate x 2) p 0          chi2  cells 43   n 4096 / 256  stat 4300  [control]
+  MDT (kappa): checked 6 observables (49 s)
+[abc] T 411.8 (KaSim pilot 26820 events to 55.2): ours 4096 CPU walkers (events/walker 1.071e+05) vs KaSim 256 runs (events/run 7.153e+04); 6 Kappa rules -> 12 BNGL rules
+    abc o_AB                                 p 0.3453     chi2  cells 38   n 4096 / 256  stat 39.83
+    abc o_Cuu                                p 0.3178     exact cells 2    n 4096 / 256  stat 252  - merge left < 2 cells; exact hypergeometric (Fisher) on the 2-value table
+    abc o_Cpu                                p 0.1133     exact cells 2    n 4096 / 256  stat 249  - merge left < 2 cells; exact hypergeometric (Fisher) on the 2-value table
+    abc o_Cpp                                p 0.06302    chi2  cells 2    n 4096 / 256  stat 3.456
+  abc (kappa): checked 4 observables (17 s)
+abc-cflow: refused (perturbation: state-changing %mod: %mod: ([E] [mod] 1000 = 0) do $UPDATE 'snapshots' ('snapshots'+1) ; $SNAPSHOT (")
+  abc-cflow (kappa): refused (0 s)
+abc-pert: refused (perturbation: state-changing %mod: %mod: alarm 10.0 do $ADD 10000 C();)
+  abc-pert (kappa): refused (0 s)
+abc-by-tok: refused (token: rule A to a changes tokens)
+  abc-by-tok (kappa): refused (0 s)
+poly: refused (INF rate: variable 'k1' is INF)
+  poly (kappa): refused (0 s)
+synth: refused (token: rule seedAT changes tokens)
+  synth (kappa): refused (0 s)
+toy_Wnt: refused (token: rule P->S changes tokens)
+  toy_Wnt (kappa): refused (0 s)
+[kin_phos_1] T 1.283e+04 (KaSim pilot 22194 events to 1.42e+03): ours 4096 CPU walkers (events/walker 2.955e+05) vs KaSim 256 runs (events/run 1.971e+05); 6 Kappa rules -> 12 BNGL rules
+    kin_phos_1 a_K_s_free                    p 0.04708    chi2  cells 9    n 4096 / 256  stat 15.69
+    kin_phos_1 a_P_s_free                    p 0.01938    chi2  cells 16   n 4096 / 256  stat 28.37
+    kin_phos_1 a_S_x1_u                      p 0.3862     chi2  cells 12   n 4096 / 256  stat 11.7
+    kin_phos_1 a_S_x1_p                      p 0.3862     chi2  cells 12   n 4096 / 256  stat 11.7
+  kin_phos_1 (kappa): checked 4 observables (27 s)
+[kin_phos_2] T 7176 (KaSim pilot 26617 events to 955): ours 4096 CPU walkers (events/walker 2.652e+05) vs KaSim 256 runs (events/run 1.766e+05); 12 Kappa rules -> 24 BNGL rules
+    kin_phos_2 a_K_s_free                    p 0.5142     chi2  cells 11   n 4096 / 256  stat 9.19
+    kin_phos_2 a_P_s_free                    p 0.129      chi2  cells 18   n 4096 / 256  stat 23.66
+    kin_phos_2 a_S_x1_u                      p 0.6265     chi2  cells 10   n 4096 / 256  stat 7.102
+    kin_phos_2 a_S_x1_p                      p 0.6265     chi2  cells 10   n 4096 / 256  stat 7.102
+    kin_phos_2 a_S_x2_u                      p 0.5482     chi2  cells 10   n 4096 / 256  stat 7.861
+    kin_phos_2 a_S_x2_p                      p 0.5482     chi2  cells 10   n 4096 / 256  stat 7.861
+  kin_phos_2 (kappa): checked 6 observables (38 s)
+[kin_phos_3] T 5463 (KaSim pilot 23693 events to 647): ours 4096 CPU walkers (events/walker 2.486e+05) vs KaSim 256 runs (events/run 1.655e+05); 18 Kappa rules -> 36 BNGL rules
+    kin_phos_3 a_K_s_free                    p 0.3462     chi2  cells 11   n 4096 / 256  stat 11.15
+    kin_phos_3 a_P_s_free                    p 0.1605     chi2  cells 18   n 4096 / 256  stat 22.66
+    kin_phos_3 a_S_x1_u                      p 0.423      chi2  cells 10   n 4096 / 256  stat 9.156
+    kin_phos_3 a_S_x1_p                      p 0.423      chi2  cells 10   n 4096 / 256  stat 9.156
+    kin_phos_3 a_S_x2_u                      p 0.3613     chi2  cells 10   n 4096 / 256  stat 9.868
+    kin_phos_3 a_S_x2_p                      p 0.3613     chi2  cells 10   n 4096 / 256  stat 9.868
+    kin_phos_3 a_S_x3_u                      p 0.5313     chi2  cells 10   n 4096 / 256  stat 8.028
+    kin_phos_3 a_S_x3_p                      p 0.5313     chi2  cells 10   n 4096 / 256  stat 8.028
+  kin_phos_3 (kappa): checked 8 observables (28 s)
+[kin_phos_4] T 4074 (KaSim pilot 20958 events to 427): ours 4096 CPU walkers (events/walker 2.1e+05) vs KaSim 256 runs (events/run 1.401e+05); 24 Kappa rules -> 48 BNGL rules
+    kin_phos_4 a_K_s_free                    p 0.5314     chi2  cells 11   n 4096 / 256  stat 9.008
+    kin_phos_4 a_P_s_free                    p 0.1927     chi2  cells 17   n 4096 / 256  stat 20.64
+    kin_phos_4 a_S_x1_u                      p 0.5742     chi2  cells 9    n 4096 / 256  stat 6.656
+    kin_phos_4 a_S_x1_p                      p 0.5742     chi2  cells 9    n 4096 / 256  stat 6.656
+    kin_phos_4 a_S_x2_u                      p 0.3044     chi2  cells 9    n 4096 / 256  stat 9.467
+    kin_phos_4 a_S_x2_p                      p 0.3044     chi2  cells 9    n 4096 / 256  stat 9.467
+    kin_phos_4 a_S_x3_u                      p 0.5264     chi2  cells 9    n 4096 / 256  stat 7.095
+    kin_phos_4 a_S_x3_p                      p 0.5264     chi2  cells 9    n 4096 / 256  stat 7.095
+    kin_phos_4 a_S_x4_u                      p 0.08693    chi2  cells 9    n 4096 / 256  stat 13.81
+    kin_phos_4 a_S_x4_p                      p 0.08693    chi2  cells 9    n 4096 / 256  stat 13.81
+  kin_phos_4 (kappa): checked 10 observables (26 s)
+[kin_phos_5] T 2919 (KaSim pilot 21712 events to 317): ours 4096 CPU walkers (events/walker 1.662e+05) vs KaSim 256 runs (events/run 1.11e+05); 30 Kappa rules -> 60 BNGL rules
+    kin_phos_5 a_K_s_free                    p 0.5164     chi2  cells 12   n 4096 / 256  stat 10.16
+    kin_phos_5 a_P_s_free                    p 0.842      chi2  cells 16   n 4096 / 256  stat 9.636
+    kin_phos_5 a_S_x1_u                      p 0.3532     chi2  cells 9    n 4096 / 256  stat 8.873
+    kin_phos_5 a_S_x1_p                      p 0.3532     chi2  cells 9    n 4096 / 256  stat 8.873
+    kin_phos_5 a_S_x2_u                      p 0.7598     chi2  cells 9    n 4096 / 256  stat 4.979
+    kin_phos_5 a_S_x2_p                      p 0.7598     chi2  cells 9    n 4096 / 256  stat 4.979
+    kin_phos_5 a_S_x3_u                      p 0.06508    chi2  cells 9    n 4096 / 256  stat 14.71
+    kin_phos_5 a_S_x3_p                      p 0.06508    chi2  cells 9    n 4096 / 256  stat 14.71
+    kin_phos_5 a_S_x4_u                      p 0.2038     chi2  cells 9    n 4096 / 256  stat 10.96
+    kin_phos_5 a_S_x4_p                      p 0.2038     chi2  cells 9    n 4096 / 256  stat 10.96
+    kin_phos_5 a_S_x5_u                      p 0.3021     chi2  cells 9    n 4096 / 256  stat 9.497
+    kin_phos_5 a_S_x5_p                      p 0.3021     chi2  cells 9    n 4096 / 256  stat 9.497
+  kin_phos_5 (kappa): checked 12 observables (22 s)
+[kin_phos_6] T 2678 (KaSim pilot 21958 events to 294): ours 4096 CPU walkers (events/walker 1.627e+05) vs KaSim 256 runs (events/run 1.086e+05); 36 Kappa rules -> 72 BNGL rules
+    kin_phos_6 a_K_s_free                    p 0.3076     chi2  cells 12   n 4096 / 256  stat 12.78
+    kin_phos_6 a_P_s_free                    p 0.2762     chi2  cells 15   n 4096 / 256  stat 16.63
+    kin_phos_6 a_S_x1_u                      p 0.1707     chi2  cells 8    n 4096 / 256  stat 10.33
+    kin_phos_6 a_S_x1_p                      p 0.1707     chi2  cells 8    n 4096 / 256  stat 10.33
+    kin_phos_6 a_S_x2_u                      p 0.2868     chi2  cells 8    n 4096 / 256  stat 8.548
+    kin_phos_6 a_S_x2_p                      p 0.2868     chi2  cells 8    n 4096 / 256  stat 8.548
+    kin_phos_6 a_S_x3_u                      p 0.3819     chi2  cells 8    n 4096 / 256  stat 7.467
+    kin_phos_6 a_S_x3_p                      p 0.3819     chi2  cells 8    n 4096 / 256  stat 7.467
+    kin_phos_6 a_S_x4_u                      p 0.3273     chi2  cells 8    n 4096 / 256  stat 8.061
+    kin_phos_6 a_S_x4_p                      p 0.3273     chi2  cells 8    n 4096 / 256  stat 8.061
+    kin_phos_6 a_S_x5_u                      p 0.3439     chi2  cells 8    n 4096 / 256  stat 7.873
+    kin_phos_6 a_S_x5_p                      p 0.3439     chi2  cells 8    n 4096 / 256  stat 7.873
+    kin_phos_6 a_S_x6_u                      p 0.8551     chi2  cells 8    n 4096 / 256  stat 3.308
+    kin_phos_6 a_S_x6_p                      p 0.8551     chi2  cells 8    n 4096 / 256  stat 3.308
+  kin_phos_6 (kappa): checked 14 observables (23 s)
+[kin_phos_7] T 1791 (KaSim pilot 20598 events to 184): ours 4096 CPU walkers (events/walker 1.209e+05) vs KaSim 256 runs (events/run 8.058e+04); 42 Kappa rules -> 84 BNGL rules
+    kin_phos_7 a_K_s_free                    p 0.315      chi2  cells 13   n 4096 / 256  stat 13.78
+    kin_phos_7 a_P_s_free                    p 0.7752     chi2  cells 15   n 4096 / 256  stat 9.821
+    kin_phos_7 a_S_x1_u                      p 0.1446     chi2  cells 7    n 4096 / 256  stat 9.557
+    kin_phos_7 a_S_x1_p                      p 0.1446     chi2  cells 7    n 4096 / 256  stat 9.557
+    kin_phos_7 a_S_x2_u                      p 0.1512     chi2  cells 7    n 4096 / 256  stat 9.422
+    kin_phos_7 a_S_x2_p                      p 0.1512     chi2  cells 7    n 4096 / 256  stat 9.422
+    kin_phos_7 a_S_x3_u                      p 0.5909     chi2  cells 7    n 4096 / 256  stat 4.639
+    kin_phos_7 a_S_x3_p                      p 0.5909     chi2  cells 7    n 4096 / 256  stat 4.639
+    kin_phos_7 a_S_x4_u                      p 0.2232     chi2  cells 8    n 4096 / 256  stat 9.43
+    kin_phos_7 a_S_x4_p                      p 0.2232     chi2  cells 8    n 4096 / 256  stat 9.43
+    kin_phos_7 a_S_x5_u                      p 0.2807     chi2  cells 7    n 4096 / 256  stat 7.456
+    kin_phos_7 a_S_x5_p                      p 0.2807     chi2  cells 7    n 4096 / 256  stat 7.456
+    kin_phos_7 a_S_x6_u                      p 0.6468     chi2  cells 7    n 4096 / 256  stat 4.221
+    kin_phos_7 a_S_x6_p                      p 0.6468     chi2  cells 7    n 4096 / 256  stat 4.221
+    kin_phos_7 a_S_x7_u                      p 0.9571     chi2  cells 7    n 4096 / 256  stat 1.535
+    kin_phos_7 a_S_x7_p                      p 0.9571     chi2  cells 7    n 4096 / 256  stat 1.535
+  kin_phos_7 (kappa): checked 16 observables (21 s)
+[kin_phos_8] T 1217 (KaSim pilot 20115 events to 122): ours 4096 CPU walkers (events/walker 9.366e+04) vs KaSim 256 runs (events/run 6.255e+04); 48 Kappa rules -> 96 BNGL rules
+    kin_phos_8 a_K_s_free                    p 0.8217     chi2  cells 13   n 4096 / 256  stat 7.516
+    kin_phos_8 a_P_s_free                    p 0.1519     chi2  cells 15   n 4096 / 256  stat 19.35
+    kin_phos_8 a_S_x1_u                      p 0.7507     chi2  cells 7    n 4096 / 256  stat 3.449
+    kin_phos_8 a_S_x1_p                      p 0.7507     chi2  cells 7    n 4096 / 256  stat 3.449
+    kin_phos_8 a_S_x2_u                      p 0.9968     chi2  cells 7    n 4096 / 256  stat 0.578
+    kin_phos_8 a_S_x2_p                      p 0.9968     chi2  cells 7    n 4096 / 256  stat 0.578
+    kin_phos_8 a_S_x3_u                      p 0.1284     chi2  cells 7    n 4096 / 256  stat 9.913
+    kin_phos_8 a_S_x3_p                      p 0.1284     chi2  cells 7    n 4096 / 256  stat 9.913
+    kin_phos_8 a_S_x4_u                      p 0.537      chi2  cells 7    n 4096 / 256  stat 5.053
+    kin_phos_8 a_S_x4_p                      p 0.537      chi2  cells 7    n 4096 / 256  stat 5.053
+    kin_phos_8 a_S_x5_u                      p 0.9552     chi2  cells 7    n 4096 / 256  stat 1.562
+    kin_phos_8 a_S_x5_p                      p 0.9552     chi2  cells 7    n 4096 / 256  stat 1.562
+    kin_phos_8 a_S_x6_u                      p 0.9618     chi2  cells 7    n 4096 / 256  stat 1.465
+    kin_phos_8 a_S_x6_p                      p 0.9618     chi2  cells 7    n 4096 / 256  stat 1.465
+    kin_phos_8 a_S_x7_u                      p 0.7591     chi2  cells 7    n 4096 / 256  stat 3.386
+    kin_phos_8 a_S_x7_p                      p 0.7591     chi2  cells 7    n 4096 / 256  stat 3.386
+    kin_phos_8 a_S_x8_u                      p 0.3691     chi2  cells 7    n 4096 / 256  stat 6.505
+    kin_phos_8 a_S_x8_p                      p 0.3691     chi2  cells 7    n 4096 / 256  stat 6.505
+  kin_phos_8 (kappa): checked 18 observables (25 s)
+[kin_phos_9] T 1320 (KaSim pilot 24002 events to 158): ours 4096 CPU walkers (events/walker 1.04e+05) vs KaSim 256 runs (events/run 6.944e+04); 54 Kappa rules -> 108 BNGL rules
+    kin_phos_9 a_K_s_free                    p 0.3982     chi2  cells 13   n 4096 / 256  stat 12.61
+    kin_phos_9 a_P_s_free                    p 0.9517     chi2  cells 14   n 4096 / 256  stat 5.842
+    kin_phos_9 a_S_x1_u                      p 0.3692     chi2  cells 7    n 4096 / 256  stat 6.504
+    kin_phos_9 a_S_x1_p                      p 0.3692     chi2  cells 7    n 4096 / 256  stat 6.504
+    kin_phos_9 a_S_x2_u                      p 0.1968     chi2  cells 6    n 4096 / 256  stat 7.337
+    kin_phos_9 a_S_x2_p                      p 0.1968     chi2  cells 6    n 4096 / 256  stat 7.337
+    kin_phos_9 a_S_x3_u                      p 0.2746     chi2  cells 7    n 4096 / 256  stat 7.53
+    kin_phos_9 a_S_x3_p                      p 0.2746     chi2  cells 7    n 4096 / 256  stat 7.53
+    kin_phos_9 a_S_x4_u                      p 0.485      chi2  cells 7    n 4096 / 256  stat 5.471
+    kin_phos_9 a_S_x4_p                      p 0.485      chi2  cells 7    n 4096 / 256  stat 5.471
+    kin_phos_9 a_S_x5_u                      p 0.3493     chi2  cells 7    n 4096 / 256  stat 6.702
+    kin_phos_9 a_S_x5_p                      p 0.3493     chi2  cells 7    n 4096 / 256  stat 6.702
+    kin_phos_9 a_S_x6_u                      p 0.5302     chi2  cells 7    n 4096 / 256  stat 5.107
+    kin_phos_9 a_S_x6_p                      p 0.5302     chi2  cells 7    n 4096 / 256  stat 5.107
+    kin_phos_9 a_S_x7_u                      p 0.1334     chi2  cells 6    n 4096 / 256  stat 8.444
+    kin_phos_9 a_S_x7_p                      p 0.1334     chi2  cells 6    n 4096 / 256  stat 8.444
+    kin_phos_9 a_S_x8_u                      p 0.6079     chi2  cells 7    n 4096 / 256  stat 4.511
+    kin_phos_9 a_S_x8_p                      p 0.6079     chi2  cells 7    n 4096 / 256  stat 4.511
+    kin_phos_9 a_S_x9_u                      p 0.4429     chi2  cells 7    n 4096 / 256  stat 5.826
+    kin_phos_9 a_S_x9_p                      p 0.4429     chi2  cells 7    n 4096 / 256  stat 5.826
+  kin_phos_9 (kappa): checked 20 observables (41 s)
+[kin_phos_10] T 1186 (KaSim pilot 25896 events to 154): ours 4096 CPU walkers (events/walker 1.004e+05) vs KaSim 256 runs (events/run 6.697e+04); 60 Kappa rules -> 120 BNGL rules
+    kin_phos_10 a_K_s_free                   p 0.7996     chi2  cells 13   n 4096 / 256  stat 7.813
+    kin_phos_10 a_P_s_free                   p 0.7562     chi2  cells 14   n 4096 / 256  stat 9.219
+    kin_phos_10 a_S_x1_u                     p 0.8271     chi2  cells 6    n 4096 / 256  stat 2.156
+    kin_phos_10 a_S_x1_p                     p 0.8271     chi2  cells 6    n 4096 / 256  stat 2.156
+    kin_phos_10 a_S_x2_u                     p 0.8238     chi2  cells 6    n 4096 / 256  stat 2.179
+    kin_phos_10 a_S_x2_p                     p 0.8238     chi2  cells 6    n 4096 / 256  stat 2.179
+    kin_phos_10 a_S_x3_u                     p 0.09926    chi2  cells 6    n 4096 / 256  stat 9.256
+    kin_phos_10 a_S_x3_p                     p 0.09926    chi2  cells 6    n 4096 / 256  stat 9.256
+    kin_phos_10 a_S_x4_u                     p 0.1788     chi2  cells 6    n 4096 / 256  stat 7.614
+    kin_phos_10 a_S_x4_p                     p 0.1788     chi2  cells 6    n 4096 / 256  stat 7.614
+    kin_phos_10 a_S_x5_u                     p 0.2978     chi2  cells 6    n 4096 / 256  stat 6.088
+    kin_phos_10 a_S_x5_p                     p 0.2978     chi2  cells 6    n 4096 / 256  stat 6.088
+    kin_phos_10 a_S_x6_u                     p 0.6604     chi2  cells 6    n 4096 / 256  stat 3.257
+    kin_phos_10 a_S_x6_p                     p 0.6604     chi2  cells 6    n 4096 / 256  stat 3.257
+    kin_phos_10 a_S_x7_u                     p 0.5036     chi2  cells 6    n 4096 / 256  stat 4.325
+    kin_phos_10 a_S_x7_p                     p 0.5036     chi2  cells 6    n 4096 / 256  stat 4.325
+    kin_phos_10 a_S_x8_u                     p 0.7031     chi2  cells 6    n 4096 / 256  stat 2.98
+    kin_phos_10 a_S_x8_p                     p 0.7031     chi2  cells 6    n 4096 / 256  stat 2.98
+    kin_phos_10 a_S_x9_u                     p 0.7916     chi2  cells 6    n 4096 / 256  stat 2.399
+    kin_phos_10 a_S_x9_p                     p 0.7916     chi2  cells 6    n 4096 / 256  stat 2.399
+    kin_phos_10 a_S_x10_u                    p 0.6875     chi2  cells 6    n 4096 / 256  stat 3.081
+    kin_phos_10 a_S_x10_p                    p 0.6875     chi2  cells 6    n 4096 / 256  stat 3.081
+  kin_phos_10 (kappa): checked 22 observables (74 s)
+[kin_phos_equal_rate_1] T 2175 (KaSim pilot 20498 events to 223): ours 4096 CPU walkers (events/walker 3.004e+05) vs KaSim 256 runs (events/run 2.002e+05); 6 Kappa rules -> 12 BNGL rules
+    kin_phos_equal_rate_1 a_K_s_free         p 0.933      chi2  cells 15   n 4096 / 256  stat 7.044
+    kin_phos_equal_rate_1 a_P_s_free         p 0.4612     chi2  cells 17   n 4096 / 256  stat 15.88
+    kin_phos_equal_rate_1 a_S_x1_u           p 0.9042     chi2  cells 21   n 4096 / 256  stat 12.33
+    kin_phos_equal_rate_1 a_S_x1_p           p 0.9042     chi2  cells 21   n 4096 / 256  stat 12.33
+  kin_phos_equal_rate_1 (kappa): checked 4 observables (24 s)
+[kin_phos_equal_rate_2] T 1249 (KaSim pilot 21593 events to 135): ours 4096 CPU walkers (events/walker 3.011e+05) vs KaSim 256 runs (events/run 2.007e+05); 12 Kappa rules -> 24 BNGL rules
+    kin_phos_equal_rate_2 a_K_s_free         p 0.01182    chi2  cells 18   n 4096 / 256  stat 32.84
+    kin_phos_equal_rate_2 a_P_s_free         p 0.7781     chi2  cells 18   n 4096 / 256  stat 12.36
+    kin_phos_equal_rate_2 a_S_x1_u           p 0.05312    chi2  cells 21   n 4096 / 256  stat 31.16
+    kin_phos_equal_rate_2 a_S_x1_p           p 0.03782    chi2  cells 21   n 4096 / 256  stat 32.55
+    kin_phos_equal_rate_2 a_S_x2_u           p 0.008014   chi2  cells 20   n 4096 / 256  stat 36.97
+    kin_phos_equal_rate_2 a_S_x2_p           p 0.01857    chi2  cells 20   n 4096 / 256  stat 33.96
+  kin_phos_equal_rate_2 (kappa): checked 6 observables (30 s)
+[kin_phos_equal_rate_3] T 982.7 (KaSim pilot 24171 events to 119): ours 4096 CPU walkers (events/walker 3.108e+05) vs KaSim 256 runs (events/run 2.072e+05); 18 Kappa rules -> 36 BNGL rules
+    kin_phos_equal_rate_3 a_K_s_free         p 0.4209     chi2  cells 20   n 4096 / 256  stat 19.57
+    kin_phos_equal_rate_3 a_P_s_free         p 0.3542     chi2  cells 20   n 4096 / 256  stat 20.69
+    kin_phos_equal_rate_3 a_S_x1_u           p 0.4254     chi2  cells 21   n 4096 / 256  stat 20.53
+    kin_phos_equal_rate_3 a_S_x1_p           p 0.6759     chi2  cells 21   n 4096 / 256  stat 16.64
+    kin_phos_equal_rate_3 a_S_x2_u           p 0.9632     chi2  cells 21   n 4096 / 256  stat 10.26
+    kin_phos_equal_rate_3 a_S_x2_p           p 0.9752     chi2  cells 21   n 4096 / 256  stat 9.579
+    kin_phos_equal_rate_3 a_S_x3_u           p 0.2331     chi2  cells 21   n 4096 / 256  stat 24.22
+    kin_phos_equal_rate_3 a_S_x3_p           p 0.118      chi2  cells 21   n 4096 / 256  stat 27.65
+  kin_phos_equal_rate_3 (kappa): checked 8 observables (40 s)
+[kin_phos_equal_rate_4] T 842.2 (KaSim pilot 23628 events to 99.5): ours 4096 CPU walkers (events/walker 3.127e+05) vs KaSim 256 runs (events/run 2.085e+05); 24 Kappa rules -> 48 BNGL rules
+    kin_phos_equal_rate_4 a_K_s_free         p 0.8868     chi2  cells 20   n 4096 / 256  stat 11.97
+    kin_phos_equal_rate_4 a_P_s_free         p 0.4758     chi2  cells 20   n 4096 / 256  stat 18.71
+    kin_phos_equal_rate_4 a_S_x1_u           p 0.1941     chi2  cells 21   n 4096 / 256  stat 25.19
+    kin_phos_equal_rate_4 a_S_x1_p           p 0.1941     chi2  cells 21   n 4096 / 256  stat 25.19
+    kin_phos_equal_rate_4 a_S_x2_u           p 0.453      chi2  cells 22   n 4096 / 256  stat 21.1
+    kin_phos_equal_rate_4 a_S_x2_p           p 0.3559     chi2  cells 22   n 4096 / 256  stat 22.78
+    kin_phos_equal_rate_4 a_S_x3_u           p 0.1282     chi2  cells 21   n 4096 / 256  stat 27.26
+    kin_phos_equal_rate_4 a_S_x3_p           p 0.1579     chi2  cells 21   n 4096 / 256  stat 26.24
+    kin_phos_equal_rate_4 a_S_x4_u           p 0.005728   chi2  cells 21   n 4096 / 256  stat 39.53
+    kin_phos_equal_rate_4 a_S_x4_p           p 0.005759   chi2  cells 21   n 4096 / 256  stat 39.51
+  kin_phos_equal_rate_4 (kappa): checked 10 observables (44 s)
+[kin_phos_equal_rate_5] T 784 (KaSim pilot 22184 events to 87): ours 4096 CPU walkers (events/walker 3.231e+05) vs KaSim 256 runs (events/run 2.154e+05); 30 Kappa rules -> 60 BNGL rules
+    kin_phos_equal_rate_5 a_K_s_free         p 0.6176     chi2  cells 19   n 4096 / 256  stat 15.64
+    kin_phos_equal_rate_5 a_P_s_free         p 0.6461     chi2  cells 19   n 4096 / 256  stat 15.23
+    kin_phos_equal_rate_5 a_S_x1_u           p 0.9353     chi2  cells 21   n 4096 / 256  stat 11.4
+    kin_phos_equal_rate_5 a_S_x1_p           p 0.9353     chi2  cells 21   n 4096 / 256  stat 11.4
+    kin_phos_equal_rate_5 a_S_x2_u           p 0.05033    chi2  cells 22   n 4096 / 256  stat 32.64
+    kin_phos_equal_rate_5 a_S_x2_p           p 0.05033    chi2  cells 22   n 4096 / 256  stat 32.64
+    kin_phos_equal_rate_5 a_S_x3_u           p 0.2565     chi2  cells 22   n 4096 / 256  stat 24.79
+    kin_phos_equal_rate_5 a_S_x3_p           p 0.2565     chi2  cells 22   n 4096 / 256  stat 24.79
+    kin_phos_equal_rate_5 a_S_x4_u           p 0.5664     chi2  cells 21   n 4096 / 256  stat 18.32
+    kin_phos_equal_rate_5 a_S_x4_p           p 0.6244     chi2  cells 21   n 4096 / 256  stat 17.44
+    kin_phos_equal_rate_5 a_S_x5_u           p 0.05904    chi2  cells 22   n 4096 / 256  stat 31.96
+    kin_phos_equal_rate_5 a_S_x5_p           p 0.05904    chi2  cells 22   n 4096 / 256  stat 31.96
+  kin_phos_equal_rate_5 (kappa): checked 12 observables (49 s)
+[kin_phos_equal_rate_6] T 741.5 (KaSim pilot 21839 events to 81): ours 4096 CPU walkers (events/walker 3.286e+05) vs KaSim 256 runs (events/run 2.19e+05); 36 Kappa rules -> 72 BNGL rules
+    kin_phos_equal_rate_6 a_K_s_free         p 0.05658    chi2  cells 20   n 4096 / 256  stat 29.64
+    kin_phos_equal_rate_6 a_P_s_free         p 0.8897     chi2  cells 19   n 4096 / 256  stat 11.11
+    kin_phos_equal_rate_6 a_S_x1_u           p 0.5106     chi2  cells 23   n 4096 / 256  stat 21.16
+    kin_phos_equal_rate_6 a_S_x1_p           p 0.5106     chi2  cells 23   n 4096 / 256  stat 21.16
+    kin_phos_equal_rate_6 a_S_x2_u           p 0.9792     chi2  cells 21   n 4096 / 256  stat 9.299
+    kin_phos_equal_rate_6 a_S_x2_p           p 0.9899     chi2  cells 21   n 4096 / 256  stat 8.273
+    kin_phos_equal_rate_6 a_S_x3_u           p 0.2945     chi2  cells 21   n 4096 / 256  stat 22.88
+    kin_phos_equal_rate_6 a_S_x3_p           p 0.2793     chi2  cells 21   n 4096 / 256  stat 23.2
+    kin_phos_equal_rate_6 a_S_x4_u           p 0.4274     chi2  cells 22   n 4096 / 256  stat 21.52
+    kin_phos_equal_rate_6 a_S_x4_p           p 0.4274     chi2  cells 22   n 4096 / 256  stat 21.52
+    kin_phos_equal_rate_6 a_S_x5_u           p 0.5595     chi2  cells 21   n 4096 / 256  stat 18.42
+    kin_phos_equal_rate_6 a_S_x5_p           p 0.6168     chi2  cells 21   n 4096 / 256  stat 17.55
+    kin_phos_equal_rate_6 a_S_x6_u           p 0.7768     chi2  cells 22   n 4096 / 256  stat 15.87
+    kin_phos_equal_rate_6 a_S_x6_p           p 0.8082     chi2  cells 22   n 4096 / 256  stat 15.29
+  kin_phos_equal_rate_6 (kappa): checked 14 observables (63 s)
+[kin_phos_equal_rate_7] T 704.5 (KaSim pilot 22803 events to 80.3): ours 4096 CPU walkers (events/walker 3.289e+05) vs KaSim 256 runs (events/run 2.193e+05); 42 Kappa rules -> 84 BNGL rules
+    kin_phos_equal_rate_7 a_K_s_free         p 0.1682     chi2  cells 18   n 4096 / 256  stat 22.44
+    kin_phos_equal_rate_7 a_P_s_free         p 0.6483     chi2  cells 18   n 4096 / 256  stat 14.26
+    kin_phos_equal_rate_7 a_S_x1_u           p 0.5334     chi2  cells 23   n 4096 / 256  stat 20.79
+    kin_phos_equal_rate_7 a_S_x1_p           p 0.5334     chi2  cells 23   n 4096 / 256  stat 20.79
+    kin_phos_equal_rate_7 a_S_x2_u           p 0.5869     chi2  cells 23   n 4096 / 256  stat 19.94
+    kin_phos_equal_rate_7 a_S_x2_p           p 0.5869     chi2  cells 23   n 4096 / 256  stat 19.94
+    kin_phos_equal_rate_7 a_S_x3_u           p 0.7895     chi2  cells 23   n 4096 / 256  stat 16.52
+    kin_phos_equal_rate_7 a_S_x3_p           p 0.7895     chi2  cells 23   n 4096 / 256  stat 16.52
+    kin_phos_equal_rate_7 a_S_x4_u           p 0.1993     chi2  cells 22   n 4096 / 256  stat 26.19
+    kin_phos_equal_rate_7 a_S_x4_p           p 0.3087     chi2  cells 22   n 4096 / 256  stat 23.68
+    kin_phos_equal_rate_7 a_S_x5_u           p 0.7524     chi2  cells 22   n 4096 / 256  stat 16.3
+    kin_phos_equal_rate_7 a_S_x5_p           p 0.7931     chi2  cells 22   n 4096 / 256  stat 15.57
+    kin_phos_equal_rate_7 a_S_x6_u           p 0.5316     chi2  cells 23   n 4096 / 256  stat 20.82
+    kin_phos_equal_rate_7 a_S_x6_p           p 0.5316     chi2  cells 23   n 4096 / 256  stat 20.82
+    kin_phos_equal_rate_7 a_S_x7_u           p 0.6436     chi2  cells 21   n 4096 / 256  stat 17.14
+    kin_phos_equal_rate_7 a_S_x7_p           p 0.6768     chi2  cells 21   n 4096 / 256  stat 16.63
+  kin_phos_equal_rate_7 (kappa): checked 16 observables (71 s)
+[kin_phos_equal_rate_8] T 675.7 (KaSim pilot 23035 events to 77.8): ours 4096 CPU walkers (events/walker 3.28e+05) vs KaSim 256 runs (events/run 2.187e+05); 48 Kappa rules -> 96 BNGL rules
+    kin_phos_equal_rate_8 a_K_s_free         p 0.1986     chi2  cells 18   n 4096 / 256  stat 21.65
+    kin_phos_equal_rate_8 a_P_s_free         p 0.1102     chi2  cells 18   n 4096 / 256  stat 24.35
+    kin_phos_equal_rate_8 a_S_x1_u           p 0.273      chi2  cells 23   n 4096 / 256  stat 25.52
+    kin_phos_equal_rate_8 a_S_x1_p           p 0.273      chi2  cells 23   n 4096 / 256  stat 25.52
+    kin_phos_equal_rate_8 a_S_x2_u           p 0.4625     chi2  cells 23   n 4096 / 256  stat 21.96
+    kin_phos_equal_rate_8 a_S_x2_p           p 0.4625     chi2  cells 23   n 4096 / 256  stat 21.96
+    kin_phos_equal_rate_8 a_S_x3_u           p 0.9361     chi2  cells 23   n 4096 / 256  stat 12.89
+    kin_phos_equal_rate_8 a_S_x3_p           p 0.9361     chi2  cells 23   n 4096 / 256  stat 12.89
+    kin_phos_equal_rate_8 a_S_x4_u           p 0.5215     chi2  cells 21   n 4096 / 256  stat 19.01
+    kin_phos_equal_rate_8 a_S_x4_p           p 0.5406     chi2  cells 21   n 4096 / 256  stat 18.71
+    kin_phos_equal_rate_8 a_S_x5_u           p 0.151      chi2  cells 23   n 4096 / 256  stat 28.79
+    kin_phos_equal_rate_8 a_S_x5_p           p 0.151      chi2  cells 23   n 4096 / 256  stat 28.79
+    kin_phos_equal_rate_8 a_S_x6_u           p 0.517      chi2  cells 22   n 4096 / 256  stat 20.07
+    kin_phos_equal_rate_8 a_S_x6_p           p 0.517      chi2  cells 22   n 4096 / 256  stat 20.07
+    kin_phos_equal_rate_8 a_S_x7_u           p 0.9537     chi2  cells 22   n 4096 / 256  stat 11.43
+    kin_phos_equal_rate_8 a_S_x7_p           p 0.9572     chi2  cells 22   n 4096 / 256  stat 11.27
+    kin_phos_equal_rate_8 a_S_x8_u           p 0.9871     chi2  cells 21   n 4096 / 256  stat 8.604
+    kin_phos_equal_rate_8 a_S_x8_p           p 0.9803     chi2  cells 21   n 4096 / 256  stat 9.21
+  kin_phos_equal_rate_8 (kappa): checked 18 observables (109 s)
+[kin_phos_equal_rate_9] T 659.7 (KaSim pilot 30830 events to 102): ours 4096 CPU walkers (events/walker 3.301e+05) vs KaSim 256 runs (events/run 2.201e+05); 54 Kappa rules -> 108 BNGL rules
+    kin_phos_equal_rate_9 a_K_s_free         p 0.6427     chi2  cells 17   n 4096 / 256  stat 13.41
+    kin_phos_equal_rate_9 a_P_s_free         p 0.4746     chi2  cells 17   n 4096 / 256  stat 15.69
+    kin_phos_equal_rate_9 a_S_x1_u           p 0.2147     chi2  cells 23   n 4096 / 256  stat 26.91
+    kin_phos_equal_rate_9 a_S_x1_p           p 0.2147     chi2  cells 23   n 4096 / 256  stat 26.91
+    kin_phos_equal_rate_9 a_S_x2_u           p 0.8572     chi2  cells 22   n 4096 / 256  stat 14.28
+    kin_phos_equal_rate_9 a_S_x2_p           p 0.8572     chi2  cells 22   n 4096 / 256  stat 14.28
+    kin_phos_equal_rate_9 a_S_x3_u           p 0.5686     chi2  cells 22   n 4096 / 256  stat 19.26
+    kin_phos_equal_rate_9 a_S_x3_p           p 0.5803     chi2  cells 22   n 4096 / 256  stat 19.07
+    kin_phos_equal_rate_9 a_S_x4_u           p 0.4618     chi2  cells 23   n 4096 / 256  stat 21.97
+    kin_phos_equal_rate_9 a_S_x4_p           p 0.4618     chi2  cells 23   n 4096 / 256  stat 21.97
+    kin_phos_equal_rate_9 a_S_x5_u           p 0.04649    chi2  cells 22   n 4096 / 256  stat 32.98
+    kin_phos_equal_rate_9 a_S_x5_p           p 0.3973     chi2  cells 22   n 4096 / 256  stat 22.04
+    kin_phos_equal_rate_9 a_S_x6_u           p 0.8125     chi2  cells 21   n 4096 / 256  stat 14.35
+    kin_phos_equal_rate_9 a_S_x6_p           p 0.759      chi2  cells 21   n 4096 / 256  stat 15.3
+    kin_phos_equal_rate_9 a_S_x7_u           p 0.218      chi2  cells 23   n 4096 / 256  stat 26.82
+    kin_phos_equal_rate_9 a_S_x7_p           p 0.218      chi2  cells 23   n 4096 / 256  stat 26.82
+    kin_phos_equal_rate_9 a_S_x8_u           p 0.8748     chi2  cells 22   n 4096 / 256  stat 13.88
+    kin_phos_equal_rate_9 a_S_x8_p           p 0.8583     chi2  cells 22   n 4096 / 256  stat 14.26
+    kin_phos_equal_rate_9 a_S_x9_u           p 0.4339     chi2  cells 21   n 4096 / 256  stat 20.39
+    kin_phos_equal_rate_9 a_S_x9_p           p 0.4192     chi2  cells 21   n 4096 / 256  stat 20.63
+  kin_phos_equal_rate_9 (kappa): checked 20 observables (379 s)
+[kin_phos_equal_rate_10] T 665.4 (KaSim pilot 22181 events to 73.8): ours 4096 CPU walkers (events/walker 3.412e+05) vs KaSim 256 runs (events/run 2.275e+05); 60 Kappa rules -> 120 BNGL rules
+    kin_phos_equal_rate_10 a_K_s_free        p 0.3548     chi2  cells 17   n 4096 / 256  stat 17.49
+    kin_phos_equal_rate_10 a_P_s_free        p 0.6739     chi2  cells 17   n 4096 / 256  stat 12.98
+    kin_phos_equal_rate_10 a_S_x1_u          p 0.8273     chi2  cells 22   n 4096 / 256  stat 14.91
+    kin_phos_equal_rate_10 a_S_x1_p          p 0.8487     chi2  cells 22   n 4096 / 256  stat 14.47
+    kin_phos_equal_rate_10 a_S_x2_u          p 0.7251     chi2  cells 22   n 4096 / 256  stat 16.77
+    kin_phos_equal_rate_10 a_S_x2_p          p 0.7251     chi2  cells 22   n 4096 / 256  stat 16.77
+    kin_phos_equal_rate_10 a_S_x3_u          p 0.8446     chi2  cells 22   n 4096 / 256  stat 14.56
+    kin_phos_equal_rate_10 a_S_x3_p          p 0.8446     chi2  cells 22   n 4096 / 256  stat 14.56
+    kin_phos_equal_rate_10 a_S_x4_u          p 0.4513     chi2  cells 22   n 4096 / 256  stat 21.12
+    kin_phos_equal_rate_10 a_S_x4_p          p 0.4513     chi2  cells 22   n 4096 / 256  stat 21.12
+    kin_phos_equal_rate_10 a_S_x5_u          p 0.873      chi2  cells 23   n 4096 / 256  stat 14.74
+    kin_phos_equal_rate_10 a_S_x5_p          p 0.873      chi2  cells 23   n 4096 / 256  stat 14.74
+    kin_phos_equal_rate_10 a_S_x6_u          p 0.7635     chi2  cells 22   n 4096 / 256  stat 16.11
+    kin_phos_equal_rate_10 a_S_x6_p          p 0.6406     chi2  cells 22   n 4096 / 256  stat 18.13
+    kin_phos_equal_rate_10 a_S_x7_u          p 0.06384    chi2  cells 22   n 4096 / 256  stat 31.63
+    kin_phos_equal_rate_10 a_S_x7_p          p 0.06384    chi2  cells 22   n 4096 / 256  stat 31.63
+    kin_phos_equal_rate_10 a_S_x8_u          p 0.9261     chi2  cells 22   n 4096 / 256  stat 12.47
+    kin_phos_equal_rate_10 a_S_x8_p          p 0.8621     chi2  cells 22   n 4096 / 256  stat 14.17
+    kin_phos_equal_rate_10 a_S_x9_u          p 0.4891     chi2  cells 23   n 4096 / 256  stat 21.52
+    kin_phos_equal_rate_10 a_S_x9_p          p 0.4891     chi2  cells 23   n 4096 / 256  stat 21.52
+    kin_phos_equal_rate_10 a_S_x10_u         p 0.9798     chi2  cells 22   n 4096 / 256  stat 9.927
+    kin_phos_equal_rate_10 a_S_x10_p         p 0.969      chi2  cells 22   n 4096 / 256  stat 10.66
+  kin_phos_equal_rate_10 (kappa): checked 22 observables (217 s)
+[n_phos_sites_1] T 402.6 (KaSim pilot 26854 events to 54.1): ours 4096 CPU walkers (events/walker 1.989e+05) vs KaSim 256 runs (events/run 1.989e+05); 2 Kappa rules -> 2 BNGL rules
+    n_phos_sites_1 a_A_s1_u                  p 0.3914     chi2  cells 16   n 4096 / 256  stat 15.86
+    n_phos_sites_1 a_A_s1_p                  p 0.3914     chi2  cells 16   n 4096 / 256  stat 15.86
+  n_phos_sites_1 (kappa): checked 2 observables (15 s)
+[n_phos_sites_2] T 118.2 (KaSim pilot 20394 events to 12.1): ours 4096 CPU walkers (events/walker 2.011e+05) vs KaSim 256 runs (events/run 2.011e+05); 8 Kappa rules -> 8 BNGL rules
+    n_phos_sites_2 a_A_s1_u                  p 0.3394     chi2  cells 15   n 4096 / 256  stat 15.58
+    n_phos_sites_2 a_A_s1_p                  p 0.3193     chi2  cells 15   n 4096 / 256  stat 15.9
+    n_phos_sites_2 a_A_s2_u                  p 0.5752     chi2  cells 15   n 4096 / 256  stat 12.39
+    n_phos_sites_2 a_A_s2_p                  p 0.6665     chi2  cells 15   n 4096 / 256  stat 11.25
+  n_phos_sites_2 (kappa): checked 4 observables (21 s)
+[n_phos_sites_3] T 49.26 (KaSim pilot 20210 events to 4.98): ours 4096 CPU walkers (events/walker 2.012e+05) vs KaSim 256 runs (events/run 2.013e+05); 24 Kappa rules -> 24 BNGL rules
+    n_phos_sites_3 a_A_s1_u                  p 0.7506     chi2  cells 16   n 4096 / 256  stat 11.03
+    n_phos_sites_3 a_A_s1_p                  p 0.7506     chi2  cells 16   n 4096 / 256  stat 11.03
+    n_phos_sites_3 a_A_s2_u                  p 0.892      chi2  cells 16   n 4096 / 256  stat 8.713
+    n_phos_sites_3 a_A_s2_p                  p 0.892      chi2  cells 16   n 4096 / 256  stat 8.713
+    n_phos_sites_3 a_A_s3_u                  p 0.0113     chi2  cells 16   n 4096 / 256  stat 30.18
+    n_phos_sites_3 a_A_s3_p                  p 0.0113     chi2  cells 16   n 4096 / 256  stat 30.18
+  n_phos_sites_3 (kappa): checked 6 observables (27 s)
+[n_phos_sites_4] T 24.92 (KaSim pilot 20733 events to 2.58): ours 4096 CPU walkers (events/walker 2.056e+05) vs KaSim 256 runs (events/run 2.056e+05); 64 Kappa rules -> 64 BNGL rules
+    n_phos_sites_4 a_A_s1_u                  p 0.8797     chi2  cells 15   n 4096 / 256  stat 8.18
+    n_phos_sites_4 a_A_s1_p                  p 0.8167     chi2  cells 15   n 4096 / 256  stat 9.22
+    n_phos_sites_4 a_A_s2_u                  p 0.2655     chi2  cells 15   n 4096 / 256  stat 16.83
+    n_phos_sites_4 a_A_s2_p                  p 0.2655     chi2  cells 15   n 4096 / 256  stat 16.83
+    n_phos_sites_4 a_A_s3_u                  p 0.9593     chi2  cells 15   n 4096 / 256  stat 6.266
+    n_phos_sites_4 a_A_s3_p                  p 0.9225     chi2  cells 15   n 4096 / 256  stat 7.302
+    n_phos_sites_4 a_A_s4_u                  p 0.6217     chi2  cells 15   n 4096 / 256  stat 11.81
+    n_phos_sites_4 a_A_s4_p                  p 0.6832     chi2  cells 15   n 4096 / 256  stat 11.04
+  n_phos_sites_4 (kappa): checked 8 observables (40 s)
+[n_phos_sites_5] T 13.88 (KaSim pilot 21610 events to 1.5): ours 4096 CPU walkers (events/walker 2.075e+05) vs KaSim 256 runs (events/run 2.076e+05); 160 Kappa rules -> 160 BNGL rules
+    n_phos_sites_5 a_A_s1_u                  p 0.2956     chi2  cells 15   n 4096 / 256  stat 16.3
+    n_phos_sites_5 a_A_s1_p                  p 0.2633     chi2  cells 15   n 4096 / 256  stat 16.87
+    n_phos_sites_5 a_A_s2_u                  p 0.3064     chi2  cells 15   n 4096 / 256  stat 16.12
+    n_phos_sites_5 a_A_s2_p                  p 0.1121     chi2  cells 15   n 4096 / 256  stat 20.61
+    n_phos_sites_5 a_A_s3_u                  p 0.6446     chi2  cells 16   n 4096 / 256  stat 12.45
+    n_phos_sites_5 a_A_s3_p                  p 0.6446     chi2  cells 16   n 4096 / 256  stat 12.45
+    n_phos_sites_5 a_A_s4_u                  p 0.579      chi2  cells 16   n 4096 / 256  stat 13.3
+    n_phos_sites_5 a_A_s4_p                  p 0.579      chi2  cells 16   n 4096 / 256  stat 13.3
+    n_phos_sites_5 a_A_s5_u                  p 0.5037     chi2  cells 15   n 4096 / 256  stat 13.29
+    n_phos_sites_5 a_A_s5_p                  p 0.6061     chi2  cells 15   n 4096 / 256  stat 12
+  n_phos_sites_5 (kappa): checked 10 observables (55 s)
+[n_phos_sites_6] T 8.004 (KaSim pilot 24987 events to 1): ours 4096 CPU walkers (events/walker 2.007e+05) vs KaSim 256 runs (events/run 2.007e+05); 384 Kappa rules -> 384 BNGL rules
+    n_phos_sites_6 a_A_s1_u                  p 0.4804     chi2  cells 14   n 4096 / 256  stat 12.58
+    n_phos_sites_6 a_A_s1_p                  p 0.388      chi2  cells 14   n 4096 / 256  stat 13.8
+    n_phos_sites_6 a_A_s2_u                  p 0.277      chi2  cells 15   n 4096 / 256  stat 16.62
+    n_phos_sites_6 a_A_s2_p                  p 0.277      chi2  cells 15   n 4096 / 256  stat 16.62
+    n_phos_sites_6 a_A_s3_u                  p 0.06294    chi2  cells 15   n 4096 / 256  stat 22.84
+    n_phos_sites_6 a_A_s3_p                  p 0.06294    chi2  cells 15   n 4096 / 256  stat 22.84
+    n_phos_sites_6 a_A_s4_u                  p 0.4361     chi2  cells 15   n 4096 / 256  stat 14.18
+    n_phos_sites_6 a_A_s4_p                  p 0.4361     chi2  cells 15   n 4096 / 256  stat 14.18
+    n_phos_sites_6 a_A_s5_u                  p 0.9446     chi2  cells 14   n 4096 / 256  stat 6.044
+    n_phos_sites_6 a_A_s5_p                  p 0.944      chi2  cells 14   n 4096 / 256  stat 6.058
+    n_phos_sites_6 a_A_s6_u                  p 0.727      chi2  cells 15   n 4096 / 256  stat 10.47
+    n_phos_sites_6 a_A_s6_p                  p 0.6589     chi2  cells 15   n 4096 / 256  stat 11.34
+  n_phos_sites_6 (kappa): checked 12 observables (92 s)
+[n_phos_sites_7] T 5.044 (KaSim pilot 39649 events to 1): ours 4096 CPU walkers (events/walker 2.001e+05) vs KaSim 256 runs (events/run 2e+05); 896 Kappa rules -> 896 BNGL rules
+    n_phos_sites_7 a_A_s1_u                  p 0.6929     chi2  cells 14   n 4096 / 256  stat 10.01
+    n_phos_sites_7 a_A_s1_p                  p 0.6826     chi2  cells 14   n 4096 / 256  stat 10.14
+    n_phos_sites_7 a_A_s2_u                  p 0.442      chi2  cells 15   n 4096 / 256  stat 14.1
+    n_phos_sites_7 a_A_s2_p                  p 0.3176     chi2  cells 15   n 4096 / 256  stat 15.93
+    n_phos_sites_7 a_A_s3_u                  p 0.3292     chi2  cells 14   n 4096 / 256  stat 14.66
+    n_phos_sites_7 a_A_s3_p                  p 0.3166     chi2  cells 14   n 4096 / 256  stat 14.85
+    n_phos_sites_7 a_A_s4_u                  p 0.1692     chi2  cells 15   n 4096 / 256  stat 18.89
+    n_phos_sites_7 a_A_s4_p                  p 0.1162     chi2  cells 15   n 4096 / 256  stat 20.46
+    n_phos_sites_7 a_A_s5_u                  p 0.5855     chi2  cells 15   n 4096 / 256  stat 12.26
+    n_phos_sites_7 a_A_s5_p                  p 0.5855     chi2  cells 15   n 4096 / 256  stat 12.26
+    n_phos_sites_7 a_A_s6_u                  p 0.842      chi2  cells 14   n 4096 / 256  stat 8.024
+    n_phos_sites_7 a_A_s6_p                  p 0.842      chi2  cells 14   n 4096 / 256  stat 8.024
+    n_phos_sites_7 a_A_s7_u                  p 0.198      chi2  cells 14   n 4096 / 256  stat 17.03
+    n_phos_sites_7 a_A_s7_p                  p 0.1959     chi2  cells 14   n 4096 / 256  stat 17.07
+  n_phos_sites_7 (kappa): checked 14 observables (123 s)
+  n_phos_sites_8 (kappa): error: ValueError: more than 1022 rules with nonzero rates: the dictionary key holds 10 bits of rule (7 s)
+  n_phos_sites_9 (kappa): error: ValueError: more than 1022 rules with nonzero rates: the dictionary key holds 10 bits of rule (39 s)
+  n_phos_sites_10 (kappa): error: ValueError: more than 1022 rules with nonzero rates: the dictionary key holds 10 bits of rule (199 s)
+[n_phos_sites_with_counter_1] T 402.6 (KaSim pilot 26854 events to 54.1): ours 4096 CPU walkers (events/walker 1.989e+05) vs KaSim 256 runs (events/run 1.989e+05); 2 Kappa rules -> 2 BNGL rules
+    n_phos_sites_with_counter_1 a_A_s1_u     p 0.3396     chi2  cells 16   n 4096 / 256  stat 16.66
+    n_phos_sites_with_counter_1 a_A_s1_p     p 0.2945     chi2  cells 16   n 4096 / 256  stat 17.42
+  n_phos_sites_with_counter_1 (kappa): checked 2 observables (32 s)
+[n_phos_sites_with_counter_2] T 118.2 (KaSim pilot 20394 events to 12.1): ours 4096 CPU walkers (events/walker 2.01e+05) vs KaSim 256 runs (events/run 2.011e+05); 8 Kappa rules -> 8 BNGL rules
+    n_phos_sites_with_counter_2 a_A_s1_u     p 0.4689     chi2  cells 16   n 4096 / 256  stat 14.76
+    n_phos_sites_with_counter_2 a_A_s1_p     p 0.4689     chi2  cells 16   n 4096 / 256  stat 14.76
+    n_phos_sites_with_counter_2 a_A_s2_u     p 0.3912     chi2  cells 16   n 4096 / 256  stat 15.86
+    n_phos_sites_with_counter_2 a_A_s2_p     p 0.3912     chi2  cells 16   n 4096 / 256  stat 15.86
+  n_phos_sites_with_counter_2 (kappa): checked 4 observables (50 s)
+[n_phos_sites_with_counter_3] T 48.76 (KaSim pilot 20282 events to 4.94): ours 4096 CPU walkers (events/walker 1.992e+05) vs KaSim 256 runs (events/run 1.992e+05); 18 Kappa rules -> 18 BNGL rules
+    n_phos_sites_with_counter_3 a_A_s1_u     p 0.468      chi2  cells 16   n 4096 / 256  stat 14.77
+    n_phos_sites_with_counter_3 a_A_s1_p     p 0.468      chi2  cells 16   n 4096 / 256  stat 14.77
+    n_phos_sites_with_counter_3 a_A_s2_u     p 0.04617    chi2  cells 16   n 4096 / 256  stat 25.29
+    n_phos_sites_with_counter_3 a_A_s2_p     p 0.04617    chi2  cells 16   n 4096 / 256  stat 25.29
+    n_phos_sites_with_counter_3 a_A_s3_u     p 0.6995     chi2  cells 16   n 4096 / 256  stat 11.73
+    n_phos_sites_with_counter_3 a_A_s3_p     p 0.6995     chi2  cells 16   n 4096 / 256  stat 11.73
+  n_phos_sites_with_counter_3 (kappa): checked 6 observables (76 s)
+[n_phos_sites_with_counter_4] T 24.64 (KaSim pilot 30303 events to 3.73): ours 4096 CPU walkers (events/walker 2.032e+05) vs KaSim 256 runs (events/run 2.032e+05); 32 Kappa rules -> 32 BNGL rules
+    n_phos_sites_with_counter_4 a_A_s1_u     p 0.2271     chi2  cells 15   n 4096 / 256  stat 17.57
+    n_phos_sites_with_counter_4 a_A_s1_p     p 0.2271     chi2  cells 15   n 4096 / 256  stat 17.57
+    n_phos_sites_with_counter_4 a_A_s2_u     p 0.7515     chi2  cells 15   n 4096 / 256  stat 10.15
+    n_phos_sites_with_counter_4 a_A_s2_p     p 0.7898     chi2  cells 15   n 4096 / 256  stat 9.615
+    n_phos_sites_with_counter_4 a_A_s3_u     p 0.7778     chi2  cells 15   n 4096 / 256  stat 9.784
+    n_phos_sites_with_counter_4 a_A_s3_p     p 0.4658     chi2  cells 15   n 4096 / 256  stat 13.79
+    n_phos_sites_with_counter_4 a_A_s4_u     p 0.4698     chi2  cells 15   n 4096 / 256  stat 13.73
+    n_phos_sites_with_counter_4 a_A_s4_p     p 0.3879     chi2  cells 15   n 4096 / 256  stat 14.86
+  n_phos_sites_with_counter_4 (kappa): checked 8 observables (95 s)
+[n_phos_sites_with_counter_5] T 14.06 (KaSim pilot 21343 events to 1.5): ours 4096 CPU walkers (events/walker 2.101e+05) vs KaSim 256 runs (events/run 2.103e+05); 50 Kappa rules -> 50 BNGL rules
+    n_phos_sites_with_counter_5 a_A_s1_u     p 0.1012     chi2  cells 15   n 4096 / 256  stat 21.02
+    n_phos_sites_with_counter_5 a_A_s1_p     p 0.1019     chi2  cells 15   n 4096 / 256  stat 20.99
+    n_phos_sites_with_counter_5 a_A_s2_u     p 0.6982     chi2  cells 15   n 4096 / 256  stat 10.84
+    n_phos_sites_with_counter_5 a_A_s2_p     p 0.6769     chi2  cells 15   n 4096 / 256  stat 11.12
+    n_phos_sites_with_counter_5 a_A_s3_u     p 0.7812     chi2  cells 15   n 4096 / 256  stat 9.737
+    n_phos_sites_with_counter_5 a_A_s3_p     p 0.7905     chi2  cells 15   n 4096 / 256  stat 9.604
+    n_phos_sites_with_counter_5 a_A_s4_u     p 0.6779     chi2  cells 16   n 4096 / 256  stat 12.01
+    n_phos_sites_with_counter_5 a_A_s4_p     p 0.6779     chi2  cells 16   n 4096 / 256  stat 12.01
+    n_phos_sites_with_counter_5 a_A_s5_u     p 0.195      chi2  cells 16   n 4096 / 256  stat 19.43
+    n_phos_sites_with_counter_5 a_A_s5_p     p 0.195      chi2  cells 16   n 4096 / 256  stat 19.43
+  n_phos_sites_with_counter_5 (kappa): checked 10 observables (128 s)
+[n_phos_sites_with_counter_6] T 8.53 (KaSim pilot 23447 events to 1): ours 4096 CPU walkers (events/walker 2.139e+05) vs KaSim 256 runs (events/run 2.14e+05); 72 Kappa rules -> 72 BNGL rules
+    n_phos_sites_with_counter_6 a_A_s1_u     p 0.4472     chi2  cells 15   n 4096 / 256  stat 14.03
+    n_phos_sites_with_counter_6 a_A_s1_p     p 0.4472     chi2  cells 15   n 4096 / 256  stat 14.03
+    n_phos_sites_with_counter_6 a_A_s2_u     p 0.2278     chi2  cells 14   n 4096 / 256  stat 16.41
+    n_phos_sites_with_counter_6 a_A_s2_p     p 0.1721     chi2  cells 14   n 4096 / 256  stat 17.63
+    n_phos_sites_with_counter_6 a_A_s3_u     p 0.4278     chi2  cells 15   n 4096 / 256  stat 14.3
+    n_phos_sites_with_counter_6 a_A_s3_p     p 0.5493     chi2  cells 15   n 4096 / 256  stat 12.71
+    n_phos_sites_with_counter_6 a_A_s4_u     p 0.1364     chi2  cells 15   n 4096 / 256  stat 19.81
+    n_phos_sites_with_counter_6 a_A_s4_p     p 0.1364     chi2  cells 15   n 4096 / 256  stat 19.81
+    n_phos_sites_with_counter_6 a_A_s5_u     p 0.1332     chi2  cells 14   n 4096 / 256  stat 18.68
+    n_phos_sites_with_counter_6 a_A_s5_p     p 0.2101     chi2  cells 14   n 4096 / 256  stat 16.77
+    n_phos_sites_with_counter_6 a_A_s6_u     p 0.7377     chi2  cells 15   n 4096 / 256  stat 10.33
+    n_phos_sites_with_counter_6 a_A_s6_p     p 0.7377     chi2  cells 15   n 4096 / 256  stat 10.33
+  n_phos_sites_with_counter_6 (kappa): checked 12 observables (184 s)
+[n_phos_sites_with_counter_7] T 5.199 (KaSim pilot 38472 events to 1): ours 4096 CPU walkers (events/walker 2.063e+05) vs KaSim 256 runs (events/run 2.063e+05); 98 Kappa rules -> 98 BNGL rules
+    n_phos_sites_with_counter_7 a_A_s1_u     p 0.2558     chi2  cells 15   n 4096 / 256  stat 17.01
+    n_phos_sites_with_counter_7 a_A_s1_p     p 0.2844     chi2  cells 15   n 4096 / 256  stat 16.49
+    n_phos_sites_with_counter_7 a_A_s2_u     p 0.467      chi2  cells 15   n 4096 / 256  stat 13.77
+    n_phos_sites_with_counter_7 a_A_s2_p     p 0.6142     chi2  cells 15   n 4096 / 256  stat 11.9
+    n_phos_sites_with_counter_7 a_A_s3_u     p 0.4939     chi2  cells 15   n 4096 / 256  stat 13.42
+    n_phos_sites_with_counter_7 a_A_s3_p     p 0.6043     chi2  cells 15   n 4096 / 256  stat 12.02
+    n_phos_sites_with_counter_7 a_A_s4_u     p 0.3544     chi2  cells 15   n 4096 / 256  stat 15.35
+    n_phos_sites_with_counter_7 a_A_s4_p     p 0.4263     chi2  cells 15   n 4096 / 256  stat 14.32
+    n_phos_sites_with_counter_7 a_A_s5_u     p 0.1639     chi2  cells 15   n 4096 / 256  stat 19.03
+    n_phos_sites_with_counter_7 a_A_s5_p     p 0.1912     chi2  cells 15   n 4096 / 256  stat 18.35
+    n_phos_sites_with_counter_7 a_A_s6_u     p 0.8645     chi2  cells 15   n 4096 / 256  stat 8.452
+    n_phos_sites_with_counter_7 a_A_s6_p     p 0.7025     chi2  cells 15   n 4096 / 256  stat 10.79
+    n_phos_sites_with_counter_7 a_A_s7_u     p 0.5389     chi2  cells 14   n 4096 / 256  stat 11.86
+    n_phos_sites_with_counter_7 a_A_s7_p     p 0.5512     chi2  cells 14   n 4096 / 256  stat 11.71
+  n_phos_sites_with_counter_7 (kappa): checked 14 observables (185 s)
+[n_phos_sites_with_counter_8] T 3.38 (KaSim pilot 59178 events to 1): ours 4096 CPU walkers (events/walker 2.027e+05) vs KaSim 256 runs (events/run 2.028e+05); 128 Kappa rules -> 128 BNGL rules
+    n_phos_sites_with_counter_8 a_A_s1_u     p 0.1668     chi2  cells 15   n 4096 / 256  stat 18.95
+    n_phos_sites_with_counter_8 a_A_s1_p     p 0.1668     chi2  cells 15   n 4096 / 256  stat 18.95
+    n_phos_sites_with_counter_8 a_A_s2_u     p 0.1183     chi2  cells 15   n 4096 / 256  stat 20.39
+    n_phos_sites_with_counter_8 a_A_s2_p     p 0.1183     chi2  cells 15   n 4096 / 256  stat 20.39
+    n_phos_sites_with_counter_8 a_A_s3_u     p 0.1917     chi2  cells 15   n 4096 / 256  stat 18.34
+    n_phos_sites_with_counter_8 a_A_s3_p     p 0.1917     chi2  cells 15   n 4096 / 256  stat 18.34
+    n_phos_sites_with_counter_8 a_A_s4_u     p 0.7803     chi2  cells 15   n 4096 / 256  stat 9.75
+    n_phos_sites_with_counter_8 a_A_s4_p     p 0.7803     chi2  cells 15   n 4096 / 256  stat 9.75
+    n_phos_sites_with_counter_8 a_A_s5_u     p 0.1106     chi2  cells 14   n 4096 / 256  stat 19.42
+    n_phos_sites_with_counter_8 a_A_s5_p     p 0.1148     chi2  cells 14   n 4096 / 256  stat 19.28
+    n_phos_sites_with_counter_8 a_A_s6_u     p 0.7675     chi2  cells 15   n 4096 / 256  stat 9.927
+    n_phos_sites_with_counter_8 a_A_s6_p     p 0.7675     chi2  cells 15   n 4096 / 256  stat 9.927
+    n_phos_sites_with_counter_8 a_A_s7_u     p 0.0742     chi2  cells 15   n 4096 / 256  stat 22.22
+    n_phos_sites_with_counter_8 a_A_s7_p     p 0.0742     chi2  cells 15   n 4096 / 256  stat 22.22
+    n_phos_sites_with_counter_8 a_A_s8_u     p 0.04925    chi2  cells 15   n 4096 / 256  stat 23.74
+    n_phos_sites_with_counter_8 a_A_s8_p     p 0.04925    chi2  cells 15   n 4096 / 256  stat 23.74
+  n_phos_sites_with_counter_8 (kappa): checked 16 observables (238 s)
+[n_phos_sites_with_counter_9] T 2.444 (KaSim pilot 81825 events to 1): ours 4096 CPU walkers (events/walker 2.135e+05) vs KaSim 256 runs (events/run 2.136e+05); 162 Kappa rules -> 162 BNGL rules
+    n_phos_sites_with_counter_9 a_A_s1_u     p 0.3641     chi2  cells 14   n 4096 / 256  stat 14.14
+    n_phos_sites_with_counter_9 a_A_s1_p     p 0.238      chi2  cells 14   n 4096 / 256  stat 16.21
+    n_phos_sites_with_counter_9 a_A_s2_u     p 0.02973    chi2  cells 14   n 4096 / 256  stat 24.16
+    n_phos_sites_with_counter_9 a_A_s2_p     p 0.03617    chi2  cells 14   n 4096 / 256  stat 23.49
+    n_phos_sites_with_counter_9 a_A_s3_u     p 0.983      chi2  cells 14   n 4096 / 256  stat 4.601
+    n_phos_sites_with_counter_9 a_A_s3_p     p 0.985      chi2  cells 14   n 4096 / 256  stat 4.474
+    n_phos_sites_with_counter_9 a_A_s4_u     p 0.3764     chi2  cells 14   n 4096 / 256  stat 13.96
+    n_phos_sites_with_counter_9 a_A_s4_p     p 0.4505     chi2  cells 14   n 4096 / 256  stat 12.96
+    n_phos_sites_with_counter_9 a_A_s5_u     p 0.3977     chi2  cells 14   n 4096 / 256  stat 13.67
+    n_phos_sites_with_counter_9 a_A_s5_p     p 0.4894     chi2  cells 14   n 4096 / 256  stat 12.47
+    n_phos_sites_with_counter_9 a_A_s6_u     p 0.2246     chi2  cells 14   n 4096 / 256  stat 16.47
+    n_phos_sites_with_counter_9 a_A_s6_p     p 0.2213     chi2  cells 14   n 4096 / 256  stat 16.54
+    n_phos_sites_with_counter_9 a_A_s7_u     p 0.09592    chi2  cells 14   n 4096 / 256  stat 19.97
+    n_phos_sites_with_counter_9 a_A_s7_p     p 0.09592    chi2  cells 14   n 4096 / 256  stat 19.97
+    n_phos_sites_with_counter_9 a_A_s8_u     p 0.9298     chi2  cells 14   n 4096 / 256  stat 6.414
+    n_phos_sites_with_counter_9 a_A_s8_p     p 0.8973     chi2  cells 14   n 4096 / 256  stat 7.094
+    n_phos_sites_with_counter_9 a_A_s9_u     p 0.2647     chi2  cells 14   n 4096 / 256  stat 15.72
+    n_phos_sites_with_counter_9 a_A_s9_p     p 0.1962     chi2  cells 14   n 4096 / 256  stat 17.07
+  n_phos_sites_with_counter_9 (kappa): checked 18 observables (378 s)
+[n_phos_sites_with_counter_10] T 1.655 (KaSim pilot 120820 events to 1): ours 4096 CPU walkers (events/walker 2.039e+05) vs KaSim 256 runs (events/run 2.038e+05); 200 Kappa rules -> 200 BNGL rules
+    n_phos_sites_with_counter_10 a_A_s1_u    p 0.08473    chi2  cells 14   n 4096 / 256  stat 20.44
+    n_phos_sites_with_counter_10 a_A_s1_p    p 0.08473    chi2  cells 14   n 4096 / 256  stat 20.44
+    n_phos_sites_with_counter_10 a_A_s2_u    p 0.815      chi2  cells 14   n 4096 / 256  stat 8.423
+    n_phos_sites_with_counter_10 a_A_s2_p    p 0.815      chi2  cells 14   n 4096 / 256  stat 8.423
+    n_phos_sites_with_counter_10 a_A_s3_u    p 0.1845     chi2  cells 15   n 4096 / 256  stat 18.51
+    n_phos_sites_with_counter_10 a_A_s3_p    p 0.1845     chi2  cells 15   n 4096 / 256  stat 18.51
+    n_phos_sites_with_counter_10 a_A_s4_u    p 0.8896     chi2  cells 15   n 4096 / 256  stat 7.995
+    n_phos_sites_with_counter_10 a_A_s4_p    p 0.8896     chi2  cells 15   n 4096 / 256  stat 7.995
+    n_phos_sites_with_counter_10 a_A_s5_u    p 0.09293    chi2  cells 15   n 4096 / 256  stat 21.35
+    n_phos_sites_with_counter_10 a_A_s5_p    p 0.09293    chi2  cells 15   n 4096 / 256  stat 21.35
+    n_phos_sites_with_counter_10 a_A_s6_u    p 0.3457     chi2  cells 14   n 4096 / 256  stat 14.41
+    n_phos_sites_with_counter_10 a_A_s6_p    p 0.3457     chi2  cells 14   n 4096 / 256  stat 14.41
+    n_phos_sites_with_counter_10 a_A_s7_u    p 0.5993     chi2  cells 14   n 4096 / 256  stat 11.14
+    n_phos_sites_with_counter_10 a_A_s7_p    p 0.5993     chi2  cells 14   n 4096 / 256  stat 11.14
+    n_phos_sites_with_counter_10 a_A_s8_u    p 0.0907     chi2  cells 15   n 4096 / 256  stat 21.45
+    n_phos_sites_with_counter_10 a_A_s8_p    p 0.0907     chi2  cells 15   n 4096 / 256  stat 21.45
+    n_phos_sites_with_counter_10 a_A_s9_u    p 0.2958     chi2  cells 14   n 4096 / 256  stat 15.19
+    n_phos_sites_with_counter_10 a_A_s9_p    p 0.2958     chi2  cells 14   n 4096 / 256  stat 15.19
+    n_phos_sites_with_counter_10 a_A_s10_u   p 0.6579     chi2  cells 15   n 4096 / 256  stat 11.36
+    n_phos_sites_with_counter_10 a_A_s10_p   p 0.6579     chi2  cells 15   n 4096 / 256  stat 11.36
+  n_phos_sites_with_counter_10 (kappa): checked 20 observables (2267 s)
+[sos] T 0.9922 (KaSim pilot 201580 events to 1): ours 4096 CPU walkers (events/walker 2.751e+05) vs KaSim 256 runs (events/run 1.999e+05); 20 Kappa rules -> 32 BNGL rules
+    sos o_long                               p 0.3776     chi2  cells 15   n 4096 / 256  stat 15.01
+    sos o_short                              p 0.5299     chi2  cells 28   n 4096 / 256  stat 25.8
+  sos (kappa): checked 2 observables (52 s)
+sos_perturb: refused (perturbation: state-changing %mod: %mod: [T] > 'DIM_clock' do $UPDATE 'DIM_clock' 'DIM_clock' + 'DIM_beat'; $UPDATE)
+  sos_perturb (kappa): refused (0 s)
+minikai: refused (counter: counter KaiC.p)
+  minikai (kappa): refused (0 s)
+ensemble: refused (functional: variable 'Gpa1_free' reads observables / time: |Gpa1(ste4[.])|)
+  ensemble (kappa): refused (0 s)
+machine: refused (functional: variable 'export rate' reads observables / time: |obs|)
+  machine (kappa): refused (0 s)
+tgf_2017: refused (deletion: rule LAP_TGFB1_ITGAVB8_MMP14_Activate deletes an agent and has 4 product components)
+  tgf_2017 (kappa): refused (0 s)
+tgf_v19: refused (perturbation: state-changing %mod: %mod: repeat 'TIMP2'>500 do ($UPDATE 'k''koff'; $UPDATE 'l''lon') until [false])
+  tgf_v19 (kappa): refused (0 s)
+tgf_v20: refused (perturbation: state-changing %mod: %mod: repeat 'TIMP2'>500 do ($UPDATE 'k''koff'; $UPDATE 'l''lon') until [false])
+  tgf_v20 (kappa): refused (0 s)
+tgf_v21: refused (perturbation: state-changing %mod: %mod: repeat 'TIMP2'>500 do ($UPDATE 'k''koff'; $UPDATE 'l''lon' ; $UPDATE 'kd'')
+  tgf_v21 (kappa): refused (0 s)
+tgf_2018: refused (token: rule TGFB1(state~latent)_LTBP1 changes tokens)
+  tgf_2018 (kappa): refused (0 s)
+[bngl_Repressilator] T 44.99 (KaSim pilot 30009 events to 6.75): ours 4096 CPU walkers (events/walker 2.6e+05) vs KaSim 256 runs (events/run 1.919e+05); 42 Kappa rules -> 78 BNGL rules
+    bngl_Repressilator a_gTetR_lac1_free     p 0.7265     chi2  cells 2    n 4096 / 256  stat 0.1224
+    bngl_Repressilator a_gTetR_lac2_free     p 0.3894     chi2  cells 2    n 4096 / 256  stat 0.7409
+    bngl_Repressilator a_pLacI_tet_free      p 0.663      chi2  cells 48   n 4096 / 256  stat 42.41
+    bngl_Repressilator a_pTetR_cI_free       p 0.07757    chi2  cells 49   n 4096 / 256  stat 62.53
+    bngl_Repressilator a_gCI_tet1_free       p 0.8488     chi2  cells 2    n 4096 / 256  stat 0.03636
+    bngl_Repressilator a_gCI_tet2_free       p 0.1613     chi2  cells 2    n 4096 / 256  stat 1.962
+    bngl_Repressilator a_gLacI_cI1_free      p 0.5726     exact cells 2    n 4096 / 256  stat 255  - merge left < 2 cells; exact hypergeometric (Fisher) on the 2-value table
+    bngl_Repressilator a_gLacI_cI2_free      p 0.3744     exact cells 2    n 4096 / 256  stat 254  - merge left < 2 cells; exact hypergeometric (Fisher) on the 2-value table
+    bngl_Repressilator a_pCI_lac_free        p 0.3445     chi2  cells 50   n 4096 / 256  stat 52.37
+  bngl_Repressilator (BNGL-origin): checked 9 observables (688 s)
+bngl_egfr_net: refused (syntax: no %agent declarations)
+  bngl_egfr_net (BNGL-origin): refused (0 s)
+bngl_egfr_net_red: refused (syntax: reversible rule None needs two rates)
+  bngl_egfr_net_red (BNGL-origin): refused (0 s)
+bngl_test_continue: refused (syntax: no %agent declarations)
+  bngl_test_continue (BNGL-origin): refused (0 s)
+[bngl_fceri_fyn] T 264.9 (KaSim pilot 25903 events to 34.3): ours 4096 CPU walkers (events/walker 4.834e+05) vs KaSim 256 runs (events/run 4.205e+05); 46 Kappa rules -> 53 BNGL rules
+    bngl_fceri_fyn a_Lig_l1_free             p 0.8542     chi2  cells 26   n 4096 / 256  stat 17.72
+    bngl_fceri_fyn a_Lig_l2_free             p 0.8214     chi2  cells 26   n 4096 / 256  stat 18.48
+    bngl_fceri_fyn a_Lyn_U_free              p 0.9649     chi2  cells 9    n 4096 / 256  stat 2.431
+    bngl_fceri_fyn a_Lyn_SH2_free            p 0.846      chi2  cells 11   n 4096 / 256  stat 5.622
+    bngl_fceri_fyn a_Fyn_SH2_free            p 0.9272     chi2  cells 11   n 4096 / 256  stat 4.406
+    bngl_fceri_fyn a_Syk_tSH2_free           p 0.01494    chi2  cells 21   n 4096 / 256  stat 36.11
+    bngl_fceri_fyn a_Syk_l_Y                 p 0.9444     chi2  cells 11   n 4096 / 256  stat 4.064
+    bngl_fceri_fyn a_Syk_l_pY                p 0.9444     chi2  cells 11   n 4096 / 256  stat 4.064
+    bngl_fceri_fyn a_Syk_a_Y                 p 0.2014     chi2  cells 18   n 4096 / 256  stat 21.58
+    bngl_fceri_fyn a_Syk_a_pY                p 0.07929    chi2  cells 18   n 4096 / 256  stat 25.74
+    bngl_fceri_fyn a_Rec_a_free              p 0.8564     chi2  cells 26   n 4096 / 256  stat 17.66
+    bngl_fceri_fyn a_Rec_b_Y                 p 0.8293     chi2  cells 15   n 4096 / 256  stat 9.027
+    bngl_fceri_fyn a_Rec_b_pY                p 0.8134     chi2  cells 15   n 4096 / 256  stat 9.27
+    bngl_fceri_fyn a_Rec_g_Y                 p 0.0183     chi2  cells 21   n 4096 / 256  stat 35.35
+    bngl_fceri_fyn a_Rec_g_pY                p 0.02158    chi2  cells 21   n 4096 / 256  stat 34.73
+  bngl_fceri_fyn (BNGL-origin): checked 15 observables (78 s)
+[bngl_fceri_fyn_lig] T 30.57 (KaSim pilot 29675 events to 4.54): ours 4096 CPU walkers (events/walker 2.139e+05) vs KaSim 256 runs (events/run 2.057e+05); 48 Kappa rules -> 55 BNGL rules
+    bngl_fceri_fyn_lig a_Lig_l1_free         p 0.6478     chi2  cells 18   n 4096 / 256  stat 14.27
+    bngl_fceri_fyn_lig a_Lig_l2_free         p 0.6949     chi2  cells 18   n 4096 / 256  stat 13.6
+    bngl_fceri_fyn_lig a_Lig_a_1             p 0.7355     chi2  cells 42   n 4096 / 256  stat 34.95
+    bngl_fceri_fyn_lig a_Lig_a_2             p 0.8397     chi2  cells 42   n 4096 / 256  stat 32.07
+    bngl_fceri_fyn_lig a_Lyn_U_free          p 0.9306     chi2  cells 12   n 4096 / 256  stat 5.011
+    bngl_fceri_fyn_lig a_Lyn_SH2_free        p 0.509      chi2  cells 11   n 4096 / 256  stat 9.246
+    bngl_fceri_fyn_lig a_Lyn_a_Y             p 0.8568     chi2  cells 16   n 4096 / 256  stat 9.381
+    bngl_fceri_fyn_lig a_Lyn_a_pY            p 0.8568     chi2  cells 16   n 4096 / 256  stat 9.381
+    bngl_fceri_fyn_lig a_Fyn_SH2_free        p 0.3213     chi2  cells 5    n 4096 / 256  stat 4.684
+    bngl_fceri_fyn_lig a_Fyn_a_Y             p 0.5607     chi2  cells 45   n 4096 / 256  stat 41.93
+    bngl_fceri_fyn_lig a_Fyn_a_pY            p 0.9418     chi2  cells 45   n 4096 / 256  stat 30.33
+    bngl_fceri_fyn_lig a_Syk_tSH2_free       p 0.3277     chi2  cells 15   n 4096 / 256  stat 15.77
+    bngl_fceri_fyn_lig a_Syk_l_Y             p 0.6141     chi2  cells 10   n 4096 / 256  stat 7.221
+    bngl_fceri_fyn_lig a_Syk_l_pY            p 0.6141     chi2  cells 10   n 4096 / 256  stat 7.221
+    bngl_fceri_fyn_lig a_Syk_a_Y             p 0.2636     chi2  cells 12   n 4096 / 256  stat 13.47
+    bngl_fceri_fyn_lig a_Syk_a_pY            p 0.1968     chi2  cells 12   n 4096 / 256  stat 14.7
+    bngl_fceri_fyn_lig a_Rec_a_free          p 0.7085     chi2  cells 18   n 4096 / 256  stat 13.41
+    bngl_fceri_fyn_lig a_Rec_b_Y             p 0.4481     chi2  cells 14   n 4096 / 256  stat 13
+    bngl_fceri_fyn_lig a_Rec_b_pY            p 0.4481     chi2  cells 14   n 4096 / 256  stat 13
+    bngl_fceri_fyn_lig a_Rec_g_Y             p 0.3005     chi2  cells 15   n 4096 / 256  stat 16.21
+    bngl_fceri_fyn_lig a_Rec_g_pY            p 0.3005     chi2  cells 15   n 4096 / 256  stat 16.21
+  bngl_fceri_fyn_lig (BNGL-origin): checked 21 observables (22 s)
+[bngl_fceri_fyn_trimer] T 148.4 (KaSim pilot 46551 events to 34.5): ours 4096 CPU walkers (events/walker 4.735e+05) vs KaSim 256 runs (events/run 4.294e+05); 362 Kappa rules -> 342 BNGL rules
+    bngl_fceri_fyn_trimer a_Lig_l1_free      p 0.5697     chi2  cells 16   n 4096 / 256  stat 13.42
+    bngl_fceri_fyn_trimer a_Lig_l2_free      p 0.5954     chi2  cells 16   n 4096 / 256  stat 13.09
+    bngl_fceri_fyn_trimer a_Lig_l3_free      p 0.5073     chi2  cells 16   n 4096 / 256  stat 14.24
+    bngl_fceri_fyn_trimer a_Lyn_U_free       p 0.2746     chi2  cells 8    n 4096 / 256  stat 8.704
+    bngl_fceri_fyn_trimer a_Lyn_SH2_free     p 0.1498     chi2  cells 10   n 4096 / 256  stat 13.29
+    bngl_fceri_fyn_trimer a_Fyn_SH2_free     p 0.2649     chi2  cells 15   n 4096 / 256  stat 16.84
+    bngl_fceri_fyn_trimer a_Syk_tSH2_free    p 0.3375     chi2  cells 25   n 4096 / 256  stat 26.31
+    bngl_fceri_fyn_trimer a_Syk_l_Y          p 0.4976     chi2  cells 15   n 4096 / 256  stat 13.37
+    bngl_fceri_fyn_trimer a_Syk_l_pY         p 0.4976     chi2  cells 15   n 4096 / 256  stat 13.37
+    bngl_fceri_fyn_trimer a_Syk_a_Y          p 0.3933     chi2  cells 22   n 4096 / 256  stat 22.11
+    bngl_fceri_fyn_trimer a_Syk_a_pY         p 0.3915     chi2  cells 22   n 4096 / 256  stat 22.14
+    bngl_fceri_fyn_trimer a_Rec_a_free       p 0.6086     chi2  cells 16   n 4096 / 256  stat 12.92
+    bngl_fceri_fyn_trimer a_Rec_b_Y          p 0.5173     chi2  cells 18   n 4096 / 256  stat 16.09
+    bngl_fceri_fyn_trimer a_Rec_b_pY         p 0.5138     chi2  cells 18   n 4096 / 256  stat 16.14
+    bngl_fceri_fyn_trimer a_Rec_g_Y          p 0.542      chi2  cells 26   n 4096 / 256  stat 23.61
+    bngl_fceri_fyn_trimer a_Rec_g_pY         p 0.5654     chi2  cells 26   n 4096 / 256  stat 23.21
+  bngl_fceri_fyn_trimer (BNGL-origin): checked 16 observables (359 s)
+[bngl_fceri_gamma2] T 1.985e+06 (KaSim pilot 29176 events to 2.9e+05): ours 4096 CPU walkers (events/walker 2.97e+05) vs KaSim 256 runs (events/run 1.98e+05); 59 Kappa rules -> 67 BNGL rules
+    bngl_fceri_gamma2 a_Lig_l1_free          p 0.6975     chi2  cells 2    n 4096 / 256  stat 0.1511
+    bngl_fceri_gamma2 a_Lig_l2_free          p 0.6434     chi2  cells 2    n 4096 / 256  stat 0.2144
+    bngl_fceri_gamma2 a_Lyn_U_free           p 1          exact cells 2    n 4096 / 256  stat 1  - merge left < 2 cells; exact hypergeometric (Fisher) on the 2-value table
+    bngl_fceri_gamma2 a_Rec_a_free           p 0.963      chi2  cells 2    n 4096 / 256  stat 0.002148
+  bngl_fceri_gamma2 (BNGL-origin): checked 4 observables (22 s)
+bngl_fceri_ji: refused (syntax: no %agent declarations)
+  bngl_fceri_ji (BNGL-origin): refused (0 s)
+bngl_fceri_ji_red: refused (syntax: no %agent declarations)
+  bngl_fceri_ji_red (BNGL-origin): refused (0 s)
+[bngl_fceri_lyn_745] T 279.7 (KaSim pilot 24701 events to 34.5): ours 4096 CPU walkers (events/walker 4.846e+05) vs KaSim 256 runs (events/run 4.433e+05); 40 Kappa rules -> 45 BNGL rules
+    bngl_fceri_lyn_745 a_Lig_l1_free         p 0.8826     chi2  cells 24   n 4096 / 256  stat 15.33
+    bngl_fceri_lyn_745 a_Lig_l2_free         p 0.8827     chi2  cells 24   n 4096 / 256  stat 15.32
+    bngl_fceri_lyn_745 a_Lyn_U_free          p 0.5038     chi2  cells 10   n 4096 / 256  stat 8.304
+    bngl_fceri_lyn_745 a_Lyn_SH2_free        p 0.01605    chi2  cells 11   n 4096 / 256  stat 21.82
+    bngl_fceri_lyn_745 a_Syk_tSH2_free       p 0.1812     chi2  cells 20   n 4096 / 256  stat 24.4
+    bngl_fceri_lyn_745 a_Syk_l_Y             p 0.001677   chi2  cells 12   n 4096 / 256  stat 29.84
+    bngl_fceri_lyn_745 a_Syk_l_pY            p 0.001677   chi2  cells 12   n 4096 / 256  stat 29.84
+    bngl_fceri_lyn_745 a_Syk_a_Y             p 0.03291    chi2  cells 17   n 4096 / 256  stat 27.85
+    bngl_fceri_lyn_745 a_Syk_a_pY            p 0.03279    chi2  cells 17   n 4096 / 256  stat 27.87
+    bngl_fceri_lyn_745 a_Rec_a_free          p 0.884      chi2  cells 24   n 4096 / 256  stat 15.29
+    bngl_fceri_lyn_745 a_Rec_b_Y             p 0.6533     chi2  cells 14   n 4096 / 256  stat 10.49
+    bngl_fceri_lyn_745 a_Rec_b_pY            p 0.6533     chi2  cells 14   n 4096 / 256  stat 10.49
+    bngl_fceri_lyn_745 a_Rec_g_Y             p 0.1451     chi2  cells 20   n 4096 / 256  stat 25.49
+    bngl_fceri_lyn_745 a_Rec_g_pY            p 0.2341     chi2  cells 20   n 4096 / 256  stat 23.07
+  bngl_fceri_lyn_745 (BNGL-origin): checked 14 observables (74 s)
+  bngl_fceri_trimer (BNGL-origin): error: RuntimeError: KaSim does no events (deadlock at t 0) (2 s)
+
+outcomes: checked 47; error: 4; refused 20
+    at least one model compared observable by observable ok  (47 of 71 models)
+    the control is placed (a checked model moves between T and 2 T, z >= 6) ok  (no checked model qualified)
+
+SUMMARY kappa_native check
+  rule holm: 518 tests at family alpha 0.001; min p 0.001677 (bngl_fceri_lyn_745 a_Syk_l_Y)
+  section 101  PASS
+  section MDT  PASS
+  section abc  PASS
+  section kin_phos_1 PASS
+  section kin_phos_2 PASS
+  section kin_phos_3 PASS
+  section kin_phos_4 PASS
+  section kin_phos_5 PASS
+  section kin_phos_6 PASS
+  section kin_phos_7 PASS
+  section kin_phos_8 PASS
+  section kin_phos_9 PASS
+  section kin_phos_10 PASS
+  section kin_phos_equal_rate_1 PASS
+  section kin_phos_equal_rate_2 PASS
+  section kin_phos_equal_rate_3 PASS
+  section kin_phos_equal_rate_4 PASS
+  section kin_phos_equal_rate_5 PASS
+  section kin_phos_equal_rate_6 PASS
+  section kin_phos_equal_rate_7 PASS
+  section kin_phos_equal_rate_8 PASS
+  section kin_phos_equal_rate_9 PASS
+  section kin_phos_equal_rate_10 PASS
+  section n_phos_sites_1 PASS
+  section n_phos_sites_2 PASS
+  section n_phos_sites_3 PASS
+  section n_phos_sites_4 PASS
+  section n_phos_sites_5 PASS
+  section n_phos_sites_6 PASS
+  section n_phos_sites_7 PASS
+  section n_phos_sites_with_counter_1 PASS
+  section n_phos_sites_with_counter_2 PASS
+  section n_phos_sites_with_counter_3 PASS
+  section n_phos_sites_with_counter_4 PASS
+  section n_phos_sites_with_counter_5 PASS
+  section n_phos_sites_with_counter_6 PASS
+  section n_phos_sites_with_counter_7 PASS
+  section n_phos_sites_with_counter_8 PASS
+  section n_phos_sites_with_counter_9 PASS
+  section n_phos_sites_with_counter_10 PASS
+  section sos  PASS
+  section bngl_Repressilator PASS
+  section bngl_fceri_fyn PASS
+  section bngl_fceri_fyn_lig PASS
+  section bngl_fceri_fyn_trimer PASS
+  section bngl_fceri_gamma2 PASS
+  section bngl_fceri_lyn_745 PASS
+VERDICT: PASS kappa_native check - 518 law tests (0 exact-permutation), 1 controls, 2 asserts; sections 101 PASS MDT PASS abc PASS kin_phos_1 PASS kin_phos_2 PASS kin_phos_3 PASS kin_phos_4 PASS kin_phos_5 PASS kin_phos_6 PASS kin_phos_7 PASS kin_phos_8 PASS kin_phos_9 PASS kin_phos_10 PASS kin_phos_equal_rate_1 PASS kin_phos_equal_rate_2 PASS kin_phos_equal_rate_3 PASS kin_phos_equal_rate_4 PASS kin_phos_equal_rate_5 PASS kin_phos_equal_rate_6 PASS kin_phos_equal_rate_7 PASS kin_phos_equal_rate_8 PASS kin_phos_equal_rate_9 PASS kin_phos_equal_rate_10 PASS n_phos_sites_1 PASS n_phos_sites_2 PASS n_phos_sites_3 PASS n_phos_sites_4 PASS n_phos_sites_5 PASS n_phos_sites_6 PASS n_phos_sites_7 PASS n_phos_sites_with_counter_1 PASS n_phos_sites_with_counter_2 PASS n_phos_sites_with_counter_3 PASS n_phos_sites_with_counter_4 PASS n_phos_sites_with_counter_5 PASS n_phos_sites_with_counter_6 PASS n_phos_sites_with_counter_7 PASS n_phos_sites_with_counter_8 PASS n_phos_sites_with_counter_9 PASS n_phos_sites_with_counter_10 PASS sos PASS bngl_Repressilator PASS bngl_fceri_fyn PASS bngl_fceri_fyn_lig PASS bngl_fceri_fyn_trimer PASS bngl_fceri_gamma2 PASS bngl_fceri_lyn_745 PASS

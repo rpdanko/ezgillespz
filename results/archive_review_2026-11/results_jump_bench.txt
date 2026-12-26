@@ -1,0 +1,95 @@
+jump_bench.py 2026-11-28 05:30 | jump_bench 1 (27 Nov 2026): JumpProcesses 9.31.0 aggregators + its GPU kernel (one start state), conversion check before timing | kernel copy: development snapshot kernels_v3_2026-10-16 (pinned, MANIFEST.sha256 verified)
+Julia julia.exe
+
+=== exmisa
+    8 species, 16 reactions; 4977 events per walker per segment (tau 183.4); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 8 | reactions 16 | combinatoric_ratelaws false
+    ours CPU 16 threads: 207.84 M events/s
+    DirectCR       check (combinatoric_ratelaws=True): PASS 400 runs vs 20000 of ours: 6 species in most runs (rank test) and 2 in few runs (exact test of runs containing it), smallest p 1.6e-01 against the threshold 1.3e-03 (score 0.27, FAILED above 1)
+    DirectCR       16000 trajectories: 106.776 M events/s marginal (t(T) 0.86 s, t(T/4) 0.30 s); ours CPU / this 1.9x
+    RSSACR         check (combinatoric_ratelaws=True): PASS 400 runs vs 20000 of ours: 6 species in most runs (rank test) and 2 in few runs (exact test of runs containing it), smallest p 2.6e-01 against the threshold 1.3e-03 (score 0.20, FAILED above 1)
+    RSSACR         16000 trajectories: 71.095 M events/s marginal (t(T) 1.27 s, t(T/4) 0.43 s); ours CPU / this 2.9x
+    SortingDirect  check (combinatoric_ratelaws=True): PASS 400 runs vs 20000 of ours: 6 species in most runs (rank test) and 2 in few runs (exact test of runs containing it), smallest p 2.4e-02 against the threshold 1.3e-03 (score 0.56, FAILED above 1)
+    SortingDirect  16000 trajectories: 189.817 M events/s marginal (t(T) 0.53 s, t(T/4) 0.21 s); ours CPU / this 1.1x
+    GPU            check (combinatoric_ratelaws=True): PASS 1024 runs vs 20000 of ours: 6 species in most runs (rank test) and 2 in few runs (exact test of runs containing it), smallest p 7.4e-03 against the threshold 1.3e-03 (score 0.73, FAILED above 1); distribution of the worst species GeneA_01(): counts 0/1/2/3+  pSSAlib 0.592/0.408/0.000/0.000  ours 0.5
+    GPU            64000 trajectories: 814.162 M events/s marginal (t(T) 0.39 s, t(T/4) 0.10 s); ours CPU / this 0.3x
+
+=== erk_activation
+    34 species, 65 reactions; 4129 events per walker per segment (tau 0.06181); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 34 | reactions 65 | combinatoric_ratelaws false
+    ours CPU 16 threads: 147.50 M events/s
+    DirectCR       check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 28 species in most runs (rank test) and 4 in few runs (exact test of runs containing it), smallest p 4.4e-03 against the threshold 3.1e-04 (score 0.67, FAILED above 1)
+    DirectCR       16000 trajectories: 100.718 M events/s marginal (t(T) 1.11 s, t(T/4) 0.61 s); ours CPU / this 1.5x
+    RSSACR         check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 28 species in most runs (rank test) and 4 in few runs (exact test of runs containing it), smallest p 4.0e-02 against the threshold 3.1e-04 (score 0.40, FAILED above 1)
+    RSSACR         16000 trajectories: 129.427 M events/s marginal (t(T) 0.93 s, t(T/4) 0.54 s); ours CPU / this 1.1x
+    SortingDirect  check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 28 species in most runs (rank test) and 4 in few runs (exact test of runs containing it), smallest p 2.9e-02 against the threshold 3.1e-04 (score 0.44, FAILED above 1)
+    SortingDirect  16000 trajectories: 165.482 M events/s marginal (t(T) 0.79 s, t(T/4) 0.49 s); ours CPU / this 0.9x
+    GPU            check (combinatoric_ratelaws=False): PASS 1024 runs vs 20000 of ours: 28 species in most runs (rank test) and 4 in few runs (exact test of runs containing it), smallest p 9.4e-02 against the threshold 3.1e-04 (score 0.29, FAILED above 1)
+    GPU            64000 trajectories: 369.688 M events/s marginal (t(T) 0.73 s, t(T/4) 0.20 s); ours CPU / this 0.4x
+
+=== Motivating_example
+    78 species, 354 reactions; 4483 events per walker per segment (tau 3.376); info FAILED: ERROR: LoadError: species order differs from the .net order (first difference at 7) | Stacktrace: |  [1] error(s::String)
+    ours CPU 16 threads: 101.34 M events/s
+    DirectCR       check (combinatoric_ratelaws=None): ERROR ERROR: LoadError: species order differs from the .net order (first difference at 7) | Stacktrace: |  [1] error(s::String)
+    RSSACR         check (combinatoric_ratelaws=None): ERROR ERROR: LoadError: species order differs from the .net order (first difference at 7) | Stacktrace: |  [1] error(s::String)
+    SortingDirect  check (combinatoric_ratelaws=None): ERROR ERROR: LoadError: species order differs from the .net order (first difference at 7) | Stacktrace: |  [1] error(s::String)
+    GPU            check (combinatoric_ratelaws=None): ERROR ERROR: LoadError: species order differs from the .net order (first difference at 7) | Stacktrace: |  [1] error(s::String)
+
+=== metapop_sir_100
+    300 species, 600 reactions; 6021 events per walker per segment (tau 0.2572); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 300 | reactions 600 | combinatoric_ratelaws false
+    ours CPU 16 threads: 151.74 M events/s
+    DirectCR       check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 195 species in most runs (rank test) and 20 in few runs (exact test of runs containing it), smallest p 2.0e-03 against the threshold 4.7e-05 (score 0.62, FAILED above 1)
+    DirectCR       16000 trajectories: 73.891 M events/s marginal (t(T) 3.29 s, t(T/4) 2.31 s); ours CPU / this 2.1x
+    RSSACR         check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 195 species in most runs (rank test) and 20 in few runs (exact test of runs containing it), smallest p 6.4e-03 against the threshold 4.7e-05 (score 0.51, FAILED above 1)
+    RSSACR         16000 trajectories: 153.822 M events/s marginal (t(T) 2.90 s, t(T/4) 2.43 s); ours CPU / this 1.0x
+    SortingDirect  check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 195 species in most runs (rank test) and 20 in few runs (exact test of runs containing it), smallest p 1.8e-04 against the threshold 4.7e-05 (score 0.86, FAILED above 1); molecule totals (closed network: must not change) P: ours always 99010, pSSAlib 99010 to 99010 (mean 9
+    SortingDirect  16000 trajectories: 55.176 M events/s marginal (t(T) 3.68 s, t(T/4) 2.37 s); ours CPU / this 2.8x
+    GPU            check (combinatoric_ratelaws=False): PASS 1024 runs vs 20000 of ours: 201 species in most runs (rank test) and 14 in few runs (exact test of runs containing it), smallest p 6.2e-03 against the threshold 4.7e-05 (score 0.51, FAILED above 1)
+    GPU            64000 trajectories: 22.504 M events/s marginal (t(T) 18.96 s, t(T/4) 6.11 s); ours CPU / this 6.7x
+
+=== fceri_ji
+    354 species, 3680 reactions; 5010 events per walker per segment (tau 2.739); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 354 | reactions 3680 | combinatoric_ratelaws false
+    ours CPU 16 threads: 119.75 M events/s
+    DirectCR       check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 22 species in most runs (rank test) and 199 in few runs (exact test of runs containing it), smallest p 3.2e-02 against the threshold 4.5e-05 (score 0.34, FAILED above 1)
+    DirectCR       16000 trajectories: 11.660 M events/s marginal (t(T) 54.48 s, t(T/4) 49.32 s); ours CPU / this 10.3x
+    RSSACR         check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 22 species in most runs (rank test) and 200 in few runs (exact test of runs containing it), smallest p 1.2e-02 against the threshold 4.5e-05 (score 0.45, FAILED above 1)
+    RSSACR         16000 trajectories: 24.870 M events/s marginal (t(T) 20.64 s, t(T/4) 18.22 s); ours CPU / this 4.8x
+    SortingDirect  check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 22 species in most runs (rank test) and 199 in few runs (exact test of runs containing it), smallest p 9.0e-04 against the threshold 4.5e-05 (score 0.70, FAILED above 1); molecule totals (closed network: must not change) Lig: ours always 6000, pSSAlib 6000 to 6000 (mean 60
+    SortingDirect  16000 trajectories: 8.219 M events/s marginal (t(T) 57.07 s, t(T/4) 49.76 s); ours CPU / this 14.6x
+    GPU            check (combinatoric_ratelaws=False): PASS 1024 runs vs 20000 of ours: 30 species in most runs (rank test) and 193 in few runs (exact test of runs containing it), smallest p 2.8e-02 against the threshold 4.5e-05 (score 0.36, FAILED above 1)
+    GPU            64000 trajectories: 5.629 M events/s marginal (t(T) 57.17 s, t(T/4) 14.44 s); ours CPU / this 21.3x
+
+=== egfr_net
+    356 species, 3749 reactions; 5000 events per walker per segment (tau 1.784); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 356 | reactions 3749 | combinatoric_ratelaws false
+    ours CPU 16 threads: 106.58 M events/s
+    DirectCR       check (combinatoric_ratelaws=True): PASS 400 runs vs 20000 of ours: 58 species in most runs (rank test) and 242 in few runs (exact test of runs containing it), smallest p 1.4e-03 against the threshold 3.3e-05 (score 0.64, FAILED above 1)
+    DirectCR       timing below resolution (t(T) 86.56 s, t(T/4) 98.70 s)
+    RSSACR         check (combinatoric_ratelaws=True): PASS 400 runs vs 20000 of ours: 58 species in most runs (rank test) and 243 in few runs (exact test of runs containing it), smallest p 1.1e-02 against the threshold 3.3e-05 (score 0.44, FAILED above 1)
+    RSSACR         16000 trajectories: 75.007 M events/s marginal (t(T) 20.54 s, t(T/4) 19.74 s); ours CPU / this 1.4x
+    SortingDirect  check (combinatoric_ratelaws=True): PASS 400 runs vs 20000 of ours: 58 species in most runs (rank test) and 242 in few runs (exact test of runs containing it), smallest p 2.4e-03 against the threshold 3.3e-05 (score 0.58, FAILED above 1)
+    SortingDirect  timing below resolution (t(T) 92.02 s, t(T/4) 103.99 s)
+    GPU            check (combinatoric_ratelaws=True): PASS 1024 runs vs 20000 of ours: 78 species in most runs (rank test) and 223 in few runs (exact test of runs containing it), smallest p 2.3e-04 against the threshold 3.3e-05 (score 0.81, FAILED above 1); molecule totals (closed network: must not change) Grb2: ours always 1490, pSSAlib 1490 to 1490 (mean 
+    GPU            64000 trajectories: 7.909 M events/s marginal (t(T) 40.75 s, t(T/4) 10.40 s); ours CPU / this 13.5x
+
+=== multisite_phos
+    1026 species, 7680 reactions; 5523 events per walker per segment (tau 0.5792); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 1026 | reactions 7680 | combinatoric_ratelaws false
+    ours CPU 16 threads: 76.04 M events/s
+    DirectCR       check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 107 species in most runs (rank test) and 733 in few runs (exact test of runs containing it), smallest p 1.3e-03 against the threshold 1.2e-05 (score 0.58, FAILED above 1)
+    DirectCR       timing failed: time (> 3600 s)
+    RSSACR         check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 107 species in most runs (rank test) and 732 in few runs (exact test of runs containing it), smallest p 1.2e-03 against the threshold 1.2e-05 (score 0.59, FAILED above 1)
+    RSSACR         16000 trajectories: 1.054 M events/s marginal (t(T) 120.36 s, t(T/4) 57.46 s); ours CPU / this 72.2x
+    SortingDirect  check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 107 species in most runs (rank test) and 733 in few runs (exact test of runs containing it), smallest p 4.4e-03 against the threshold 1.2e-05 (score 0.48, FAILED above 1)
+    SortingDirect  timing failed: time (> 3600 s)
+    GPU            check (combinatoric_ratelaws=False): PASS 1024 runs vs 20000 of ours: 108 species in most runs (rank test) and 732 in few runs (exact test of runs containing it), smallest p 9.3e-04 against the threshold 1.2e-05 (score 0.62, FAILED above 1)
+    GPU            64000 trajectories: 3.912 M events/s marginal (t(T) 91.58 s, t(T/4) 23.81 s); ours CPU / this 19.4x
+
+=== fceri_gamma
+    3744 species, 58276 reactions; 5003 events per walker per segment (tau 1.258); julia 1.12.7 | threads 16 | ReactionNetworkImporters 1.5.3, KernelAbstractions 0.9.48, Catalyst 16.5.0, JumpProcesses 9.31.0, CUDA 6.4.2, DiffEqGPU 3.21.6 | species 3744 | reactions 58276 | combinatoric_ratelaws false
+    ours CPU 16 threads: 98.29 M events/s
+    DirectCR       check (combinatoric_ratelaws=None): ERROR time (> 3600 s)
+    RSSACR         check (combinatoric_ratelaws=False): PASS 400 runs vs 20000 of ours: 27 species in most runs (rank test) and 1122 in few runs (exact test of runs containing it), smallest p 1.3e-03 against the threshold 8.7e-06 (score 0.57, FAILED above 1)
+    RSSACR         16000 trajectories: 1.130 M events/s marginal (t(T) 680.80 s, t(T/4) 627.69 s); ours CPU / this 87.0x
+    SortingDirect  check (combinatoric_ratelaws=None): ERROR time (> 3600 s)
+    GPU            check (combinatoric_ratelaws=False): PASS 1024 runs vs 20000 of ours: 54 species in most runs (rank test) and 1105 in few runs (exact test of runs containing it), smallest p 1.4e-03 against the threshold 8.6e-06 (score 0.56, FAILED above 1)
+    GPU            64000 trajectories: 0.315 M events/s marginal (t(T) 1175.79 s, t(T/4) 414.32 s); ours CPU / this 311.7x
+
+failed checks or runs: none
+VERDICT: PASS

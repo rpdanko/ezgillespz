@@ -1,0 +1,58 @@
+kappa_bench 1 (24 Nov 2026): tools / check / corpus; KaSim 4.1.3.1 native; one-process window = median of --repeats | KaSim <project>\kappa_bench\_tools\kasim-4.1.3.1\KaSim.exe (sha256 58a91219f4cb) | package <project>\kappa_bench\..\..\..\ezgillespz dab9e57 | CPU threads 16, free memory 42 GB
+ka_translate 4 (24 Nov 2026): function names lose TRuML's (), created-agent dots not counted as components; 3: states starting with a digit renamed ~0 -> ~s0, names starting with _ renamed u_; 2: rate x 1/|Aut(rule)| (BioNetGen symmetry factor; TRuML missed unimolecular ones), bonds renumbered per side; 1: integer seeds, Species->Molecules observables, TRuML 32906bf (py3 port), {0} on two-component LHS
+KaSim on the tools-table models, the windows and molecule numbers of <project>\kappa_bench\..\..\..\ezgillespz\results\archive_rtx5060\results_tools.txt
+columns: KaSim one process us/event over the window; KaSim on the whole machine (P processes); NFsim and ours as that file prints them
+
+=== FceRI x 1
+    translated: 365 rules (14 with {0}), 0 seed amounts rounded, Species observables read as Molecules: none
+    KaSim default     one process:    22.32 us per event (median of 3; range 18.53-23.19; 1363971 events in the window; start-up + reaching t_pre 29 s; peak memory 0.03 GB)
+    KaSim --gluttony  one process:    22.41 us per event (median of 3; range 21.63-22.44; 1363971 events in the window; start-up + reaching t_pre 28 s; peak memory 0.05 GB)
+    KaSim default     16 processes at once: 0.29 million events/s (16 of 16 ran)
+    events in the window: ours 1307743, KaSim 1320402 (+1.0%, 16 trajectories)
+    (760 s)
+=== FceRI x 10
+    translated: 365 rules (14 with {0}), 0 seed amounts rounded, Species observables read as Molecules: none
+    KaSim default     one process:    25.89 us per event (median of 3; range 25.81-26.50; 1479881 events in the window; start-up + reaching t_pre 31 s; peak memory 0.07 GB)
+    KaSim --gluttony  one process:    30.16 us per event (median of 3; range 27.36-33.41; 1479881 events in the window; start-up + reaching t_pre 31 s; peak memory 0.13 GB)
+    KaSim default     16 processes at once: 0.21 million events/s (16 of 16 ran)
+    events in the window: ours 1466513, KaSim 1484961 (+1.3%, 16 trajectories)
+    (913 s)
+=== FceRI x 100
+    translated: 365 rules (14 with {0}), 0 seed amounts rounded, Species observables read as Molecules: none
+    KaSim default     one process:    22.95 us per event (median of 3; range 22.85-41.33; 1378793 events in the window; start-up + reaching t_pre 38 s; peak memory 0.41 GB)
+    KaSim --gluttony  one process:    24.21 us per event (median of 3; range 21.40-24.49; 1378793 events in the window; start-up + reaching t_pre 23 s; peak memory 0.87 GB)
+    KaSim default     16 processes at once: 0.23 million events/s (16 of 16 ran)
+    events in the window: ours 1352858, KaSim 1376848 (+1.8%, 16 trajectories)
+    (794 s)
+=== EGFR x 0.01
+    translated: 39 rules (16 with {0}), 0 seed amounts rounded, Species observables read as Molecules: none
+    KaSim default     one process:    11.22 us per event (median of 3; range 9.60-13.45; 1072136 events in the window; start-up + reaching t_pre 13 s; peak memory 0.02 GB)
+    KaSim --gluttony  one process:    11.55 us per event (median of 3; range 10.16-11.71; 1072136 events in the window; start-up + reaching t_pre 20 s; peak memory 0.04 GB)
+    KaSim default     16 processes at once: 0.66 million events/s (16 of 16 ran)
+    events in the window: ours 1069969, KaSim 1069598 (-0.0%, 16 trajectories)
+    (333 s)
+=== EGFR x 1
+    translated: 39 rules (16 with {0}), 0 seed amounts rounded, Species observables read as Molecules: none
+    KaSim default     one process:    44.19 us per event (median of 3; range 35.75-46.44; 1131593 events in the window; start-up + reaching t_pre 78 s; peak memory 1.06 GB)
+    KaSim --gluttony  one process:    17.01 us per event (median of 3; range 12.19-38.18; 1131593 events in the window; start-up + reaching t_pre 53 s; peak memory 2.34 GB)
+    KaSim --gluttony  11 processes at once (memory: about 2.8 GB each): 0.35 million events/s (11 of 11 ran)
+    events in the window: ours 1131266, KaSim 1131391 (+0.0%, 11 trajectories)
+    (1069 s)
+=== BCR x 0.1
+    not translated: rule _R10: a reactant pattern with disconnected molecules; rule _R11: a reactant pattern with disconnected molecules; rule _R12: a reactant pattern with disconnected molecules; rule _R13: a reactant pattern with disconnected molecules (+24 more)
+=== T-cell receptor (Chylek et al. 2014)
+    translated: 171 rules (45 with {0}), 3 seed amounts rounded, Species observables read as Molecules: none
+    KaSim default     one process:    48.52 us per event (median of 3; range 40.30-95.32; 1124849 events in the window; start-up + reaching t_pre 31 s; peak memory 0.07 GB)
+    KaSim --gluttony  one process:    38.23 us per event (median of 3; range 36.36-58.43; 1124849 events in the window; start-up + reaching t_pre 31 s; peak memory 0.14 GB)
+    KaSim --gluttony  16 processes at once: 0.21 million events/s (16 of 16 ran)
+    (1057 s)
+
+Summary (KaSim 58a91219f4cb native, this machine; NFsim and ours from results_tools.txt)
+model          KaSim us   NFsim us    ours us KaSim/ours |  KaSim M/s  NFsim M/s rule GPU M/s  GPU/KaSim
+fceri_x1           22.3       4.19      0.071       314 |      0.288       1.76          764   2.66e+03
+fceri_x10          25.9       4.93      0.066       392 |      0.214       1.21          385   1.79e+03
+fceri_x100         22.9       7.28      0.062       370 |      0.235       0.83          229        977
+egfr_x0.01         11.2       1.25      0.054       208 |      0.665       4.99          777   1.17e+03
+egfr_x1              17       9.67      0.068       250 |      0.348       0.58          275        790
+tcr                38.2       4.25          -         - |      0.207       1.36            -          -
+VERDICT: FAIL (bcr_x0.1)

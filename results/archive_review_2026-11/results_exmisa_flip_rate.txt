@@ -1,0 +1,42 @@
+# exmisa_flip_rate.py | package fcb0695181ac787571de6c6673fc57f79ae55684 benchmarks/ssa_bench.py kernels, unchanged
+# GPU NVIDIA GeForce RTX 5070 Ti | Windows-11-10.0.26200-SP0 | python 3.13.16 numba 0.68.0 numpy 2.4.6 | 2026-11-28 14:49:16
+# model ExMISA (ssa_bench.EXMISA_NET, 8 species, 16 reactions, sbml); fixed point 2^45
+# 1000000 walkers from ensemble_iter40.npy, T = 20000 in 2000 checkpoints of 10; seed 2026 (control: f64 with seed 2027)
+# flip = change of last core (A: GeneA_10=1 & GeneB_10=0; B: the reverse), pre-registered in the docstring
+start: core A 0.2463, core B 0.2645, no core 0.4892
+compiled 4 kernels in 22.3 s
+f64              1036.17 billion events, GPU 574.6 s (longest launch 0.606 s), flips A->B 18094, B->A 19664
+int64            1036.17 billion events, GPU 52.2 s (longest launch 0.186 s), flips A->B 18092, B->A 19661
+f32fine          1036.17 billion events, GPU 56.9 s (longest launch 0.315 s), flips A->B 18098, B->A 19677
+f32lattice       1030.67 billion events, GPU 68.6 s (longest launch 0.230 s), flips A->B 20539, B->A 21801
+f64_seed2027     1036.11 billion events, GPU 520.2 s (longest launch 1.128 s), flips A->B 18109, B->A 19526
+
+Flip rate per walker per unit time (x1e-6), with SE; ratio to f64; paired / unpaired z against f64
+kernel                              all                   A->B                   B->A    ratio   z_pair    z_unp  zAB/zBA
+f64                    1.8879 +-  0.0097       0.9047 +-  0.0067       0.9832 +-  0.0069   1.0000     0.00     0.00  0.0/ 0.0
+int64                  1.8877 +-  0.0097       0.9046 +-  0.0067       0.9831 +-  0.0069   0.9999    -0.54    -0.02 -0.3/-0.5
+f32fine                1.8888 +-  0.0097       0.9049 +-  0.0067       0.9838 +-  0.0069   1.0005     0.98     0.06  0.3/ 1.1
+f32lattice             2.1170 +-  0.0102       1.0270 +-  0.0071       1.0900 +-  0.0073   1.1214    52.61    16.28 40.9/34.2
+f64_seed2027           1.8818 +-  0.0097       0.9055 +-  0.0067       0.9763 +-  0.0069   0.9967    -0.45    -0.45  0.1/-0.7
+
+Firings per reaction over the run, ratio to f64 (reactions in the kernels' order)
+reaction                                rate            f64          int64        f32fine     f32lattice   f64_seed2027
+GeneA_10 -> GeneA_00 + A + A           1e-05         120864        0.99998        1.00002        1.18687        1.00328
+GeneB_10 -> GeneB_00 + B + B           1e-05         125352        1.00000        1.00018        1.03207        0.99208
+GeneA_00 + A + A -> GeneA_10           5e-06         121663        1.00005        0.99996        1.04143        0.99664
+GeneB_00 + B + B -> GeneB_10           5e-06         120301        1.00012        1.00037        1.03101        0.99937
+GeneB_01 -> GeneB_00 + A + A               1     6317479547        1.00000        1.00001        0.99545        0.99897
+GeneA_01 -> GeneA_00 + B + B               1     6606282426        1.00001        1.00000        1.02297        1.00132
+GeneA_00 -> GeneA_00 + A                   4     4877344255        0.99996        0.99993        1.03795        1.00035
+GeneB_00 + A + A -> GeneB_01            0.05     6317520489        1.00000        1.00001        0.99544        0.99897
+GeneB_00 -> GeneB_00 + B                   4     4810503158        0.99996        0.99993        1.02977        0.99955
+GeneA_00 + B + B -> GeneA_01            0.05     6606311292        1.00001        1.00000        1.02297        1.00132
+GeneB_01 -> GeneB_01 + B                   4    25269645266        1.00000        1.00001        0.99545        0.99898
+GeneA_01 -> GeneA_01 + A                   4    26425361784        1.00001        1.00000        1.02296        1.00131
+GeneA_10 -> GeneA_10 + A                  18   219138213454        1.00000        1.00001        0.98374        0.99925
+GeneB_10 -> GeneB_10 + B                  18   224638112179        1.00001        1.00000        0.99944        1.00057
+A -> 0                                     1   250440710648        1.00000        1.00001        0.98893        0.99949
+B -> 0                                     1   254718318377        1.00000        1.00000        0.99961        1.00039
+end: f64 core A 0.3115 B 0.3238, int64 core A 0.3115 B 0.3238, f32fine core A 0.3115 B 0.3238, f32lattice core A 0.3051 B 0.3346, f64_seed2027 core A 0.3111 B 0.3251
+
+VERDICT: PASS - f32lattice CHANGES the flip rate: ratio to f64 1.1214 (95% CI 1.1067-1.1360; unpaired SEs), paired z 52.61 (A->B 40.87, B->A 34.17); controls f64 seeds z -0.45, int64 paired z -0.54

@@ -19,6 +19,7 @@ attribution, in [models/LICENSES.md](models/LICENSES.md), which also ships in th
 | | [RuleMonkey](https://github.com/richardposner/RuleMonkey) | MIT |
 | | [BNGL-Models](https://github.com/wshlavacek/BNGL-Models) | CC-BY-4.0 |
 | | [bngsim](https://github.com/lanl/bngsim)'s curated benchmark models | MIT |
+| `benchmarks/paper_v2/truml_py3/`, a modified copy (ported to Python 3) | [TRuML](https://github.com/lanl/TRuML) commit 32906bf | BSD-3-Clause; notice in its [LICENSE.md](benchmarks/paper_v2/truml_py3/LICENSE.md) |
 | Rust crates compiled into the rule engine `rbe` | crates.io; listed in [nfengine/rust/THIRD_PARTY_LICENSES.md](nfengine/rust/THIRD_PARTY_LICENSES.md), which is also shipped in each `rbe` wheel | MIT, BSD-2-Clause, Apache-2.0 WITH LLVM-exception, Unicode-3.0 |
 
 **Models.** `models/PROVENANCE.csv` gives, for each model file, the upstream file it was traced to (repository, path

@@ -2,7 +2,7 @@ pysb_gpu_ssa.py   2026-10-15 14:51
 Question: can PySB's GPU SSA (CudaSSASimulator, OpenCLSSASimulator) run EGFR and FceRI (the networks of results_pssalib_pinned_full.txt), and at how many events/s against our compact kernel? Request.
 Machine: desktop, Windows-11-10.0.26200-SP0, 16 hardware threads; GPU NVIDIA GeForce RTX 5070 Ti (sm_120), driver shared memory per block 49152 B (opt-in 101376 B), constant memory 65536 B
 PySB engine: pysb 1.17.0 (pip, in external_bench\_pysb_venv, Python 3.13.16); pycuda: NOT importable (No module named 'pycuda'); pyopencl 2026.1.4; mako 1.4.3; NVRTC from nvidia-cuda-nvrtc-cu12 12.9.86, curand headers nvidia-curand-cu12 10.3.10.19
-Our engine: not run here; GPU numbers from results_pssalib_pinned_full.txt (2026-10-12), kernel copy: trunk snapshot gpu\frozen\kernels_v2_2026-10-10 (pinned, MANIFEST.sha256 verified)
+Our engine: not run here; GPU numbers from results_pssalib_pinned_full.txt (2026-10-12), kernel copy: development snapshot kernels_v2_2026-10-10 (pinned, MANIFEST.sha256 verified)
 Protocol: only kernel builds (no simulation launched); a build that succeeded would be timed per measure-and-record section 1. Deviation: PySB's CUDA kernel compiled with NVRTC (pycuda cannot be installed here) with empty <stdio.h>/<time.h> stubs; NumPy 2.5.4 printed in its 1.25 mode (PySB 1.17 renders the stoichiometry with repr(), which NumPy 2 turns into np.int64(...): neither kernel compiles otherwise).
 
 === erk_activation   (control: a network small enough for PySB's kernels)
@@ -45,5 +45,5 @@ Reading:
   For the paper: PySB GPU_SSA stays quoted by its published numbers, with the note that its kernels hold the dense
   stoichiometry matrix in shared memory and cannot build networks of EGFR/FceRI size (species x reactions above ~12k on a
   current NVIDIA GPU; measured 15 Oct 2026 on the RTX 5070 Ti). Ours on the same GPU (results_pssalib_pinned_full.txt,
-  trunk snapshot gpu\frozen\kernels_v2_2026-10-10): EGFR 520.6, FceRI 874.1 million events/s from evolved ensembles;
+  development snapshot kernels_v2_2026-10-10): EGFR 520.6, FceRI 874.1 million events/s from evolved ensembles;
   from-start numbers for ours were not measured because there is nothing of PySB's to compare them with.

@@ -1,0 +1,59 @@
+# nfsim_throughput.py 2026-11-28 02:28 | machine desktop | NFsim <project>\gpu\.venv\Lib\site-packages\bionetgen\bng-win\bin\NFsim.exe (sha256 d7a4adea8421cd9f..., BioNetGen 0.8.7 bng-win, -cb -bscb -oSteps 1)
+# reference: <project>\bench_suite\runs\rtx5070ti_c5719a99a88c+fnlayout\speed_bench.json (package c5719a9 + fn-auto-layout; 86 models with a published ratio). NFsim alone is run here; our tr/h are the reference file's.
+# subset rule: --max-s 1500, --n-ext 21, --n-full 10; not measured (recorded CPU s/traj > max-s): Rab_endosome_dynamics_3a451d82 (17372 s), Model_V600E_BRAF_v4_fe020cd5 (76640 s), Model_V600E_BRAF_v5_326ab954 (64410 s), V600E_BRAF_v1_ab62e8f8 (37039 s), atg_model_v2_be236665 (4610 s), rab_rab7_ox_6643e7bc (7103 s)
+model                                    ext   P    A tr/h    B tr/h |  start s   wall s  st tr/h    st-su bat tr/h   bat-su |   st/A   su/A  bat/A | rx/est
+sensitivity_23ef3293                     yes  16       544       664 |    0.625     96.3      598      602      538      541 |    1.1   1.11  0.989 |  0.998
+Lin_TCR_2019_5b3012f5                    yes  16       111      53.9 |     3.41      788     73.1     73.4     54.5     54.7 |  0.656  0.659  0.489 |  0.659
+RAS_module_5724dd9d                      yes  16       126       137 |     3.24      435      132      133      123      124 |   1.05   1.06  0.979 |  0.968
+IgE_v3_restructOnly_f70bf101             yes  16       372       356 |     6.14      147      392      409      355      369 |   1.05    1.1  0.955 |  0.768
+Kocieniewski_2012_348bc8a2               yes  16       159       145 |      2.7      496      116      117      110      111 |  0.732  0.736  0.695 |   1.13
+MAPK_v1_b08228e3                         yes  16      82.6      78.4 |      5.3      916     62.9     63.3     61.1     61.5 |  0.761  0.766   0.74 |   1.07
+simple_Syk_tuning_phos_70f61c98          yes  16      41.6      41.2 |     3.82 1.82e+03     31.6     31.7     30.4     30.4 |   0.76  0.762   0.73 |  0.864
+synaptic-plasticity-ltp_68a31b8a         yes  16  2.84e+03  2.84e+03 |   0.0569     20.6  2.8e+03 2.81e+03 2.47e+03 2.48e+03 |  0.986  0.989   0.87 |      1
+MTORC1_assembly_v3_08f7823e              yes  16      79.2      78.8 |     1.82 1.27e+03     45.4     45.5     44.1     44.2 |  0.574  0.574  0.557 |  0.872
+Rag_Ragulator_assembly_v4_2c172470       yes  14      62.7      69.4 |     6.21      539     93.4     94.5     93.1     94.2 |   1.49   1.51   1.48 |  0.652
+Blinov_2006_80d5ca99                     yes  15       135       114 |     5.36      471      115      116      109      111 |   0.85   0.86  0.812 |   1.09
+ERK_model_f5d13158                       yes   4  4 of 4 runs failed: limit 600 s; limit 600 s; limit 600 s; limit 600 s
+fixedabundance_a2a478e0                  yes   5       278       277 |     10.1     75.1      240      277      239      276 |  0.863  0.998   0.86 |      1
+eff_val_v4_55a43cb8                      yes   9       103       140 |       11      130      250      273      249      272 |   2.43   2.66   2.43 |  0.712
+Rab_v5_4_18416e24                        yes   8  8 of 8 runs failed: Sim time: 0.000000e+00	CPU time (total): 0.000000e+00s	 events (step): 0; Sim time: 0.000000e+00	CPU time (total): 0.000
+vaccine_v01_0dbcdc51                     yes   6      24.5      23.9 |     15.9      255     84.8     90.4     83.7     89.2 |   3.46   3.69   3.42 |  0.207
+IgE_v3_naturalOnly_72b91e1f              yes  16       296       300 |     5.71      174      332      343      297      306 |   1.12   1.16      1 |  0.677
+IgE_v3_it_works_fbe6a2e0                 yes   9      69.1      68.4 |     10.2      287      113      117      113      117 |   1.63   1.69   1.63 |  0.726
+ErrNoFrees_46583be5                      yes   6      83.6       118 |     7.79      415       52       53     51.8     52.8 |  0.622  0.634   0.62 |   2.34
+test_933b1a88                            yes   3      13.2      15.2 |     25.8      517     20.9       22     20.8     21.9 |   1.58   1.66   1.58 |   0.78
+THEM_6c1aae3d                            yes   4        50      49.5 |       32      222     64.7     75.6     64.5     75.3 |   1.29   1.51   1.29 |  0.998
+Hawse_full_03aae680                           16  2.12e+07  2.14e+07 |   0.0453   0.0382 1.51e+06   su-dom 1.02e+06   su-dom | 0.0709 su-dom 0.0478 |      1
+oscSystem_f765aef6                            16  1.59e+05  1.59e+05 |   0.0282    0.422 1.37e+05 1.46e+05 1.11e+05 1.17e+05 |  0.859  0.921  0.696 |      1
+e5_c7aad551                                   16   6.6e+03  6.57e+03 |   0.0481      9.3 6.19e+03 6.22e+03 5.24e+03 5.26e+03 |  0.939  0.944  0.795 |      1
+meta_formal_molecular_clock_d3a86c3b          16  1.25e+05  1.25e+05 |    0.025    0.504 1.14e+05  1.2e+05 1.02e+05 1.07e+05 |  0.916  0.964   0.82 |      1
+L_plus_R_v3b_1af5284a                          7  3.33e+03   2.6e+03 |     6.53     16.6 1.52e+03   su-dom  1.5e+03   su-dom |  0.457 su-dom   0.45 |      1
+fcr_9545f089                                  16  6.56e+03  6.21e+03 |   0.0318     9.61 5.99e+03 6.01e+03 5.17e+03 5.18e+03 |  0.914  0.917  0.788 |      1
+debug_708f44b2                                16  2.84e+04  8.37e+04 |   0.0413    0.783 7.36e+04 7.77e+04 6.65e+04 6.99e+04 |   2.59   2.74   2.34 |      1
+egfr_path_1_252d73cf                          16       492       492 |     2.09      131      441      448      398      404 |  0.898  0.912  0.809 |      1
+BP_theory_DCT_ae8eb7df                         3       134       197 |     21.6     89.6      121      159      120      158 |  0.898   1.18  0.893 |      1
+detailed_balance_2009b0d4                      2       175       182 |     34.7      100     71.7   su-dom     71.5   su-dom |  0.409 su-dom  0.408 |      1
+
+all measured               (29) measured steady / A              geo 0.915  median 0.914  range 0.0709-3.46
+all measured               (26) measured steady - start-up / A   geo 1.12  median 0.993  range 0.574-3.69
+all measured               (29) measured batch / A               geo 0.846  median 0.82  range 0.0478-3.42
+all measured               (29) NFsim reactions / extrapolated   geo 0.896  median 1  range 0.207-2.34
+all measured               GPU/NFsim geo: published 425, measured incl. start-up 464 (n 29); start-up excluded 404 vs published 452 (n 26)
+all measured               CPU/NFsim geo: published 82.5, measured incl. start-up 90.2 (n 29); start-up excluded 73.3 vs published 82 (n 26)
+all measured               start-up dominated (no start-up-excluded figure): 3
+extrapolated in the paper  (19) measured steady / A              geo 1.08  median 1.05  range 0.574-3.46
+extrapolated in the paper  (19) measured steady - start-up / A   geo 1.12  median 1.06  range 0.574-3.69
+extrapolated in the paper  (19) measured batch / A               geo 1.02  median 0.955  range 0.489-3.42
+extrapolated in the paper  (19) NFsim reactions / extrapolated   geo 0.846  median 0.872  range 0.207-2.34
+extrapolated in the paper  GPU/NFsim geo: published 551, measured incl. start-up 511 (n 19); start-up excluded 493 vs published 551 (n 19)
+extrapolated in the paper  CPU/NFsim geo: published 107, measured incl. start-up 99.4 (n 19); start-up excluded 95.8 vs published 107 (n 19)
+extrapolated in the paper  start-up dominated (no start-up-excluded figure): 0
+ran to t_end in the paper  (10) measured steady / A              geo 0.672  median 0.898  range 0.0709-2.59
+ran to t_end in the paper  ( 7) measured steady - start-up / A   geo 1.12  median 0.944  range 0.912-2.74
+ran to t_end in the paper  (10) measured batch / A               geo 0.592  median 0.792  range 0.0478-2.34
+ran to t_end in the paper  (10) NFsim reactions / extrapolated   geo 1  median 1  range 1-1
+ran to t_end in the paper  GPU/NFsim geo: published 260, measured incl. start-up 386 (n 10); start-up excluded 234 vs published 264 (n 7)
+ran to t_end in the paper  CPU/NFsim geo: published 50.3, measured incl. start-up 74.9 (n 10); start-up excluded 35.4 vs published 39.8 (n 7)
+ran to t_end in the paper  start-up dominated (no start-up-excluded figure): 3
+models measured 29 of 31 selected; failed: ERK_model_f5d13158, Rab_v5_4_18416e24; start-up-excluded measured/A outside 0.5-2: eff_val_v4_55a43cb8, vaccine_v01_0dbcdc51, debug_708f44b2
+VERDICT: FAIL

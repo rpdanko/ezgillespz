@@ -1,0 +1,22 @@
+# rule_vs_compact_layout.py report   2026-11-28 17:50
+# kernel copy: package fcb0695181ac (rule_kernel.GpuEngineR, compact_kernel.GpuEngine5); 64,000 walkers; control = memory layout only
+
+  fceri:1          layout      wall M ev/s | L2 B/event  inst/event  ncu ns/event | events seed 61
+    R0  soa              1209.7 |     1406.2        91.8         0.832 | 20870827
+    R1  aos               251.5 |     2104.8        82.6         1.448 | 20870827
+    C0  rows               70.0 |     2864.4       185.5         2.942 | 20876365
+    C1  core              760.3 |     2039.0       194.9         1.264 | 20876365
+    P1 C1 vs C0: L2 x0.71 (as predicted), events/s x10.85 (as predicted); same events True, inst x1.05
+    P2 R1 vs R0: L2 x1.50 (as predicted), events/s x0.21 (as predicted); same events True, inst x0.90
+    rule-level / compact, events/s: 17.27 at the stage-1 layouts (R0/C0), 1.59 with matched layouts (R0/C1)
+
+  fceri:100          layout      wall M ev/s | L2 B/event  inst/event  ncu ns/event | events seed 61
+    R0  sums              422.0 |     1971.2       203.7         2.422 | 19503778
+    R1  aos               357.3 |     2346.4       199.8         2.687 | 19503778
+    C0  rows              402.2 |     2820.0       203.7         3.262 | 19501823
+    C1  sums              438.4 |     2755.8       203.6         3.068 | 19501823
+    P1 C1 vs C0: L2 x0.98 (as predicted), events/s x1.09 (as predicted); same events True, inst x1.00
+    P2 R1 vs R0: L2 x1.19 (as predicted), events/s x0.85 (as predicted); same events True, inst x0.98
+    rule-level / compact, events/s: 1.05 at the stage-1 layouts (R0/C0), 0.96 with matched layouts (R0/C1)
+
+VERDICT: PASS - FceRI x1: compact item-major layout cut L2 bytes and ran faster, rule-level per-walker layout raised L2 bytes and ran slower, same trajectories: L2 bytes/event (memory layout) is the cause

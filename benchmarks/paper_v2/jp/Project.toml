@@ -1,0 +1,7 @@
+[deps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+Catalyst = "479239e8-5488-4da2-87a7-35f2df7eef83"
+DiffEqGPU = "071ae1c0-96b5-11e9-1965-c90190d839ea"
+JumpProcesses = "ccbc3e58-028d-4f4c-8cd5-9ae44345cda5"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+ReactionNetworkImporters = "b4db0fb7-de2a-5028-82bf-5021f5cfa881"

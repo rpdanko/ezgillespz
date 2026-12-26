@@ -18,6 +18,8 @@ Per-model speed bench behind Section 4.1's events-per-trajectory sentence (Q14):
 - `speed_bench.json`: per model, the engine's `events_per_traj` and NFsim's `reactions_per_run` over simulated time `T`
   (NFsim runs cut to about 2e7 events; extrapolated rows are flagged).
 - `results_speed_bench.txt`: the run's summary table.
+- `19oct_speed_bench.json`, `quiet_speed_bench.json`: the 19 Oct run of the same commit and the quiet rerun of 22 Oct,
+  read by `benchmarks/paper_v2/nf_speed_current.py` to rebuild `../archive_nf/results_nf_speed_current.txt`.
 
 ## Files behind the review questions
 
