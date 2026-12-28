@@ -21,6 +21,8 @@ node, leaf and present owner's B is exact, and the walker is the unguarded walke
 Not covered: walk3_grow (the growth path; same update order, not patched). The kernel text is the
 checked prototype species_wrapguard 1.1 (md5 2fa6a5be; desktop RTX 5070 Ti at c5719a9: 48 PASS / 0 FAIL).
 """
+import functools
+
 import numba as nb
 import numpy as np
 
@@ -132,11 +134,13 @@ STATIC_NAMES_G = list(_STATIC_NAMES) + ["Tsp", "tKlim", "pKlim", "Zbad"]
 
 
 # ----------------------------------------------------------------------------- the kernel source
-def build3g(jit, popc=None, counts=True):
+def build3g(jit, popc=None, counts=True, mulhi=None):
     """Compile the guarded init / walk with `jit` (numba.njit or the CUDA backend's device_function)."""
     if popc is None:
         popc = jit(sk._popc)
-    mulhi, mix, nlog = jit(sk._mulhi), jit(sk._mix), jit(sk._nlog)
+    if mulhi is None:
+        mulhi = jit(sk._mulhi)
+    mix, nlog = jit(sk._mix), jit(sk._nlog)
     CNTS = bool(counts)
 
     def split_ok(a, x):
@@ -560,12 +564,18 @@ def build3g(jit, popc=None, counts=True):
 _COMPILED_G = {}
 
 
-def cpu_kernels3g(counts=True):
-    key = ("cpu", bool(counts))
+def cpu_kernels3g(counts=True, fast=True):
+    """The guarded CPU drivers, built as the plain walker's are (species_kernel.cpu_kernels3): native popcount and
+    high multiply, unsigned indices, NRT off. fast=False: the portable helpers, signed indices and NRT on (the same
+    walkers, slower; tests/test_species_wrapguard.py compares the two)."""
+    key = ("cpu", bool(counts), bool(fast))
     if key not in _COMPILED_G:
-        init3g, walk3g = build3g(nb.njit(error_model="numpy"), counts=counts)
+        jit = sk._cpu_jit if fast else functools.partial(nb.njit, error_model="numpy")
+        build = sk.unsigned_builder(globals(), "build3g")[0] if fast else build3g
+        popc, mulhi = sk.cpu_intrinsics() if fast else (None, None)
+        init3g, walk3g = build(jit(), popc=popc, counts=counts, mulhi=mulhi)
 
-        @nb.njit(parallel=True, error_model="numpy")
+        @jit(parallel=True)
         def run_init(X, P, B, W, ns, nwords, nz, ngen, Zc, bshift, nlev,
                      Uc, Hc, su_ptr, su_q, su_K, sh_ptr, sh_q, sh_K, op, pK, prs, rq, rK, os_b, os_r, ow_m, ow_r,
                      tp, tK, ps_b, ps_r, pw_m, pw_r, zq, zK, gq, sg_ptr, sg_idx, K, rp, ri, sp, si, sv, off, sizes,
@@ -576,7 +586,7 @@ def cpu_kernels3g(counts=True):
                        tp, tK, ps_b, ps_r, pw_m, pw_r, zq, zK, gq, sg_ptr, sg_idx, K, rp, ri, sp, si, sv, off, sizes,
                        Tsp, tKlim, pKlim, Zbad)
 
-        @nb.njit(parallel=True, error_model="numpy")
+        @jit(parallel=True)
         def run_walk(X, P, B, W, S, EV, MX, tau, CNT, do_count, ns, nwords, nz, ngen, Zc, bshift, nlev, invs,
                      Uc, Hc, su_ptr, su_q, su_K, sh_ptr, sh_q, sh_K, op, pK, prs, rq, rK, os_b, os_r, ow_m, ow_r,
                      tp, tK, ps_b, ps_r, pw_m, pw_r, zq, zK, gq, sg_ptr, sg_idx, K, rp, ri, sp, si, sv, off, sizes,

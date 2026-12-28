@@ -15,7 +15,6 @@ text without its actions. The XML the engine reads (rbengine.Model) comes from t
 """
 import os
 import re
-import sys
 import glob
 import shutil
 import tempfile
@@ -123,12 +122,9 @@ def parse(path, text=None):
     lexer.removeErrorListeners(); lexer.addErrorListener(Errors())
     parser = BNGParser(CommonTokenStream(lexer))
     parser.removeErrorListeners(); parser.addErrorListener(Errors())
-    old = sys.getrecursionlimit()
-    sys.setrecursionlimit(max(old, 20000))
-    try:
+    from .._deep import deep_recursion
+    with deep_recursion(force=True):                # counted with the compiles: neither resets the other's limit
         tree = parser.prog()
-    finally:
-        sys.setrecursionlimit(old)
 
     P = BNGParser
     cuts = []                                     # character spans of the actions (and action blocks)

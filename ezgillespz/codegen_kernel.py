@@ -792,6 +792,12 @@ def _stack_bytes(stack_mb, platform=None):
 
 
 def _on_big_stack(fn, big=None, stack_mb=255):
+    from ._deep import deep_recursion
+    with deep_recursion():                         # numba's SSA pass recurses along the walker's chain of blocks
+        return _run_big_stack(fn, big, stack_mb)
+
+
+def _run_big_stack(fn, big, stack_mb):
     if not (sys.platform == "win32" if big is None else big):
         return fn()
     import threading

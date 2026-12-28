@@ -158,3 +158,36 @@ def test_default_is_off_and_make_engine_passes_it():
     g = gg.make_engine(m, "species-centred", "cpu", guard=True)
     assert g.guard is True
     assert same(e.segment(X, 3, tau), g.segment(X, 3, tau))
+
+
+def portable(m, counts=True):
+    """CpuEngine3(guard=True) on the portable build of the same source (cpu_kernels3g(fast=False))."""
+    e = sk.CpuEngine3(m, guard=True, counts=counts)
+    e._init, e._walk = sg.cpu_kernels3g(counts, fast=False)
+    return e
+
+
+def same_all(a, b):
+    """Every array the two segments return: states, events, flags and the trees, flagged walkers included."""
+    return all(np.array_equal(a[k], b[k]) for k in ("X", "events", "max_total", "W", "P", "B") if k in a)
+
+
+@pytest.mark.parametrize("name", ["schlogl", "erk_activation", "sir_ring_20", "fceri_ji"])
+def test_fast_build_is_the_portable_build(name):
+    """The guarded CPU walker built with native popcount / high multiply, unsigned indices and NRT off is the walker of
+    the portable build, bit for bit; another seed is not (the comparison can fail)."""
+    m = gg.load_net(name)
+    tau = gg.prepare(m, 300)
+    X = gg.tile(m.x0, 64)
+    a = sk.CpuEngine3(m, guard=True).segment(X, 77, tau)
+    assert a["events"].sum() > 0 and same_all(a, portable(m).segment(X, 77, tau))
+    assert not same_all(a, portable(m).segment(X, 78, tau))
+
+
+@pytest.mark.parametrize("case", [c for c in CASES if c[4] in ("none", "all", "flags")], ids=lambda c: c[0][:40])
+def test_fast_build_flags_the_same_walkers(case):
+    """On the wrap cases too: the same flags at the same event, for flagged and unflagged walkers alike."""
+    _, x0, reacts, tau, _, _ = case
+    m = toy_net(x0, reacts)
+    X = np.tile(np.asarray(x0, np.int32), (64, 1))
+    assert same_all(sk.CpuEngine3(m, guard=True).segment(X, 5, tau), portable(m).segment(X, 5, tau))

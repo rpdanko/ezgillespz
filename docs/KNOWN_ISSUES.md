@@ -503,6 +503,15 @@ bit-identical on every device, and a single-precision division (implementation g
 discretised and capped at 17.3 mean waiting times (probability 3e-8 per event). The reaction choice is exact integer arithmetic on the rounded rates up to the draw itself: a multiply-shift draw chooses reaction j with probability within c 2⁻⁶⁴ / p_j (relative) of p_j, far below the rounding of the rate constants (implementation guide §3.1). If a study depends on extreme waiting-time tails, switch the clock to
 double precision (two lines per kernel).
 
+*Slow states read very often.* The smallest waiting time the clock can draw is 2^-25 (3e-8) mean waits, and the wait is
+drawn afresh at the start of every segment. A walker whose **total** exit rate times the segment length is below 3e-8
+therefore never leaves its state, however many segments follow. (Package CPU kernel, one reaction A → B, 3e8 segments
+each: 0 exits where 6.0 and 8.7 were expected, at 2.0e-8 and 2.9e-8.) Just above that limit the exit rate is wrong by up
+to a factor of 2 either way; the error is at most about 9 % at 3e-7 to 1e-6, 1 % at 3e-6 to 1e-5, and 0.3 % above 1e-5.
+A slow reaction beside a fast one is not affected, and neither is one long segment. If a nearly absorbing state matters,
+use longer segments, so that the total exit rate times the segment length stays above 1e-5. The GPU and Metal kernels
+use the same table; this was read in their source, not run.
+
 **16. Not yet run on the GPU machine.** rebop comparison, the 24,000-run fceri_ji_fn check (`fn_validate --tests 10`),
 the final rule-kernel confirmation, and `we_rule_validate` with 192 runs; see the end of docs/RESULTS.md.
 
@@ -852,3 +861,9 @@ rule-level entry kernels on the nine reference cases. No kernel spills (lmem 0 B
 reaches 255 registers on Motivating_example and the rule kernel 244 on egfr (17% occupancy each), compact 106 and
 species-centred 120 (33%). A merge that touches a kernel re-runs the command in the file's header and explains any new
 spill or lost occupancy. Not yet a test: the threshold is read by eye, since the tool is not in the package.
+
+**33. Three corpus models named for rings close none.** `ss_tlbr_rings`, `ft_tlbr` and `combo_symmetric_rings` bind with
+one two-pattern rule and no rule for closing a ring. Under BioNetGen's semantics a two-pattern rule joins two separate
+complexes, so these models form trees only; this package follows that, as does NFsim with `-cb` or `-bscb`. NFsim without
+those flags does close rings and samples a different model. A model with rings needs its own one-pattern rule for closing
+and opening them: `L(r).R(l) <-> L(r!1).R(l!1)`.

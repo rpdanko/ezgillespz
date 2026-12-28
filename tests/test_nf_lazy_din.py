@@ -10,6 +10,8 @@ import sys
 import numpy as np
 import pytest
 
+pytest.importorskip("rbe")                                        # every test here needs the rule engine
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

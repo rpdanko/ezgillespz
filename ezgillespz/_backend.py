@@ -479,6 +479,7 @@ class _CudaPair(GpuKernelPair):
 
     def __init__(self, k_init, k_walk, tables, init_params, walk_params, scalar_types=None, host_tables=None, cuda=None):
         self.k_init, self.k_walk, self.tables = k_init, k_walk, tables
+        self._walked = False
         # The static tables live on the device that was current at build. The pair is cached by spec, not by device,
         # so after network.pick_device switches devices the next engine would launch on another device's memory
         # (sweep 29 Nov G2): the tables are uploaded once more for each device the pair is launched on.
@@ -541,6 +542,12 @@ class _CudaPair(GpuKernelPair):
 
     def launch_walk(self, blocks, tpb, arrays, scalars):
         if blocks == 0:
+            return
+        if not self._walked:                            # the first launch compiles (see _deep)
+            from ._deep import deep_recursion
+            with deep_recursion():
+                self.k_walk[blocks, tpb](*self._args(self.walk_params, arrays, scalars))
+            self._walked = True
             return
         self.k_walk[blocks, tpb](*self._args(self.walk_params, arrays, scalars))
 

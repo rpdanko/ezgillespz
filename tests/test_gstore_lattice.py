@@ -150,6 +150,7 @@ def _moves(occ, bonds, one=False):
 
 def _chi2_p(tmp_path, kb, n=20000, t=1.5, one=False, law_one=False):
     """p of the sampler's state at time t (binding constant kb, one_bond_per_pair one) under the exact law (K, law_one)."""
+    pytest.importorskip("scipy")
     from scipy import sparse, stats
     from scipy.sparse.linalg import expm_multiply
     occ = (1, 2, 0, 0, 0, 0, 2, 1)
