@@ -821,6 +821,21 @@ on 16 CPU threads, 438 M on the GPU for this 3-reaction model (the GPU is launch
 events). Cost per event: a second set of prefix sums for the varying reactions, one table row read, one comparison;
 efficiency = E[a0] / E[B].
 
+## 22. Walkers that move through a field — `validation/moving_check.py`
+
+`ezgillespz.moving`, a bacterium's receptor tags and motor reading the food where the cell is (100 exp(x / 1000)).
+20,000 cells that keep one heading, so that the exact law is a master equation with time-varying rates (DOP853, rtol
+1e-10); mean and variance of the tags and the share tumbling at t = 10, 20, ..., 60:
+
+| | worst \|z\|, 18 comparisons | food read every 2 time units (planted fault) |
+|---|---|---|
+| up the slope | 1.87 | 370 |
+| down the slope | 1.26 | 436 |
+
+The CPU and the GPU (RTX 5070 Ti) give the same walkers, with turns, in a slope and around a spot of food (2,000 cells,
+25 million events). Fewer than 2 in 100 candidates are dropped at `window` 0.2. Run time, 2,000 cells for t = 600 (2.7 x
+10^8 events): 5.4-6.3 s on the GPU, in a machine shared with other jobs (not a benchmark).
+
 ## Not yet run
 
 * `benchmarks/rebop_bench.py` — comparison with rebop (Rust SSA), interpreted and compiled modes (`run_rebop.bat`).

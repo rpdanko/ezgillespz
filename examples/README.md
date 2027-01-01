@@ -231,3 +231,16 @@ one run. Part 1 checks the estimator against an exact derivative (immigration-de
 run with d ln(flux) / d ln k per reaction. The walkers are exactly a plain WeightedEnsemble's; `score=None` is that
 class itself. Generated engine, CPU and CUDA. Central finite differences of plain runs are cheaper when a step size can
 be chosen (costs in `ezgillespz/we_score.py`).
+
+## 16_swimming_cells.py — bacteria in a slope of food
+
+```
+python examples/16_swimming_cells.py [--device cpu|gpu]
+```
+E. coli cells that swim straight, tumble and set off in a new direction, with rates that follow the food each cell meets
+on its own path (`ezgillespz.moving`, exact). Nothing in the rules points at the food, yet the cells drift up the slope.
+```
+200 cells, 300 s, memory 10 s, swimming at 20 um/s
+slope of food  drift to the right  7.83 um/s (+- 0.30), tumbles 0.51 per s
+no slope       drift to the right  0.06 um/s (+- 0.08), tumbles 0.90 per s
+```

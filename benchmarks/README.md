@@ -36,6 +36,7 @@ Most scripts take `--quick` (smaller sizes) or `--smoke` (tiny sizes, for testin
 | `../validation/we_rule_validate.py` | Weighted means with the rule-level and compact engines vs plain simulation (FcεRI, EGFR) | 10–20 min | — |
 | `../validation/codegen_params_check.py` | Per-walker parameter tables against the literal generated kernel, CPU and GPU | 1 min | — |
 | `../validation/codegen_timevar_check.py` | Time-varying rates by thinning against the exact solution of a forced chain; GPU = CPU | 1 min | — |
+| `../validation/moving_check.py` | Walkers moving through a field against the exact law, with a planted time-step fault; GPU = CPU | 3 min | — |
 | `../validation/fn_validate.py` | Functional rate laws: 10 checks (exact chains, bngsim, stored state, GPU = CPU, WE, speed, tables) | 10–20 min | bngsim for 1, 3, 7, 10 |
 
 "—" in the last column: runs on the CPU; uses the GPU too when `--devices`/`--device` includes it.

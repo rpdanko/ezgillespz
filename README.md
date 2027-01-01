@@ -67,6 +67,7 @@ re-run on Apple Silicon after that change and pass (113 passed, 7 skipped).
 | Rule-based molecules with rings, and on a crowded 2-D or 3-D lattice with one molecule per site (experimental; [docs/GSTORE_LATTICE.md](docs/GSTORE_LATTICE.md)) | `ezgillespz.nf.gstore_rings`, `ezgillespz.nf.gstore_lattice` | CUDA |
 | Many parameter sets in one launch, each walker with its own rate constants (sweeps, likelihood-free inference) | `ezgillespz.codegen_params` | CUDA, Metal |
 | Rate constants that change in time, such as a dosing schedule or periodic forcing, exactly by thinning | `ezgillespz.codegen_timevar` | CUDA, Metal |
+| Walkers that swim through a field (bacteria in a food gradient): rates that follow each walker's own path, exactly by thinning | `ezgillespz.moving` | CUDA |
 | Every rate constant exactly, where the fixed-point scale would round a slow one | `make_engine(..., thin=True)` | CUDA, Metal |
 | Rare events by weighted ensemble, with WESTPA's resampling rules and adaptive Voronoi bins | `ezgillespz.weighted_ensemble` | CUDA, Metal |
 | The gradient of a rare-event rate in every rate constant, from the same weighted-ensemble run | `ezgillespz.we_score` | CUDA, Metal |
@@ -272,6 +273,7 @@ ezgillespz/             the library
   codegen_kernel.py     generated-code kernel (one function per model, state in registers)
   codegen_params.py     the generated kernel with per-walker parameter sets: a rate table, one row per walker (CPU, CUDA)
   codegen_timevar.py    the generated kernel with time-varying rate constants, exact by thinning (CPU, CUDA)
+  moving.py             walkers with a position that move between events and read a field there; exact (CPU, CUDA)
   species_kernel.py     species-centred kernel (partial-propensity direct method)
   _species_guard.py     the species-centred kernel's exact uint64-wrap guard (guard=True)
   compact_kernel.py     species-centred kernel storing only the species present; functional rate laws

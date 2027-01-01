@@ -472,6 +472,15 @@ second per trajectory. For one long trajectory, use the CPU.
   `prepare_bounded(model, sched)` for the scale (from the bound total), `CpuEngineGT` / `GpuEngineGT` with
   `segment(X, seed, tau, t0=...)`; exact by thinning, null events returned as `nulls` (§21). Constant-rate networks only.
 
+### 4.10b Walkers that move — `ezgillespz.moving`
+
+Each walker has a position and a heading, swims straight between events, and its rate laws read a field at its own
+(x, y). `Motion({observable: "expression in x and y"}, speed, moving=species, turns=[reactions])`, `start(n, seed)` for
+the positions, `prepare(model, motion, X, P)` for the scale, `make_engine(model, motion, device)` with
+`segment(X, P, seed, tau)`. Exact by thinning: interval arithmetic on the rate law's own expression bounds every rate over
+a stretch of at most `window` time units; `window` changes the speed, not the law. GPU = CPU walker for walker
+(docs/RESULTS.md §22). CUDA only on the GPU; no turning while moving, no walls.
+
 ### 4.11 Colonies of interacting cells — `ezgillespz.colony` (`ColonyModel`, `ColonyEngine`)
 
 One walker is one colony: a list of cell slots (each a small vector of integer counts) and a shared pool. The colony is
